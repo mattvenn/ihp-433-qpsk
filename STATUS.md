@@ -1,0 +1,30 @@
+# Status (2026-12-08)
+
+Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/results.md`.
+
+## Where the design is
+- **VCO:** a 5-stage single-ended ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm) on 1.2 V low-voltage devices, fed from
+  its bottom rail vg by a current. 1.74 GHz at tt takes about 205-230 µA.
+- **Coarse tuning (Matt's sizing, checked with an ideal source):** a 30 µA always-on base plus a 6-bit current DAC
+  with a 7 µA step, 30-471 µA. 1.74 GHz falls at codes 23-28 across ss / tt / ff. The step per code is about 45 MHz
+  mid-range (33-70 MHz end to end).
+- **Fine tuning:** not designed yet. A small analog current leg driven by the loop filter.
+- **Rejected:** tuning by one starving transistor's gate voltage. About 200 MHz per 10 mV, and the corners spread
+  by more than 3× at the same voltage, against about ±5 % at the same current.
+
+## Open issue: headroom at the slow corner
+The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an assumed 15 % layout slowdown,
+1.74 GHz on silicon leaves only 0.096 V (`docs/results.md`, Table V). A wider ring NMOS barely helps (+16 mV for
++19 % current). Options to weigh (Matt's call):
+1. Lower the DAC devices' saturation voltage (less overdrive, wider devices; weak inversion needs at least about
+   0.1 V).
+2. Question the 15 % slowdown (it comes from GF180 silicon) once there is a layout and an extraction.
+3. Reduce the ring's capacitance per stage or its supply need (fewer stages, a different inverter ratio).
+4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.
+
+## Next steps
+1. Decide how to handle the headroom issue.
+2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
+3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.
+4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,
+   charge-pump current and loop filter.

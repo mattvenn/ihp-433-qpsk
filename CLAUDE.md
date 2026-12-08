@@ -1,0 +1,79 @@
+# Project rules: IHP QPSK PLL
+
+A phase-locked loop (PLL) for a 433.92 MHz quadrature phase-shift keying (QPSK) radio, on IHP CMOS5L through Tiny
+Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the receiver.** Matt's previous radio
+(`mattvenn/gf-433-fsk-radio`, GF180, FSK) is the reference for flow, style and verification habits.
+
+## How Matt wants to work: this is a learning project, and Matt designs it
+- **Matt leads the schematic design.** He chooses topologies, bias points and sizes, predicts results by hand, then
+  simulates. Claude asks the questions, checks the reasoning and reviews; it does not design blocks for him unless
+  asked. Help him build "design muscles": characterise devices, then size from current density and gm/I_D.
+- **Teaching style:**
+  - Socratic, one question at a time; don't answer your own questions. Tie every idea to this design's own numbers.
+  - Pick numbers that work out in his head: he has no calculator to hand.
+  - **Equations as rendered images** (matplotlib mathtext), never inline `<sub>` HTML or ASCII; in chat, refer to the
+    image or use words. **Re-send an image when referring back to it.**
+  - Figures with matplotlib. **Matt is red-green colourblind:** never mark anything with red or green; use blue,
+    orange and black, plus line styles and labels.
+  - Expand every acronym at first use.
+- **Learning tracking lives in `mattvenn/circuit-design-learnings`** (clone it next to this repo), never here:
+  - `razavi_progress.md`: Razavi-Bench scores, drill rounds, the "ask again" list and teaching notes. Log every drill
+    round and re-ask the "ask again" items in later sessions.
+  - `formula_sheet/`: the printable formula sheet (`make_sheet.py`); add formulas as they come up (generic notes,
+    with a "valid when" line).
+  - `interactive/pole-zero-playground.html`: the PLL loop-gain / phase-margin playground.
+  - `README.md`: learning goals and this project's decisions so far.
+- **Commit and push only when Matt asks**, or as part of a task he asked for. Stage named files only, never
+  `git add -A`.
+
+## Decisions so far (2026-12-08)
+| | Choice | Why |
+|---|---|---|
+| Carrier | 433.92 MHz | the same band as the FSK radio |
+| Reference | 25 MHz from the RP2350 | harmonics at 425 / 450 MHz, 8.9 MHz clear of the carrier |
+| Divider | fractional-N, N ≈ 17.36 | 433.92 isn't a whole multiple of 25 |
+| VCO | **ring only**, at about 1.74 GHz (4 × carrier) | Tiny Tapeout reserves the top metals: no usable inductor |
+| Quadrature | ÷4 divider from the 4× ring | exact 90° I/Q (the FSK radio's 5-stage taps gave 72°) |
+| Tuning | segmented current DAC (coarse band, calibrated once) + a small analog current leg on the loop filter (fine, low VCO gain) | Matt's GF180 approach, known to work |
+| Coarse DAC (2026-12-08, Matt; ideal-source check only) | 30 µA always-on base + 6-bit DAC, 7 µA step (30-471 µA), about 45 MHz per code mid-range | current tuning is about 6-7 MHz per µA and holds the corners within about ±5 %; 6 bits leave about 15 codes of margin at each end |
+| Tuning range | was ±30 % (1.3-2.3 GHz); **under review**: with current tuning the need is 1.74 GHz at every corner plus layout slowdown | the ±30 % came from gate-voltage tuning's corner spread |
+| Loop bandwidth | about 0.5–1.25 MHz, final value where the ring's phase noise crosses the reference path's | ring VCOs are noisy: wide loop; f_ref / 10 (f_ref / 20 for fractional-N) ceiling |
+| Symbol rate | 25 k symbols/s (50 kbit/s); 50 k stretch | the RP2350 ADC (500 kS/s shared by I and Q, 4 samples per symbol) caps a later receiver at about 62 k |
+| Budget | up to 8 tiles, 6 analog pins | |
+| Supply / temperature | 1.2 V ± 5 % (1.14 / 1.26 V, as the GF180 radio's 3.15 / 3.45 V), **27 °C only** (bench use; re-check hot if that changes) | Matt, 2026-12-08 |
+| Process | IHP CMOS5L = SG13G2 MOS without bipolar, 5 metals; fast ring on 1.2 V low-voltage devices (min L 0.13 µm) | |
+
+## Status, results and next steps
+- **`STATUS.md`**: where the design is, the open issue, next steps. Keep it short and current.
+- **`docs/results.md`**: every simulation so far with figures, tables and run commands (technical-writing style).
+- The teaching log (what Matt answered, slips, "ask again" items) is in `circuit-design-learnings/razavi_progress.md`,
+  session rows from 2026-12-06 on, not here.
+
+Summary (2026-12-08):
+- Plain 5-stage ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm, 2 fF per node, 1.2 V): ss 2.93, tt 3.59, ff 4.40 GHz.
+- Device characterisation at W = 1 µm in `sim/mos_char/`. **10 µm fingers carry 1.8× the current per µm of the 1 µm
+  device (narrow-width effect): re-characterise at the finger width used.**
+- Gate-voltage tuning (one 160/0.5 µm starving NMOS) rejected: about 200 MHz per 10 mV, corners spread more than 3×.
+- Current tuning: about 6-7 MHz per µA, corners within about ±5 % at the same current. Ideal 30 µA + 6-bit × 7 µA
+  feed: 1.74 GHz at codes 23-28 (ss / tt / ff).
+- **Open:** at ss, 1.14 V, with an assumed 15 % layout slowdown, 1.74 GHz leaves 0.096 V on vg, below the 0.14 V the
+  DAC needs. Wider ring NMOS barely helps.
+
+## Next steps
+1. **Resume teaching at:** the headroom issue (options in `STATUS.md`); Matt chooses. Then the fine leg's range
+   (at least one coarse step, about 70 MHz at the low end, plus drift).
+2. Re-characterise the NMOS at the DAC's finger width; then the real current DAC (mirrors) and its headroom.
+3. Ring phase noise; then a phase-domain Python model of the loop to choose the bandwidth, charge-pump current, R, C
+   and C2; then PFD + charge pump, the divider, the loop filter; then a full lock transient (long run: big machine).
+
+## Simulation habits (from the FSK radio)
+- Iterate at 27 °C on tt / ss / ff; full PVT and Monte Carlo on the extracted layout only for sign-off.
+- Judge runs by their output files and log tails, not exit codes; check for "singular" and "Transient op started".
+- Measure ring frequency at mid-swing of the actual swing: rail to rail here (0.6 V), but vg…VDD in a starved ring.
+- Models: `.lib $PDK_ROOT/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt` (`mos_ss`, `mos_ff`);
+  devices `sg13_lv_nmos` / `sg13_lv_pmos`; PSP model loaded through `.spiceinit` (psp103 .osdi).
+
+## Public docs
+Matt's global rules: the **Made with Gen AI** badge on anything shared publicly; write "Zero to ASIC Course", never
+"Zero to ASIC"; his technical-writing style (plain and factual, acronyms expanded, problem → fix → evidence, honest
+limits, "Fig. N." captions with the measured value).

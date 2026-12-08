@@ -1,0 +1,10 @@
+
+Ring NMOS width sweep, ideal current feed, PMOS 5/0.13 um, 27 C, VDD 1.2 V. At 2.30 GHz:
+
+corner NMOS W um   I for target uA  vg there V  MHz per uA
+    ss       2.5               320       0.108        5.32
+    ss       3.0               339       0.119        5.03
+    ss       4.0               380       0.124        4.47
+    tt       2.5               299       0.197        5.71
+    tt       3.0               316       0.208        5.40
+    tt       4.0               354       0.214        4.80

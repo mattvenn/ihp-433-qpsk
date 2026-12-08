@@ -1,0 +1,6 @@
+# simulation working directories: generated decks, logs and raw waveforms (hundreds of MB)
+build*/
+*.dat
+.spiceinit
+__pycache__/
+.DS_Store
