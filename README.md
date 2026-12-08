@@ -1,4 +1,6 @@
-# IHP 433 MHz PLL
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
+
+# IHP 433 MHz QPSK radio: PLL
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](#how-it-was-made)
 
@@ -17,6 +19,7 @@ carrier), divided by four for exact 90° I/Q.
 | `sim/devices/` | low-voltage NMOS / PMOS characterisation (I_D-V_GS, I_D-V_DS, gm/I_D) |
 | `sim/vco/` | ring oscillator benches: plain ring, gate-voltage tuning, ideal current DAC (digital-to-analogue converter), headroom |
 | `tools/` | `osic-mac` (runs a command in the pinned tools image), `longrun` (detached long jobs), `rawread.py` |
+| `info.yaml`, `docs/info.md`, `src/`, `.github/` | Tiny Tapeout IHP analog template (CMOS5L), not filled in yet |
 | `.spiceinit` | ngspice start-up file for the IHP models, copied into `build/` for each run |
 
 Simulations run in the `hpretl/iic-osic-tools:2026.05` image with ngspice and the IHP SG13G2 open PDK (process
