@@ -18,6 +18,7 @@ carrier), divided by four for exact 90° I/Q.
 | `docs/agent_start.md` | rules and what to read first, for anyone (or any AI session) picking up the work |
 | `sim/devices/` | low-voltage NMOS / PMOS characterisation (I_D-V_GS, I_D-V_DS, gm/I_D) |
 | `sim/vco/` | ring oscillator benches: plain ring, gate-voltage tuning, ideal current DAC (digital-to-analogue converter), headroom |
+| `model/` | PLL phase-domain system model: noise budget per block, bandwidth sweep, settling |
 | `tools/` | `osic-mac` (runs a command in the pinned tools image), `longrun` (detached long jobs), `rawread.py` |
 | `info.yaml`, `docs/info.md`, `src/`, `.github/` | Tiny Tapeout IHP analog template (CMOS5L), not filled in yet |
 | `.spiceinit` | ngspice start-up file for the IHP models, copied into `build/` for each run |

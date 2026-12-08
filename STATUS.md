@@ -24,6 +24,10 @@ The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an
 4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.
 
 ## Next steps
+0. **System model started** (`model/pll_model.py`, `model/README.md`): with the assumed numbers the PLL adds
+   0.16° rms (0.3 % EVM) over the QPSK signal band and 4.25° over 1 kHz-12.5 MHz. The noise budget therefore has
+   to come from out-of-channel specs not chosen yet (emissions, reciprocal mixing, spurs, settling). The reference
+   is unmeasured: measure the RP2350's 25 MHz phase noise on the bench.
 1. Decide how to handle the headroom issue.
 2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
 3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.

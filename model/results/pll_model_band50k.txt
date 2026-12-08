@@ -1,0 +1,25 @@
+
+PLL phase-domain model: carrier 433.92 MHz, VCO 1.7357 GHz (/4), f_ref 25.0 MHz, N_total 69.427
+Loop: BW 1000 kHz, PM 60 deg (check 60.0), Kvco 200 MHz/V at the VCO
+      Icp 183.6 uA, C1 46.4 pF, C2 3.59 pF, R 12.80 kOhm, zero 268 kHz, pole 3732 kHz
+Assumptions: VCO FOM -150 dBc/Hz at 0.30 mW (1/f^3 corner 200 kHz), ref floor -140 dBc/Hz, PLL FOM -205 dBc/Hz, MASH-3
+
+Carrier phase noise L(df), dBc/Hz:
+      source         1k        10k       100k      1000k     10000k
+   reference     -112.2     -114.8     -114.9     -115.2     -144.0
+      pfd_cp     -106.2     -106.2     -105.9     -106.2     -135.1
+         vco     -117.6     -107.4      -96.1      -91.2     -111.6
+ sigma_delta     -227.8     -187.8     -147.6     -107.9     -101.5
+   r_thermal     -175.0     -155.0     -135.2     -126.7     -155.2
+       total     -105.0     -103.4      -95.6      -91.0     -101.1
+
+rms phase error at the carrier, 1 kHz - 50 kHz: 0.16 deg -> QPSK EVM about 0.3 %
+      source  deg rms  share of power
+   reference     0.03              4 %
+      pfd_cp     0.09             30 %
+         vco     0.13             65 %
+ sigma_delta     0.00              0 %
+   r_thermal     0.00              0 %
+
+Settling (linear) of a 1 MHz frequency step to within 1 kHz: 2.6 us
+Bandwidth sweep: lowest total 0.09 deg rms at 3000 kHz

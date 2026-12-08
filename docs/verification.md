@@ -19,6 +19,7 @@ or temperature sweep yet.
 | Ring fed by an ideal 6-bit current DAC | `tools/osic-mac python3 sim/vco/dac_fed_ring.py > sim/vco/results/dac_fed_ring.txt` | `docs/img/dac_fed_ring.png` | 1.74 GHz at codes 23-28 (2026-12-08) | about 9 min (3 corners in parallel) |
 | Ring NMOS width vs headroom, 1.2 V | `tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep.txt` | `docs/img/nmos_width_sweep.png` | ss vg 0.108-0.124 V at 2.3 GHz (2026-12-08) | about 7 min |
 | Worst case for 1.74 GHz (ss, 1.14 V, 15 % slowdown) | `VDD=1.14 WN=2.5 TARGET=2.05e9 TAG=_1v14 tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep_1v14.txt` | `docs/img/nmos_width_sweep_1v14.png` | **ss vg 0.096 V, below 0.14 V: open** (2026-12-08) | about 2 min |
+| PLL phase-domain model (defaults) | `tools/osic-mac python3 model/pll_model.py > model/results/pll_model_default.txt` | `docs/img/model_phase_noise.png` | 4.25° rms 1 kHz-12.5 MHz; 0.16° over 1-50 kHz (2026-12-08) | a few seconds |
 
 `REPLOT=1` in front of the `dac_fed_ring.py` and `nmos_width_sweep.py` commands re-measures and re-plots the data
 already in `build/` without running ngspice.
