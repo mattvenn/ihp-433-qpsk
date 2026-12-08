@@ -1,0 +1,35 @@
+* Tiny Tapeout IHP SG13CMOS5L analog switch tt_asw_3v3 (TinyTapeout/tt-multiplexer, branch dev-ihp-sg13cmos5l,
+* asw/ihp-sg13cmos5l, by Sylvain Munaut): the series transmission gate M1 (hv PMOS 375.44/0.4, ng 19) and
+* M2 (hv NMOS 131.22/0.45, ng 9), gates at 3.3 V / 0 V (on). The small M3 (14.58/0.45) is not modelled.
+* On-resistance mod -> bus over 0..1.2 V, and the capacitance on each side at 0.6 V; tt, 27 C.
+.lib cornerMOShv.lib mos_tt
+.temp 27
+Vaa vaa 0 3.3
+Vgn gn 0 3.3
+Vgp gp 0 0
+XM1 bus gp mod vaa sg13_hv_pmos l=0.4u w=375.44u ng=19 m=1
+XM2 mod gn bus 0 sg13_hv_nmos l=0.45u w=131.22u ng=9 m=1
+Vcm cm 0 0.6
+Vmeas cm mod 0
+Itest 0 bus dc 100u ac 1
+.control
+dc Vcm 0 1.2 0.05
+let ron = (v(bus) - v(mod)) / 100u
+print ron
+meas dc ron_0v6 find ron at=0.6
+meas dc ron_max max ron
+op
+alter Itest dc = 0
+alter Vcm dc = 0.6
+* capacitance seen at the bus with mod held by an ideal source: a small R term in series, mostly the TG's C to the
+* rails and gates; then with the switch OFF, the C an off switch adds to the bus
+ac lin 1 434e6 434e6
+let zb = v(bus)
+print real(zb) imag(zb)
+alter Vgn dc = 0
+alter Vgp dc = 3.3
+ac lin 1 434e6 434e6
+let coff = -1/(2*pi*434e6*imag(v(bus)))
+print coff
+.endc
+.end

@@ -1,0 +1,16 @@
+* tt_asw_3v3 ON: capacitance to ground at bus with mod left open (only the switch itself), tt, 0.6 V
+.lib cornerMOShv.lib mos_tt
+.temp 27
+Vaa vaa 0 3.3
+Vgn gn 0 3.3
+Vgp gp 0 0
+XM1 bus gp mod vaa sg13_hv_pmos l=0.4u w=375.44u ng=19 m=1
+XM2 mod gn bus 0 sg13_hv_nmos l=0.45u w=131.22u ng=9 m=1
+Vb b 0 0.6
+Rb b bus 1G
+I1 0 bus dc 0 ac 1
+.control
+ac lin 1 434e6 434e6
+print -1/(2*pi*434e6*imag(v(bus)))
+.endc
+.end

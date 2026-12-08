@@ -20,6 +20,10 @@ or temperature sweep yet.
 | Ring NMOS width vs headroom, 1.2 V | `tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep.txt` | `docs/img/nmos_width_sweep.png` | ss vg 0.108-0.124 V at 2.3 GHz (2026-12-08) | about 7 min |
 | Worst case for 1.74 GHz (ss, 1.14 V, 15 % slowdown) | `VDD=1.14 WN=2.5 TARGET=2.05e9 TAG=_1v14 tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep_1v14.txt` | `docs/img/nmos_width_sweep_1v14.png` | **ss vg 0.096 V, below 0.14 V: open** (2026-12-08) | about 2 min |
 | PLL phase-domain model (defaults) | `tools/osic-mac python3 model/pll_model.py > model/results/pll_model_default.txt` | `docs/img/model_phase_noise.png` | 4.25° rms 1 kHz-12.5 MHz; 0.16° over 1-50 kHz (2026-12-08) | a few seconds |
+| Transmit spectrum + pad path | `tools/osic-mac python3 model/tx_spectrum.py > model/results/tx_spectrum_default.txt` | `docs/img/tx_spectrum.png` | out of band: QPSK −26.7 dBc, interpolator 8 steps −33.3, continuous −70.8; pad path −7.5 dB at the carrier (2026-12-08) | about 10 s |
+| Interpolator variants with RC | `tools/osic-mac python3 model/tx_rc_variants.py > model/results/tx_rc_variants.txt` | the text file | offset QPSK, abrupt + RC τ 4 µs: −56.8 dBc out of band (2026-12-08) | about 1 min |
+| IHP analog pad cell C | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/pad_analog_ac.spice'` | `sim/pad/results/pad_analog_ac.txt` | 0.245 pF at 434 MHz (2026-12-08) | a few seconds |
+| TT CMOS5L analog switch `tt_asw_3v3` | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/tt_asw_3v3.spice'` | `sim/pad/results/tt_asw_3v3.txt` | 12.6 Ω at 0.6 V, 17.4 Ω max; 0.16 pF off; 0.60 pF on, `tt_asw_3v3_on_c.spice` (2026-12-08) | a few seconds |
 
 `REPLOT=1` in front of the `dac_fed_ring.py` and `nmos_width_sweep.py` commands re-measures and re-plots the data
 already in `build/` without running ngspice.

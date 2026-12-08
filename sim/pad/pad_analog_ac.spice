@@ -1,0 +1,31 @@
+* IHP sg13g2_IOPadAnalog: small-signal impedance at the pad and at padres (the core side of the
+* secondary-protection resistor). tt, 27 C, vdd 1.2 V, iovdd 3.3 V, both nodes biased at 0.6 V.
+.lib cornerMOSlv.lib mos_tt
+.lib cornerMOShv.lib mos_tt
+.lib cornerRES.lib res_typ
+.lib cornerDIO.lib dio_tt
+.include $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spi
+.global sub!
+.temp 27
+Vvdd vdd 0 1.2
+Viovdd iovdd 0 3.3
+Vsub sub! 0 0
+Xpad 0 vdd 0 iovdd pad padres sg13g2_IOPadAnalog
+* case 1: drive the pad, padres open (sees only its diodes)
+Vb1 b1 0 0.6
+Rb1 b1 pad 1G
+I1 0 pad dc 0 ac 1
+.control
+ac dec 20 1e6 10e9
+let zp = v(pad)
+let cpad = -1/(2*pi*frequency*imag(zp))
+meas ac c_pad_100M find cpad at=100e6
+meas ac c_pad_434M find cpad at=434e6
+let rp = real(zp)
+meas ac r_pad_434M find rp at=434e6
+let gt = mag(v(padres)/v(pad))
+meas ac padres_over_pad_434M find gt at=434e6
+let cpr = -1/(2*pi*frequency*imag(v(padres)))
+print cpad[0] cpad[20] cpad[40]
+.endc
+.end

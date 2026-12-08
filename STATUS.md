@@ -28,6 +28,11 @@ The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an
    0.16° rms (0.3 % EVM) over the QPSK signal band and 4.25° over 1 kHz-12.5 MHz. The noise budget therefore has
    to come from out-of-channel specs not chosen yet (emissions, reciprocal mixing, spurs, settling). The reference
    is unmeasured: measure the RP2350's 25 MHz phase noise on the bench.
+0b. **Transmitter direction from the model** (`model/tx_spectrum.py`, `model/README.md` Tables III-VI): offset QPSK
+   from the ÷4 taps through a phase interpolator (a current-steering pair per tap, the tail current as the weight),
+   each weight smoothed by an RC of about 4 µs on the tail transistor's gate, biased at about 0.4 V when off. Model:
+   −57 dBc out of band with no staircase. The pad path is flat across the band (12.6 Ω CMOS5L switch, simulated); a
+   board low-pass filter is needed for the harmonics. Band limits (ETSI EN 300 220) still to add.
 1. Decide how to handle the headroom issue.
 2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
 3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.

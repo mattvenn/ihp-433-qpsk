@@ -56,3 +56,103 @@ What this says at the time of writing:
 - Over the wide band, the VCO dominates inside the loop bandwidth and the ΣΔ above it; the best bandwidth for these
   assumptions is about 840 kHz.
 - The reference assumption is the weakest: a noisy RP2350 clock would be multiplied by N = 69.4 (+37 dB).
+
+## Transmitted spectrum and pad path (`tx_spectrum.py`)
+
+```
+tools/osic-mac python3 model/tx_spectrum.py > model/results/tx_spectrum_default.txt
+tools/osic-mac python3 model/tx_spectrum.py --r-mux 50 --t-tr 0.5 --tag _try   # any knob, see --help
+```
+
+The output stage is a limiter, so the transmitted signal is constant-envelope: only its phase carries the data. The
+model compares abrupt tap switching (QPSK, and offset QPSK, where Q is delayed by half a symbol) with a phase
+interpolator that steps the weights of two neighbouring taps in N steps over 0.4 of a symbol. It then passes the
+carrier through a ladder model of the pad path.
+
+**Table III.** Pad path assumptions (2026-12-08).
+
+| Element | Value | Source |
+|---|---|---|
+| output stage | 50 Ω Thevenin source | a guess for a strong buffer |
+| tile wiring + the switch's own C when on | 250 fF + 600 fF | wiring: the sky130 Tiny Tapeout figure (`mixed-signal-asic` skill); switch: **simulated**, `sim/pad/tt_asw_3v3_on_c.spice` |
+| Tiny Tapeout analog switch `tt_asw_3v3` | 12.6 Ω (17.4 Ω at most over 0-1.2 V) | **simulated**, `sim/pad/tt_asw_3v3.spice`: the transmission gate from `TinyTapeout/tt-multiplexer`, branch `dev-ihp-sg13cmos5l`, `asw/ihp-sg13cmos5l` (thick-oxide PMOS 375.44/0.4 µm, NMOS 131.22/0.45 µm, gates at 3.3 V) |
+| analog bus | 1 pF | assumed: chip-long wiring plus other projects' off switches, 0.16 pF each (simulated); 0.3-3 pF moves the carrier loss by under 0.4 dB |
+| `sg13g2_IOPadAnalog` | 0.26 pF | **simulated**, `sim/pad/pad_analog_ac.spice` (0.245 pF at 434 MHz, tt) |
+| bond-pad metal | 0.2 pF | assumed |
+| bond wire and package lead | 1.5 nH | assumed |
+| package pin and board | 3 pF | assumed |
+| load | 50 Ω | an antenna or a spectrum analyser |
+
+![Transmit spectrum](../docs/img/tx_spectrum.png)
+
+**Fig. 2.** Transmitted spectrum (top two panels, 25 kHz moving average), phase against time, and the pad path's
+transfer: QPSK and offset QPSK are identical, a continuous interpolator puts 70.8 dB less power outside the band, and
+the pad path is 0.004 dB from flat across the band.
+
+**Table IV.** Spectrum at 25 k symbols/s (power in 25 kHz at each offset, and outside 433.05-434.79 MHz, relative to
+the total).
+
+| Scheme | 99 % bandwidth | 100 kHz | 200 kHz | 500 kHz | Out of band |
+|---|---|---|---|---|---|
+| QPSK, abrupt | 491 kHz | −25.0 dBc | −31.0 dBc | −38.7 dBc | −26.7 dBc |
+| offset QPSK, abrupt | 491 kHz | −25.0 | −31.0 | −38.7 | −26.7 |
+| interpolator, 2 steps | 282 kHz | −29.6 | −33.8 | −38.9 | −28.9 |
+| interpolator, 4 steps | 108 kHz | −42.7 | −40.4 | −38.9 | −31.4 |
+| interpolator, 8 steps | 99 kHz | −43.0 | −51.8 | −41.8 | −33.3 |
+| offset QPSK + interpolator, 8 steps | 73 kHz | −46.5 | −52.0 | −38.7 | −34.0 |
+| interpolator, continuous weights | 96 kHz | −42.4 | −55.4 | −69.8 | −70.8 |
+
+What this says at the time of writing:
+- **Offset QPSK alone changes nothing** with a limiting output. With abrupt switching, each of I and Q is still a
+  rectangular pulse a symbol long; delaying Q moves the jumps but not the pulse shape, so the spectrum is the same
+  sinc². Offset QPSK helps when the signal is filtered first and then limited or amplified non-linearly, because the
+  envelope never passes through zero; it also makes an interpolator simpler (only neighbouring taps).
+- **The interpolator narrows the main lobe** (99 % bandwidth from 491 to about 100 kHz), but a staircase of N steps
+  leaves images at about N / (0.4 symbol) out: with 8 steps over 16 µs, at 500 kHz and 1 MHz. Those images limit the
+  out-of-band power to about −33 dBc unless the steps are finer or smoothed.
+- **The pad path does not filter the modulation.** It is a few hundred MHz to GHz wide, so across ±870 kHz around
+  433.92 MHz it is flat to 0.004 dB. At the carrier it loses 7.5 dB: 6 dB is the 50 Ω source dividing into the 50 Ω
+  load, and about 1.5 dB is the path (the switch is only 12.6 Ω). It takes only 2-3 dB more off the 3rd to 7th
+  harmonics.
+- **Why sky130's analog pins roll off from about 50 MHz and these don't:** the corner is set by the resistance that
+  charges the pad capacitance. sky130's switch is under 500 Ω with under 5 pF; into a 1 MΩ + 10 pF probe the same
+  ladder gives a 19 MHz corner. IHP's switch is 12.6 Ω, and a 50 Ω load swamps the capacitance: the corner is about
+  1.7 GHz (641 MHz with a weaker 200 Ω source). The output stage's source resistance is the assumption to check.
+- **Harmonics of the square-wave output reach the load at about −11.7 dBc (3rd) and −17 dBc (5th).** A board
+  low-pass filter is needed for those, as for any square-wave transmitter.
+- **An RC on each tap weight removes most of the staircase images** (Table V). τ = 1 µs (corner 159 kHz) takes the
+  8-step interpolator from −33.3 to −48.3 dBc out of band; each doubling of τ gains about 6 dB, as a first-order
+  filter should, until the weights have not settled by the time the symbol is read: a worst shortfall of 0.9 % at τ = 4 µs, 7.3 %
+  at 8 µs.
+
+**Table V.** RC on each tap weight, QPSK, 8 steps over 16 µs (a step every 2 µs); shortfall of I and Q against the
+ideal, read at 0.75 of a symbol.
+
+| τ | Corner | 500 kHz | Out of band | Shortfall, rms / worst |
+|---|---|---|---|---|
+| none | - | −41.8 dBc | −33.3 dBc | 0 % / 0 % |
+| 0.5 µs | 318 kHz | −46.9 | −42.6 | 0 % / 0 % |
+| 1 µs | 159 kHz | −51.8 | −48.3 | 0 % / 0 % |
+| 2 µs | 80 kHz | −57.5 | −54.2 | 0.01 % / 0.01 % |
+| 4 µs | 40 kHz | −63.3 | −60.4 | 0.41 % / 0.90 % |
+| 8 µs | 20 kHz | −69.4 | −67.4 | 4.31 % / 7.34 % |
+
+- **Offset QPSK lets the RC do all the smoothing.** Switching the tap weights abruptly (no staircase) and smoothing
+  them with the RC alone gives −56.8 dBc out of band at τ = 4 µs with offset QPSK, but stays at about −35 dBc with
+  plain QPSK (Table VI). A plain QPSK 180° move blends opposite taps, whose sum passes through zero, and the limiter
+  turns that back into an instant flip; offset QPSK only ever blends neighbouring taps. With the staircase kept, offset
+  QPSK is within about 1 dB of plain QPSK. A shorter staircase leaves the RC more time to settle (8 steps over 0.2 of a
+  symbol: −62.0 dBc, 0.15 % worst shortfall at τ = 4 µs).
+
+**Table VI.** RC-smoothed variants (`model/tx_rc_variants.py`): out-of-band power / worst decision shortfall.
+
+| Variant | τ = 2 µs | τ = 4 µs | τ = 6 µs |
+|---|---|---|---|
+| QPSK, 8 steps over 0.4 symbol | −54.2 dBc / 0.01 % | −60.4 / 0.90 % | −64.3 / 3.61 % |
+| QPSK, 8 steps over 0.2 symbol | −55.2 / 0.00 % | −62.0 / 0.15 % | −66.4 / 1.26 % |
+| QPSK, abrupt + RC only | −34.8 / 0.00 % | −34.3 / 0.05 % | −34.8 / 0.65 % |
+| offset QPSK, 8 steps over 0.4 symbol | −55.1 / 0.01 % | −61.0 / 0.53 % | −64.6 / 2.80 % |
+| offset QPSK, abrupt + RC only | −50.8 / 0.00 % | −56.8 / 0.05 % | −60.4 / 0.65 % |
+
+- The pass/fail limits are not in the model yet: the 433 MHz band's out-of-band and spurious limits (ETSI EN 300 220
+  for Europe) need looking up and adding as lines.
