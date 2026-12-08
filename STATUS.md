@@ -32,7 +32,10 @@ The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an
    from the ÷4 taps through a phase interpolator (a current-steering pair per tap, the tail current as the weight),
    each weight smoothed by an RC of about 4 µs on the tail transistor's gate, biased at about 0.4 V when off. Model:
    −57 dBc out of band with no staircase. The pad path is flat across the band (12.6 Ω CMOS5L switch, simulated); a
-   board low-pass filter is needed for the harmonics. Band limits (ETSI EN 300 220) still to add.
+   board low-pass filter is needed for the harmonics. Against the ETSI EN 300 220-1 masks (`model/etsi_mask.py`): 26.6 dB of margin at +10 dBm in a
+   200 kHz channel, in the model. Harmonics need a board low-pass filter (the GF180 one is still a paper design);
+   the 2nd harmonic also depends on the output stage's symmetry. Power and duty-cycle rules (ERC/REC 70-03,
+   EN 300 220-2) still to confirm.
 1. Decide how to handle the headroom issue.
 2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
 3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.

@@ -1,0 +1,12 @@
+
+ETSI EN 300 220-1 V3.1.1 masks, 433.05-434.79 MHz, carrier 433.92 MHz, 25 k symbols/s; model span +-1.6 MHz
+                  scheme  OCW kHz  99% OBW OBW in OC  P dBm  worst margin dB   at kHz    RBW
+                    qpsk      500      491       yes      0             10.2     1287    10k
+                    qpsk      500      491       yes     10              0.2     1287    10k
+         qpsk_pi8_rc 4us      200       82       yes      0             37.5     -988    10k
+         qpsk_pi8_rc 4us      200       82       yes     10             27.5     -988    10k
+   oqpsk abrupt + RC 4us      200      122       yes      0             36.6      813    10k
+   oqpsk abrupt + RC 4us      200      122       yes     10             26.6      813    10k
+   oqpsk abrupt + RC 4us      100      122        NO      0             24.2      261     1k
+   oqpsk abrupt + RC 4us      100      122        NO     10             14.2      261     1k
+Margin = limit - measured power in the limit's bandwidth; negative fails. Harmonics (above 1 GHz, -30 dBm) and 2 x fc (868 MHz, -36 dBm) are not in this span: see tx_spectrum.py and the board filter.

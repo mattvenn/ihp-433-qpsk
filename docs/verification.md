@@ -22,6 +22,7 @@ or temperature sweep yet.
 | PLL phase-domain model (defaults) | `tools/osic-mac python3 model/pll_model.py > model/results/pll_model_default.txt` | `docs/img/model_phase_noise.png` | 4.25° rms 1 kHz-12.5 MHz; 0.16° over 1-50 kHz (2026-12-08) | a few seconds |
 | Transmit spectrum + pad path | `tools/osic-mac python3 model/tx_spectrum.py > model/results/tx_spectrum_default.txt` | `docs/img/tx_spectrum.png` | out of band: QPSK −26.7 dBc, interpolator 8 steps −33.3, continuous −70.8; pad path −7.5 dB at the carrier (2026-12-08) | about 10 s |
 | Interpolator variants with RC | `tools/osic-mac python3 model/tx_rc_variants.py > model/results/tx_rc_variants.txt` | the text file | offset QPSK, abrupt + RC τ 4 µs: −56.8 dBc out of band (2026-12-08) | about 1 min |
+| Spectra against the EN 300 220-1 masks | `tools/osic-mac python3 model/etsi_mask.py > model/results/etsi_mask.txt` | `docs/img/etsi_mask.png` | offset QPSK abrupt + RC 4 µs: 26.6 dB margin at +10 dBm (2026-12-08) | about 30 s |
 | IHP analog pad cell C | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/pad_analog_ac.spice'` | `sim/pad/results/pad_analog_ac.txt` | 0.245 pF at 434 MHz (2026-12-08) | a few seconds |
 | TT CMOS5L analog switch `tt_asw_3v3` | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/tt_asw_3v3.spice'` | `sim/pad/results/tt_asw_3v3.txt` | 12.6 Ω at 0.6 V, 17.4 Ω max; 0.16 pF off; 0.60 pF on, `tt_asw_3v3_on_c.spice` (2026-12-08) | a few seconds |
 

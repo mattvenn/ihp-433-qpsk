@@ -156,3 +156,33 @@ ideal, read at 0.75 of a symbol.
 
 - The pass/fail limits are not in the model yet: the 433 MHz band's out-of-band and spurious limits (ETSI EN 300 220
   for Europe) need looking up and adding as lines.
+
+## Against the EU masks (`etsi_mask.py`)
+
+```
+tools/osic-mac python3 model/etsi_mask.py > model/results/etsi_mask.txt
+```
+
+Limits from ETSI EN 300 220-1 V3.1.1 (2017-02): the out-of-band masks of the operating channel (0 dBm / 1 kHz at the
+channel edges, falling to −36 dBm / 1 kHz at ±2.5 × the channel width; Table 15, Fig. 5) and of the band
+433.05-434.79 MHz (Fig. 6), the spurious limit (−36 dBm below 1 GHz, −30 dBm above; Tables 19 and 20), and 99 % of
+the power inside the declared channel (clause 5.6). The power and duty-cycle limits come from ERC/REC 70-03 and
+EN 300 220-2 and are not checked here.
+
+**Table VII.** Worst margin to the masks within ±1.6 MHz (positive passes).
+
+| Scheme | Channel width | 99 % bandwidth | At 0 dBm | At +10 dBm |
+|---|---|---|---|---|
+| QPSK, abrupt | 500 kHz | 491 kHz | 10.2 dB | 0.2 dB |
+| QPSK, 8 steps + RC 4 µs | 200 kHz | 82 kHz | 37.5 dB | 27.5 dB |
+| offset QPSK, abrupt + RC 4 µs | 200 kHz | 122 kHz | 36.6 dB | 26.6 dB |
+| offset QPSK, abrupt + RC 4 µs | 100 kHz | 122 kHz (too wide for the channel) | 24.2 dB | 14.2 dB |
+
+At the time of writing: inside ±1.6 MHz even abrupt QPSK meets the masks at 0 dBm, and the smoothed schemes pass
+with about 27 dB to spare at +10 dBm. The harmonics do not: a square wave's 3rd harmonic at −11.7 dBc against
+−30 dBm above 1 GHz needs about 20-30 dB of board filtering, and the 2nd (867.84 MHz, −36 dBm) depends on the
+output's duty cycle, which this model does not include. The GF180 radio's board low-pass (5th-order Butterworth pi,
+550 MHz corner; `gf-433-fsk-radio` `docs/tx_harmonics.md`) gives the 3rd harmonic −55 to −60 dBc and about 20 dB at
+the 2nd in simulation, with ideal parts. **That filter is a paper design: not built or measured**, so "passes" here
+means the model with a simulated filter. Abrupt QPSK's sinc² tail beyond the model span is close to the
+−36 dBm / 100 kHz limit at +10 dBm (an estimate, not modelled).
