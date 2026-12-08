@@ -1,0 +1,11 @@
+#!/bin/bash
+# Stand-in for tools/osic-mac when already running inside the IIC-OSIC-TOOLS image (e.g. a sim pod): no docker,
+# so run the command directly in a fresh login shell with ihp-sg13g2 selected.
+REPO=$(cd "$(dirname "$0")/.." && pwd -P)
+mkdir -p "$REPO/build"
+cp "$REPO/.spiceinit" "$REPO/build/.spiceinit"
+PRE=
+if [ -n "${OSIC_PDK_ROOT:-}" ]; then PRE="export PDK_ROOT=$OSIC_PDK_ROOT; "; fi
+cd "$REPO"
+exec env -u FOSS_INIT_DONE PDK=ihp-sg13g2 PDK_ROOT="${PDK_ROOT:-/foss/pdks}" MPLCONFIGDIR=/tmp \
+  bash -lc "$PRE$(printf '%q ' "$@")" 2>&1 | grep -v '^\[INFO\]'

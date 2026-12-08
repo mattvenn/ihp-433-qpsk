@@ -2,8 +2,8 @@
 """Current-starved 5-stage ring: one shared starving NMOS (W = 160 um, L = 0.5 um) from the ring's bottom rail vg
 to ground. Sweeps the control voltage (its gate) at ss / tt / ff, 27 C, 1.2 V.
 
-Run inside hpretl/iic-osic-tools:2026.05 with PDK_ROOT=/foss/pdks PDK=ihp-sg13g2, from this directory:
-    python3 starved_ring.py
+Run from the repo root (tools/osic-mac starts the pinned tools image with ihp-sg13g2):
+    tools/osic-mac python3 sim/vco/starved_ring.py
 Measures, per control voltage: frequency over the last 10 cycles at the middle of the actual swing on n1
 (vg ... VDD, not 0.6 V), average supply current and power, average vg (= the starver's VDS). VCO gain is the slope
 of frequency against control voltage.
@@ -21,9 +21,11 @@ COLS = {"ss": "#1f77b4", "tt": "black", "ff": "#ff7f0e"}     # blue / black / or
 STY = {"ss": "--", "tt": "-", "ff": "-."}
 STARVER = "w=160u l=0.5u ng=16"          # 16 fingers of 10 um: a realistic layout, sensible drain area
 TSTOP, TSTEP = 60e-9, 2e-12
-BUILD = "build"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+IMG = os.path.join(REPO, "docs", "img")
+BUILD = os.path.join(REPO, "build", "starved_ring")
 os.makedirs(BUILD, exist_ok=True)
-shutil.copy(os.path.join(os.environ["PDK_ROOT"], os.environ["PDK"], "libs.tech/ngspice/.spiceinit"), BUILD)
+shutil.copy(os.path.join(REPO, ".spiceinit"), BUILD)
 
 
 def deck(corner):
@@ -124,4 +126,4 @@ for ax in axs:
     ax.legend(fontsize=8)
     ax.tick_params(labelbottom=True)
 fig.tight_layout()
-fig.savefig("starved_ring_sweep.png", dpi=150)
+fig.savefig(os.path.join(IMG, "starved_ring_sweep.png"), dpi=150)

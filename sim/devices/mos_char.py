@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Characterise IHP SG13G2 LV MOSFETs (sg13_lv_nmos / sg13_lv_pmos), tt, 27 C, W = 1 um.
 
-Run inside hpretl/iic-osic-tools:2026.05 with PDK_ROOT=/foss/pdks PDK=ihp-sg13g2, from this directory:
-    python3 mos_char.py
+Run from the repo root (tools/osic-mac starts the pinned tools image with ihp-sg13g2):
+    tools/osic-mac python3 sim/devices/mos_char.py
 Pass 1: ID-VGS sweeps at |VDS| = 0.2 and 0.6 V -> Vth (constant current, 0.1 uA * W/L, at |VDS| = 0.6 V).
 Pass 2: ID-VDS sweeps at |VGS| = Vth + 0.1/0.2/0.3 V, using that Vth. The saturation marker is where
 |VDS| first reaches the PSP model's own saturation voltage (op output vdss), saved during the sweep.
@@ -21,9 +21,11 @@ VDS_LIN, VDS_SAT = 0.2, 0.6    # V
 VMAX = 1.2
 COLS = ["#1f77b4", "#ff7f0e", "black"]   # blue, orange, black (colourblind-safe, no red/green)
 STYLES = ["-", "--", "-."]
-BUILD = "build"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+IMG = os.path.join(REPO, "docs", "img")
+BUILD = os.path.join(REPO, "build", "mos_char")
 os.makedirs(BUILD, exist_ok=True)
-shutil.copy(os.path.join(os.environ["PDK_ROOT"], os.environ["PDK"], "libs.tech/ngspice/.spiceinit"), BUILD)
+shutil.copy(os.path.join(REPO, ".spiceinit"), BUILD)
 
 HEAD = """* {dev} characterisation, tt, 27C
 .lib cornerMOSlv.lib mos_tt
@@ -127,7 +129,7 @@ wrdata idvg_sat.dat {amm}
     fig.text(0.5, 0.005, "Circles mark Vth (ID = 0.1 µA × W/L): filled at |VDS| = 0.6 V, "
              "hollow at |VDS| = 0.2 V", ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(f"{dev}_idvg.png", dpi=150)
+    fig.savefig(os.path.join(IMG, f"{dev}_idvg.png"), dpi=150)
     plt.close(fig)
 
     # ---------------- figure 2: ID vs VDS ----------------
@@ -151,7 +153,7 @@ wrdata idvg_sat.dat {amm}
     fig.text(0.5, 0.005, f"Diamonds: saturation point, where {pol}VDS{pol} reaches the model's own "
              f"{pol}VDSsat{pol} (PSP op output vdss) at that bias", ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(f"{dev}_idvd.png", dpi=150)
+    fig.savefig(os.path.join(IMG, f"{dev}_idvd.png"), dpi=150)
     plt.close(fig)
 
     # ---------------- figure 3: gm/ID vs ID/W ----------------
@@ -169,7 +171,7 @@ wrdata idvg_sat.dat {amm}
     ax.grid(True, which="both", alpha=0.3)
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f"{dev}_gmid.png", dpi=150)
+    fig.savefig(os.path.join(IMG, f"{dev}_gmid.png"), dpi=150)
     plt.close(fig)
 
     for k, L in enumerate(LS):

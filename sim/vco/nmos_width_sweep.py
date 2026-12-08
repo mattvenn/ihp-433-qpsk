@@ -5,8 +5,8 @@ Same ring as dac_fed_ring.py (ideal current source on vg, 100 fF on vg, PMOS 5/0
 the ring NMOS width swept (2.5 / 3 / 4 um, L 0.13 um). For each width and corner the current is stepped from 220 to
 480 uA; the current for 2.3 GHz and the vg left there are found by interpolation.
 
-Run inside hpretl/iic-osic-tools:2026.05 with PDK_ROOT=/foss/pdks PDK=ihp-sg13g2, from this directory:
-    python3 nmos_width_sweep.py        (env: VDD, WN, CORNERS, TARGET, TAG; REPLOT=1 re-measures and re-plots the existing build_wn/ data, no ngspice)
+Run from the repo root (tools/osic-mac starts the pinned tools image with ihp-sg13g2):
+    tools/osic-mac python3 sim/vco/nmos_width_sweep.py        (env: VDD, WN, CORNERS, TARGET, TAG; REPLOT=1 re-measures and re-plots the existing build/nmos_width_sweep*/ data, no ngspice)
 """
 import os, shutil, subprocess
 import numpy as np
@@ -23,9 +23,11 @@ TARGET = float(os.environ.get("TARGET", 2.3e9))
 TAG = os.environ.get("TAG", "")
 COLS = {2.5: "black", 3.0: "#1f77b4", 4.0: "#ff7f0e"}
 STY = {"ss": "--", "tt": "-"}
-BUILD = "build_wn" + TAG
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+IMG = os.path.join(REPO, "docs", "img")
+BUILD = os.path.join(REPO, "build", "nmos_width_sweep" + TAG)
 os.makedirs(BUILD, exist_ok=True)
-shutil.copy(os.path.join(os.environ["PDK_ROOT"], os.environ["PDK"], "libs.tech/ngspice/.spiceinit"), BUILD)
+shutil.copy(os.path.join(REPO, ".spiceinit"), BUILD)
 
 
 def deck(corner, wn):
@@ -115,4 +117,4 @@ for ax in axs:
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=7, handlelength=4.5)
 fig.tight_layout()
-fig.savefig(f"nmos_width_sweep{TAG}.png", dpi=150)
+fig.savefig(os.path.join(IMG, f"nmos_width_sweep{TAG}.png"), dpi=150)

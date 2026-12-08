@@ -7,18 +7,23 @@ through Tiny Tapeout. The plan is the PLL first, then a QPSK transmitter, then t
 the work is at the voltage-controlled oscillator (VCO): a current-fed ring oscillator at about 1.74 GHz (4 × the
 carrier), divided by four for exact 90° I/Q.
 
-| File | What |
+| Path | What |
 |---|---|
 | `STATUS.md` | where the design is, the open issue, next steps |
-| `docs/results.md` | the simulations so far, with figures and tables |
-| `sim/ring_osc/` | plain 5-stage ring at ss / tt / ff |
-| `sim/mos_char/` | low-voltage NMOS / PMOS characterisation (I_D-V_GS, I_D-V_DS, gm/I_D) |
-| `sim/starved_ring/` | ring tuned by a gate voltage, by an ideal current DAC (digital-to-analogue converter), and headroom checks |
+| `docs/vco_results.md` | the VCO simulations so far, with figures and tables |
+| `docs/verification.md` | every check with its run command |
+| `docs/history.md` | per-block history and decisions |
+| `docs/agent_start.md` | rules and what to read first, for anyone (or any AI session) picking up the work |
+| `sim/devices/` | low-voltage NMOS / PMOS characterisation (I_D-V_GS, I_D-V_DS, gm/I_D) |
+| `sim/vco/` | ring oscillator benches: plain ring, gate-voltage tuning, ideal current DAC (digital-to-analogue converter), headroom |
+| `tools/` | `osic-mac` (runs a command in the pinned tools image), `longrun` (detached long jobs), `rawread.py` |
+| `.spiceinit` | ngspice start-up file for the IHP models, copied into `build/` for each run |
 
-The simulations run in the `hpretl/iic-osic-tools:2026.05` image with ngspice and the IHP SG13G2 open PDK (process
-design kit); the run command is at the top of `docs/results.md`.
+Simulations run in the `hpretl/iic-osic-tools:2026.05` image with ngspice and the IHP SG13G2 open PDK (process
+design kit), started from the repo root with `tools/osic-mac` (Docker on a Mac; directly when already inside the
+image). Generated files go to `build/`, which is not tracked.
 
 ## How it was made
 This is a learning project: Matt Venn chooses the topologies, bias points and sizes and predicts the results by hand.
 Claude (Anthropic's AI model, in Claude Code) asked the questions, wrote and ran the simulation scripts, made the
-figures and wrote these documents. The numbers in `docs/results.md` come from those simulations, not from silicon.
+figures and wrote these documents. The numbers in `docs/vco_results.md` come from those simulations, not from silicon.

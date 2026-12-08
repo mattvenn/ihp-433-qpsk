@@ -1,0 +1,24 @@
+# Verification: every check and how to run it
+
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](../README.md#how-it-was-made)
+
+All commands run from the repo root. `tools/osic-mac` starts the pinned `hpretl/iic-osic-tools:2026.05` image with
+the IHP SG13G2 PDK. Judge a run by its output file and log tail, not the exit code: each script stops on "rror",
+"singular", "Transient op started" or "too small" in its ngspice log (`build/<name>/*.log`).
+
+At the time of writing every check is a schematic simulation at 27 °C; there is no layout, extraction, Monte Carlo
+or temperature sweep yet.
+
+**Table I.** Checks so far.
+
+| Check | Command | Output | Last result (date) | Run time (Mac, Docker) |
+|---|---|---|---|---|
+| Plain ring, ss / tt / ff | `tools/osic-mac bash -c 'cd build && for c in tt ss ff; do ngspice -b ../sim/vco/ring_osc_$c.spice; done'` | console (freq, tpd, power) | 2.93 / 3.59 / 4.40 GHz (2026-12-08) | a few seconds |
+| lv NMOS / PMOS characterisation | `tools/osic-mac python3 sim/devices/mos_char.py` | `docs/img/sg13_lv_*.png`, console table | Table II of `vco_results.md` (2026-12-08) | about 3 s |
+| Ring tuned by a gate voltage | `tools/osic-mac python3 sim/vco/starved_ring.py > sim/vco/results/starved_ring.txt` | `docs/img/starved_ring_sweep.png` | 2.64 GHz at 0.325 V tt (2026-12-08) | about 2 min |
+| Ring fed by an ideal 6-bit current DAC | `tools/osic-mac python3 sim/vco/dac_fed_ring.py > sim/vco/results/dac_fed_ring.txt` | `docs/img/dac_fed_ring.png` | 1.74 GHz at codes 23-28 (2026-12-08) | about 9 min (3 corners in parallel) |
+| Ring NMOS width vs headroom, 1.2 V | `tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep.txt` | `docs/img/nmos_width_sweep.png` | ss vg 0.108-0.124 V at 2.3 GHz (2026-12-08) | about 7 min |
+| Worst case for 1.74 GHz (ss, 1.14 V, 15 % slowdown) | `VDD=1.14 WN=2.5 TARGET=2.05e9 TAG=_1v14 tools/osic-mac python3 sim/vco/nmos_width_sweep.py > sim/vco/results/nmos_width_sweep_1v14.txt` | `docs/img/nmos_width_sweep_1v14.png` | **ss vg 0.096 V, below 0.14 V: open** (2026-12-08) | about 2 min |
+
+`REPLOT=1` in front of the `dac_fed_ring.py` and `nmos_width_sweep.py` commands re-measures and re-plots the data
+already in `build/` without running ngspice.

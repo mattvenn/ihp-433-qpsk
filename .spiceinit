@@ -1,0 +1,11 @@
+* ngspice startup flags; tools/osic-mac copies this into build/ and each script into its build/<name>/
+* (ngspice reads .spiceinit only from its current directory).
+* IHP SG13G2 / CMOS5L MOS models: PSP 103 through OSDI, as the PDK's own libs.tech/ngspice/.spiceinit.
+setcs sourcepath = ( $sourcepath $PDK_ROOT/$PDK/libs.tech/ngspice/models )
+osdi '$PDK_ROOT/$PDK/libs.tech/ngspice/osdi/psp103.osdi'
+osdi '$PDK_ROOT/$PDK/libs.tech/ngspice/osdi/psp103_nqs.osdi'
+osdi '$PDK_ROOT/$PDK/libs.tech/ngspice/osdi/r3_cmc.osdi'
+osdi '$PDK_ROOT/$PDK/libs.tech/ngspice/osdi/mosvar.osdi'
+* Do NOT set ngbehavior=hsa (changes scale factors; see the mixed-signal-asic skill).
+set ng_nomodcheck
+set num_threads=4

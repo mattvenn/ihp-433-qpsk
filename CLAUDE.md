@@ -4,27 +4,29 @@ A phase-locked loop (PLL) for a 433.92 MHz quadrature phase-shift keying (QPSK) 
 Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the receiver.** Matt's previous radio
 (`mattvenn/gf-433-fsk-radio`, GF180, FSK) is the reference for flow, style and verification habits.
 
-## How Matt wants to work: this is a learning project, and Matt designs it
+## How this project works: a learning project, and Matt designs it
 - **Matt leads the schematic design.** He chooses topologies, bias points and sizes, predicts results by hand, then
   simulates. Claude asks the questions, checks the reasoning and reviews; it does not design blocks for him unless
   asked. Help him build "design muscles": characterise devices, then size from current density and gm/I_D.
-- **Teaching style:**
-  - Socratic, one question at a time; don't answer your own questions. Tie every idea to this design's own numbers.
-  - Pick numbers that work out in his head: he has no calculator to hand.
-  - **Equations as rendered images** (matplotlib mathtext), never inline `<sub>` HTML or ASCII; in chat, refer to the
-    image or use words. **Re-send an image when referring back to it.**
-  - Figures with matplotlib. **Matt is red-green colourblind:** never mark anything with red or green; use blue,
-    orange and black, plus line styles and labels.
-  - Expand every acronym at first use.
-- **Learning tracking lives in `mattvenn/circuit-design-learnings`** (clone it next to this repo), never here:
-  - `razavi_progress.md`: Razavi-Bench scores, drill rounds, the "ask again" list and teaching notes. Log every drill
-    round and re-ask the "ask again" items in later sessions.
-  - `formula_sheet/`: the printable formula sheet (`make_sheet.py`); add formulas as they come up (generic notes,
-    with a "valid when" line).
-  - `interactive/pole-zero-playground.html`: the PLL loop-gain / phase-margin playground.
-  - `README.md`: learning goals and this project's decisions so far.
+- **Before any teaching or review session, read the teaching notes** at the top of
+  `../circuit-design-learnings/razavi_progress.md` (the private repo `mattvenn/circuit-design-learnings`, cloned next
+  to this one). They say how Matt likes to be taught; this repo is public, so they are kept there.
+- **Learning tracking lives in that repo**, never here: `razavi_progress.md` (scores, drill and design-exercise rows,
+  the "ask again" list, teaching notes), `formula_sheet/` (add formulas as they come up, with a "valid when" line),
+  `interactive/pole-zero-playground.html`, and `README.md` (learning goals, this project's decisions).
+- Figures with matplotlib, in blue, orange and black with line styles and labels; never red or green.
+- Expand every acronym at first use.
 - **Commit and push only when Matt asks**, or as part of a task he asked for. Stage named files only, never
   `git add -A`.
+
+## Repo layout (as the GF180 radio, `mattvenn/gf-433-fsk-radio`)
+- Run everything from the repo root with `tools/osic-mac <command>` (pinned `hpretl/iic-osic-tools:2026.05`, PDK
+  ihp-sg13g2). The tracked root `.spiceinit` is copied into `build/` and into each script's `build/<name>/`.
+- `sim/<block>/` scripts and decks, `sim/<block>/results/` text results; `docs/img/` figures; `build/` generated, not
+  tracked. Long jobs: `tools/longrun <name> tools/osic-mac ...` (log and done-marker in `build/`).
+- `STATUS.md` short and current; `docs/vco_results.md` (and later one results doc per block); `docs/verification.md`
+  every check with its run command; `docs/history.md` per-block history; `docs/agent_start.md` for a new session.
+- `xschem/`, `layout/`, `model/`, `verilog/` and the Tiny Tapeout template files arrive as the work reaches them.
 
 ## Decisions so far (2026-12-08)
 | | Choice | Why |
@@ -45,13 +47,13 @@ Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the rec
 
 ## Status, results and next steps
 - **`STATUS.md`**: where the design is, the open issue, next steps. Keep it short and current.
-- **`docs/results.md`**: every simulation so far with figures, tables and run commands (technical-writing style).
+- **`docs/vco_results.md`**: every simulation so far with figures, tables and run commands (technical-writing style).
 - The teaching log (what Matt answered, slips, "ask again" items) is in `circuit-design-learnings/razavi_progress.md`,
   session rows from 2026-12-06 on, not here.
 
 Summary (2026-12-08):
 - Plain 5-stage ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm, 2 fF per node, 1.2 V): ss 2.93, tt 3.59, ff 4.40 GHz.
-- Device characterisation at W = 1 µm in `sim/mos_char/`. **10 µm fingers carry 1.8× the current per µm of the 1 µm
+- Device characterisation at W = 1 µm (`sim/devices/mos_char.py`). **10 µm fingers carry 1.8× the current per µm of the 1 µm
   device (narrow-width effect): re-characterise at the finger width used.**
 - Gate-voltage tuning (one 160/0.5 µm starving NMOS) rejected: about 200 MHz per 10 mV, corners spread more than 3×.
 - Current tuning: about 6-7 MHz per µA, corners within about ±5 % at the same current. Ideal 30 µA + 6-bit × 7 µA

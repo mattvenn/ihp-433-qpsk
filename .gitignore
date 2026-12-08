@@ -1,6 +1,6 @@
-# simulation working directories: generated decks, logs and raw waveforms (hundreds of MB)
-build*/
-*.dat
-.spiceinit
+# generated decks, logs, raw waveforms and copies of .spiceinit (hundreds of MB): regenerate with the scripts
+build/
+*.raw
 __pycache__/
+*.pyc
 .DS_Store

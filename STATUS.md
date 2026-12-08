@@ -1,6 +1,7 @@
 # Status (2026-12-08)
 
-Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/results.md`.
+Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
+with its run command in `docs/verification.md`.
 
 ## Where the design is
 - **VCO:** a 5-stage single-ended ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm) on 1.2 V low-voltage devices, fed from
@@ -14,7 +15,7 @@ Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in 
 
 ## Open issue: headroom at the slow corner
 The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an assumed 15 % layout slowdown,
-1.74 GHz on silicon leaves only 0.096 V (`docs/results.md`, Table V). A wider ring NMOS barely helps (+16 mV for
+1.74 GHz on silicon leaves only 0.096 V (`docs/vco_results.md`, Table V). A wider ring NMOS barely helps (+16 mV for
 +19 % current). Options to weigh (Matt's call):
 1. Lower the DAC devices' saturation voltage (less overdrive, wider devices; weak inversion needs at least about
    0.1 V).

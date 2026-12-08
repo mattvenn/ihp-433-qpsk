@@ -2,8 +2,8 @@
 """5-stage ring fed by an ideal current source on its bottom rail vg: I = base + code * LSB (base 30 uA, 6-bit code,
 LSB 7 uA). Frequency against code at ss / tt / ff, 27 C, 1.2 V. A check of the hand sizing before any real DAC is drawn.
 
-Run inside hpretl/iic-osic-tools:2026.05 with PDK_ROOT=/foss/pdks PDK=ihp-sg13g2, from this directory:
-    python3 dac_fed_ring.py            (REPLOT=1 re-measures and re-plots the existing build_dac/ data, no ngspice)
+Run from the repo root (tools/osic-mac starts the pinned tools image with ihp-sg13g2):
+    tools/osic-mac python3 sim/vco/dac_fed_ring.py            (REPLOT=1 re-measures and re-plots the existing build/dac_fed_ring/ data, no ngspice)
 vg carries 100 fF to ground: about what the 160/0.5 um starver's drain puts there at its bias (cgdol 68 fF + junction
 ~40 fF, PSP op point), standing in for the real DAC's output capacitance. Corners run in parallel.
 """
@@ -18,9 +18,11 @@ CODES = np.arange(2 ** NBITS)
 CORNERS = ["ss", "tt", "ff"]
 COLS = {"ss": "#1f77b4", "tt": "black", "ff": "#ff7f0e"}
 STY = {"ss": "--", "tt": "-", "ff": "-."}
-BUILD = "build_dac"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+IMG = os.path.join(REPO, "docs", "img")
+BUILD = os.path.join(REPO, "build", "dac_fed_ring")
 os.makedirs(BUILD, exist_ok=True)
-shutil.copy(os.path.join(os.environ["PDK_ROOT"], os.environ["PDK"], "libs.tech/ngspice/.spiceinit"), BUILD)
+shutil.copy(os.path.join(REPO, ".spiceinit"), BUILD)
 
 
 def tstop(i):
@@ -134,4 +136,4 @@ for ax in axs:
     ax.legend(fontsize=8)
     ax.tick_params(labelbottom=True)
 fig.tight_layout()
-fig.savefig("dac_fed_ring.png", dpi=150)
+fig.savefig(os.path.join(IMG, "dac_fed_ring.png"), dpi=150)
