@@ -140,9 +140,10 @@ on ss, vg rises from 0.108 V to only 0.124 V.
 A wider NMOS needs less gate voltage per µA, but adds capacitance that needs more µA per GHz. The two nearly cancel:
 +16 mV for +19 % current. Widening alone does not fix the top end.
 
-**Worst case for the 1.74 GHz target.** The supply and temperature spec is 1.2 V ± 5 % at 27 °C. If silicon runs
-15 % slower than the schematic (the GF180 radio's silicon ran at 0.85 × its extracted typical speed), 1.74 GHz
-needs about 2.05 GHz on the schematic. Same script, run as
+**Worst case for the 1.74 GHz target.** The supply and temperature spec is 1.2 V ± 5 % at 27 °C. The first
+version of this check assumed silicon 15 % slower than the schematic on top of the ss corner, so 1.74 GHz needed
+about 2.05 GHz on the schematic. That double counts (corrected 2026-12-09, below): the 15 % is sky130 silicon against
+its extracted typical speed, which is what the ss corner already represents; GF180 silicon came out near typical. Same script, run as
 `VDD=1.14 WN=2.5 TARGET=2.05e9 TAG=_1v14 tools/osic-mac python3 sim/vco/nmos_width_sweep.py`:
 
 ![Worst case at 1.14 V](img/nmos_width_sweep_1v14.png)
@@ -156,9 +157,38 @@ needs about 2.05 GHz on the schematic. Same script, run as
 | ss | 273 µA | 0.096 V |
 | tt | 255 µA | 0.181 V |
 
-At the time of writing this is the open issue: with the assumed 15 % layout slowdown, the low supply and the ss
-corner together, the DAC transistors would leave saturation at the target frequency. The 15 % is borrowed from
-GF180 and has not been checked on this process.
+**Correction (2026-12-09).** The ss corner already stands for slow silicon, so the extra slowdown to allow for is
+only the layout parasitics beyond the 2 fF per node estimated here. The same 1.14 V data re-measured at other targets
+(`REPLOT=1 VDD=1.14 WN=2.5 CORNERS=ss TARGET=<f> TAG=_1v14 tools/osic-mac python3 sim/vco/nmos_width_sweep.py`):
+
+**Table VI.** ss, 1.14 V, 27 °C, ring NMOS 2.5 µm: vg left against the extra slowdown on top of ss.
+
+| Extra slowdown | Target on the schematic | Current | vg left |
+|---|---|---|---|
+| none | 1.74 GHz | 220 µA | 0.149 V |
+| 5 % | 1.83 GHz | 235 µA | 0.134 V |
+| 10 % | 1.93 GHz | 252 µA | 0.117 V |
+| 15 % | 2.05 GHz | 273 µA | 0.096 V |
+
+At the time of writing: with no extra slowdown the DAC has 9 mV to spare; each further 5 % costs about 15-17 mV. A
+layout extraction of the ring sets the real number.
+
+## 6. Supply and temperature sensitivity at a fixed current
+`tools/osic-mac python3 sim/vco/ring_sensitivity.py > sim/vco/results/ring_sensitivity.txt` (about 2 min): the
+same ring and ideal feed held at 220 µA, the supply stepped 1.14-1.26 V at 27 °C and the temperature 17 / 27 / 37 °C
+at 1.2 V.
+
+**Table VII.** Ring at a fixed 220 µA.
+
+| Corner | f at 1.2 V, 27 °C | Supply | Per 50 mV | Temperature | Over 20-40 °C |
+|---|---|---|---|---|---|
+| ss | 1738 MHz | −84 MHz/V | 4.2 MHz | +0.25 MHz/°C | 5 MHz |
+| tt | 1831 MHz | −102 MHz/V | 5.1 MHz | +0.45 MHz/°C | 9 MHz |
+| ff | 1940 MHz | −120 MHz/V | 6.0 MHz | +0.61 MHz/°C | 12 MHz |
+
+With the current fixed, a lower supply makes the ring slightly faster (a smaller swing to charge). Both effects are
+small against the 45 MHz coarse step. They exclude the feed current's own drift: the real DAC mirrors a bias
+reference, and at about 6.5 MHz/µA a 1 % change of 220 µA is 14 MHz.
 
 ## Limits of these results
 - Schematic only, with a guessed 2 fF of wiring per node; no layout extraction yet.

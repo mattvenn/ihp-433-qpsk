@@ -14,13 +14,21 @@ with its run command in `docs/verification.md`.
   by more than 3× at the same voltage, against about ±5 % at the same current.
 
 ## Open issue: headroom at the slow corner
-The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an assumed 15 % layout slowdown,
-1.74 GHz on silicon leaves only 0.096 V (`docs/vco_results.md`, Table V). A wider ring NMOS barely helps (+16 mV for
-+19 % current). Options to weigh (Matt's call):
+The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V and 1.74 GHz the schematic leaves 0.149 V
+(9 mV spare); each 5 % of extra slowdown from layout parasitics costs about 15-17 mV (`docs/vco_results.md`,
+Table VI). The earlier 0.096 V assumed 15 % on top of ss, which double counts: the 15 % is sky130 silicon against
+extracted tt (about ss), and GF180 silicon came out near tt (Matt, 2026-12-09). A wider ring NMOS barely helps.
+Options (Matt, 2026-12-09: 4 is out; 2 first):
 1. Lower the DAC devices' saturation voltage (less overdrive, wider devices; weak inversion needs at least about
-   0.1 V).
-2. Question the 15 % slowdown (it comes from GF180 silicon) once there is a layout and an extraction.
-3. Reduce the ring's capacitance per stage or its supply need (fewer stages, a different inverter ratio).
+   0.1 V). Catch: higher gm/I_D means more thermal noise current at the same current (flicker falls with area).
+2. **Done (2026-12-09):** quick ring layout (`layout/gen/ring5.py`, 7.0 × 12.1 µm, DRC clean, LVS match with two
+   mutation tests failing as they should), magic extraction, `sim/vco/ring_pex.py`: 2.2-2.6 fF per node, the
+   extracted ring 2.9 % slower than the schematic; at ss, 1.14 V, 1.74 GHz: 228 µA, **vg 0.136 V** (4 mV short).
+   Open: the IHP models' `pre_layout=1` may double count overlap/fringe C on an extracted netlist; with 0 the ring is
+   20 % faster (vg 0.208 V), unverified. Next: fold the PMOS (two fingers, shared drain) to cut about 1 fF per node
+   to VDD, and settle `pre_layout`.
+3. Reduce the ring's capacitance per stage or its supply need: e.g. 3 stages instead of 5 (the ÷4 gives the
+   quadrature), about 3/5 of the current at the same frequency; likely costs phase noise.
 4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.
 
 ## Next steps
@@ -36,7 +44,7 @@ The DAC needs about 0.14 V on vg to stay saturated. At ss, 1.14 V supply, and an
    200 kHz channel, in the model. Harmonics need a board low-pass filter (the GF180 one is still a paper design);
    the 2nd harmonic also depends on the output stage's symmetry. Power and duty-cycle rules (ERC/REC 70-03,
    EN 300 220-2) still to confirm.
-1. Decide how to handle the headroom issue.
+1. Quick ring layout and extraction at ss to settle the headroom; then the DAC or ring change only if needed.
 2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
 3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.
 4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,

@@ -42,7 +42,8 @@ Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the rec
 | Loop bandwidth | about 0.5–1.25 MHz, final value where the ring's phase noise crosses the reference path's | ring VCOs are noisy: wide loop; f_ref / 10 (f_ref / 20 for fractional-N) ceiling |
 | Symbol rate | 25 k symbols/s (50 kbit/s); 50 k stretch | the RP2350 ADC (500 kS/s shared by I and Q, 4 samples per symbol) caps a later receiver at about 62 k |
 | Budget | up to 8 tiles, 6 analog pins | |
-| Supply / temperature | 1.2 V ± 5 % (1.14 / 1.26 V, as the GF180 radio's 3.15 / 3.45 V), **27 °C only** (bench use; re-check hot if that changes) | Matt, 2026-12-08 |
+| Fine tuning (2026-12-09, Matt) | low-drift bias reference for the DAC **and** automatic coarse recalibration (step the code when the loop filter voltage nears a rail); fine leg about one coarse step plus margin, so a low Kvco (about 130 MHz/V) | every drift after calibration eats fine-leg range, and a high Kvco multiplies the control line's noise and ripple |
+| Supply / temperature | 1.2 V ± 5 % (1.14 / 1.26 V, as the GF180 radio's 3.15 / 3.45 V) at the pins, regulated and steady after calibration; **room temperature, 20-40 °C** (bench use) | Matt, 2026-12-08; temperature widened from 27 °C only on 2026-12-09 |
 | Process | IHP CMOS5L = SG13G2 MOS without bipolar, 5 metals; fast ring on 1.2 V low-voltage devices (min L 0.13 µm) | |
 
 ## Status, results and next steps
@@ -58,11 +59,12 @@ Summary (2026-12-08):
 - Gate-voltage tuning (one 160/0.5 µm starving NMOS) rejected: about 200 MHz per 10 mV, corners spread more than 3×.
 - Current tuning: about 6-7 MHz per µA, corners within about ±5 % at the same current. Ideal 30 µA + 6-bit × 7 µA
   feed: 1.74 GHz at codes 23-28 (ss / tt / ff).
-- **Open:** at ss, 1.14 V, with an assumed 15 % layout slowdown, 1.74 GHz leaves 0.096 V on vg, below the 0.14 V the
-  DAC needs. Wider ring NMOS barely helps.
+- **Headroom:** at ss, 1.14 V, 1.74 GHz the schematic leaves 0.149 V on vg (DAC needs about 0.14 V); each 5 % of extra
+  slowdown from layout parasitics costs 15-17 mV. The earlier "15 % on top of ss" double counted (15 % = sky130
+  silicon vs extracted tt; GF180 silicon came out near tt). Next: a quick ring layout and extraction.
 
 ## Next steps
-1. **Resume teaching at:** the headroom issue (options in `STATUS.md`); Matt chooses. Then the fine leg's range
+1. **Resume at:** a quick ring layout, extraction and ss simulation to settle the headroom (Matt, 2026-12-09). Then the fine leg's range
    (at least one coarse step, about 70 MHz at the low end, plus drift).
 2. Re-characterise the NMOS at the DAC's finger width; then the real current DAC (mirrors) and its headroom.
 3. Ring phase noise; then a phase-domain Python model of the loop to choose the bandwidth, charge-pump current, R, C

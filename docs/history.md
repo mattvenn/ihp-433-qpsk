@@ -18,5 +18,19 @@ figures are in `docs/vco_results.md`.
   Coarse DAC sized by hand: from 5 bits with a 110 µA base, to 130 µA for layout slowdown, to 6 bits when the needed
   span outgrew 5 bits, then a 30 µA base to centre the range. Checked with an ideal current source.
 - **2026-12-08: supply and temperature spec:** 1.2 V ± 5 %, 27 °C only.
+- **2026-12-09: temperature widened to room temperature, 20-40 °C** (Matt); the supply at the pins is regulated
+  and steady after calibration, but the on-chip grid drops about 0.1 V per 20 mA (Tiny Tapeout), so switching the
+  transmitter on still steps the ring's supply. Ring at a fixed 220 µA: −84 / −102 / −120 MHz/V (ss / tt / ff;
+  faster at lower supply) and +0.25 / +0.45 / +0.61 MHz/°C (`sim/vco/ring_sensitivity.py`). First estimate of the
+  fine leg's range: one coarse step (about 45 MHz) + about 6 MHz supply step + about 12 MHz temperature + margin,
+  before the DAC reference's own temperature drift.
 - **2026-12-08: headroom found to be the limit at the top end.** A wider ring NMOS barely helps (+16 mV for +19 %
   current). The ss / 1.14 V / 15 % slowdown case leaves 0.096 V for the DAC. Open.
+- **2026-12-09: the 15 % slowdown was double counted.** It is sky130 silicon against extracted tt (about the ss
+  corner); GF180 silicon came out near tt (Matt). At ss, 1.14 V and 1.74 GHz with no extra slowdown, vg is 0.149 V
+  (9 mV spare); each 5 % of parasitic slowdown costs 15-17 mV. Matt: a supply change is out; next a quick ring layout
+  and extraction, then decide between a lower-V_DSsat DAC and a 3-stage ring if needed.
+- **2026-12-09: fine-leg drift strategy (Matt):** both a low-drift bias reference and automatic coarse recalibration,
+  to keep Kvco low. A constant-gm reference holds gm, so its current rises as mobility falls with temperature.
+- **2026-12-09: first ring layout and extraction.** 2.2-2.6 fF per node (guess 2 fF), 2.9 % slower than the
+  schematic; ss / 1.14 V / 1.74 GHz leaves vg 0.136 V. `pre_layout` question open (0.208 V if it should be 0).
