@@ -1,0 +1,11 @@
+Diode-connected sg13_lv_nmos 10/1 um, tt: VGS at fixed current
+  I uA       17 C       27 C       37 C     mV/C
+   0.1     0.1182     0.1076     0.0970    -1.06
+   1.0     0.1891     0.1807     0.1722    -0.85
+  10.0     0.2808     0.2753     0.2697    -0.56
+
+Resistors w 1 um, l 10 um, res_typ: value and temperature coefficient
+  type       17 C       27 C       37 C    ppm/C
+  rsil    0.075k     0.078k     0.080k      3100
+  rppd    2.636k     2.639k     2.643k       140
+ rhigh   15.290k    14.943k    14.602k     -2300

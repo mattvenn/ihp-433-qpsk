@@ -34,3 +34,12 @@ figures are in `docs/vco_results.md`.
   to keep Kvco low. A constant-gm reference holds gm, so its current rises as mobility falls with temperature.
 - **2026-12-09: first ring layout and extraction.** 2.2-2.6 fF per node (guess 2 fF), 2.9 % slower than the
   schematic; ss / 1.14 V / 1.74 GHz leaves vg 0.136 V. `pre_layout` question open (0.208 V if it should be 0).
+- **2026-12-09: `pre_layout` settled.** Keep 1 (the default) for magic and kpex netlists. Op-point: pre_layout=1 adds
+  about 3.5 fF of gate overlap per inverter; on the ring it is worth about 5.9 fF per node, against 0.7 fF (magic)
+  or 1.55 fF (kpex 2.5D) of extracted wiring, so 0 under-counts badly. Neither extractor adds gate-to-diffusion or
+  gate-to-contact C; IHP does not document the flag's intent (probably meant for its commercial decks).
+- **2026-12-09: ring v2, folded PMOS.** Two 2.5 µm fingers with a shared drain halve the PMOS drain junction
+  (AD 1.70 → 0.95 µm², PD 10.7 → 5.8 µm) and cut wiring C to VDD 1.05 → 0.80 fF per node. Extracted ring now 1 %
+  faster than the schematic; ss / 1.14 V / 1.74 GHz vg back to 0.150 V. Folding the NMOS as well: 0.4 % faster but
+  about 10 mV less vg (probably the narrow-width effect), not adopted. Scripts moved to `layout/` (drc.sh, lvs.sh,
+  pex.sh, pexfix.py, rcfix.py) and `tools/render_gds.py`.

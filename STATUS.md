@@ -21,12 +21,13 @@ extracted tt (about ss), and GF180 silicon came out near tt (Matt, 2026-12-09). 
 Options (Matt, 2026-12-09: 4 is out; 2 first):
 1. Lower the DAC devices' saturation voltage (less overdrive, wider devices; weak inversion needs at least about
    0.1 V). Catch: higher gm/I_D means more thermal noise current at the same current (flicker falls with area).
-2. **Done (2026-12-09):** quick ring layout (`layout/gen/ring5.py`, 7.0 × 12.1 µm, DRC clean, LVS match with two
-   mutation tests failing as they should), magic extraction, `sim/vco/ring_pex.py`: 2.2-2.6 fF per node, the
-   extracted ring 2.9 % slower than the schematic; at ss, 1.14 V, 1.74 GHz: 228 µA, **vg 0.136 V** (4 mV short).
-   Open: the IHP models' `pre_layout=1` may double count overlap/fringe C on an extracted netlist; with 0 the ring is
-   20 % faster (vg 0.208 V), unverified. Next: fold the PMOS (two fingers, shared drain) to cut about 1 fF per node
-   to VDD, and settle `pre_layout`.
+2. **Done (2026-12-09): headroom closed by layout.** Ring layout `layout/gen/ring5.py` with each PMOS folded into two
+   fingers sharing one drain: 8.5 × 9.6 µm, DRC clean, LVS match (mutation test fails as it should). Extracted with
+   magic (`layout/pex.sh`), `sim/vco/ring_pex.py`: 1 % *faster* than the schematic (unfolded v1 was 2.9 % slower,
+   vg 0.136 V); at ss, 1.14 V, 1.74 GHz: 216 µA, **vg 0.150 V**, the schematic's value. Folding the NMOS too costs
+   about 10 mV of vg (narrow fingers), so it stays unfolded. `pre_layout` settled: keep the default 1 with magic and
+   kpex (0 drops about 5.9 fF of gate overlap per node that no extractor adds back; notes in
+   build/prelayout/prelayout_findings.txt). Still to add: the DAC and its wiring on vg.
 3. Reduce the ring's capacitance per stage or its supply need: e.g. 3 stages instead of 5 (the ÷4 gives the
    quadrature), about 3/5 of the current at the same frequency; likely costs phase noise.
 4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.

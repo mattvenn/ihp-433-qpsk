@@ -72,6 +72,8 @@ Summary (2026-12-08):
 
 ## Simulation habits (from the FSK radio)
 - Iterate at 27 °C on tt / ss / ff; full PVT and Monte Carlo on the extracted layout only for sign-off.
+- **Keep the laptop light.** Heavy runs (full PVT, MC, long transients, anything over about 30 min) go on the queue
+  in `docs/big_machine_queue.md` and run as one batch on the big machine (Matt, 2026-12-09).
 - Judge runs by their output files and log tails, not exit codes; check for "singular" and "Transient op started".
 - Measure ring frequency at mid-swing of the actual swing: rail to rail here (0.6 V), but vg…VDD in a starved ring.
 - Models: `.lib $PDK_ROOT/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt` (`mos_ss`, `mos_ff`);

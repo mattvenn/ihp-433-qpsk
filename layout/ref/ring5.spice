@@ -1,0 +1,13 @@
+* ring5: LVS reference written by layout/gen/ring5.py (stages=5, wn=2.5, wp=5.0, l=0.13, ng n/p=1/2)
+.subckt ring5 a1 a2 a3 a4 a5 vg VDD VSS
+MN1 a2 a1 vg VSS sg13_lv_nmos w=2.5u l=0.13u ng=1 m=1
+MP1 a2 a1 VDD VDD sg13_lv_pmos w=5.0u l=0.13u ng=2 m=1
+MN2 a3 a2 vg VSS sg13_lv_nmos w=2.5u l=0.13u ng=1 m=1
+MP2 a3 a2 VDD VDD sg13_lv_pmos w=5.0u l=0.13u ng=2 m=1
+MN3 a4 a3 vg VSS sg13_lv_nmos w=2.5u l=0.13u ng=1 m=1
+MP3 a4 a3 VDD VDD sg13_lv_pmos w=5.0u l=0.13u ng=2 m=1
+MN4 a5 a4 vg VSS sg13_lv_nmos w=2.5u l=0.13u ng=1 m=1
+MP4 a5 a4 VDD VDD sg13_lv_pmos w=5.0u l=0.13u ng=2 m=1
+MN5 a1 a5 vg VSS sg13_lv_nmos w=2.5u l=0.13u ng=1 m=1
+MP5 a1 a5 VDD VDD sg13_lv_pmos w=5.0u l=0.13u ng=2 m=1
+.ends
