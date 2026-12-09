@@ -50,3 +50,8 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.
 4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,
    charge-pump current and loop filter.
+
+## To do (not urgent)
+- **Ask IHP about `pre_layout`.** Post on the IHP-Open-PDK GitHub discussions: what is the flag meant for, and should
+  it stay 1 for magic- and kpex-extracted netlists? We keep 1 for now (findings: about 5.9 fF of gate overlap per node
+  that neither extractor adds back; `build/prelayout/prelayout_findings.txt`), but IHP doesn't document it.
