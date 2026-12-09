@@ -51,6 +51,15 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,
    charge-pump current and loop filter.
 
+## Decide next (2026-12-10): the DAC's bias reference
+Two candidates, schematic only, in `sim/bias/results/summary.md`: **Ap** (constant-gm with PMOS input, 75.5 % of R
+in rsil; 8 transistors) and **B** (constant-gm PTAT + VGS/rppd CTAT, 31 % PTAT; 16 transistors). Both hold the ring
+within 3 MHz over 20-40 °C. B also cancels the corner spread (ring 1817-1846 MHz over ss / tt / ff, against
+1671-2010) and is about 8 × less supply-sensitive (+5 against +41 MHz over 1.14-1.26 V). Either needs an RC filter,
+whose capacitor is the largest part. The plain NMOS-input constant-gm (A) has no null with IHP's resistors.
+Side finding: lv models do not scale with width in one finger; build wide devices from 2 µm fingers and re-check
+the DAC's 10 µm devices.
+
 ## To do (not urgent)
 - **Ask IHP about `pre_layout`.** Post on the IHP-Open-PDK GitHub discussions: what is the flag meant for, and should
   it stay 1 for magic- and kpex-extracted netlists? We keep 1 for now (findings: about 5.9 fF of gate overlap per node

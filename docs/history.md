@@ -43,3 +43,7 @@ figures are in `docs/vco_results.md`.
   faster than the schematic; ss / 1.14 V / 1.74 GHz vg back to 0.150 V. Folding the NMOS as well: 0.4 % faster but
   about 10 mV less vg (probably the narrow-width effect), not adopted. Scripts moved to `layout/` (drc.sh, lvs.sh,
   pex.sh, pexfix.py, rcfix.py) and `tools/render_gds.py`.
+- **2026-12-09: bias reference candidates (AI study, Matt to choose).** Ap (constant-gm, PMOS input, rsil + rppd)
+  and B (PTAT + CTAT) both null the ring's temperature drift; B also flattens the corner spread and the supply
+  sensitivity. NMOS-input constant-gm cannot null with rsil (+3100 ppm/°C; needs about +3400). Summary in
+  `sim/bias/results/summary.md`.

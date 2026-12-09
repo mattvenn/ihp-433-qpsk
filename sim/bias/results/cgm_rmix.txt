@@ -1,0 +1,61 @@
+
+A: rsil fraction sweep, tt, R set for 220 uA at 30 C; ring drift predicted from the tt map
+rsil frac  R kOhm  rsil um  rppd um   I20 uA      I30      I40 I tc ppm/C f40-f20 MHz
+     0.00    8.28      0.0     15.9   210.06   220.00   230.29       4597      135.60
+     0.20    8.28    118.2     12.7   211.89   220.00   228.32       3736      111.89
+     0.40    8.29    236.8      9.6   213.72   220.00   226.40       2882       88.37
+     0.50    8.29    296.2      8.0   214.65   220.00   225.45       2455       76.58
+     0.60    8.30    355.6      6.4   215.58   220.00   224.50       2027       64.78
+     0.70    8.30    415.2      4.8   216.53   220.00   223.56       1598       52.95
+     0.80    8.31    474.8      3.2   217.49   220.00   222.62       1168       41.11
+     0.90    8.31    534.5      1.6   218.45   220.00   221.70        738       29.25
+     1.00    8.46    604.6      0.0   219.65   220.00   220.55        204       14.53
+A (NMOS input): no sign change of the drift over the fraction range: no null; best is rsil fraction 1.0
+
+Ap: rsil fraction sweep, tt, R set for 220 uA at 30 C; ring drift predicted from the tt map
+rsil frac  R kOhm  rsil um  rppd um   I20 uA      I30      I40 I tc ppm/C f40-f20 MHz
+     0.00    9.49      0.0     18.2   213.53   220.00   226.49       2947       90.17
+     0.20    9.48    135.4     14.6   215.40   220.00   224.55       2078       66.21
+     0.40    9.49    271.3     11.0   217.29   220.00   222.64       1215       42.42
+     0.50    9.50    339.3      9.1   218.25   220.00   221.70        783       30.49
+     0.60    9.51    407.4      7.3   219.22   220.00   220.76        350       18.55
+     0.70    9.51    475.7      5.5   220.20   220.00   219.83        -84        6.59
+     0.80    9.52    544.0      3.7   221.18   220.00   218.90       -518       -5.39
+     0.90    9.53    612.4      1.8   222.18   220.00   217.98       -954      -17.39
+     1.00    9.68    691.2      0.0   223.39   220.00   216.88      -1481      -31.92
+
+Ap null (tt): rsil fraction 0.755, R 9.52 kOhm: rsil 0.5 x 513.3 um, rppd 0.5 x 4.5 um; I 20/30/40 C = 220.74 / 220.00 / 219.31 uA; predicted f40-f20 -0.01 MHz
+search run time 4 s
+
+Ap counts (reference only, output stage excluded): 8 transistors, 2 resistors; transistor W*L 519 um^2, resistor w*l 259 um^2
+
+== Ap (PMOS-input constant-gm, rsil + rppd): ring frequency with the reference feeding it (ideal x1 copy of the 220 uA-scale DAC current) ==
+corner  T C  I_DAC uA     f MHz    vg V
+    tt   20    220.74   1833.29   0.269
+    tt   30    220.00   1833.17   0.271
+    tt   40    219.31   1833.28   0.273
+    ss   20    209.13   1670.76   0.217
+    ss   40    208.56   1672.54   0.219
+    ff   20    231.46   2010.49   0.325
+    ff   40    229.23   2007.93   0.331
+
+corner  f(40)-f(20) MHz   ppm/C   bow MHz (f30 - mean of ends)  I tc ppm/C
+    tt            -0.00      -0                          -0.11        -323
+    ss             1.78      53                            nan        -137
+    ff            -2.55     -64                            nan        -483
+
+Supply, tt 30 C: 1.14 V 215.59 uA, 1.20 V 220.00 uA, 1.26 V 224.10 uA
+  I_DAC change 1.14-1.26 V: +3.87 % (+32.3 %/V); as ring frequency: +53.4 MHz over the 0.12 V
+
+Start-up, tt 30 C, VDD 0 -> 1.2 V in 10 us, filter in: I_DAC at 60 us 219.96 uA, at 30 us 219.95 uA, DC op 219.96 uA -> OK
+
+Output current noise, tt 30 C (A/rtHz), and as ring FM noise at 6.27 MHz/uA:
+                        case      1 MHz     10 MHz  FM 1 MHz Hz/rtHz  FM 10 MHz  L(1M) dBc/Hz   L(10M)
+        reference, no filter  7.586e-11  3.478e-11             475.3      218.0         -69.5    -96.2
+        reference, RC filter  1.848e-11  7.109e-12             115.8       44.5         -81.7   -110.0
+  ideal reference, no filter  2.755e-11  2.382e-11             172.6      149.3         -78.3    -99.5
+  ideal reference, RC filter  1.855e-11  7.300e-12             116.3       45.7         -81.7   -109.8
+
+run time: ring transients 8 s, all 9 s
+
+total run time 13 s

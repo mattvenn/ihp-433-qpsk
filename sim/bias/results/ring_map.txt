@@ -1,0 +1,14 @@
+Ring at tt, 1.2 V, ideal feed current (map for the null searches)
+
+  I uA  T C     f MHz    vg V
+   200   20    1700.8   0.290
+   200   30    1705.5   0.291
+   200   40    1710.2   0.293
+   220   20    1828.2   0.269
+   220   30    1832.7   0.271
+   220   40    1837.1   0.272
+   240   20    1951.9   0.250
+   240   30    1956.2   0.251
+   240   40    1960.3   0.252
+
+run time 6 s (9 transients, 2 at a time, 1 thread each)

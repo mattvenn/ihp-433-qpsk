@@ -1,0 +1,55 @@
+Branch currents through a unit copy (16/4 um) into the DAC, tt (uA at the DAC, x 11 of the reference):
+  PTAT (constant-gm, rppd)   104.41 / 109.17 / 114.08 at 20 / 30 / 40 C, tc +4431 ppm/C
+  CTAT (VGS / rppd)          110.35 / 108.02 / 105.59 at 20 / 30 / 40 C, tc -2201 ppm/C
+
+PTAT share sweep (share of the current at 30 C by the unit-copy currents); weights scaled on the real summed
+circuit for 220 uA at 30 C; ring drift predicted from the tt map
+PTAT share     ap     ac   I20 uA      I30      I40 I tc ppm/C f40-f20 MHz
+      0.00  0.000  2.136   225.12   220.00   214.67      -2375      -56.57
+      0.10  0.211  1.922   223.68   220.00   216.17      -1707      -38.17
+      0.20  0.423  1.709   222.24   220.00   217.66      -1040      -19.77
+      0.30  0.634  1.495   220.80   220.00   219.16       -373       -1.38
+      0.40  0.845  1.281   219.35   220.00   220.65        294       17.01
+      0.50  1.056  1.068   217.91   220.00   222.14        961       35.39
+      0.60  1.268  0.854   216.47   220.00   223.63       1627       53.77
+      0.70  1.479  0.640   215.03   220.00   225.12       2294       72.14
+      0.80  1.690  0.427   213.59   220.00   226.62       2960       90.51
+      0.90  1.901  0.213   212.15   220.00   228.11       3627      108.88
+      1.00  2.112  0.000   210.70   220.00   229.59       4293      127.24
+
+B null (tt): PTAT share 0.308; copy weights ap 0.650 (MP3 10.40/4 um), ac 1.479 (MP4 23.66/4 um); I 20/30/40 C = 220.69 / 220.00 / 219.27 uA; predicted f40-f20 -0.00 MHz
+search run time 8 s
+
+B counts (reference only, output stage excluded): 16 transistors, 2 resistors; transistor W*L 535 um^2, resistor w*l 43 um^2
+B sizes: PTAT MN1 4.0/4.0, MN2 4 x 4.0/4.0, MP1/MP2 16.0/4.0, rppd 0.5 x 26.0 um; CTAT MA 20.0/2.0, MB 20.0/0.5, MPA/MPB 16.0/4.0, rppd 0.5 x 60.0 um; start-ups 0.15/40 PMOS, 4/0.13 and 0.5/0.13 NMOS (um)
+
+== B (PTAT constant-gm + CTAT VGS/R): ring frequency with the reference feeding it (ideal x1 copy of the 220 uA-scale DAC current) ==
+corner  T C  I_DAC uA     f MHz    vg V
+    tt   20    220.69   1832.92   0.269
+    tt   30    220.00   1833.17   0.271
+    tt   40    219.27   1833.00   0.273
+    ss   20    238.36   1845.64   0.186
+    ss   40    237.61   1845.51   0.188
+    ff   20    202.20   1816.56   0.352
+    ff   40    199.94   1813.67   0.359
+
+corner  f(40)-f(20) MHz   ppm/C   bow MHz (f30 - mean of ends)  I tc ppm/C
+    tt             0.08       2                           0.21        -323
+    ss            -0.13      -3                            nan        -157
+    ff            -2.89     -80                            nan        -562
+
+Supply, tt 30 C: 1.14 V 218.61 uA, 1.20 V 220.00 uA, 1.26 V 221.31 uA
+  I_DAC change 1.14-1.26 V: +1.23 % (+10.2 %/V); as ring frequency: +16.9 MHz over the 0.12 V
+
+Start-up, tt 30 C, VDD 0 -> 1.2 V in 10 us, filter in: I_DAC at 60 us 219.96 uA, at 30 us 219.95 uA, DC op 219.96 uA -> OK
+
+Output current noise, tt 30 C (A/rtHz), and as ring FM noise at 6.27 MHz/uA:
+                        case      1 MHz     10 MHz  FM 1 MHz Hz/rtHz  FM 10 MHz  L(1M) dBc/Hz   L(10M)
+        reference, no filter  5.551e-11  3.558e-11             347.9      222.9         -72.2    -96.0
+        reference, RC filter  1.811e-11  7.109e-12             113.5       44.5         -81.9   -110.0
+  ideal reference, no filter  2.755e-11  2.382e-11             172.6      149.3         -78.3    -99.5
+  ideal reference, RC filter  1.855e-11  7.300e-12             116.3       45.7         -81.7   -109.8
+
+run time: ring transients 11 s, all 12 s
+
+total run time 19 s
