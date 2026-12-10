@@ -57,6 +57,9 @@ in rsil; 8 transistors) and **B** (constant-gm PTAT + VGS/rppd CTAT, 31 % PTAT; 
 within 3 MHz over 20-40 °C. B also cancels the corner spread (ring 1817-1846 MHz over ss / tt / ff, against
 1671-2010) and is about 8 × less supply-sensitive (+5 against +41 MHz over 1.14-1.26 V). Either needs an RC filter,
 whose capacitor is the largest part. The plain NMOS-input constant-gm (A) has no null with IHP's resistors.
+Resistor corners (2026-12-10, `sim/bias/res_corners.py`): rppd ±10 % moves the ring about ±15 % with B (±30 % with
+Ap) whatever the MOS corner; calibration removes it, but the coarse DAC's range must cover it (e.g. 7 bits of about
+15 MHz).
 Side finding: lv models do not scale with width in one finger; build wide devices from 2 µm fingers and re-check
 the DAC's 10 µm devices.
 

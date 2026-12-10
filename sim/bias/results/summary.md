@@ -80,3 +80,23 @@ Fig. 4. `docs/img/bias_startup.png`: start-up, tt, 30 °C; both reach 219.96 µA
 - Not run (big-machine queue item 2): ss / ff at 30 °C, sf / fs, resistor corners res_bcs / res_wcs (rsil −14 % and
   rppd −10 % skew differently, which moves Ap's null), supply / noise / start-up at ss / ff and 20 / 40 °C, Monte
   Carlo of the null.
+
+## Addendum (2026-12-10): resistor corners
+`tools/osic-mac python3 sim/bias/res_corners.py` (22 s; results in `res_corners.txt`): each candidate at its tt
+null, ss / tt / ff × res_bcs / res_typ / res_wcs, 30 °C, 1.2 V, ring fed by the real reference.
+
+Table II. Ring frequency (MHz) for B.
+
+| | res_bcs (rppd −10 %) | res_typ | res_wcs (rppd +10 %) |
+|---|---|---|---|
+| ss | 2140 | 1846 | 1601 |
+| tt | 2128 | 1833 | 1588 |
+| ff | 2112 | 1815 | 1569 |
+
+- B: the MOS corners still cancel to about ±1 % in each column, but the resistor corner moves the ring by about
+  ±15 % (1569-2140 MHz over all nine). Ap: about ±30 % (1358-2494 MHz); rsil moves ±14 % against rppd's ±10 %, and
+  the MOS spread adds.
+- The global resistor shift is a one-time, chip-to-chip offset: calibration removes it, and it does not move with
+  temperature. It sets the coarse DAC's range (about ±15 % for B, ±30 % for Ap, plus layout and margin), so B's
+  corner cancellation alone does not allow fewer DAC bits; it does allow more bits of a smaller step (for example 7
+  bits of about 15 MHz), keeping the fine leg and Kvco small.

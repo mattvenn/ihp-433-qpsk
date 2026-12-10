@@ -1,0 +1,16 @@
+Ap (75.5 % rsil) and B (PTAT share 0.308) at their tt nulls; 30 C, 1.2 V, no filter.
+I = DAC current (uA), f = ring frequency (MHz) with the real reference feeding the ring.
+
+Ap:                       res_bcs             res_typ             res_wcs
+            ss      280.9 uA   2089 MHz    208.8 uA   1672 MHz    159.5 uA   1358 MHz
+            tt      295.9 uA   2284 MHz    220.0 uA   1833 MHz    168.4 uA   1495 MHz
+            ff      309.3 uA   2494 MHz    230.3 uA   2009 MHz    176.8 uA   1647 MHz
+    spread over all 9: 1358-2494 MHz (+29.5 % about the middle)
+
+B:                       res_bcs             res_typ             res_wcs
+            ss      290.2 uA   2140 MHz    238.0 uA   1846 MHz    197.3 uA   1601 MHz
+            tt      268.7 uA   2128 MHz    220.0 uA   1833 MHz    182.1 uA   1588 MHz
+            ff      246.4 uA   2112 MHz    201.1 uA   1815 MHz    165.9 uA   1569 MHz
+    spread over all 9: 1569-2140 MHz (+15.4 % about the middle)
+
+Run time 22 s, at most 2 ngspice at once, num_threads=1.
