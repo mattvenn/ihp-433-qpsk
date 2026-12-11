@@ -1,0 +1,6 @@
+Fine leg: NMOS 2/0.5 um + rppd 0.5 x 21 um, PMOS diode 4 x 2/0.5 um; 27 C, 1.2 V, res_typ.
+Kvco = dI/dVctrl / 10 x 6.5 MHz/uA. The window is the 0.4 V of Vctrl centred where I_M1 = 20 uA.
+
+tt: I = 20 uA at Vctrl 0.699 V; window 0.50-0.90 V: I 9.6-31.5 uA, Kvco 31.1-38.2 MHz/V (middle 36.3), fine range 14.3 MHz; R 10.8 kOhm; M1 VDS at top 0.287 V
+ss: I = 20 uA at Vctrl 0.755 V; window 0.55-0.95 V: I 9.6-31.4 uA, Kvco 31.0-37.5 MHz/V (middle 36.1), fine range 14.1 MHz; R 10.8 kOhm; M1 VDS at top 0.240 V
+ff: I = 20 uA at Vctrl 0.645 V; window 0.45-0.85 V: I 9.5-31.6 uA, Kvco 31.3-38.8 MHz/V (middle 36.6), fine range 14.4 MHz; R 10.8 kOhm; M1 VDS at top 0.337 V

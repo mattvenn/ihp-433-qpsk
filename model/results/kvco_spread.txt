@@ -1,0 +1,5 @@
+Filter designed for Kvco 45 MHz/V, BW 1 MHz, PM 60 deg: Icp 816.0 uA, C1 46.4 pF, C2 3.59 pF, R 12.8 kOhm
+ Kvco MHz/V  BW MHz  PM deg peaking dB  rms deg (carrier) 1-50k deg settle us
+         11    0.32    45.0       4.01               6.98     0.542       8.8
+         45    1.00    60.0       1.70               4.25     0.159       2.6
+         79    1.63    57.1       1.28               5.60     0.119       2.7
