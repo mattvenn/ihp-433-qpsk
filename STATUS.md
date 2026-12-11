@@ -55,8 +55,9 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 **B** (constant-gm PTAT + VGS/rppd CTAT, about 31 % PTAT, 16 transistors, with an RC filter) over Ap (constant-gm
 with rsil + rppd): both null the temperature drift, B also cancels the MOS corner spread and is about 8 × less
 supply-sensitive (`sim/bias/results/summary.md`). The rppd corner (±10 %) still moves the ring about ±15 %; the
-calibration removes it, and it sets the coarse DAC's range. **Next decision:** coarse DAC bits and step (6 larger
-or 7 smaller), which sets the fine leg's range and Kvco. Side finding: lv models do not scale with width in one
+calibration removes it, and it sets the coarse DAC's range. **Sized (2026-12-11, Matt):** coarse DAC 6 bits of
+about 11 MHz (±20 % about 1.74 GHz); drift left with B about 8 MHz (ref 3 + supply step 5); fine leg Kvco about
+40-50 MHz/V. **Next:** design the fine leg (Vctrl-controlled current into vg). Side finding: lv models do not scale with width in one
 finger; build wide devices from 2 µm fingers and re-check the DAC's 10 µm devices.
 
 ## To do (not urgent)

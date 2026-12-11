@@ -49,3 +49,6 @@ figures are in `docs/vco_results.md`.
   `sim/bias/results/summary.md`.
 - **2026-12-11: bias reference B chosen (Matt).** PTAT + CTAT sum over the constant-gm with rsil + rppd. Resistor
   corners checked first (2026-12-10): rppd ±10 % moves the ring ±15 % with B, ±30 % with Ap.
+- **2026-12-11: coarse DAC and fine leg resized (Matt).** With B the coarse DAC only covers the resistor corner:
+  6 bits of about 11 MHz over ±20 %. Drift left about 8 MHz, so the fine leg needs Kvco about 40-50 MHz/V (was
+  130 MHz/V with a 45 MHz step and 35 MHz of drift).
