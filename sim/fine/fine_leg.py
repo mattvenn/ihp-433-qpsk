@@ -21,7 +21,7 @@ os.makedirs(B, exist_ok=True)
 txt = open(os.path.join(REPO, ".spiceinit")).read()
 open(os.path.join(B, ".spiceinit"), "w").write(re.sub(r"set num_threads=\d+", "set num_threads=1", txt))
 RATIO, KRING = 10, 6.5            # mirror ratio; ring MHz per uA
-RL = 21.0                         # rppd 0.5 um wide: about 260 ohm/sq -> 42 squares, about 11 kOhm
+RL = float(os.environ.get("RL", 18.5))  # rppd length, 0.5 um wide (about 260 ohm/sq); 21 um gave 10.8 kOhm, 36 MHz/V
 CORNERS = ["tt", "ss", "ff"]
 res = {}
 for c in CORNERS:
@@ -48,7 +48,7 @@ wrdata fine_{c}.dat i(Vdd) v(s) v(d)
     vc, i, vs, vd = a[:, 0], -a[:, 1], a[:, 3], a[:, 5]
     res[c] = (vc, i, vs, vd)
 
-print("Fine leg: NMOS 2/0.5 um + rppd 0.5 x 21 um, PMOS diode 4 x 2/0.5 um; 27 C, 1.2 V, res_typ.")
+print(f"Fine leg: NMOS 2/0.5 um + rppd 0.5 x {RL:g} um, PMOS diode 4 x 2/0.5 um; 27 C, 1.2 V, res_typ.")
 print("Kvco = dI/dVctrl / 10 x 6.5 MHz/uA. The window is the 0.4 V of Vctrl centred where I_M1 = 20 uA.\n")
 fig, ax = plt.subplots(2, 1, figsize=(8, 7.5), sharex=True)
 sty = {"tt": ("-", "#1f77b4"), "ss": ("--", "#ff7f0e"), "ff": ("-.", "black")}
@@ -75,6 +75,6 @@ ax[1].set_ylim(0, 70)
 for a_ in ax:
     a_.grid(True, alpha=0.3)
     a_.legend()
-ax[0].set_title("Fine leg, first sizing: NMOS 2/0.5 µm + 11 kΩ rppd, PMOS diode 4 × 2/0.5 µm (grey: 0.4 V windows)")
+ax[0].set_title(f"Fine leg, first sizing: NMOS 2/0.5 µm + rppd 0.5 × {RL:g} µm, PMOS diode 4 × 2/0.5 µm (grey: 0.4 V windows)")
 fig.tight_layout()
 fig.savefig(os.path.join(REPO, "docs", "img", "fine_leg_kvco.png"), dpi=150)
