@@ -43,6 +43,7 @@ Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the rec
 | Symbol rate | 25 k symbols/s (50 kbit/s); 50 k stretch | the RP2350 ADC (500 kS/s shared by I and Q, 4 samples per symbol) caps a later receiver at about 62 k |
 | Budget | up to 8 tiles, 6 analog pins | |
 | Fine tuning (2026-12-09, Matt) | low-drift bias reference for the DAC **and** automatic coarse recalibration (step the code when the loop filter voltage nears a rail); fine leg about one coarse step plus margin, so a low Kvco (about 130 MHz/V) | every drift after calibration eats fine-leg range, and a high Kvco multiplies the control line's noise and ripple |
+| DAC bias reference (2026-12-11, Matt) | **B: PTAT + CTAT sum** (constant-gm + VGS/rppd, about 31 % PTAT), with an RC filter on its output | nulls the ring's temperature drift, cancels the MOS corner spread (±1 %) and is about 8 × less supply-sensitive than the constant-gm + rsil option; rppd's ±10 % corner still moves the ring about ±15 %, which the calibration removes (`sim/bias/results/summary.md`) |
 | Supply / temperature | 1.2 V ± 5 % (1.14 / 1.26 V, as the GF180 radio's 3.15 / 3.45 V) at the pins, regulated and steady after calibration; **room temperature, 20-40 °C** (bench use) | Matt, 2026-12-08; temperature widened from 27 °C only on 2026-12-09 |
 | Process | IHP CMOS5L = SG13G2 MOS without bipolar, 5 metals; fast ring on 1.2 V low-voltage devices (min L 0.13 µm) | |
 

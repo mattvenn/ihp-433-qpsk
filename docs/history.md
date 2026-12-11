@@ -47,3 +47,5 @@ figures are in `docs/vco_results.md`.
   and B (PTAT + CTAT) both null the ring's temperature drift; B also flattens the corner spread and the supply
   sensitivity. NMOS-input constant-gm cannot null with rsil (+3100 ppm/°C; needs about +3400). Summary in
   `sim/bias/results/summary.md`.
+- **2026-12-11: bias reference B chosen (Matt).** PTAT + CTAT sum over the constant-gm with rsil + rppd. Resistor
+  corners checked first (2026-12-10): rppd ±10 % moves the ring ±15 % with B, ±30 % with Ap.

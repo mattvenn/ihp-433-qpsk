@@ -51,17 +51,13 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,
    charge-pump current and loop filter.
 
-## Decide next (2026-12-10): the DAC's bias reference
-Two candidates, schematic only, in `sim/bias/results/summary.md`: **Ap** (constant-gm with PMOS input, 75.5 % of R
-in rsil; 8 transistors) and **B** (constant-gm PTAT + VGS/rppd CTAT, 31 % PTAT; 16 transistors). Both hold the ring
-within 3 MHz over 20-40 °C. B also cancels the corner spread (ring 1817-1846 MHz over ss / tt / ff, against
-1671-2010) and is about 8 × less supply-sensitive (+5 against +41 MHz over 1.14-1.26 V). Either needs an RC filter,
-whose capacitor is the largest part. The plain NMOS-input constant-gm (A) has no null with IHP's resistors.
-Resistor corners (2026-12-10, `sim/bias/res_corners.py`): rppd ±10 % moves the ring about ±15 % with B (±30 % with
-Ap) whatever the MOS corner; calibration removes it, but the coarse DAC's range must cover it (e.g. 7 bits of about
-15 MHz).
-Side finding: lv models do not scale with width in one finger; build wide devices from 2 µm fingers and re-check
-the DAC's 10 µm devices.
+## Decided (2026-12-11): the DAC's bias reference is B
+**B** (constant-gm PTAT + VGS/rppd CTAT, about 31 % PTAT, 16 transistors, with an RC filter) over Ap (constant-gm
+with rsil + rppd): both null the temperature drift, B also cancels the MOS corner spread and is about 8 × less
+supply-sensitive (`sim/bias/results/summary.md`). The rppd corner (±10 %) still moves the ring about ±15 %; the
+calibration removes it, and it sets the coarse DAC's range. **Next decision:** coarse DAC bits and step (6 larger
+or 7 smaller), which sets the fine leg's range and Kvco. Side finding: lv models do not scale with width in one
+finger; build wide devices from 2 µm fingers and re-check the DAC's 10 µm devices.
 
 ## To do (not urgent)
 - **Ask IHP about `pre_layout`.** Post on the IHP-Open-PDK GitHub discussions: what is the flag meant for, and should
