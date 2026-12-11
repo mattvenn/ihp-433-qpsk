@@ -1,4 +1,4 @@
-# Status (2026-12-08)
+# Status (2026-12-11)
 
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
@@ -45,11 +45,15 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    200 kHz channel, in the model. Harmonics need a board low-pass filter (the GF180 one is still a paper design);
    the 2nd harmonic also depends on the output stage's symmetry. Power and duty-cycle rules (ERC/REC 70-03,
    EN 300 220-2) still to confirm.
-1. Quick ring layout and extraction at ss to settle the headroom; then the DAC or ring change only if needed.
-2. Re-characterise the NMOS at the finger width the DAC will use (10 µm fingers carried 1.8× the 1 µm current per µm).
-3. Size the fine leg: its range must cover at least one coarse step (about 70 MHz at the low end) plus drift.
-4. Real current DAC (mirrors), then ring phase noise, then a phase-domain loop model to choose the bandwidth,
-   charge-pump current and loop filter.
+1. **Resume at (2026-12-11): the fine leg's 10 : 1 mirror into vg.** First cut done (`sim/fine/fine_leg.py`, Matt's
+   sizing): NMOS 2/0.5 µm at 20 µA (8-33 µA), rppd 0.5 × 18.5 µm (9.5 kΩ, gm·R about 2), PMOS diode 4 × 2/0.5 µm:
+   Kvco 40 MHz/V ±13 % over a 0.4 V window at ss / tt / ff, 15.5 MHz (1.4 coarse steps); Vctrl window 0.42-0.92 V
+   across corners (a charge-pump requirement). The mirror's output device sits at vg (about 0.15 V at ss), like the
+   DAC legs.
+2. The coarse DAC with reference B: 6 bits of about 11 MHz (about 1.7 µA), built from 2 µm fingers; re-check the
+   NMOS at that finger width (wide single fingers don't scale in the lv models).
+3. Then ring phase noise, and the loop model with the real Kvco (40 MHz/V needs about 0.8 mA of charge-pump current
+   for 1 MHz with 50 pF: `model/kvco_spread.py`; trade Icp against C), then PFD + charge pump, divider, loop filter.
 
 ## Decided (2026-12-11): the DAC's bias reference is B
 **B** (constant-gm PTAT + VGS/rppd CTAT, about 31 % PTAT, 16 transistors, with an RC filter) over Ap (constant-gm

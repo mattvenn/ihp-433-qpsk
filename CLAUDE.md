@@ -65,8 +65,8 @@ Summary (2026-12-08):
   silicon vs extracted tt; GF180 silicon came out near tt). Next: a quick ring layout and extraction.
 
 ## Next steps
-1. **Resume at:** a quick ring layout, extraction and ss simulation to settle the headroom (Matt, 2026-12-09). Then the fine leg's range
-   (at least one coarse step, about 70 MHz at the low end, plus drift).
+1. **Resume at (2026-12-11):** the fine leg's 10 : 1 mirror into vg (first cut of M1 + 9.5 kΩ done, 40 MHz/V; see
+   STATUS.md). Ring headroom is closed by the folded-PMOS layout (vg 0.150 V at ss, 1.14 V); bias reference B chosen.
 2. Re-characterise the NMOS at the DAC's finger width; then the real current DAC (mirrors) and its headroom.
 3. Ring phase noise; then a phase-domain Python model of the loop to choose the bandwidth, charge-pump current, R, C
    and C2; then PFD + charge pump, the divider, the loop filter; then a full lock transient (long run: big machine).
