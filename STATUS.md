@@ -52,6 +52,11 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    DAC legs.
 2. The coarse DAC with reference B: 6 bits of about 11 MHz (about 1.7 µA), built from 2 µm fingers; re-check the
    NMOS at that finger width (wide single fingers don't scale in the lv models).
+2b. **After the fine leg: bias reference B as a schematic** (parked 2026-12-11, Matt). Gaps: no xschem schematic yet
+   (netlist only, `sim/bias/biaslib.py` `ref_B`); the output interface to the new DAC (about 20 µA into its diode?);
+   a real filter capacitor (MOS cap; check whether a MIM cap is allowed under the TT metal rules); round the summing
+   copies (10.4 / 23.7 µm) to 2 µm fingers and re-find the null; start-up at ss / ff and 20 / 40 °C. Decide first
+   whether Matt re-sizes B himself from the charts (agent's sizes as the check) or takes them as the start.
 3. Then ring phase noise, and the loop model with the real Kvco (40 MHz/V needs about 0.8 mA of charge-pump current
    for 1 MHz with 50 pF: `model/kvco_spread.py`; trade Icp against C), then PFD + charge pump, divider, loop filter.
 
