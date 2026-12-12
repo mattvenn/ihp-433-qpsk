@@ -1,12 +1,12 @@
-Fine leg, complete: M1 2/0.5 + 9.5 kOhm rppd; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.
+Fine leg, complete: M1 2/0.5 + rppd 0.5 x 14 um; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.
 Window: 0.4 V of Vctrl centred where I_out = 2 uA. 27 C, 1.2 V.
 
 corner  vg V  Vctrl window V    I_out uA     Kvco MHz/V   mid range MHz M1 VDS top
-    tt  0.15   0.51-0.91     0.99-3.09   30.2- 36.6  34.7      13.7      0.362
-    tt  0.28   0.46-0.86     0.90-3.22   32.9- 40.5  38.3      15.1      0.405
-    ss  0.15   0.60-1.00     1.04-3.05   29.0- 34.7  33.2      13.1      0.295
-    ss  0.28   0.54-0.94     0.95-3.16   31.6- 38.6  36.6      14.4      0.341
-    ff  0.15   0.44-0.84     0.94-3.15   31.6- 38.5  36.4      14.3      0.431
-    ff  0.28   0.38-0.78     0.85-3.28   34.3- 42.5  40.3      15.8      0.471
+    tt  0.15   0.45-0.85     0.83-3.34   33.5- 45.4  41.7      16.3      0.416
+    tt  0.28   0.41-0.81     0.73-3.48   35.6- 49.8  45.8      17.8      0.452
+    ss  0.15   0.53-0.93     0.87-3.28   32.3- 43.3  40.0      15.6      0.354
+    ss  0.28   0.48-0.88     0.78-3.41   34.6- 47.7  43.8      17.1      0.391
+    ff  0.15   0.38-0.78     0.78-3.40   34.7- 47.5  43.7      17.1      0.482
+    ff  0.28   0.34-0.74     0.67-3.53   36.6- 52.1  48.0      18.6      0.516
 
-AC, tt, vg 0.28 V, Vctrl 0.658 V: low-frequency gm 5.90 uA/V; -3 dB at 447 MHz (about 0.1 deg of lag at a 1 MHz loop bandwidth, one-pole estimate).
+AC, tt, vg 0.28 V, Vctrl 0.607 V: low-frequency gm 7.04 uA/V; -3 dB at 447 MHz (about 0.1 deg of lag at a 1 MHz loop bandwidth, one-pole estimate).

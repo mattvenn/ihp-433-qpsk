@@ -5,7 +5,7 @@
 (tt); Kvco = dI_out/dVctrl x 6.5 MHz/uA. AC from Vctrl to the output current at tt to find the mirror chain's pole.
 27 C, 1.2 V, res_typ.
 
-    tools/osic-mac python3 sim/fine/fine_leg_full.py > sim/fine/results/fine_leg_full.txt
+    tools/osic-mac python3 sim/fine/fine_leg_full.py [rppd length um] > sim/fine/results/fine_leg_full.txt
 """
 import os
 import re
@@ -22,6 +22,8 @@ os.makedirs(B, exist_ok=True)
 txt = open(os.path.join(REPO, ".spiceinit")).read()
 open(os.path.join(B, ".spiceinit"), "w").write(re.sub(r"set num_threads=\d+", "set num_threads=1", txt))
 KRING = 6.5
+import sys
+RL = float(sys.argv[1]) if len(sys.argv) > 1 else 14.0   # rppd length (um), 0.5 um wide; 18.5 gave 13 MHz at ss, vg 0.15 V
 CORNERS, VGS_ = ["tt", "ss", "ff"], [0.15, 0.28]
 
 
@@ -32,7 +34,7 @@ def leg(c, vg, vc=0.7):
 Vdd vdd 0 1.2
 Vc vc 0 {vc} ac 1
 XM1  d vc s 0 sg13_lv_nmos w=2u l=0.5u ng=1
-XR   s 0 0 rppd w=0.5e-6 l=18.5e-6
+XR   s 0 0 rppd w=0.5e-6 l={RL}e-6
 XMPD d d vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1 m=10
 XMPC m d vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1 m=1
 XMND m m 0 0 sg13_lv_nmos w=2u l=0.5u ng=1
@@ -56,7 +58,7 @@ for c in CORNERS:
         a = np.loadtxt(os.path.join(B, n + ".dat"))
         res[(c, vg)] = (a[:, 0], -a[:, 1], a[:, 3], a[:, 5], a[:, 7])
 
-print("Fine leg, complete: M1 2/0.5 + 9.5 kOhm rppd; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.")
+print(f"Fine leg, complete: M1 2/0.5 + rppd 0.5 x {RL:g} um; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.")
 print("Window: 0.4 V of Vctrl centred where I_out = 2 uA. 27 C, 1.2 V.\n")
 print(f"{'corner':>6} {'vg V':>5} {'Vctrl window V':>15} {'I_out uA':>11} {'Kvco MHz/V':>14} {'mid':>5} "
       f"{'range MHz':>9} {'M1 VDS top':>10}")
@@ -78,7 +80,7 @@ ax.set_ylim(0, 60)
 ax.set_xlim(0.3, 1.2)
 ax.grid(True, alpha=0.3)
 ax.legend(fontsize=8, ncol=2)
-ax.set_title("Fine leg, complete (M1 + 9.5 kΩ, PMOS 10:1, NMOS 1:1 into vg)")
+ax.set_title(f"Fine leg, complete (M1 + rppd 0.5 × {RL:g} µm, PMOS 10:1, NMOS 1:1 into vg)")
 fig.tight_layout()
 fig.savefig(os.path.join(REPO, "docs", "img", "fine_leg_full.png"), dpi=150)
 

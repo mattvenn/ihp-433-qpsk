@@ -66,7 +66,7 @@ Summary (2026-12-08):
 
 ## Next steps
 1. **Resume at (2026-12-12):** bias reference B as a schematic (STATUS item 2b), then the coarse DAC with it. The fine
-   leg is complete at schematic level (Kvco about 33-40 MHz/V, `sim/fine/fine_leg_full.py`).
+   leg is complete at schematic level (Kvco about 40-48 MHz/V, ≥ 1.4 coarse steps, `sim/fine/fine_leg_full.py`).
 2. Re-characterise the NMOS at the DAC's finger width; then the real current DAC (mirrors) and its headroom.
 3. Ring phase noise; then a phase-domain Python model of the loop to choose the bandwidth, charge-pump current, R, C
    and C2; then PFD + charge pump, the divider, the loop filter; then a full lock transient (long run: big machine).

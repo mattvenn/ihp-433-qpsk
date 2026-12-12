@@ -46,10 +46,10 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    the 2nd harmonic also depends on the output stage's symmetry. Power and duty-cycle rules (ERC/REC 70-03,
    EN 300 220-2) still to confirm.
 1. **Fine leg complete (2026-12-12, Matt's sizing; `sim/fine/fine_leg_full.py`):** M1 NMOS 2/0.5 µm + rppd
-   0.5 × 18.5 µm (9.5 kΩ); PMOS mirror 10 : 1 from 2/0.5 µm fingers (diode 10, copy 1); NMOS mirror 1 : 1, 2/0.5 µm,
-   output drain on vg. Kvco 33-40 MHz/V in the middle (lower with vg at 0.15 V: the output isn't fully saturated),
-   about ±10 % over a 0.4 V window, 13-16 MHz of range, at ss / tt / ff; Vctrl windows 0.38-1.00 V across corners
-   and vg; M1 VDS ≥ 0.30 V; mirror pole 447 MHz (0.1° at a 1 MHz loop). Schematic only.
+   0.5 × 14 µm (about 7.2 kΩ, trimmed from 18.5 µm); PMOS mirror 10 : 1 from 2/0.5 µm fingers (diode 10, copy 1); NMOS mirror 1 : 1, 2/0.5 µm,
+   output drain on vg. Kvco 40-48 MHz/V in the middle (lower with vg at 0.15 V: the output isn't fully saturated),
+   about ±15 % over a 0.4 V window, 15.6-18.6 MHz of range (≥ 1.4 coarse steps) at ss / tt / ff; Vctrl windows
+   0.34-0.93 V across corners and vg; M1 VDS ≥ 0.35 V; mirror pole 447 MHz (0.1° at a 1 MHz loop). Schematic only.
 2. The coarse DAC with reference B: 6 bits of about 11 MHz (about 1.7 µA), built from 2 µm fingers; re-check the
    NMOS at that finger width (wide single fingers don't scale in the lv models).
 2b. **After the fine leg: bias reference B as a schematic** (parked 2026-12-11, Matt). Gaps: no xschem schematic yet
