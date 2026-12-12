@@ -65,8 +65,8 @@ Summary (2026-12-08):
   silicon vs extracted tt; GF180 silicon came out near tt). Next: a quick ring layout and extraction.
 
 ## Next steps
-1. **Resume at (2026-12-11):** the fine leg's 10 : 1 mirror into vg (first cut of M1 + 9.5 kΩ done, 40 MHz/V; see
-   STATUS.md). Ring headroom is closed by the folded-PMOS layout (vg 0.150 V at ss, 1.14 V); bias reference B chosen.
+1. **Resume at (2026-12-12):** bias reference B as a schematic (STATUS item 2b), then the coarse DAC with it. The fine
+   leg is complete at schematic level (Kvco about 33-40 MHz/V, `sim/fine/fine_leg_full.py`).
 2. Re-characterise the NMOS at the DAC's finger width; then the real current DAC (mirrors) and its headroom.
 3. Ring phase noise; then a phase-domain Python model of the loop to choose the bandwidth, charge-pump current, R, C
    and C2; then PFD + charge pump, the divider, the loop filter; then a full lock transient (long run: big machine).
