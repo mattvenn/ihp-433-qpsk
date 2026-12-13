@@ -15,6 +15,13 @@ Ring drift per degree (this project): plain constant-gm reference (PTAT branch a
 6.5 MHz/uA) plus the ring's own +0.45 MHz/C -> about +6.8 MHz/C; reference B: under 0.15 MHz/C (worst corner,
 sim/bias/results/summary.md). Fine leg range: 15.6 MHz worst case.
 
+Checks (2026-12-13): steady state = P x theta_JA (0.04 W x 30 / 60 K/W = 1.2 / 2.4 K; the model adds the 0.14 K hot
+spot). Published 64-pin QFN theta_JA 24-33 K/W on a JEDEC 4-layer board with the pad soldered (TI LMK03806 WQFN-64,
+Microchip VQFN-64); roughly double without a soldered pad or on a simple board. Die-attach time constants are
+milliseconds (arXiv 0801.1007); the die tracks the package for slow changes (ADI thermal-transient note). Unknown:
+whether the TT breakout solders the exposed pad. Best check: log the FSK radio's frequency while transmitting
+continuously for a minute.
+
     tools/osic-mac python3 model/self_heating.py   ->  docs/img/self_heating.png
 """
 import os
