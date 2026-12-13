@@ -55,8 +55,13 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 2b. **After the fine leg: bias reference B as a schematic** (parked 2026-12-11, Matt). Gaps: no xschem schematic yet
    (netlist only, `sim/bias/biaslib.py` `ref_B`); the output interface to the new DAC (about 20 µA into its diode?);
    a real filter capacitor (MOS cap: no MIM in TT, it needs Metal5); round the summing
-   copies (10.4 / 23.7 µm) to 2 µm fingers and re-find the null; start-up at ss / ff and 20 / 40 °C. Decide first
-   whether Matt re-sizes B himself from the charts (agent's sizes as the check) or takes them as the start.
+   copies to 2 µm fingers and re-find the null; start-up at ss / ff and 20 / 40 °C.
+   **Matt is re-sizing B himself** (agent's sizes as the check). Done at tt: CTAT branch (`sim/bias/ctat_branch.py`:
+   MA 20/1, R2 rppd 0.5 x 175 µm, 2.27 µA, -0.51 %/°C) and PTAT branch (`sim/bias/ptat_branch.py`: MN1 1 x 2/4,
+   MN2 4 x 2/4, R1 rppd 0.5 x 96 µm, MP1/MP2 2 x 2/4; 1.76 µA, +0.39 %/°C, n2 0.61 V at 1.14 V, start-up off).
+   Next: the summing copies. **Supply sensitivity 3.7 % over 1.14-1.26 V** (channel-length modulation in MN2 and
+   MP1, whose VDS follow VDD): the static part is calibrated out; check ripple between the loop bandwidth and the
+   bias filter's corner (about 440 MHz/V on the ring) before deciding on a cascode (it fits: n2 has 0.24 V spare).
 3. Then ring phase noise, and the loop model with the real Kvco (40 MHz/V needs about 0.8 mA of charge-pump current
    for 1 MHz with 50 pF: `model/kvco_spread.py`; trade Icp against C), then PFD + charge pump, divider, loop filter.
 
