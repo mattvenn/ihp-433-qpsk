@@ -1,0 +1,10 @@
+P = 40 mW on chip. C_die 2.55 mJ/K (tau die-to-package 13 ms); local hot-spot extra 0.14 K at 300 um.
+theta_JA K/W     time  rise K    plain constant-gm MHz          reference B MHz
+          30 16 ms packet    0.29                     1.95                     0.04
+          30          1 s    0.66                     4.47                     0.10
+          30        1 min    1.34                     9.12                     0.20
+          30   continuous    1.34                     9.12                     0.20
+          60 16 ms packet    0.29                     1.95                     0.04
+          60          1 s    0.69                     4.70                     0.10
+          60        1 min    2.54                    17.28                     0.38
+          60   continuous    2.54                    17.28                     0.38
