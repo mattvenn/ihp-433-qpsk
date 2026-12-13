@@ -17,7 +17,7 @@ with schemdraw.Drawing(show=False) as d:
     d.add(elm.Line().at((0, 0)).to((0, 0.5)))
     d.add(elm.Vdd().at((0, 0.5)).label("VDD"))
     d.add(elm.Line().at((0, -1.5)).to((0, -2.5)))
-    d.add(elm.Dot().at((0, -2.0)))
+    d.add(elm.Dot().at((0, -2.0)).label("zc", loc="left"))
     mb = d.add(elm.NFet().theta(0).anchor("drain").at((0, -2.5)).label("MB\n(follower)", loc="lft", ofst=(-0.3, 0)))
     d.add(elm.Line().at((0, -4.0)).to((0, -4.5)))
     d.add(elm.Dot().at((0, -4.5)).label("xc", loc="left"))
