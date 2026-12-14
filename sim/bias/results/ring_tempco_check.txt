@@ -1,0 +1,14 @@
+Ring alone, ideal 220 uA, 1.2 V: frequency (MHz) from the 10 cycles ending at 40 ns and at 200 ns
+corner  T C   f @40ns  f @200ns
+    ss   20    1736.5    1736.5
+    ss   30    1738.9    1738.9
+    ss   40    1741.4    1741.4
+    tt   20    1828.2    1828.2
+    tt   30    1832.7    1832.7
+    tt   40    1837.1    1837.1
+    ff   20    1935.5    1935.5
+    ff   30    1941.7    1941.7
+    ff   40    1947.7    1947.7
+ss: +0.246 MHz/C (+142 ppm/C) at a fixed 220 uA
+tt: +0.446 MHz/C (+244 ppm/C) at a fixed 220 uA
+ff: +0.607 MHz/C (+313 ppm/C) at a fixed 220 uA
