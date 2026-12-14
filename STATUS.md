@@ -59,7 +59,9 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    **Matt is re-sizing B himself** (agent's sizes as the check). Done at tt: CTAT branch (`sim/bias/ctat_branch.py`:
    MA 20/1, R2 rppd 0.5 x 175 µm, 2.27 µA, -0.51 %/°C) and PTAT branch (`sim/bias/ptat_branch.py`: MN1 1 x 2/4,
    MN2 4 x 2/4, R1 rppd 0.5 x 96 µm, MP1/MP2 2 x 2/4; 1.76 µA, +0.39 %/°C, n2 0.61 V at 1.14 V, start-up off).
-   Next: the summing copies. **Supply sensitivity 3.7 % over 1.14-1.26 V** (channel-length modulation in MN2 and
+   Summing (`sim/bias/ref_b_sum.py`, CTAT mirror re-sized to 2 x 2/4): **13 PTAT + 8 CTAT fingers of 2/4 um = 20.5 µA,
+   -14 to -61 ppm/°C** at tt, 2.4 % over the supply range (the hand ratio a : b = 1.7 : 1 predicted 13 / 8).
+   Next: output into the DAC, filter capacitor, start-up and the null at ss / ff. **Supply sensitivity 3.7 % over 1.14-1.26 V** (channel-length modulation in MN2 and
    MP1, whose VDS follow VDD): the static part is calibrated out; check ripple between the loop bandwidth and the
    bias filter's corner (about 440 MHz/V on the ring) before deciding on a cascode (it fits: n2 has 0.24 V spare).
 3. Then ring phase noise, and the loop model with the real Kvco (40 MHz/V needs about 0.8 mA of charge-pump current
