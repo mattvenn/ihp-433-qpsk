@@ -72,6 +72,27 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 3. Then ring phase noise, and the loop model with the real Kvco (40 MHz/V needs about 0.8 mA of charge-pump current
    for 1 MHz with 50 pF: `model/kvco_spread.py`; trade Icp against C), then PFD + charge pump, divider, loop filter.
 
+## Roadmap to a finished PLL schematic (2026-12-14)
+(sizing) = a design exercise for Matt.
+1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
+2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
+   ss, 1.14 V. (sizing)
+3. **Ring phase noise** at 1.74 GHz with the DAC and fine leg attached: sets the loop bandwidth.
+4. **Phase-domain loop model (Python):** bandwidth (0.5-1.25 MHz), charge-pump current against filter C, R / C / C2 and
+   phase margin, sigma-delta order, its noise and fractional spurs against the ETSI mask.
+5. **PFD** with a reset delay (no dead zone).
+6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing)
+7. **Loop filter:** MOS capacitors, C against Vctrl.
+8. **Fractional-N feedback divider:** N about 69.4 (1735.68 / 25 MHz): prescaler at 1.74 GHz, multi-modulus divider,
+   sigma-delta modulator (Verilog).
+9. **÷4 quadrature divider:** I / Q at 433.92 MHz, 90° apart.
+10. **Reference input buffer** for the RP2350's 25 MHz.
+11. **Calibration and control logic (Verilog):** coarse-code search (count the ring against the reference), lock
+    detector, SPI registers.
+12. **Full lock transient**, power-up → calibration → lock, Verilog in ngspice (big-machine queue).
+13. **Corners, supply, temperature, Monte Carlo** on the schematic (big-machine queue).
+Then layout per block (DRC / LVS / PEX), floorplan in the TT tiles, extracted re-runs, precheck.
+
 ## Decided (2026-12-11): the DAC's bias reference is B
 **B** (constant-gm PTAT + VGS/rppd CTAT, about 31 % PTAT, 16 transistors, with an RC filter) over Ap (constant-gm
 with rsil + rppd): both null the temperature drift, B also cancels the MOS corner spread and is about 8 × less
