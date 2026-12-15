@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Coarse DAC, Matt's sizing (2026-12-15), schematic check with an ideal reference.
 Unit cell 4 x 2/5 um NMOS (1.7 uA, gm/ID about 17); bits 1/2/4/8/16/32 units, switched at the gate (here: on, gate
-on vb); base 135 x 2/2 um (about 160 uA, no matching need); diode MD = 14 units fed an ideal 24 uA (bias B's output).
+on vb); base 120 x 2/2 um (about 160 uA, no matching need) with its own same-L diode MDB 18 x 2/2 um fed a second ideal
+24 uA (a second set of bias B copies); diode MD = 14 units fed an ideal 24 uA (bias B's output).
 Each leg into its own 0 V ammeter on vg (a voltage source).
 1) nominal: leg currents at ss / tt / ff, vg = 0.15 and 0.3 V (is 0.15 V enough?), 27 C.
 2) Monte Carlo at tt with mismatch: NC independent copies of the whole DAC in one deck (each instance draws its own
@@ -20,7 +21,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "sim", "bias"))
 from biaslib import build_dir, nm, run
 
-IREF, NMD, BASE_F, NC = 24e-6, 14, 135, 200
+IREF, NMD, BASE_F, NMDB, NC = 24e-6, 14, 120, 18, 200
 BITS = [1, 2, 4, 8, 16, 32]
 b = build_dir("coarse_dac")
 
@@ -29,7 +30,8 @@ def dac(k):
     s = f"Ir{k} 0 vb{k} {IREF}\n" + nm(f"MD{k}", f"vb{k}", f"vb{k}", "0", 2, 5, m=4 * NMD)
     for j, u in enumerate(BITS):
         s += nm(f"MB{k}_{j}", f"d{k}_{j}", f"vb{k}", "0", 2, 5, m=4 * u) + f"Va{k}_{j} vg d{k}_{j} 0\n"
-    s += nm(f"MBASE{k}", f"d{k}_b", f"vb{k}", "0", 2, 2, m=BASE_F) + f"Va{k}_b vg d{k}_b 0\n"
+    s += f"Irb{k} 0 vbb{k} {IREF}\n" + nm(f"MDB{k}", f"vbb{k}", f"vbb{k}", "0", 2, 2, m=NMDB)
+    s += nm(f"MBASE{k}", f"d{k}_b", f"vbb{k}", "0", 2, 2, m=BASE_F) + f"Va{k}_b vg d{k}_b 0\n"
     return s
 
 
@@ -53,7 +55,8 @@ decks.append(("mc", f"* dac mc\n.lib cornerMOSlv.lib mos_tt_mismatch\n.temp 27\n
               f".control\n{ctl}.endc\n.end\n"))
 logs = run(b, decks)
 
-print(f"Coarse DAC, ideal {IREF*1e6:.0f} uA into MD ({NMD} units); unit 4 x 2/5 um; base {BASE_F} x 2/2 um; 27 C")
+print(f"Coarse DAC, ideal {IREF*1e6:.0f} uA into MD ({NMD} units) and into MDB ({NMDB} x 2/2 um); unit 4 x 2/5 um; "
+      f"base {BASE_F} x 2/2 um; 27 C")
 print(f"{'corner':>6} {'vg V':>5} {'LSB uA':>7} " + " ".join(f"{'b'+str(j)+'/LSB':>7}" for j in range(6))
       + f" {'base uA':>8} {'full uA':>8} {'vb V':>6}")
 nom = {}
