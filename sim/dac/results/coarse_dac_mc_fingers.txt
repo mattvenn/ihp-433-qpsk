@@ -1,0 +1,2 @@
+per-finger Monte Carlo, 60 chips, tt, vg 0.15 V: step 31->32 mean 0.998, sigma 0.0858 LSB; 4-sigma 0.655 .. 1.342
+largest step 1.165, smallest 0.825 LSB; single-unit step sigma 0.0103
