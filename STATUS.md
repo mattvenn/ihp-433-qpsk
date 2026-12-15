@@ -81,6 +81,9 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    **Open:** at vg 0.15 V every leg is 8 % below its 0.3 V current (VDS near the weak-inversion knee): stable (negative
    feedback through the ring) but about 1 MHz per mV of supply on the ring, on top of bias B's 0.44 MHz/mV: the
    supply-ripple check (decoupling, a separate analog supply) now matters. vb settling after the MSB switches: to check.
+   **Bias B + DAC + ring, all transistor level (`sim/dac/bias_dac_ring.py`):** two copy sets (into MD and MDB),
+   DAC drains on vg. Null at **13 PTAT + 12 CTAT fingers: +1.0 / +0.6 / -4.0 MHz over 20-40 °C (ss / tt / ff) at code 16,
+   about 1.69-1.73 GHz** (the placeholder stage needed 10; the real DAC's vg dependence and the L = 2 base add drift).
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)
