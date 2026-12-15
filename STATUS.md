@@ -74,6 +74,13 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 
 ## Roadmap to a finished PLL schematic (2026-12-14)
 (sizing) = a design exercise for Matt.
+1b. **Coarse DAC sized (2026-12-15, Matt; `sim/dac/coarse_dac.py`):** binary 6 bits of 1.7 µA units, unit 4 x 2/5 um NMOS
+   (gm/ID about 17, 40 µm² for 1.25 % matching: no gaps with the fine leg's 1.4 steps), switched at the gate (vb or
+   ground); MD 14 units. Base 120 x 2/2 um with its own same-L diode MDB 18 x 2/2 (a second set of bias B copies):
+   146 µA at vg 0.15 V, ±2.5 % over corners. Per-finger Monte Carlo (60 chips): 31->32 step σ 0.086 LSB, 4σ 0.66-1.34.
+   **Open:** at vg 0.15 V every leg is 8 % below its 0.3 V current (VDS near the weak-inversion knee): stable (negative
+   feedback through the ring) but about 1 MHz per mV of supply on the ring, on top of bias B's 0.44 MHz/mV: the
+   supply-ripple check (decoupling, a separate analog supply) now matters. vb settling after the MSB switches: to check.
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)
