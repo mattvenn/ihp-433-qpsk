@@ -1,0 +1,39 @@
+Ring phase noise by the ISF method (sim/pn/isf.py), tt, 27 C, 1.2 V, res_typ; code 16, Vctrl 0.61 V, M = 30
+Circuit: bias B (13 PTAT + 12 CTAT) -> MD / MDB -> R_f 100 kOhm + C_f 10 pF (vbf) / R 370 kOhm (vbbf) -> DAC bits + base + fine leg -> 5-stage ring. Schematic only.
+
+f0 1705.57 MHz; swing 0.210-1.301 V (mid 0.755 V); vg 0.291 V; vbf 0.2696 V
+Power: whole circuit 0.338 mW (I(VDD) 281.7 uA); ring alone 0.240 mW (feed sink current 200.4 uA)
+Sensitivities: K_I 5.806 MHz/uA; K_vctrl 41.3 MHz/V; K_vdd 504 MHz/V with the filtered gates held; through the filtered bias paths at 1 kHz +177 MHz/V
+ISF: dq 0.30 fC; g rms 2.789e+13 rad/C, max 4.619e+13, mean -1.821e+13; PMOS part rms2 1.642e+26 mean -2.891e+12; NMOS part (vg-referred) rms2 2.062e+26 mean 4.129e+12
+  Check: injection from ground on the flat-low phases ~ mean over j in 25..29,0,1 -3.556e+13 rad/C vs -2 pi K_I -3.648e+13 (charge into vg); vg-referred whole-period rms2 7.794e+26
+Inverter drain-current noise at 100 MHz (A/rtHz): N_on 5.69e-12, N_sw 1.08e-12, P_on 1.07e-11, P_sw 1.76e-12
+Feed sink-current noise (A/rtHz): 1 MHz 3.28e-11, 10 MHz 6.62e-12; per-device sum / total at 1 MHz 1.000
+Assumed: Vctrl noise 4kT x 100 kOhm (loop filter not designed); VDD 100 nV/rtHz white.
+
+  offset  L dBc/Hz L (sw bias)  FOM dBc/Hz
+   1e+04     -17.2       -18.3      -128.0
+   1e+05     -41.4       -41.6      -132.2
+   1e+06     -76.0       -77.1      -146.8
+   1e+07    -104.0      -106.9      -154.8
+
+Contributors, L in dBc/Hz (each alone):
+                                  contributor    1e+04    1e+05    1e+06    1e+07
+                 feed: R vbb->base (370 kOhm)    -21.1    -42.8    -77.9   -117.8
+                            ring PMOS flicker    -24.6    -54.6    -84.7   -115.1
+feed: bias reference B (core + copies + MD/MDB)    -21.7    -48.3    -88.8   -137.8
+                   VDD (100 nV/rtHz, assumed)    -46.4    -67.1    -88.8   -109.0
+                            ring PMOS thermal    -49.3    -69.3    -89.3   -109.3
+                            ring NMOS flicker    -30.5    -60.5    -90.6   -121.0
+                               feed: base leg    -41.4    -68.0    -92.9   -113.6
+                            ring NMOS thermal    -53.7    -73.7    -93.7   -113.7
+                 feed: R_f vb->vbf (100 kOhm)    -41.3    -63.7   -100.2   -140.0
+                           feed: DAC bit legs    -55.7    -79.3   -100.2   -120.3
+                               feed: fine leg    -47.2    -76.7   -103.4   -125.4
+                            feed: C_f MOS cap    -72.7    -92.0   -111.2   -131.1
+                  Vctrl (R 100 kOhm, assumed)    -78.5    -98.5   -118.5   -138.5
+                                        total    -17.2    -41.4    -76.0   -104.0
+
+Sanity: ring thermal floor alone at 1 MHz -87.9 dBc/Hz, FOM -158.8 dB; Hajimiri hand estimate 8kT/(3 eta P) (VDD/Vchar) (f0/df)^2 with eta 0.75, P = ring power, VDD/Vchar 2-10: -94.5 to -87.5 dBc/Hz (the ISF form used here is 3 dB above Hajimiri's paper normalisation).
+Top feed devices at 1 MHz (sink-current PSD, A/rtHz): xrb 3.09e-11, xmbase 5.50e-12, xmp2 4.70e-12, xmpb 4.17e-12, xr1 2.83e-12, xrc 2.61e-12, xmp1 2.53e-12, xrf 2.39e-12
+
+Simulation time (2 ngspice at once, 1 thread each): stage A 38 s (7 transients), B 322 s (2 x 30 + 2 reference transients), C + D under 1 s; this invocation 0 s (cached stages are not re-run)
