@@ -84,6 +84,11 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    **Bias B + DAC + ring, all transistor level (`sim/dac/bias_dac_ring.py`):** two copy sets (into MD and MDB),
    DAC drains on vg. Null at **13 PTAT + 12 CTAT fingers: +1.0 / +0.6 / -4.0 MHz over 20-40 °C (ss / tt / ff) at code 16,
    about 1.69-1.73 GHz** (the placeholder stage needed 10; the real DAC's vg dependence and the L = 2 base add drift).
+   **Filters (2026-12-19, Matt):** vb → vbf: R_f rhigh 0.5 x 31 µm (about 100 kΩ) + C_f NMOS to ground 1100 µm² (10 pF;
+   9.1 fF/µm² at 0.27 V, `sim/bias/moscap_cv.py`; a PMOS to VDD would put 2/3 of VDD ripple on vbf, about 20 MHz/mV),
+   plus the on bits' gates (about 0.32 pF per unit): about 100 kHz at code 16. vbb: rhigh about 370 kΩ (0.5 x 114 µm) with
+   the base's own 4.3 pF gate. Settling (`sim/dac/vbf_settling.py`, tt): 0 -> 32 dips vbf 0.266 -> 0.204 V, within
+   0.1 LSB in 9.9 µs; 15 -> 16 in 6.3 µs. Still to do: the filter resistors' noise in the ring phase-noise step; xschem.
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)
