@@ -88,7 +88,13 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    9.1 fF/µm² at 0.27 V, `sim/bias/moscap_cv.py`; a PMOS to VDD would put 2/3 of VDD ripple on vbf, about 20 MHz/mV),
    plus the on bits' gates (about 0.32 pF per unit): about 100 kHz at code 16. vbb: rhigh about 370 kΩ (0.5 x 114 µm) with
    the base's own 4.3 pF gate. Settling (`sim/dac/vbf_settling.py`, tt): 0 -> 32 dips vbf 0.266 -> 0.204 V, within
-   0.1 LSB in 9.9 µs; 15 -> 16 in 6.3 µs. Still to do: the filter resistors' noise in the ring phase-noise step; xschem.
+   0.1 LSB in 9.9 µs; 15 -> 16 in 6.3 µs. Still to do: xschem.
+   **Ring phase noise** (`sim/pn/isf.py`, ISF method ported from the GF180 radio; tt, code 16, 1.706 GHz, schematic):
+   -76.0 / -104.0 dBc/Hz at 1 / 10 MHz with the base filter at 370 kΩ (it dominated at 1 MHz, -77.9). **Base filter
+   resized (Matt): rhigh 0.5 x 462 µm (1.5 MΩ) + 10 pF NMOS (10/10 um x 10) on vbbf: that term -96.6, total -80.7 /
+   -103.9 dBc/Hz** (`sim/pn/results/ring_pn_bf.txt`). Now led by ring PMOS flicker (uncertain), assumed VDD noise and
+   ring thermal. Against a typical reference path (-104 dBc/Hz) the crossing is near 10 MHz, above the 1.25-2.5 MHz
+   bandwidth limit: the ring's noise sets the output from about 1.25 to 10 MHz. Next: the loop model (roadmap 4).
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)

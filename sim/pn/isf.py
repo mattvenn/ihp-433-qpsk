@@ -100,7 +100,9 @@ def feed(code=CODE, ac=AC, hold=None):
     else:
         s += res("RF", "vb", "vbf", "rhigh", 0.5, 31)
         s += "XCF 0 vbf 0 0 sg13_lv_nmos w=10u l=10u ng=1 m=11\n"
-        s += res("RB", "vbb", "vbbf", "rhigh", 0.5, 114)
+        s += res("RB", "vbb", "vbbf", "rhigh", 0.5, RB_L)
+        if CBB_M:
+            s += f"XCBB 0 vbbf 0 0 sg13_lv_nmos w=10u l=10u ng=1 m={CBB_M}\n"
     for j in range(6):
         g = "vbf" if (code >> j) & 1 else "0"
         s += nm(f"MBIT{j}", "vg", g, "0", 2, 5, m=4 * (1 << j))
@@ -116,8 +118,8 @@ def feed(code=CODE, ac=AC, hold=None):
 GROUPS = [  # contributor groups of the feed (top-level instance names, lower case)
     ("bias reference B (core + copies + MD/MDB)", r"x(mn1|mn2|r1|mp1|mp2|ms\d|ma|mb|rc|mpb|mpa|mcp[ab]|mcc[ab]|md|mdb)$"),
     ("R_f vb->vbf (100 kOhm)", r"xrf$"),
-    ("C_f MOS cap", r"xcf$"),
-    ("R vbb->base (370 kOhm)", r"xrb$"),
+    ("C_f / C_bb MOS caps", r"x(cf|cbb)$"),
+    ("R vbb->base", r"xrb$"),
     ("DAC bit legs", r"xmbit\d$"),
     ("base leg", r"xmbase$"),
     ("fine leg", r"xf(m1|r|pd|pc|nd|no)$"),
@@ -125,6 +127,7 @@ GROUPS = [  # contributor groups of the feed (top-level instance names, lower ca
 
 
 HOLD = None   # (vbf, vbbf) DC values, set by dc_op()
+RB_L, CBB_M, TAG = 114.0, 0, ""   # base filter: rhigh 0.5 x RB_L um, extra NMOS cap 10/10 um x CBB_M (--rbl, --cbbm)
 
 
 def dc_op():
@@ -463,10 +466,15 @@ def db(x):
 
 
 def main():
+    global RB_L, CBB_M, TAG
     ap = argparse.ArgumentParser()
     ap.add_argument("--m", type=int, default=30)
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--rbl", type=float, default=114.0, help="base filter rhigh length um (0.5 um wide)")
+    ap.add_argument("--cbbm", type=int, default=0, help="extra NMOS cap 10/10 um x m on vbbf")
+    ap.add_argument("--tag", default="", help="suffix for result files and the stage C/D caches")
     o = ap.parse_args()
+    RB_L, CBB_M, TAG = o.rbl, o.cbbm, o.tag
     setup()
     tall = time.time()
     print("Stage A: reference and sensitivity transients", flush=True)
@@ -482,9 +490,9 @@ def main():
     gv = np.array([r[2] for r in bv["rows"]])
     st["vg_ref"] = dict(rms2=float(np.mean(gv ** 2)), dc=float(np.mean(gv)))
     print("Stage C: inverter device noise", flush=True)
-    c = cached("stage_c", o.fresh, lambda: stage_c(a))
+    c = cached("stage_c" + TAG, o.fresh, lambda: stage_c(a))
     print("Stage D: feed noise", flush=True)
-    d = cached("stage_d", o.fresh, lambda: stage_d(a))
+    d = cached("stage_d" + TAG, o.fresh, lambda: stage_d(a))
     run_s = time.time() - tall
 
     f = np.logspace(3, 8, 201)
@@ -504,7 +512,7 @@ def main():
     L = []
     L.append(f"Ring phase noise by the ISF method (sim/pn/isf.py), {CORNER}, {TEMP} C, {VDD} V, res_typ; "
              f"code {CODE}, Vctrl {VCTRL} V, M = {o.m}")
-    L.append("Circuit: bias B (13 PTAT + 12 CTAT) -> MD / MDB -> R_f 100 kOhm + C_f 10 pF (vbf) / R 370 kOhm (vbbf) -> "
+    L.append("Circuit: bias B (13 PTAT + 12 CTAT) -> MD / MDB -> R_f 100 kOhm + C_f 10 pF (vbf) / R " + f"{RB_L*1622/0.5/1e3:.0f} kOhm + {CBB_M} pF extra (vbbf) -> "
              "DAC bits + base + fine leg -> 5-stage ring. Schematic only.\n")
     L.append(f"f0 {a['f']/1e6:.2f} MHz; swing {a['amin']:.3f}-{a['amax']:.3f} V (mid {a['vmid']:.3f} V); vg {a['vg']:.3f} V; "
              f"vbf {d['op']['vbf']:.4f} V")
@@ -546,12 +554,12 @@ def main():
     txt = "\n".join(L)
     print(txt)
     os.makedirs(RESULTS, exist_ok=True)
-    open(os.path.join(RESULTS, "ring_pn.txt"), "w").write(txt + "\n")
+    open(os.path.join(RESULTS, f"ring_pn{TAG}.txt"), "w").write(txt + "\n")
     json.dump(dict(f0=a["f"], A={k: v for k, v in a.items() if k != "runs"}, isf=st,
                    L={f"{p:g}": dict(total=float(db(tot[idx[p]])), **{k: float(db(v[idx[p]])) for k, v in terms.items()})
                       for p in pts},
                    assumptions=dict(R_vctrl=R_VCTRL, S_vdd=S_VDD, vctrl=VCTRL, code=CODE, m=o.m)),
-              open(os.path.join(RESULTS, "ring_pn.json"), "w"), indent=1)
+              open(os.path.join(RESULTS, f"ring_pn{TAG}.json"), "w"), indent=1)
     plot(f, terms, tot, a)
 
 
@@ -566,7 +574,7 @@ def plot(f, terms, tot, a):
     pick = lambda *ks: sum((v for k, v in terms.items() if any(k.startswith(x) for x in ks)), z)
     lines = [("ring devices, thermal (N + P)", pick("ring NMOS thermal", "ring PMOS thermal"), blue, "-"),
              ("ring devices, flicker (N + P)", pick("ring NMOS flicker", "ring PMOS flicker"), blue, "--"),
-             ("feed: R vbb -> base gate (370 kOhm)", pick("feed: R vbb"), orange, "-"),
+             (f"feed: R vbb -> base gate ({RB_L*1622/0.5/1e6:.2g} MOhm, +{CBB_M} pF)", pick("feed: R vbb"), orange, "-"),
              ("feed: R_f vb -> vbf (100 kOhm)", pick("feed: R_f"), orange, "--"),
              ("feed: bias reference B", pick("feed: bias"), orange, ":"),
              ("feed: base leg, DAC bits, fine leg, C_f", pick("feed: base", "feed: DAC", "feed: fine", "feed: C_f"), orange, "-."),
@@ -582,7 +590,7 @@ def plot(f, terms, tot, a):
     ax.grid(True, which="both", alpha=0.3)
     ax.legend(fontsize=8, loc="lower left")
     fig.tight_layout()
-    fig.savefig(os.path.join(IMG, "ring_pn.png"), dpi=150, facecolor="white")
+    fig.savefig(os.path.join(IMG, f"ring_pn{TAG}.png"), dpi=150, facecolor="white")
 
 
 if __name__ == "__main__":
