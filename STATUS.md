@@ -99,7 +99,8 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    **Loop model with the simulated ring** (`model/pll_model.py`, `model/README.md` Table III): 4.03° rms at the
    carrier over 1 kHz - 12.5 MHz at 1 MHz bandwidth (VCO 54 %, ΣΔ 44 %), best bandwidth about 1 MHz (set by the ΣΔ
    noise, not by f_ref / 10); 0.32° over the 50 kHz signal band. K_vco 41 MHz/V makes Icp 889 µA at 50 pF: Icp and C
-   still to choose (Matt).
+   still to choose (Matt). **Chosen (Matt, 2026-12-20): C_total 10 pF, I_cp 178 µA** (`model/cp_spurs.py`: at a fixed
+   bandwidth the leakage and mismatch spurs don't depend on C; MOS gate leakage sets a −56 dBc floor at ff / 40 °C / 0.93 V).
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)
