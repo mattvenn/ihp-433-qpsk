@@ -560,7 +560,9 @@ def main():
     json.dump(dict(f0=a["f"], A={k: v for k, v in a.items() if k != "runs"}, isf=st,
                    L={f"{p:g}": dict(total=float(db(tot[idx[p]])), **{k: float(db(v[idx[p]])) for k, v in terms.items()})
                       for p in pts},
-                   assumptions=dict(R_vctrl=R_VCTRL, S_vdd=S_VDD, vctrl=VCTRL, code=CODE, m=o.m)),
+                   assumptions=dict(R_vctrl=R_VCTRL, S_vdd=S_VDD, vctrl=VCTRL, code=CODE, m=o.m),
+                   curve=dict(f=[float(x) for x in f], total=[float(x) for x in db(tot)],
+                              **{k: [float(x) for x in db(v)] for k, v in terms.items()})),
               open(os.path.join(RESULTS, f"ring_pn{TAG}.json"), "w"), indent=1)
     plot(f, terms, tot, a)
 

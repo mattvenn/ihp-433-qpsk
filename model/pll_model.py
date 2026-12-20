@@ -24,6 +24,7 @@ Every default is an assumption, flagged in the README of this folder; replace ea
 number as the blocks are designed.
 """
 import argparse
+import json
 import os
 
 import numpy as np
@@ -47,9 +48,12 @@ def args_():
     a.add_argument("--post-div", type=int, default=4, help="VCO = post_div x carrier")
     a.add_argument("--bw", type=float, default=1e6, help="loop bandwidth (unity open-loop gain), Hz")
     a.add_argument("--pm", type=float, default=60, help="phase margin, degrees")
-    a.add_argument("--kvco", type=float, default=200e6, help="fine-tuning VCO gain at the VCO, Hz/V")
+    a.add_argument("--kvco", type=float, default=41.3e6,
+                   help="fine-tuning VCO gain at the VCO, Hz/V (41.3 MHz/V: sim/pn/isf.py, code 16, tt)")
     a.add_argument("--icp", type=float, default=None, help="charge-pump current, A (default: from --c-total)")
     a.add_argument("--c-total", type=float, default=50e-12, help="C1 + C2 when --icp is not given, F")
+    a.add_argument("--vco-file", default=os.path.join(REPO, "sim", "pn", "results", "ring_pn_bf.json"),
+                   help="simulated ring phase noise (sim/pn/isf.py JSON with a curve); 'none' uses --vco-fom")
     a.add_argument("--vco-fom", type=float, default=-150, help="ring FOM at 1 MHz, dBc/Hz (GF180 ring: -145 .. -156)")
     a.add_argument("--vco-power", type=float, default=0.3e-3, help="VCO power, W (about 250 uA x 1.2 V)")
     a.add_argument("--vco-corner", type=float, default=200e3, help="VCO 1/f^3 corner, Hz")
@@ -92,6 +96,25 @@ def transfer(f, lf, kvco, n):
     return g, z
 
 
+def vco_l(f, p):
+    """Free-running VCO L(df), linear. From the simulated ring curve if given, else the FOM formula."""
+    if p.vco_file and p.vco_file != "none":
+        d = json.load(open(p.vco_file))
+        c = d["curve"]
+        fs = np.array(c["f"])
+        # the ring run assumed a 100 kOhm resistor on Vctrl; this model adds the real loop-filter R itself
+        lin = 10 ** (np.array(c["total"]) / 10) - 10 ** (np.array(c["Vctrl (R 100 kOhm, assumed)"]) / 10)
+        ldb = 10 * np.log10(lin) + 20 * np.log10(p.f_vco / d["f0"])     # scale from the simulated f0
+        lf_ = np.log10(f)
+        y = np.interp(lf_, np.log10(fs), ldb)
+        lo = lf_ < np.log10(fs[0])                                       # below 1 kHz: extend at the first decade's slope
+        k = (ldb[40] - ldb[0]) / (np.log10(fs[40]) - np.log10(fs[0]))
+        y[lo] = ldb[0] + k * (lf_[lo] - np.log10(fs[0]))
+        return 10 ** (y / 10)
+    return 10 ** ((p.vco_fom + 20 * np.log10(p.f_vco / f) - 10 * np.log10(p.vco_power / 1e-3)) / 10) \
+        * (1 + p.vco_corner / f)
+
+
 def noise(f, p, lf, n):
     """Phase noise at the VCO, rad^2/Hz (single-sideband L = S/2 in linear terms), per source."""
     g, z = transfer(f, lf, p.kvco, n)
@@ -102,8 +125,7 @@ def noise(f, p, lf, n):
     out["reference"] = 2 * lref * np.abs(h_lp) ** 2
     lpfd = 10 ** ((p.pll_fom + 10 * np.log10(p.f_ref) + 20 * np.log10(n)) / 10)
     out["pfd_cp"] = 2 * lpfd * np.abs(g / (1 + g)) ** 2   # the in-band floor already includes the x N^2
-    lvco = 10 ** ((p.vco_fom + 20 * np.log10(p.f_vco / f) - 10 * np.log10(p.vco_power / 1e-3)) / 10) \
-        * (1 + p.vco_corner / f)
+    lvco = vco_l(f, p)
     out["vco"] = 2 * lvco * np.abs(h_hp) ** 2
     if p.sd_order > 0:
         # divide-ratio quantisation (MASH-m): phase noise referred to the output, low-passed by the loop
@@ -161,7 +183,9 @@ def main():
     print(f"Loop: BW {p.bw/1e3:.0f} kHz, PM {p.pm:.0f} deg (check {pm_check:.1f}), Kvco {p.kvco/1e6:.0f} MHz/V at the VCO")
     print(f"      Icp {lf['icp']*1e6:.1f} uA, C1 {lf['c1']*1e12:.1f} pF, C2 {lf['c2']*1e12:.2f} pF, "
           f"R {lf['r']/1e3:.2f} kOhm, zero {lf['fz']/1e3:.0f} kHz, pole {lf['fp']/1e3:.0f} kHz")
-    print(f"Assumptions: VCO FOM {p.vco_fom} dBc/Hz at {p.vco_power*1e3:.2f} mW (1/f^3 corner {p.vco_corner/1e3:.0f} kHz), "
+    vco_txt = (f"VCO from {os.path.relpath(p.vco_file, REPO)}" if p.vco_file != "none" else
+               f"VCO FOM {p.vco_fom} dBc/Hz at {p.vco_power*1e3:.2f} mW (1/f^3 corner {p.vco_corner/1e3:.0f} kHz)")
+    print(f"Assumptions: {vco_txt}, "
           f"ref floor {p.ref_floor} dBc/Hz, PLL FOM {p.pll_fom} dBc/Hz, MASH-{p.sd_order}\n")
 
     print(f"Carrier phase noise L(df), dBc/Hz:")

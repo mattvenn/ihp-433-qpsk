@@ -94,7 +94,12 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    resized (Matt): rhigh 0.5 x 462 µm (1.5 MΩ) + 10 pF NMOS (10/10 um x 10) on vbbf: that term -96.6, total -80.7 /
    -103.9 dBc/Hz** (`sim/pn/results/ring_pn_bf.txt`). Now led by ring PMOS flicker (uncertain), assumed VDD noise and
    ring thermal. Against a typical reference path (-104 dBc/Hz) the crossing is near 10 MHz, above the 1.25-2.5 MHz
-   bandwidth limit: the ring's noise sets the output from about 1.25 to 10 MHz. Next: the loop model (roadmap 4).
+   bandwidth limit: the ring's noise sets the output from about 1.25 to 10 MHz. PMOS width sweep 5 / 4 / 3 / 2.5 µm:
+   PMOS flicker -84.7 -> -90.3 but the total under 1 dB better and vg 78 mV lower: not worth it.
+   **Loop model with the simulated ring** (`model/pll_model.py`, `model/README.md` Table III): 4.03° rms at the
+   carrier over 1 kHz - 12.5 MHz at 1 MHz bandwidth (VCO 54 %, ΣΔ 44 %), best bandwidth about 1 MHz (set by the ΣΔ
+   noise, not by f_ref / 10); 0.32° over the 50 kHz signal band. K_vco 41 MHz/V makes Icp 889 µA at 50 pF: Icp and C
+   still to choose (Matt).
 1. **Bias B:** output into the DAC, MOS filter capacitor, re-find the PTAT / CTAT fingers with the real DAC, xschem. (sizing)
 2. **Coarse DAC:** 6 bits of about 11 MHz (about 1.7 µA per LSB) from 2 µm fingers, mirrored from B; headroom under vg at
    ss, 1.14 V. (sizing)

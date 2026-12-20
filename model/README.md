@@ -22,8 +22,8 @@ about the bandwidth); the charge-pump current follows from the total filter capa
 |---|---|---|
 | reference | 25 MHz, −140 dBc/Hz floor, 1 kHz 1/f corner | a guess for a clean clock. **The RP2350's 25 MHz output is not measured yet**; it comes from the RP2350's own PLL and may be far worse |
 | PFD (phase/frequency detector) + charge pump | figure of merit −205 dBc/Hz | a middling published value; a guess |
-| VCO (voltage-controlled oscillator) | ring FOM −150 dBc/Hz at 0.3 mW, 1/f³ corner 200 kHz | between the GF180 ring's device-only −156 and its with-bias −145 (`gf-433-fsk-radio` `docs/pn_results.md`); 0.3 mW from about 250 µA × 1.2 V |
-| VCO gain of the fine leg | 200 MHz/V at the VCO | the fine leg must cover one coarse step (up to about 70 MHz) plus drift over a few hundred mV; not designed yet |
+| VCO (voltage-controlled oscillator) | **since 2026-12-20: the simulated ring** (`--vco-file`, default `sim/pn/results/ring_pn_bf.json`); `--vco-file none` gives the old ring FOM −150 dBc/Hz at 0.3 mW, 1/f³ corner 200 kHz | the ISF (impulse sensitivity function) simulation of the ring with bias B, the DAC (digital-to-analog converter) at code 16, the filters and the fine leg, tt, schematic (`sim/pn/isf.py`). Its assumed 100 kΩ Vctrl term is removed: this model adds the real loop-filter R |
+| VCO gain of the fine leg | **41.3 MHz/V** at the VCO (was 200 MHz/V before the fine leg was designed) | `sim/pn/isf.py`, code 16, tt |
 | ΣΔ | MASH-1-1-1 (third order) at 25 MHz | the usual choice for fractional-N |
 | loop | 1 MHz bandwidth, 60° phase margin | the earlier estimate (0.5-1.25 MHz; f_ref / 20 for fractional-N) |
 
@@ -56,6 +56,41 @@ What this says at the time of writing:
 - Over the wide band, the VCO dominates inside the loop bandwidth and the ΣΔ above it; the best bandwidth for these
   assumptions is about 840 kHz.
 - The reference assumption is the weakest: a noisy RP2350 clock would be multiplied by N = 69.4 (+37 dB).
+
+## With the simulated ring (2026-12-20)
+
+```
+tools/osic-mac python3 model/pll_model.py --tag _ring
+```
+
+The model's defaults now use the simulated ring (Table I). Everything else is as before: reference −140 dBc/Hz,
+PFD + charge pump FOM −205 dBc/Hz, MASH-1-1-1, 1 MHz bandwidth, 60° phase margin, C1 + C2 = 50 pF.
+
+![Model phase noise with the simulated ring](../docs/img/model_phase_noise_ring.png)
+
+**Fig. 2.** Carrier phase noise per source with the simulated ring (top) and the bandwidth sweep (bottom): 4.03° rms
+over 1 kHz - 12.5 MHz at 1 MHz bandwidth, lowest (4.00°) at about 965 kHz.
+
+**Table III.** rms phase error at the carrier, simulated ring, 1 MHz bandwidth unless stated.
+
+| Case | 1 kHz - 12.5 MHz | VCO share | ΣΔ share | Notes |
+|---|---|---|---|---|
+| defaults | 4.03° (EVM about 7.0 %) | 54 % | 44 % | Icp 889 µA, C1 46.4 pF, C2 3.6 pF, R 12.8 kΩ |
+| Icp 100 µA | 4.03° | 54 % | 44 % | C1 5.2 pF, C2 0.4 pF, R 114 kΩ; R noise still negligible |
+| PFD + charge pump FOM −215 | 3.99° | 55 % | 45 % | the reference path is not the limit |
+| MASH-1-1 (second order) | 4.15° | 51 % | 47 % | |
+| bandwidth 500 kHz | 5.72° (EVM about 10 %) | 98 % | 2 % | the ring's close-in noise is not suppressed enough |
+| band 1 kHz - 50 kHz | 0.32° (EVM about 0.6 %) | 91 % | 0 % | the QPSK signal band at 25 k symbols/s |
+
+What this says at the time of writing (one tt schematic case; the ring flicker rows are uncertain):
+- **Inside the bandwidth the ring still dominates**, not the reference path: its close-in noise is so high
+  (−41 dBc/Hz free-running at 100 kHz) that the loop leaves about −90 dBc/Hz at the carrier around 300 kHz,
+  above the PFD + charge pump floor (−106 dBc/Hz at the carrier).
+- **Above the bandwidth the ΣΔ's quantisation noise takes over** (it rises 40 dB per decade), so it, not the ring,
+  sets the upper limit on the bandwidth: the best is about 1 MHz, well below the f_ref / 10 = 2.5 MHz stability limit.
+- **The low K_vco costs charge-pump current:** 889 µA for 50 pF, against 184 µA with the old 200 MHz/V. The
+  current and the capacitance trade one for one (Icp / C_total is fixed by the bandwidth); the loop-filter R's
+  noise stays negligible down to 100 µA. This choice, and the bandwidth, are still open.
 
 ## Transmitted spectrum and pad path (`tx_spectrum.py`)
 
