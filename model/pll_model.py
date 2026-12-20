@@ -223,9 +223,11 @@ def main():
     fig, axs = plt.subplots(2, 1, figsize=(8, 10))
     for k in ["reference", "pfd_cp", "vco", "sigma_delta", "r_thermal", "total"]:
         axs[0].semilogx(f, 10 * np.log10(car[k] / 2 + 1e-30), STY[k], color=COLS[k],
-                        lw=2.2 if k == "total" else 1.3, label=k)
+                        lw=2.2 if k == "total" else 1.3, label="vco, after the loop" if k == "vco" else k)
+    axs[0].semilogx(f, 10 * np.log10(vco_l(f, p) * post), ":", color="0.5", lw=1.5,
+                    label="ring alone, free-running (no loop)")
     axs[0].axvline(p.bw, color="0.5", ls=":", lw=0.8)
-    axs[0].set_ylim(-170, -50)
+    axs[0].set_ylim(-170, -30)
     axs[0].set_xlabel("offset from the carrier (Hz)")
     axs[0].set_ylabel("L(Δf) at the carrier (dBc/Hz)")
     axs[0].set_title(f"PLL phase noise at {p.f_carrier/1e6:.2f} MHz: BW {p.bw/1e3:.0f} kHz, "
