@@ -38,7 +38,7 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    to come from out-of-channel specs not chosen yet (emissions, reciprocal mixing, spurs, settling). The reference
    is unmeasured: measure the RP2350's 25 MHz phase noise on the bench.
 0a. **TX driver on 3.3 V VAPWR (Matt, 2026-12-20):** hv devices and a level shifter, about +5 dBm; keeps its 12 mA off the ring's 1.2 V supply (on the core it would move the ring about 34 MHz, more than the fine range). PLL against the ETSI mask at +5 dBm: 5.5 dB margin in a 200 kHz channel, 1.3 dB in 100 kHz (`model/pn_mask.py`).
-0b. **Transmitter direction from the model** (`model/tx_spectrum.py`, `model/README.md` Tables III-VI): offset QPSK
+0b. **Transmitter: offset QPSK + RC-smoothed interpolator in a 200 kHz channel (Matt, 2026-12-20)**, from the model (`model/tx_spectrum.py`, `model/README.md` Tables III-VI): offset QPSK
    from the ÷4 taps through a phase interpolator (a current-steering pair per tap, the tail current as the weight),
    each weight smoothed by an RC of about 4 µs on the tail transistor's gate, biased at about 0.4 V when off. Model:
    −57 dBc out of band with no staircase. The pad path is flat across the band (12.6 Ω CMOS5L switch, simulated); a
