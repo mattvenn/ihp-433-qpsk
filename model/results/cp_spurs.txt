@@ -1,0 +1,15 @@
+Reference spur at the 433.92 MHz carrier (+/-25 MHz), BW 1 MHz, PM 60 deg, K_vco 41.3 MHz/V
+assumptions: mismatch 2 %, reset pulse 200 ps, fixed charge 1 fC per cycle
+
+ C total     I_cp      C2        R      area |   leak tt 27 0.6 V   leak tt 270.93 V   leak ff 400.93 V   mismatch  fixed 1 fC
+    10 pF    178 uA  0.72p   64.0 k    1099u2 |           -88.1 dBc           -68.6 dBc           -56.1 dBc   -83.8 dBc    -80.9 dBc
+    20 pF    356 uA  1.44p   32.0 k    2198u2 |           -88.1 dBc           -68.6 dBc           -56.1 dBc   -83.8 dBc    -86.9 dBc
+    50 pF    889 uA  3.59p   12.8 k    5495u2 |           -88.1 dBc           -68.6 dBc           -56.1 dBc   -83.8 dBc    -94.8 dBc
+
+Leakage also sets a static phase offset: the charge pump must replace I_leak T_ref each cycle, an on-time of
+  C 10 pF, tt 27 C, Vctrl 0.6 V:    2.4 ps per 40 ns cycle
+  C 10 pF, tt 27 C, Vctrl 0.93 V:   23.0 ps per 40 ns cycle
+  C 10 pF, ff 40 C, Vctrl 0.93 V:   97.1 ps per 40 ns cycle
+  C 50 pF, tt 27 C, Vctrl 0.6 V:    2.4 ps per 40 ns cycle
+  C 50 pF, tt 27 C, Vctrl 0.93 V:   23.0 ps per 40 ns cycle
+  C 50 pF, ff 40 C, Vctrl 0.93 V:   97.1 ps per 40 ns cycle

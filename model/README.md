@@ -92,6 +92,36 @@ What this says at the time of writing (one tt schematic case; the ring flicker r
   current and the capacitance trade one for one (Icp / C_total is fixed by the bandwidth); the loop-filter R's
   noise stays negligible down to 100 µA. This choice, and the bandwidth, are still open.
 
+## Reference spurs against the loop-filter capacitance (`cp_spurs.py`, 2026-12-20)
+
+```
+tools/osic-mac python3 sim/bias/moscap_leak.py     # MOS-capacitor gate leakage (sim/bias/results/moscap_leak.txt)
+tools/osic-mac python3 model/cp_spurs.py           # model/results/cp_spurs.txt
+```
+
+The thin-oxide NMOS capacitor leaks through its gate, and the PSP model includes it: about 1.1 nA/pF at Vctrl 0.6 V
+and 10 nA/pF at 0.93 V (tt, 27 °C), 43 nA/pF at ff, 40 °C, 0.93 V, rising steeply with voltage.
+
+**Table VI.** Reference spur at the carrier (±25 MHz) at 1 MHz bandwidth, each source alone. Assumptions: 2 %
+up / down mismatch over a 200 ps reset pulse, and 1 fC per cycle of fixed charge (minimum-size switches, coupling).
+
+| C total | I_cp | C2 | R | Area | Leakage tt 0.6 V | tt 0.93 V | ff 40 °C 0.93 V | Mismatch | Fixed 1 fC |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 pF | 178 µA | 0.72 pF | 64 kΩ | 1,100 µm² | −88 dBc | −69 dBc | −56 dBc | −84 dBc | −81 dBc |
+| 20 pF | 356 µA | 1.44 pF | 32 kΩ | 2,200 µm² | −88 dBc | −69 dBc | −56 dBc | −84 dBc | −87 dBc |
+| 50 pF | 889 µA | 3.59 pF | 12.8 kΩ | 5,500 µm² | −88 dBc | −69 dBc | −56 dBc | −84 dBc | −95 dBc |
+
+What this says at the time of writing (first-order estimates):
+- **At a fixed bandwidth, I_cp scales with C, so the leakage and mismatch spurs do not depend on C.** Leakage
+  grows with capacitor area exactly as I_cp does. Only fixed charge that does not scale with I_cp (minimum-size
+  switches, coupling from digital nets) favours a large C.
+- **Gate leakage sets the spur floor:** −56 dBc at ff, 40 °C, Vctrl 0.93 V. Against the −36 dBm spurious limit
+  at ±25 MHz that leaves about 20 dB at 0 dBm output and 10 dB at +10 dBm. It falls steeply at lower Vctrl (−88 dBc at
+  0.6 V). Options if needed: C2 as metal fingers (it is small: 0.7-3.6 pF, no leakage), a thick-oxide capacitor for
+  C1, or a lower Vctrl window.
+- The leakage also costs a static phase offset of up to 97 ps per 40 ns cycle (ff, 0.93 V): the charge pump must
+  replace it each cycle.
+
 ## Against published ring PLLs (quick review, 2026-12-20)
 
 A quick literature check by the AI, not a full survey. FOM (figure of merit) = L(Δf) − 20 log(f0 / Δf) + 10 log(P / 1 mW).
