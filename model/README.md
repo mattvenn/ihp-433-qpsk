@@ -92,6 +92,26 @@ What this says at the time of writing (one tt schematic case; the ring flicker r
   current and the capacitance trade one for one (Icp / C_total is fixed by the bandwidth); the loop-filter R's
   noise stays negligible down to 100 µA. This choice, and the bandwidth, are still open.
 
+## Phase noise and spurs against the ETSI mask, at two transmit powers (`pn_mask.py`, 2026-12-20)
+
+Transmit power estimated by scaling from earlier radios (not simulated on IHP): about −3 dBm with the driver on the
+1.2 V core, about +5 dBm on 3.3 V VAPWR with hv devices (GF180 FSK +6.3 dBm, sky130 OOK +3.2…+4 dBm, both at 3.3 V).
+Loop: 10 pF, 178 µA, 1 MHz, 60°. Margin = limit − power in the limit's measurement bandwidth (RBW).
+
+| Channel width | Divider step | −3 dBm: worst margin | +5 dBm: worst margin | where |
+|---|---|---|---|---|
+| 200 kHz | whole cycle | 13.5 dB | 5.5 dB | 2 MHz, where the RBW becomes 100 kHz |
+| 200 kHz | tenth cycle | 15.2 dB | 7.2 dB | 2 MHz |
+| 100 kHz | whole cycle | 9.3 dB | **1.3 dB** | 1 MHz, where the RBW becomes 100 kHz |
+| 100 kHz | tenth cycle | 9.5 dB | 1.5 dB | 1 MHz |
+
+Reference spurs at ±25 MHz (−36 dBm): the worst, leakage at ff / 40 °C / Vctrl 0.93 V (−56.1 dBc), has 23 dB of
+margin at −3 dBm and 15 dB at +5 dBm. Not included: fractional spurs, the modulation's own spectrum, harmonics.
+
+Both powers pass. The tight spot is the phase noise near the loop bandwidth, where the mask switches to a 100 kHz
+bandwidth: with a 100 kHz channel at +5 dBm only 1.3 dB is left, inside the model's uncertainty. The multi-phase
+divider helps far out (10 MHz: +13 dB) but hardly at 1-2 MHz, where the ring dominates.
+
 ## A multi-phase divider (`--sd-step`, 2026-12-20)
 
 The 5-stage ring has 10 phases a tenth of a VCO period apart. A divider that switches between them changes its count in

@@ -1,0 +1,24 @@
+PLL phase noise and reference spurs against ETSI EN 300 220-1 (433.05-434.79 MHz, carrier 433.92 MHz)
+loop: C 10 pF, I_cp 178 uA, BW 1 MHz, PM 60 deg; margin = limit - power in the limit's RBW (negative fails)
+
+Operating channel width 200 kHz (phase noise only, both sides of the carrier):
+  divider step                         TX  worst margin  at offset    RBW  margin at 1 MHz  at 10 MHz
+   whole cycle   1.2 V core, about -3 dBm       13.5 dB     2003 k  100 k          19.2 dB    18.1 dB
+   whole cycle  3.3 V VAPWR, about +5 dBm        5.5 dB     2003 k  100 k          11.2 dB    10.1 dB
+   tenth cycle   1.2 V core, about -3 dBm       15.2 dB     2003 k  100 k          19.3 dB    31.2 dB
+   tenth cycle  3.3 V VAPWR, about +5 dBm        7.2 dB     2003 k  100 k          11.3 dB    23.2 dB
+
+Operating channel width 100 kHz (phase noise only, both sides of the carrier):
+  divider step                         TX  worst margin  at offset    RBW  margin at 1 MHz  at 10 MHz
+   whole cycle   1.2 V core, about -3 dBm        9.3 dB     1007 k  100 k           9.3 dB    18.2 dB
+   whole cycle  3.3 V VAPWR, about +5 dBm        1.3 dB     1007 k  100 k           1.3 dB    10.2 dB
+   tenth cycle   1.2 V core, about -3 dBm        9.5 dB     1007 k  100 k           9.5 dB    31.3 dB
+   tenth cycle  3.3 V VAPWR, about +5 dBm        1.5 dB     1007 k  100 k           1.5 dB    23.3 dB
+
+Reference spurs at +/-25 MHz (spurious domain, -36 dBm in 100 kHz):
+                          source     dBc     1.2 V core, about -3 dBm    3.3 V VAPWR, about +5 dBm
+  leakage, ff 40 C, Vctrl 0.93 V   -56.1     -59.1 dBm, margin  23.1 dB     -51.1 dBm, margin  15.1 dB
+  leakage, tt 27 C, Vctrl 0.93 V   -68.6     -71.6 dBm, margin  35.6 dB     -63.6 dBm, margin  27.6 dB
+                    mismatch 2 %   -83.8     -86.8 dBm, margin  50.8 dB     -78.8 dBm, margin  42.8 dB
+
+Not included: fractional spurs (not modelled yet), the modulation's own spectrum (etsi_mask.py), harmonics (board filter), the power limit itself (ERC/REC 70-03: 10 mW e.r.p.).
