@@ -111,7 +111,8 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing)
 7. **Loop filter:** MOS capacitors, C against Vctrl.
 8. **Fractional-N feedback divider:** N about 69.4 (1735.68 / 25 MHz): prescaler at 1.74 GHz, multi-modulus divider,
-   sigma-delta modulator (Verilog).
+   sigma-delta modulator (Verilog). Option: a 10-phase (multi-phase) divider from the ring's taps, 20 dB less ΣΔ noise,
+   best bandwidth about 2.3 MHz and 2.0° instead of 4.0° (`model/README.md`); not decided.
 9. **÷4 quadrature divider:** I / Q at 433.92 MHz, 90° apart.
 10. **Reference input buffer** for the RP2350's 25 MHz.
 11. **Calibration and control logic (Verilog):** coarse-code search (count the ring against the reference), lock

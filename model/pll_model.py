@@ -60,6 +60,8 @@ def args_():
     a.add_argument("--ref-floor", type=float, default=-140, help="reference phase-noise floor at f_ref, dBc/Hz")
     a.add_argument("--ref-corner", type=float, default=1e3, help="reference 1/f corner, Hz")
     a.add_argument("--pll-fom", type=float, default=-205, help="PFD + charge pump figure of merit, dBc/Hz")
+    a.add_argument("--sd-step", type=float, default=1.0,
+                   help="divider step in VCO periods (1 = whole cycles; 0.1 = a 10-phase divider): SD noise x step^2")
     a.add_argument("--sd-order", type=int, default=3, help="MASH sigma-delta order (0 = integer-N, no SD noise)")
     a.add_argument("--f-lo", type=float, default=1e3, help="lower edge of the phase-error integral, Hz")
     a.add_argument("--f-hi", type=float, default=None, help="upper edge (default f_ref / 2)")
@@ -130,7 +132,7 @@ def noise(f, p, lf, n):
     if p.sd_order > 0:
         # divide-ratio quantisation (MASH-m): phase noise referred to the output, low-passed by the loop
         s_sd = (2 * np.pi) ** 2 / (12 * p.f_ref) * (2 * np.sin(np.pi * f / p.f_ref)) ** (2 * (p.sd_order - 1))
-        out["sigma_delta"] = s_sd * np.abs(g / (1 + g)) ** 2
+        out["sigma_delta"] = s_sd * p.sd_step ** 2 * np.abs(g / (1 + g)) ** 2
     else:
         out["sigma_delta"] = np.zeros_like(f)
     # resistor thermal noise: voltage on the VCO input = 4kTR shaped by the filter's divider, x Kvco / f

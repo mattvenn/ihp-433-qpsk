@@ -92,6 +92,20 @@ What this says at the time of writing (one tt schematic case; the ring flicker r
   current and the capacitance trade one for one (Icp / C_total is fixed by the bandwidth); the loop-filter R's
   noise stays negligible down to 100 µA. This choice, and the bandwidth, are still open.
 
+## A multi-phase divider (`--sd-step`, 2026-12-20)
+
+The 5-stage ring has 10 phases a tenth of a VCO period apart. A divider that switches between them changes its count in
+tenth-of-a-cycle steps, so the ΣΔ's timing error is 10× smaller and its noise 20 dB lower (`--sd-step 0.1`).
+
+| Divider step | Best bandwidth | rms phase error at the carrier, 1 kHz - 12.5 MHz |
+|---|---|---|
+| one VCO period | about 965 kHz | 4.00° (VCO 54 %, ΣΔ 44 % at 1 MHz) |
+| a tenth (10 phases) | about 2.26 MHz | **2.04°** (at 2 MHz: VCO 66 %, ΣΔ 17 %) |
+
+The bandwidth can then roughly double, so the loop suppresses more of the ring, and the phase error halves. 2.26 MHz
+is close to the f_ref / 10 = 2.5 MHz stability guide. The cost is glitch-free phase switching at 1.74 GHz in the
+divider (roadmap step 8); not decided.
+
 ## Reference spurs against the loop-filter capacitance (`cp_spurs.py`, 2026-12-20)
 
 ```
