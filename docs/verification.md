@@ -35,6 +35,16 @@ or temperature sweep yet.
 | Spectra against the EN 300 220-1 masks | `tools/osic-mac python3 model/etsi_mask.py > model/results/etsi_mask.txt` | `docs/img/etsi_mask.png` | offset QPSK abrupt + RC 4 µs: 26.6 dB margin at +10 dBm (2026-12-08) | about 30 s |
 | IHP analog pad cell C | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/pad_analog_ac.spice'` | `sim/pad/results/pad_analog_ac.txt` | 0.245 pF at 434 MHz (2026-12-08) | a few seconds |
 | TT CMOS5L analog switch `tt_asw_3v3` | `tools/osic-mac bash -c 'cd build && ngspice -b ../sim/pad/tt_asw_3v3.spice'` | `sim/pad/results/tt_asw_3v3.txt` | 12.6 Ω at 0.6 V, 17.4 Ω max; 0.16 pF off; 0.60 pF on, `tt_asw_3v3_on_c.spice` (2026-12-08) | a few seconds |
+| Charge-pump source sizing | `tools/osic-mac python3 sim/cp/cp_size.py > sim/cp/results/cp_size.txt` | the text file | PMOS 320/0.5, NMOS 160/1: V_DSsat 0.13 V at 178 µA (2026-12-20) | seconds |
+| Charge pump DC match, plain mirrors | `tools/osic-mac python3 sim/cp/cp_dc.py > sim/cp/results/cp_dc.txt` | text + json | **24.6 % worst** (2026-12-20) | about 1 min |
+| ... source length sweep | `tools/osic-mac python3 sim/cp/cp_lsweep.py > sim/cp/results/cp_lsweep.txt` | the text file | NMOS r_o 23 → 35 kΩ for 4× L (2026-12-20) | seconds |
+| ... replica loop, ideal / real amplifiers | `tools/osic-mac python3 sim/cp/cp_dc.py --replica ideal > sim/cp/results/cp_dc_repideal.txt`; `... --replica real --buffer real > sim/cp/results/cp_dc_real.txt` | text + json | < 0.05 % / 0.1 % (2026-12-20) | about 1 min each |
+| Charge per cycle and linearity | `tools/osic-mac python3 sim/cp/cp_tran.py --replica ideal > sim/cp/results/cp_tran_repideal.txt`; `... --replica real --buffer real > sim/cp/results/cp_tran_real.txt` | text + json | real: Q(0) −1.7 / −1.1 / −0.4 fC, gain mismatch ≤ 0.15 % (2026-12-20) | about 2 min each |
+| ... over corners and supply | `tools/osic-mac python3 sim/cp/cp_tran.py --replica real --buffer real --corners > sim/cp/results/cp_tran_real_corners.txt` | the text file | Q(0) −2.0 to +0.2 fC, spur −74.7 dBc worst (2026-12-20) | about 3 min |
+| Dummy buffer DC and loop gain | `tools/osic-mac python3 sim/cp/buf_check.py > sim/cp/results/buf_check.txt` | the text file | offset −0.9 to −5.3 mV; PM 63-83° (2026-12-20) | about 1 min |
+| Replica loop stability | `for c in tt ss ff sf fs; do for v in 1.14 1.26; do for vc in 0.34 0.93; do echo "$c $v $vc $(tools/osic-mac python3 sim/cp/osc_check.py --only-ac --corner $c --vdd $v --vctrl $vc \| tail -1)"; done; done; done > sim/cp/results/rep_stability.txt` | the text file | PM 53-81° (2026-12-20); `osc_check.py` without `--only-ac` also runs 20-cycle transients | about 3 min |
+| Charge-pump power | `tools/osic-mac python3 sim/cp/cp_power.py > sim/cp/results/cp_power.txt` | the text file | 0.82 mW VDD + 0.97 mW VAPWR incl. ideal references (2026-12-20) | seconds |
+| Charge-pump figures | `tools/osic-mac python3 sim/cp/cp_plots.py` | `docs/img/cp_{dc_match,linearity,buffer_loop}.png` | | seconds |
 
 `REPLOT=1` in front of the `dac_fed_ring.py` and `nmos_width_sweep.py` commands re-measures and re-plots the data
 already in `build/` without running ngspice.

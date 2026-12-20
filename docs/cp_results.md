@@ -1,0 +1,149 @@
+# Charge pump: first simulations (2026-12-20)
+
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](../README.md#how-it-was-made)
+
+Schematic simulations of the charge pump for the 10 pF / 178 µA loop filter, at 27 °C, with ideal UP / DN drive (30 ps
+edges). Matt chose the topology and the switch sizes by hand in a design session; the AI (Claude) sized the current
+sources, added the replica-bias loop after the first results, sized both amplifiers as a first cut for Matt to review,
+and ran every simulation here. At the time of writing: no layout, no Monte Carlo, no real PFD drive, no temperature
+sweep.
+
+## Topology
+
+A current-steering charge pump. The UP source (PMOS) and the DN source (NMOS) are always on. A steering pair on
+each side sends the current either to Vctrl (the loop filter) or to a dummy node. A unity-gain buffer holds the
+dummy node at Vctrl, so the sources' drains (nodes x and y) don't jump when the current switches over.
+
+```
+              VDD 1.2 V                          VAPWR 3.3 V
+               │                                    │
+     pb ──┤ MPS 320/0.5 (UP source)          dummy buffer: hv PMOS pair,
+               │ x                            output stage hung from 1.2 V
+     upb ─┤ MPU   MPUD ├─ up     (24/0.13)          │
+          │           │                             │
+ Vctrl ───┘           └─────── dummy ◄──────────────┘
+          ┌           ┐
+     dn ──┤ MNU   MNUD ├─ dnb    (20/0.13)
+               │ y
+     nb ──┤ MNS 160/1 (DN source)
+               │
+              VSS
+ replica (1/4 size, always on): MPSr - MPUr - rep - MNUr - MNSr; an amplifier drives pb so that rep = Vctrl
+```
+
+Run commands are in `docs/verification.md`; the netlist generator is `sim/cp/cplib.py`.
+
+**Table I.** Sizes (W/L in µm, built from 2 µm fingers).
+
+| Device | Size | Who | Why |
+|---|---|---|---|
+| UP source MPS | 320/0.5 | AI (`sim/cp/cp_size.py`) | V_DSsat 0.13 V at 178 µA, so it and its switch fit in 0.21 V (1.14 − 0.93 V) |
+| DN source MNS | 160/1 | AI | V_DSsat 0.13 V |
+| UP steering switches MPU, MPUD | 24/0.13 | Matt | ≤ 280 Ω: 50 mV of drop at 178 µA |
+| DN steering switches MNU, MNUD | 20/0.13 | Matt | the same channel charge as the PMOS (26 fC), so the injections cancel |
+| Replica | 1/4 of each | AI | |
+| C_dum on the dummy node | 2 pF (ideal) | AI | absorbs each cycle's ±178 µA for up to about 1 ns |
+
+## Result 1: plain mirror bias doesn't match
+
+With the sources biased as plain mirrors, the DN current rises with Vctrl and the UP current falls near the top
+(Fig. 1). The mismatch is 11-25 % over 0.34-0.93 V at every corner (`sim/cp/results/cp_dc.txt`), against a target of a
+few %. Longer sources hardly help: the lv NMOS output resistance went only from 23 to 35 kΩ for 4× the length
+(`cp_lsweep.txt`). Even a 4 µm-long NMOS gains 16 % in current from V_DS 0.2 to 1.0 V. There is no headroom for a
+cascode.
+
+**Fix: a replica-bias loop.** A quarter-size copy of one UP and one DN path is always on. An amplifier adjusts the
+UP sources' gate (pb) until the copy's middle node equals Vctrl, so the main sources see the same V_DS as the copy
+and match at any Vctrl.
+
+![DC match](img/cp_dc_match.png)
+
+**Fig. 1.** UP and DN currents against Vctrl, tt, 27 °C, VDD 1.14 V. Plain mirrors (solid): 180 / 205 µA at
+Vctrl 0.6 V, −20 % at 0.93 V. Replica loop with real amplifiers (dashed): the UP curve lies on the DN curve, ≤ 0.3 %.
+
+**Table II.** UP / DN DC mismatch over Vctrl 0.34-0.93 V, 5 corners × VDD 1.14 / 1.2 / 1.26 V.
+
+| Bias | Worst mismatch | File |
+|---|---|---|
+| plain mirrors | 24.6 % | `cp_dc.txt` |
+| replica loop, ideal amplifier | < 0.05 % | `cp_dc_repideal.txt` |
+| replica loop and dummy buffer, both real | 0.1 % | `cp_dc_real.txt` |
+
+The current itself still follows the DN source's V_DS: 174-225 µA over corners, supply and Vctrl (±13 %), which moves
+the loop bandwidth by about the same.
+
+## Result 2: charge per cycle and linearity
+
+Transient, Vctrl held by a source. UP and DN both pulse for the 200 ps reset time. A phase error dt lengthens UP
+(dt > 0) or DN (dt < 0). Q is the net charge into Vctrl over one 40 ns cycle (`sim/cp/cp_tran.py`). The reference
+spur uses `model/cp_spurs.py`'s method.
+
+**Table III.** Static charge Q(0), the reference spur it causes, and the UP / DN gain mismatch over ±1 ns.
+
+| | Vctrl | Q(0) | Spur | Gain mismatch |
+|---|---|---|---|---|
+| ideal amplifiers, tt | 0.34 / 0.6 / 0.93 V | −0.92 / −0.37 / +0.67 fC | −82 / −90 / −84 dBc | +0.5 / +0.3 / −0.2 % |
+| real amplifiers, tt | 0.34 / 0.6 / 0.93 V | −1.71 / −1.14 / −0.40 fC | −76 / −80 / −89 dBc | +0.1 / 0.0 / −0.2 % |
+| real amplifiers, 45 corner × supply × Vctrl runs | | −2.0 to +0.2 fC | **−74.7 dBc worst** (ss, 1.14 V, 0.34 V) | |
+
+At +5 dBm out, −74.7 dBc is −70 dBm, 34 dB under the −36 dBm limit. Matt's sizing of the DN switch to cancel the UP
+switch's channel charge works: the ideal-amplifier case shows under 1 fC, where one 24 µm switch alone would put about
+13 fC on Vctrl. With real amplifiers, the buffer's offset (−3 to −7 mV, the dummy node below Vctrl) adds about 1 fC
+through the charge on nodes x and y.
+
+![linearity](img/cp_linearity.png)
+
+**Fig. 2.** Charge per cycle minus a straight-line fit against phase error, tt, VDD 1.2 V. The residual stays
+within ±0.4 fC over ±1 ns (±210 fC), under 0.2 % nonlinearity, so little folding of the sigma-delta's noise.
+
+## Result 3: the amplifiers
+
+Both are the same two-stage design (`bufnet` in `sim/cp/cplib.py`): an hv PMOS input pair on VAPWR (so its input
+reaches 0.34-0.93 V, which a 1.2 V pair can't: the rail-to-rail gap), an hv NMOS mirror load, and an hv PMOS output
+stage whose source is on the 1.2 V rail, so the output can never rise above 1.2 V, even at power-up or with
+VDPWR off. Miller compensation with a zero-nulling resistor.
+
+**Table IV.** First-cut sizes (AI, for review). Currents are ideal bias sources.
+
+| | Dummy buffer | Replica amplifier |
+|---|---|---|
+| tail | 20 µA, input pair 20/1 µm | 2 µA, 20/1 µm |
+| load mirror | 20/2 µm | 20/2 µm |
+| output stage | 50/0.45 µm, 50 µA sink | 200/0.45 µm, 200 µA sink |
+| Cc / Rz | 2 pF / 2 kΩ | 10 pF / 1 kΩ |
+| DC gain, f_u, phase margin | 61-67 dB, about 7 MHz, 63-83° (C_dum 0.5-5 pF) | 78-86 dB, 8-16 MHz, **53-81°** over corners, supply and Vctrl |
+| offset (systematic) | −0.9 to −5.3 mV (`buf_check.txt`) | (included in Table II) |
+
+**The replica loop oscillated at first** with the buffer's sizes (pb swinging 0.74-0.82 V every cycle): the replica
+transistor adds 30-40 dB of gain inside the loop, which pushed its unity-gain frequency to 75 MHz with a negative
+phase margin. A slower first stage (2 µA, 10 pF) and a faster output stage (200 µA) give 53° at worst
+(`sim/cp/results/rep_stability.txt`, `sim/cp/osc_check.py`). With it, pb moves 2 mV per cycle.
+
+![buffer loop](img/cp_buffer_loop.png)
+
+**Fig. 3.** Dummy buffer open-loop gain and phase, tt, VDD 1.14 V, Vctrl 0.34 V: f_u about 7 MHz, phase margin 63-83°
+depending on C_dum.
+
+## Power
+
+**Table V.** Supply current, tt, Vctrl 0.6 V, idle (`cp_power.txt`).
+
+| | VDD 1.2 V | VAPWR 3.3 V |
+|---|---|---|
+| everything | 681 µA (0.82 mW) | 294 µA (0.97 mW) |
+| of which the dummy buffer | 49 µA | 90 µA |
+| of which the replica amplifier | 199 µA | 204 µA |
+
+About a third is ideal reference current fed 1:1 (178 µA per source reference, 200 µA into the replica amplifier's
+sink mirror); a real bias network would mirror from a few µA. The replica amplifier's 200 µA output stage is the
+largest real cost.
+
+## What's open
+- Real PFD drive: the UP / UPb edges come from logic, with skew between them, and the switches' gates are big
+  (24 µm, about 40 fF).
+- Monte Carlo: random mismatch between the replica and the main sources, and in the amplifiers (σ of the offset).
+- The buffer's offset: −3 to −7 mV costs about 1 fC; a balanced first stage (the load mirror's V_DS mismatch causes
+  it) would help.
+- Power: scale the bias references; the replica amplifier's output stage.
+- C_dum and C_pb as MOS capacitors; VAPWR ripple from the TX into the amplifiers (an RC on their supply).
+- Temperature (20-40 °C), the fixed bias currents from bias B instead of ideal sources.

@@ -1,0 +1,37 @@
+Charge pump transient: replica real, buffer real, t_rst 200 ps, ideal drive, 27 C
+Q = net charge into Vctrl over one cycle (3rd cycle; 2nd in brackets); spur from cp_spurs.spur_dbc (10 pF loop)
+
+ Vctrl   dt ps      Q fC  Q - Q(0) fC  per ps of dt
+  0.34   -1000   -183.53      -181.81      181.8 aC
+  0.34    -500    -92.53       -90.82      181.6 aC
+  0.34    -200    -38.04       -36.33      181.7 aC
+  0.34     -50    -10.81        -9.10      182.0 aC
+  0.34       0     -1.71         0.00        nan aC
+  0.34      50      7.60         9.32      186.3 aC
+  0.34     200     35.08        36.80      184.0 aC
+  0.34     500     89.60        91.31      182.6 aC
+  0.34    1000    180.31       182.02      182.0 aC
+       effective I_up 182.0 uA, I_dn 181.8 uA over +/-1 ns: gain mismatch +0.12 %; static Q(0) -1.71 fC -> spur -76.2 dBc
+
+  0.60   -1000   -207.44      -206.31      206.3 aC
+  0.60    -500   -104.25      -103.12      206.2 aC
+  0.60    -200    -42.41       -41.28      206.4 aC
+  0.60     -50    -11.49       -10.36      207.1 aC
+  0.60       0     -1.14         0.00        nan aC
+  0.60      50      9.31        10.44      208.8 aC
+  0.60     200     40.36        41.50      207.5 aC
+  0.60     500    102.17       103.31      206.6 aC
+  0.60    1000    205.17       206.31      206.3 aC
+       effective I_up 206.3 uA, I_dn 206.3 uA over +/-1 ns: gain mismatch -0.00 %; static Q(0) -1.14 fC -> spur -79.8 dBc
+
+  0.93   -1000   -212.71      -212.31      212.3 aC
+  0.93    -500   -106.57      -106.17      212.3 aC
+  0.93    -200    -42.94       -42.54      212.7 aC
+  0.93     -50    -11.05       -10.65      213.1 aC
+  0.93       0     -0.40         0.00        nan aC
+  0.93      50     10.17        10.57      211.5 aC
+  0.93     200     41.87        42.27      211.4 aC
+  0.93     500    105.42       105.82      211.6 aC
+  0.93    1000    211.60       211.99      212.0 aC
+       effective I_up 212.0 uA, I_dn 212.3 uA over +/-1 ns: gain mismatch -0.15 %; static Q(0) -0.40 fC -> spur -88.9 dBc
+

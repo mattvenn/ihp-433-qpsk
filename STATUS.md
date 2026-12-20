@@ -109,7 +109,7 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 4. **Phase-domain loop model (Python):** bandwidth (0.5-1.25 MHz), charge-pump current against filter C, R / C / C2 and
    phase margin, sigma-delta order, its noise and fractional spurs against the ETSI mask.
 5. **PFD** with a reset delay (no dead zone).
-6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing)
+6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing) **First simulations done (2026-12-20, `docs/cp_results.md`):** current steering (Matt's topology and switches: PMOS 24/0.13, NMOS 20/0.13 to cancel the injection) + dummy buffer + a replica-bias loop (added after plain mirrors mismatched by up to 25 %: lv NMOS r_o is low even at long L). Both amplifiers 3.3 V hv, output stage hung from 1.2 V, first cut by the AI. Real amplifiers: DC mismatch ≤ 0.1 %, gain mismatch ≤ 0.15 %, static charge ≤ 2 fC, spur −74.7 dBc worst; replica loop PM ≥ 53° (it oscillated at first). **Next: review the buffer sizing together (Matt)**, then real PFD drive, Monte Carlo, power (1.8 mW incl. ideal references).
 7. **Loop filter:** MOS capacitors, C against Vctrl.
 8. **Fractional-N feedback divider:** N about 69.4 (1735.68 / 25 MHz): prescaler at 1.74 GHz, multi-modulus divider,
    sigma-delta modulator (Verilog). Option: a 10-phase (multi-phase) divider from the ring's taps, 20 dB less ΣΔ noise,
