@@ -92,6 +92,35 @@ What this says at the time of writing (one tt schematic case; the ring flicker r
   current and the capacitance trade one for one (Icp / C_total is fixed by the bandwidth); the loop-filter R's
   noise stays negligible down to 100 µA. This choice, and the bandwidth, are still open.
 
+## Against published ring PLLs (quick review, 2026-12-20)
+
+A quick literature check by the AI, not a full survey. FOM (figure of merit) = L(Δf) − 20 log(f0 / Δf) + 10 log(P / 1 mW).
+
+**Table IV.** Free-running ring VCOs.
+
+| Design | f0 | Phase noise | Power | FOM |
+|---|---|---|---|---|
+| this ring, with its feed (simulated, tt, schematic) | 1.71 GHz | −80.7 dBc/Hz at 1 MHz; −103.9 at 10 MHz | 0.24 mW | −152 / −155 dB |
+| Nandwana et al., JSSC 2015 (simulated) | 4.75 GHz | −87 dBc/Hz at 1 MHz (about −96 scaled to 1.74 GHz) | not stated | – |
+| Kong and Razavi, ISSCC 2015 | 2.4 GHz | −121 dBc/Hz at 10 MHz | 3.1 mW | about −164 dB (computed here) |
+| typical range quoted in the literature | | | | −140 to −160 dB |
+
+**Table V.** Ring-VCO fractional-N PLLs.
+
+| Design | Output | rms jitter | Power | Notes |
+|---|---|---|---|---|
+| this PLL (model, 1 MHz bandwidth) | 1.74 GHz (433.92 MHz carrier) | about 26 ps (4.03° at the carrier, 1 kHz - 12.5 MHz) | ring about 0.3 mW; the rest not designed | conventional charge pump, MASH-1-1-1 |
+| Nandwana 2015, conventional baseline (simulated) | 4.75 GHz, 50 MHz reference | about 10 ps at 250 kHz bandwidth (ring-limited); more than 7 ps at 2 MHz (ΣΔ-limited) | | the same trade-off as Fig. 2 here |
+| Nandwana 2015, measured | 4.25-4.75 GHz | 1.5 ps; in-band floor −104 dBc/Hz | 11.6 mW | phase-interpolator cancellation of the ΣΔ error, 10× reference multiplier |
+
+What this says: the ring's FOM is ordinary; it is noisy because it runs on about a tenth of a published ring's power.
+The whole loop behaves as the conventional architecture does in the literature; the published low-jitter designs
+cancel the ΣΔ error so the loop can be widened, at several mW. Those are clock generators, where wideband jitter is
+the spec; for this transmitter the in-band phase error (0.32°) and the emissions mask matter instead.
+
+Sources: [Nandwana et al., JSSC 2015](https://web.engr.oregonstate.edu/~anandt/papers/nandwana_jssc_2015.pdf),
+[Kong and Razavi, ISSCC 2015](https://www.seas.ucla.edu/brweb/papers/Conferences/LK_ISSCC15.pdf).
+
 ## Transmitted spectrum and pad path (`tx_spectrum.py`)
 
 ```
