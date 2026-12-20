@@ -127,7 +127,7 @@ GROUPS = [  # contributor groups of the feed (top-level instance names, lower ca
 
 
 HOLD = None   # (vbf, vbbf) DC values, set by dc_op()
-RB_L, CBB_M, TAG = 114.0, 0, ""   # base filter: rhigh 0.5 x RB_L um, extra NMOS cap 10/10 um x CBB_M (--rbl, --cbbm)
+RB_L, CBB_M, TAG, WP = 114.0, 0, "", 5.0   # base filter: rhigh 0.5 x RB_L um, extra NMOS cap 10/10 um x CBB_M (--rbl, --cbbm)
 
 
 def dc_op():
@@ -312,7 +312,7 @@ def stage_c(a):
                 fet = "XD dd gg vg 0 sg13_lv_nmos w=2.5u l=0.13u ng=1\n"
                 vgate = VDD if bias == "on" else vmid
             else:
-                fet = "XD dd gg vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1\n"
+                fet = f"XD dd gg vdd vdd sg13_lv_pmos w={WP:g}u l=0.13u ng=1\n"
                 vgate = lo if bias == "on" else vmid
             decks[f"c_{dev}_{bias}"] = f"""* inverter {dev} {bias}
 {header(CORNER)}.temp {TEMP}
@@ -466,26 +466,28 @@ def db(x):
 
 
 def main():
-    global RB_L, CBB_M, TAG
+    global RB_L, CBB_M, TAG, WP, RING
     ap = argparse.ArgumentParser()
     ap.add_argument("--m", type=int, default=30)
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--rbl", type=float, default=114.0, help="base filter rhigh length um (0.5 um wide)")
     ap.add_argument("--cbbm", type=int, default=0, help="extra NMOS cap 10/10 um x m on vbbf")
+    ap.add_argument("--wp", type=float, default=5.0, help="ring PMOS width um")
     ap.add_argument("--tag", default="", help="suffix for result files and the stage C/D caches")
     o = ap.parse_args()
-    RB_L, CBB_M, TAG = o.rbl, o.cbbm, o.tag
+    RB_L, CBB_M, TAG, WP = o.rbl, o.cbbm, o.tag, o.wp
+    RING = RING.replace("sg13_lv_pmos w=5u", f"sg13_lv_pmos w={WP:g}u")
     setup()
     tall = time.time()
     print("Stage A: reference and sensitivity transients", flush=True)
     print(f"  DC: vbf {dc_op()[0]:.4f} V, vbbf {HOLD[1]:.4f} V", flush=True)
-    a = cached("stage_a", o.fresh, stage_a)
+    a = cached("stage_a" + TAG, o.fresh, stage_a)
     print(f"  f0 {a['f']/1e6:.2f} MHz, swing {a['amin']:.3f}-{a['amax']:.3f} V, vg {a['vg']:.3f} V, "
           f"I(VDD) {a['idd']*1e6:.1f} uA, K_I {a['K_I']/1e12:.3f} MHz/uA, K_vdd {a['K_vdd']/1e6:.1f} MHz/V, "
           f"K_vctrl {a['K_vctrl']/1e6:.1f} MHz/V ({a['time_s']:.0f} s)", flush=True)
     print(f"Stage B: ISF, M = {o.m}", flush=True)
-    b = cached(f"stage_b_m{o.m}", o.fresh, lambda: stage_b(a, o.m, "0"))
-    bv = cached(f"stage_b_vg_m{o.m}", o.fresh, lambda: stage_b(a, o.m, "vg"))
+    b = cached(f"stage_b_m{o.m}" + TAG, o.fresh, lambda: stage_b(a, o.m, "0"))
+    bv = cached(f"stage_b_vg_m{o.m}" + TAG, o.fresh, lambda: stage_b(a, o.m, "vg"))
     st = isf_stats(b["rows"], bv["rows"])
     gv = np.array([r[2] for r in bv["rows"]])
     st["vg_ref"] = dict(rms2=float(np.mean(gv ** 2)), dc=float(np.mean(gv)))

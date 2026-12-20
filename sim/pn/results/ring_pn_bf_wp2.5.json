@@ -1,0 +1,115 @@
+{
+ "f0": 2088705222.0763607,
+ "A": {
+  "f": 2088705222.0763607,
+  "t1": 8.18199e-09,
+  "amin": 0.128179,
+  "amax": 1.28415,
+  "vg": 0.213232,
+  "idd": 0.000270615,
+  "vbf": 0.269591,
+  "T": 4.787655000000001e-10,
+  "vmid": 0.7061645,
+  "P": 0.000324738,
+  "K_I": 7003338460206.19,
+  "K_vdd": 685923545.0567603,
+  "K_vctrl": 46639059.80678797,
+  "hold": [
+   0.269591,
+   0.301294
+  ],
+  "time_s": 20.180036067962646
+ },
+ "isf": {
+  "P": {
+   "rms2": 2.252672468106342e+26,
+   "dc": -1675461837183.5908
+  },
+  "N": {
+   "rms2": 2.5282310352105312e+26,
+   "dc": 3900661805500.5264
+  },
+  "all": {
+   "rms2": 1.1584421433183272e+27,
+   "dc": -21132108742056.42,
+   "max": 54463446143867.05
+  },
+  "vg_ref": {
+   "rms2": 1.2268942518284954e+27,
+   "dc": 22667584211717.293
+  }
+ },
+ "L": {
+  "10000": {
+   "total": -16.20389977229091,
+   "ring NMOS thermal": -51.73065935720403,
+   "ring NMOS flicker": -29.55400150962913,
+   "ring PMOS thermal": -49.38532203422406,
+   "ring PMOS flicker": -30.290879838441242,
+   "feed: bias reference B (core + copies + MD/MDB)": -24.000179067983506,
+   "feed: R_f vb->vbf (100 kOhm)": -39.89620722932164,
+   "feed: C_f / C_bb MOS caps": -35.93675698863799,
+   "feed: R vbb->base": -17.604501610764544,
+   "feed: DAC bit legs": -54.259644199727475,
+   "feed: base leg": -38.31975790069767,
+   "feed: fine leg": -46.118235793836384,
+   "Vctrl (R 100 kOhm, assumed)": -77.44048800105466,
+   "VDD (100 nV/rtHz, assumed)": -45.0114926926551
+  },
+  "100000": {
+   "total": -51.44122253000242,
+   "ring NMOS thermal": -71.73065935720403,
+   "ring NMOS flicker": -59.55791230200521,
+   "ring PMOS thermal": -69.38532203422406,
+   "ring PMOS flicker": -60.29479062897145,
+   "feed: bias reference B (core + copies + MD/MDB)": -60.60675179096354,
+   "feed: R_f vb->vbf (100 kOhm)": -62.34420679501926,
+   "feed: C_f / C_bb MOS caps": -71.48270807975537,
+   "feed: R vbb->base": -55.268777462605804,
+   "feed: DAC bit legs": -77.87526945849903,
+   "feed: base leg": -67.85165549622647,
+   "feed: fine leg": -75.58937422077646,
+   "Vctrl (R 100 kOhm, assumed)": -97.44048800105467,
+   "VDD (100 nV/rtHz, assumed)": -66.05744734493229
+  },
+  "1e+06": {
+   "total": -80.99125757752815,
+   "ring NMOS thermal": -91.73065935720403,
+   "ring NMOS flicker": -89.59721526207618,
+   "ring PMOS thermal": -89.38532203422406,
+   "ring PMOS flicker": -90.33409357285609,
+   "feed: bias reference B (core + copies + MD/MDB)": -102.85219125618403,
+   "feed: R_f vb->vbf (100 kOhm)": -98.78596018125349,
+   "feed: C_f / C_bb MOS caps": -95.44823705383892,
+   "feed: R vbb->base": -95.2376123949644,
+   "feed: DAC bit legs": -98.72973278426976,
+   "feed: base leg": -90.9904055868356,
+   "feed: fine leg": -102.2720299259789,
+   "Vctrl (R 100 kOhm, assumed)": -117.44048800105467,
+   "VDD (100 nV/rtHz, assumed)": -86.28389288773187
+  },
+  "1e+07": {
+   "total": -102.57481658862615,
+   "ring NMOS thermal": -111.73065935720403,
+   "ring NMOS flicker": -120.01114220054824,
+   "ring PMOS thermal": -109.38532203422406,
+   "ring PMOS flicker": -120.74802041373249,
+   "feed: bias reference B (core + copies + MD/MDB)": -153.0334032841348,
+   "feed: R_f vb->vbf (100 kOhm)": -138.62462696348845,
+   "feed: C_f / C_bb MOS caps": -115.53296654318432,
+   "feed: R vbb->base": -135.2328182730867,
+   "feed: DAC bit legs": -118.78460640753333,
+   "feed: base leg": -111.42385426200363,
+   "feed: fine leg": -124.25114123527975,
+   "Vctrl (R 100 kOhm, assumed)": -137.4404880010547,
+   "VDD (100 nV/rtHz, assumed)": -106.30076942604069
+  }
+ },
+ "assumptions": {
+  "R_vctrl": 100000.0,
+  "S_vdd": 9.999999999999998e-15,
+  "vctrl": 0.61,
+  "code": 16,
+  "m": 30
+ }
+}
