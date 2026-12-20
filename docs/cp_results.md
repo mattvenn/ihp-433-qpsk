@@ -124,6 +124,76 @@ phase margin. A slower first stage (2 µA, 10 pF) and a faster output stage (200
 **Fig. 3.** Dummy buffer open-loop gain and phase, tt, VDD 1.14 V, Vctrl 0.34 V: f_u about 7 MHz, phase margin 63-83°
 depending on C_dum.
 
+## Result 4: closed-loop lock
+
+`sim/cp/cp_lock.py` closes the loop around the transistor charge pump with both amplifiers real and the real loop filter
+(C1 9.28 pF, C2 0.718 pF, R 64 kΩ). The rest is behavioural:
+- the phase-frequency detector (PFD): two XSPICE flip-flops and an AND gate, 200 ps reset;
+- the VCO and divider: one integrator of the divided clock's phase, Kvco 41.3 MHz/V, Vctrl 0.6 V at the centre.
+
+N is continuous (no sigma-delta), so this shows start-up, lock and settling, not fractional spurs.
+
+The sequence:
+- the supplies ramp from 0 in 200 ns with the filter capacitors empty;
+- the clocks start at 0.4 µs;
+- N then steps by +0.4, −0.8 and +0.4, which moves the VCO +10, −20 and +10 MHz.
+
+**Fig. 4.** Closed loop at tt, 1.2 V, 27 °C, one point per reference cycle. The VCO settles to within 100 kHz in
+1.6-1.8 µs after each step; the linear model predicts 1.7 µs (`model/pll_model.py settle()`). In lock, the dummy node
+sits 2.8-2.9 mV below Vctrl (the buffer's offset) and the replica node 0.8 mV above it.
+
+![closed loop](img/cp_lock.png)
+
+**Fig. 5.** The last 160 ns in lock: equal minimum UP and DN pulses (about 200 ps), and ±3 mV spikes on Vctrl at
+each pulse.
+
+![in lock](img/cp_lock_zoom.png)
+
+**Fig. 6.** Frequency domain (`sim/cp/cp_lock_freq.py`):
+- (a) phase noise at the carrier from the loop model, for the chosen loop;
+- (b) the loop response: −3 dB at 1.55 MHz, 1.7 dB of peaking;
+- (c) Vctrl's spectrum in lock from the transistor run.
+
+The run can't resolve the reference spur. Vctrl's energy lies between the 25 MHz harmonics, so it is not periodic:
+it comes from the solver placing the PFD's edges only to within a few ps. Taking the largest component near 25 MHz
+as if it were the spur bounds it below −100 dBc at the carrier. That is under the −80 dBc estimated from Q(0) at tt
+and 0.6 V (Table III), which stays the number to use.
+
+![frequency domain](img/cp_lock_freq.png)
+
+**Is the floor between the harmonics from the simulator?** I re-ran the loop started in lock (`cp_lock.py --locked`)
+three ways, and checked the result with `sim/cp/cp_lock_spur.py` (`docs/img/cp_lock_spur.png`).
+
+| Run | 25 MHz spur at the carrier | median between the harmonics |
+|---|---|---|
+| time step ≤ 200 ps, 3 µs | −107 dBc | 5.8 µV |
+| ≤ 5 ps, reltol 1e-5, 3 µs | −111 dBc | 3.0 µV |
+| ≤ 5 ps, 10 µs, last 100 cycles | −121 dBc | 2.2 µV |
+
+- Tighter steps reduce the floor but don't remove it.
+- A longer run doesn't remove it either, so it isn't the loop settling.
+- The likely cause is the behavioural PFD: its analog-to-digital bridge sees an edge only at a solver timepoint.
+
+So the run bounds the reference spur below about −105 dBc, but doesn't measure it. A PFD with exact edge timing would.
+The 3 µs and 10 µs runs (runtimes 14 s, 2.5 min and 8.3 min) aren't in git: their data is 2-81 MB.
+
+What it shows (`results/cp_lock_tt_1.2.txt`):
+- **Start-up is slow, on the replica amplifier's slew rate.** At power-up, pb (the UP source's gate) starts at
+  0.51 V. The UP current is far too strong until pb reaches 0.78 V, and that takes about 1.4 µs: the replica
+  amplifier's 2 µA tail into its 10 pF Miller capacitor slews at about 0.2 V/µs.
+  - Meanwhile the loop over-drives Vctrl and the dummy buffer saturates. Once pb settles, the loop locks.
+  - The VCO is within 100 kHz 2.9 µs after the clocks start.
+- **Lock holds across the range.** The static phase offset is +2.1 ps at Vctrl 0.60 V, −1.0 ps at 0.84 V and
+  +6.6 ps at 0.36 V. That is the net charge per cycle of Table III, cancelled by a small phase error.
+- **pb moves 10 mV between Vctrl 0.36 and 0.84 V.** That is the replica loop correcting the UP source's
+  V_DS dependence, which is the point of it.
+
+The limits:
+- tt and 1.2 V only;
+- a behavioural PFD, so no real gate drive;
+- no sigma-delta;
+- an ideal VCO, with no noise.
+
 ## Power
 
 **Table V.** Supply current, tt, Vctrl 0.6 V, idle (`cp_power.txt`).

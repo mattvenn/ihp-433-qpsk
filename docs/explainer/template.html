@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>433.92 MHz QPSK PLL Explainer</title>
+<meta name="description" content="Interactive explainer for a 433.92 MHz phase-locked loop (PLL) and QPSK transmitter on IHP CMOS5L through Tiny Tapeout: every block, its status and its simulated or modelled numbers.">
+<!-- social preview: not published yet. When it is, add canonical, og:url and og:image here (see the FSK explainer) -->
+<meta property="og:title" content="A 433.92 MHz PLL on a tiny open-source chip">
+<meta property="og:description" content="Explore a phase-locked loop for a QPSK radio on IHP's open process through Tiny Tapeout, block by block, with simulated and modelled results.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to ASIC Course">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0c0818; --panel:#150f26; --panel2:#1e1636; --line:#382c5a; --text:#f1edf8; --muted:#b4a9cf; --faint:#81749e;
+  --loop:#5cc8da; --loop-bg:#0e2228; --tx:#f0954a; --tx-bg:#2a1a0e; --vco:#c39bff; --vco-bg:#1d1630; --lo:#ef6ab8; --mcu:#5cc8da; --bias:#ffd166; --dac:#b48cff; --dig:#b9c3cb; --dig-bg:#1d1829;
+  --sig:#5cc8da; --sig2:#ffd166; --ok:#5cc8da; --bad:#f0954a; --thr:#f0954a;   /* no red or green anywhere (plots included) */
+  --sans:"Avenir Next", Avenir, "Nunito Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;   /* Zero to ASIC Course brand font */
+  --z2a-cyan:#5cc8da; --z2a-purple:#7a3bbf; --z2a-magenta:#d9409f;   /* sampled from the Zero to ASIC Course header art (brand_header.jpg) */
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(14px, 0.62vw + 8px, 21px)}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.45; min-height:100vh; display:flex; flex-direction:column}
+a{color:var(--sig)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--sig); outline-offset:2px}
+header{position:relative; display:grid; grid-template-columns:auto minmax(17rem,1fr) auto; align-items:center; gap:.75rem 1.5rem; padding:.35rem 1.25rem; border-bottom:0; background:linear-gradient(90deg, rgba(12,8,24,.55) 0%, rgba(12,8,24,.8) 22%, rgba(12,8,24,.88) 100%), var(--brandimg, none) center 40%/cover, var(--panel)}
+header::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--z2a-cyan), var(--z2a-purple) 50%, var(--z2a-magenta))}
+.brand{display:flex; align-items:center; gap:.6rem; min-width:0; color:var(--text); text-decoration:none}
+.brand a{color:inherit; text-decoration:none; display:flex} .brand a:hover b{text-decoration:underline}   /* logo and "Zero to ASIC" go to the course, the title to the first page */
+.brand svg{width:2.3rem; height:2.3rem; flex:none}
+.brand span{display:flex; flex-direction:column; line-height:1.15}
+.brand small{font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--z2a-cyan)}
+.brand b{font-size:1.3rem; letter-spacing:-.01em; white-space:nowrap}
+nav.crumbs{display:flex; align-items:center; gap:.35rem; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; min-width:0; font-size:1.15rem}
+nav.crumbs button{background:none; border:0; padding:.15rem .45rem; border-radius:6px; color:var(--muted); cursor:pointer; min-height:34px}
+nav.crumbs button[aria-current]{color:var(--text); font-weight:600}
+nav.crumbs button{flex:none} nav.crumbs .sep{flex:none} nav.crumbs button[aria-current]{flex:0 1 auto; min-width:4ch; overflow:hidden; text-overflow:ellipsis}   /* a long page name ends in … rather than running under the slider */
+nav.crumbs button:hover{background:var(--panel2)}
+nav.crumbs .sep{color:var(--faint)}
+.navbtns{display:flex; gap:.4rem; align-items:center}
+.navbtns button{min-width:34px; min-height:34px; padding:0 .4rem; border-radius:8px; border:1px solid var(--line); background:var(--panel2); cursor:pointer}
+.navbtns button:hover{border-color:var(--sig)}
+.navbtns #stepno{font-family:var(--mono); color:var(--muted); font-size:1rem; flex:none; width:7ch; text-align:center}
+main{flex:1; display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; padding:.6rem 1.25rem; align-items:start}
+.stage{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.1rem; min-width:0}
+.stage > .inner{display:flex; flex-direction:column; gap:1rem}
+.stage h1{margin:0; font-size:1.55rem; line-height:1.2; letter-spacing:-.01em}
+.layoutimg{display:block; width:100%; height:auto; aspect-ratio:4932/2258; border-radius:6px}
+.editable{outline:1px dashed #81749e; outline-offset:2px; border-radius:3px; cursor:text; white-space:pre-wrap; min-width:4ch; display:inline-block}
+div.editable, h1.editable, h2.editable{display:block}
+.editable:focus{outline:2px solid var(--sig)}
+.edbody{margin-top:1rem; line-height:1.5}
+.capbar{position:fixed; left:0; right:0; bottom:0; z-index:30; padding:.55rem 1rem; background:#0a0615; border-top:1px solid #382c5a; font-size:.95rem}
+.capbar .editable{display:inline; min-width:20ch}
+.capbar .capl, #edstat{color:var(--muted); margin:0 .5rem}
+.stage .lede{margin:0; color:var(--muted); max-width:52rem}
+svg text{font-family:var(--sans)}
+.scene{width:100%; height:8rem; display:block}  /* about two readout rows */
+.scene.nar{height:auto; max-width:40rem; margin:0 auto}   /* narrow screens: the boards drawn closer, at their own height */
+.hit{cursor:pointer}
+.hit:hover .hl, .hit:focus-visible .hl{stroke:var(--sig); stroke-width:3}
+.hit:focus{outline:none}
+.hit:focus-visible .hl{stroke-width:4}
+.readouts{display:grid; grid-template-columns:repeat(auto-fit, minmax(10rem,1fr)); gap:.75rem}
+.ro{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem}
+.ro small{display:block; color:var(--muted); font-size:.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ro b{display:block; font-family:var(--mono); font-size:1.25rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ro b.good{color:var(--ok)} .ro b.mid{color:var(--sig2)} .ro b.bad{color:var(--bad)}
+.striphit{border:1px solid transparent; border-radius:10px; padding:.4rem .5rem; margin:-.4rem -.5rem}
+.striphit:hover, .striphit:focus-visible{border-color:var(--sig)} .striphit[aria-pressed=true]{border-color:var(--sig); border-width:1px}
+.chain{display:flex; flex-direction:column; gap:.9rem}
+.row{display:flex; flex-wrap:wrap; align-items:stretch; gap:.4rem}
+.rowlabel{font-size:.85rem; color:var(--faint); letter-spacing:.03em}
+.blk{flex:1 1 8rem; min-width:7.5rem; text-align:left; border-radius:10px; padding:.6rem .7rem; cursor:pointer; display:flex; flex-direction:column; gap:.3rem; border:1px solid; min-height:44px}
+.blk b{font-family:var(--mono); font-size:1rem; font-weight:500}
+.blk span{font-size:.78rem; color:var(--muted)}
+.blk svg{width:100%; height:2.6rem; display:block}
+.blk.tx{background:var(--tx-bg); border-color:#6a4426} .blk.loop{background:var(--loop-bg); border-color:#2a5a66}
+.blk.dig{background:var(--dig-bg); border-color:#433860} 
+.blk.vco{background:var(--vco-bg); border-color:#4b3a78} .blk.lo{background:#2a1022; border-color:#6a2a55} .blk.mcu{background:#0e2228; border-color:#2a5a66}
+.blk.pin{background:#0a0615; border-color:#433860; flex:0 1 7rem; min-width:6.5rem}
+.blk:hover{border-color:var(--sig)}
+.blk[aria-pressed=true]{outline:3px solid var(--sig); outline-offset:1px}
+.arrow{align-self:center; color:var(--faint); font-size:1.2rem; flex:0 0 auto}
+.focus{display:grid; grid-template-columns:minmax(16rem,var(--sidemax,30rem)) minmax(0,1fr);   /* --sidemax: 30rem on screen whatever the page zoom (render) */ gap:2rem; align-items:start}
+.focus .side{display:flex; flex-direction:column; gap:.9rem; min-width:0}
+.focus .side h2{margin:0; font-family:var(--mono); font-weight:500; font-size:1.45rem}
+.focus .side .top{display:flex; justify-content:space-between; gap:1rem; align-items:flex-start}
+.focus .side .sub{color:var(--muted); margin:.15rem 0 0}
+.focus .side .stat{color:var(--faint); font-family:var(--mono); font-size:.8rem; margin:.35rem 0 0}
+.focus .side p{margin:0}
+.fplots{display:flex; flex-direction:column; gap:.9rem; min-width:0}
+@media (min-width:1001px) and (min-height:621px){   /* block pages fill the screen; the links sit at the foot of the text column */
+  .stage > .inner{min-height:100%} .stage > .inner > .focus{flex:1; align-items:stretch} .focus .side .links{margin-top:auto; padding-top:.5rem} .focus .side .links.cta{margin-top:0; padding-top:0}
+}
+svg.dg{display:block; width:100%; height:auto}
+.chippage{display:flex; flex-direction:column; gap:1rem}
+@media (min-width:1001px) and (min-height:621px){   /* the diagram takes all the height that is left */
+  .stage > .inner:has(.chippage){height:100%} .chippage{flex:1; min-height:0}
+  .dgwrap{flex:1; min-height:0} .dgwrap svg.dg.big{width:100%; height:100%}
+}
+.dgb{cursor:pointer} .dgb:hover .hl, .dgb:focus-visible .hl{stroke:var(--sig); stroke-width:3}
+.hl.on{stroke:var(--sig); stroke-width:3}
+@media (max-width:1000px){ .focus{grid-template-columns:minmax(0,1fr)} }
+.detail{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.1rem; min-width:0}
+.detail > .inner{display:flex; flex-direction:column; gap:.9rem}
+@media (min-width:1001px) and (min-height:621px){
+  body{height:100vh; height:100dvh; overflow:hidden}
+  main{min-height:0; grid-template-rows:minmax(0,1fr); align-items:stretch}
+  .stage, .detail{min-height:0; overflow:hidden}
+}
+.detail[hidden]{display:none}
+.detail .top{display:flex; justify-content:space-between; gap:1rem; align-items:flex-start}
+.detail h2{margin:0; font-family:var(--mono); font-weight:500; font-size:1.45rem}
+.detail .sub{color:var(--muted); margin:.15rem 0 0}
+.detail p{margin:0}
+.close{min-width:44px; min-height:44px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); cursor:pointer}
+.facts{display:flex; flex-wrap:wrap; gap:.5rem}
+.fact{background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:.25rem .75rem; font-size:.85rem}
+.fact b{font-family:var(--mono); font-weight:500}
+.links{display:flex; flex-wrap:wrap; gap:.5rem}
+.links a{display:inline-flex; align-items:center; gap:.3rem; min-height:40px; padding:0 .75rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.85rem; white-space:nowrap}
+.links a.primary{background:var(--sig); color:#05181c}
+.links a.secondary{border:1px solid var(--line); color:var(--text)}
+.links a:hover{filter:brightness(1.1)}
+.videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; margin:.25rem 0 .5rem}
+.video{display:flex; flex-direction:column; gap:.3rem; text-decoration:none; color:var(--text); font-size:.8rem; font-weight:600; line-height:1.25}
+.video .thumb{position:relative; display:block; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:#000; border:1px solid var(--line)}
+.video .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.video .play{position:absolute; left:50%; top:50%; width:44px; height:31px; margin:-15px 0 0 -22px; border-radius:8px; background:rgba(0,0,0,.7)}
+.video .play::after{content:''; position:absolute; left:17px; top:9px; border-style:solid; border-width:6.5px 0 6.5px 12px; border-color:transparent transparent transparent #fff}
+.video:hover .play{background:#f00} .video:hover .vt{text-decoration:underline}
+.fig{display:flex; flex-direction:column; gap:.3rem}
+.xref{display:inline; background:none; border:0; padding:0; font:inherit; color:var(--sig); cursor:pointer; text-decoration:underline; text-decoration-color:#5cc8da66; text-underline-offset:3px}
+.xref:hover{text-decoration-color:var(--sig)}
+.num{display:inline-block; white-space:nowrap; font-variant-numeric:tabular-nums}
+.fig .ft{font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem}
+/* plot titles stay on one line, so a number changing width can't rewrap them: no padding needed in titles */
+.fig .ft > span:first-child{min-width:0}   /* a long title wraps rather than ending in … under the source label */ .fig .ft .num{min-width:0 !important}
+.fig .src{flex:none}
+.fig .src{font-size:.72rem; color:var(--faint); font-family:var(--mono)}
+.legend{display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.8rem; color:var(--muted)}
+.legend i{display:inline-block; width:.9rem; height:.2rem; border-radius:2px; vertical-align:middle; margin-right:.35rem}
+.plot{position:relative}
+.plot svg{max-width:100%; height:auto; display:block; background:#090612; border-radius:8px}
+svg.strip{max-width:100%; height:auto; display:block}
+.plot .hov{position:absolute; top:.4rem; right:.5rem; font-family:var(--mono); font-size:.72rem; color:var(--text); background:rgba(13,18,22,.85); padding:.15rem .4rem; border-radius:4px; pointer-events:none; white-space:pre; text-align:right}
+.segrow{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap} .segrow > span{color:var(--muted); font-size:.85rem}
+.seg{align-self:flex-start; display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+.seg button{background:var(--panel2); border:0; padding:.35rem .8rem; cursor:pointer; min-height:44px}
+.seg.small button{min-height:28px; padding:.1rem .6rem; font-size:.8rem}
+.seg button[aria-pressed=true]{background:var(--sig); color:#05181c}
+.nodata{color:var(--faint); font-style:italic; padding:1rem; border:1px dashed var(--line); border-radius:8px}
+.help{position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:5}
+.help[hidden]{display:none}
+.help div{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.5rem; max-width:34rem}
+.help h2{margin:0 0 .5rem}
+.help kbd{font-family:var(--mono); background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:0 .35rem}
+.help ul{padding-left:1.1rem; margin:.5rem 0}
+.ctl{display:contents}   /* desktop: the slider and the step buttons are header columns */
+.navbtns button#prev, .navbtns button#next{padding:0 .8rem; font-weight:600}
+.navbtns button#next{background:var(--sig); color:#05181c; border-color:var(--sig)} .navbtns button#next:hover{filter:brightness(1.1)}   /* the way on: highlighted like the primary links */
+.chipblks{display:flex; flex-wrap:wrap; gap:.4rem}
+.tip{position:fixed; z-index:45; pointer-events:none; max-width:20rem; background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:.4rem .6rem; font-size:.85rem; line-height:1.35; box-shadow:0 6px 20px #0009}
+/* phones and tablets: the header is the brand and the breadcrumb; the slider and the step buttons sit in a bar at the foot of the screen,
+   so the slider stays in reach while the plot it changes is on screen */
+@media (max-width:1000px){
+  header{display:flex; flex-wrap:wrap; padding:.5rem .75rem .6rem; gap:.25rem 1.25rem} nav.crumbs{flex-wrap:wrap; white-space:normal}
+  .ctl{display:flex; flex-direction:column; gap:.2rem; position:fixed; left:0; right:0; bottom:0; z-index:4; padding:.35rem .75rem calc(.35rem + env(safe-area-inset-bottom)); background:rgba(12,8,24,.96); border-top:1px solid var(--line)}
+  .ctl::before{content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:linear-gradient(90deg, var(--z2a-cyan), var(--z2a-purple) 50%, var(--z2a-magenta))}
+  .navbtns{justify-content:space-between} .navbtns button{min-width:3.5rem; min-height:44px; font-size:1.1rem} .navbtns .bt{display:none}
+  body{padding-bottom:var(--ctlh, 6rem)}
+}
+@media (hover:none){ #helpbtn{display:none} }   /* the keyboard shortcuts: nothing to press on a touch screen */
+@media (max-width:640px){
+  main{padding:.75rem} nav.crumbs{font-size:1rem}
+  .arrow{display:none} .blk, .blk.vco{background:var(--vco-bg); border-color:#4b3a78} .blk.lo{background:#2a1022; border-color:#6a2a55} .blk.mcu{background:#0e2228; border-color:#2a5a66}
+.blk.pin{flex:1 1 calc(50% - .4rem); min-width:0}
+  .stage, .detail{padding:.8rem}
+  .fig .ft{flex-wrap:wrap; gap:0 1rem} .fig .ft > span:first-child{white-space:normal}   /* titles may wrap here: the column is too narrow for one line */
+  .ro small, .ro b, .burst{white-space:normal} .bursts{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+.nl{position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:6}
+.nl[hidden]{display:none}
+.nl form{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.5rem; max-width:30rem; width:100%}
+.nl form::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; border-radius:14px 14px 0 0; background:linear-gradient(90deg, var(--z2a-cyan), var(--z2a-purple) 50%, var(--z2a-magenta))}
+.nl h2{margin:0 0 .4rem} .nl p{margin:.4rem 0; color:var(--muted)}
+.nl .row{display:flex; gap:.5rem; margin:.8rem 0 .4rem; flex-wrap:wrap}
+.nl input[type=email]{flex:1 1 12rem; min-width:0; font:inherit; padding:.45rem .6rem; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text)}
+.nl button{border-radius:8px; padding:.45rem .9rem; cursor:pointer; border:1px solid var(--line); background:var(--panel2)}
+.nl button.go{background:var(--z2a-purple); border-color:var(--z2a-purple); color:#fff; font-weight:600}
+.nl .msg{min-height:1.3em; font-size:.9rem} .nl .msg.ok{color:var(--ok)} .nl .msg.bad{color:var(--bad)}
+.nl .later{background:none; border:0; color:var(--faint); padding:.2rem 0; text-decoration:underline}
+.nl .hp{position:absolute; left:-5000px}
+.nl .msg .go{display:block; margin:.45rem 0 .3rem}
+footer{padding:0 1.25rem .6rem; color:var(--faint); font-size:.78rem; display:flex; justify-content:flex-end; flex-wrap:wrap; gap:.5rem}
+.loading{padding:3rem; color:var(--muted)}
+/* feedback mode (only where the page can save notes: the claude.ai artifact) */
+#fbbtn{margin-right:auto; min-height:28px; padding:0 .8rem; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text); font-weight:600; cursor:pointer}   /* in the footer, left: the header has no room for it at 1024 px */
+#fbbtn:hover{border-color:var(--sig2)}
+#fbbtn[aria-pressed=true]{background:var(--sig2); color:#1a1300; border-color:var(--sig2)}
+body.fbmode main, body.fbmode main *{cursor:crosshair !important}
+.fbbar{position:fixed; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + 3.6rem); z-index:20; background:var(--sig2); color:#1a1300; font-weight:600; font-size:.85rem; padding:.3rem .9rem; border-radius:999px; box-shadow:0 4px 18px #0008}
+.fbpin{position:absolute; z-index:8; width:1.5rem; height:1.5rem; margin:-.75rem 0 0 -.75rem; border-radius:50%; background:var(--sig2); color:#1a1300; font:700 .75rem/1.5rem var(--mono); text-align:center; border:2px solid #1a1300; cursor:pointer !important}
+.fbpin.done{background:var(--ok)}
+.fbpop{position:fixed; z-index:40; width:min(24rem, calc(100vw - 32px)); background:var(--panel); border:1px solid var(--sig2); border-radius:12px; padding:.8rem; display:flex; flex-direction:column; gap:.5rem; box-shadow:0 8px 30px #000a}
+.fbpop small{color:var(--muted); font-family:var(--mono); font-size:.72rem; overflow-wrap:anywhere}
+.fbpop textarea{font:inherit; min-height:6rem; resize:vertical; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text); padding:.5rem}
+.fbpop .row{display:flex; gap:.5rem; justify-content:flex-end; align-items:center}
+.fbpop .row span{margin-right:auto; color:var(--muted); font-size:.8rem}
+.fbpop button{border-radius:8px; padding:.35rem .9rem; border:1px solid var(--line); background:var(--panel2); cursor:pointer}
+.fbpop button.go{background:var(--sig2); border-color:var(--sig2); color:#1a1300; font-weight:600}
+.fbpop .txt{white-space:pre-wrap}
+.sidex{margin-top:auto}
+/* the More page: text and picture on the left; the links on the right, stretched to the same height; the pair centred in the page */
+.stage > .inner > .focus:has(.morelist){flex:0 0 auto !important; align-items:stretch !important; margin:auto 0}
+.focus:has(.morelist) .fplots{display:flex; flex-direction:column} .focus:has(.morelist) .morelist{flex:1; grid-auto-rows:1fr; grid-template-columns:repeat(2, minmax(0, 1fr))} .focus:has(.morelist) .morelist a{justify-content:center}
+.focus:has(.morelist) .sidex{margin-top:.4rem} .focus:has(.morelist) .morethumb{max-width:none} .focus:has(.morelist) .morethumb img{max-height:40vh; object-fit:cover}
+.morethumb{position:relative; display:block; max-width:26rem; border-radius:10px; overflow:hidden; border:1px solid var(--line)} .morethumb img{display:block; width:100%; height:auto} .morethumb span{position:absolute; left:.6rem; bottom:.5rem; background:#0c0818cc; color:var(--sig); font-weight:600; font-size:.85rem; padding:.2rem .6rem; border-radius:6px} .morethumb:hover{border-color:var(--sig)}
+.morelist{display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:.45rem}
+.morelist a{display:flex; flex-direction:column; gap:.1rem; padding:.45rem .7rem; border:1px solid var(--line); border-radius:10px; background:var(--panel2); text-decoration:none; color:var(--text)}
+.morelist a:hover{border-color:var(--sig)} .morelist b{color:var(--sig); font-size:.92rem} .morelist span{color:var(--muted); font-size:.78rem; line-height:1.3}
+.dist .seg button[disabled]{cursor:not-allowed}
+.mwc{display:inline-block; background:#4B5563; color:#fff !important; text-decoration:none; font-weight:600; border-radius:999px; padding:.05rem .6rem}
+/* the PLL explainer's additions: block status pills, the status list and legend, embedded figures */
+.stp{display:inline-flex; align-items:center; gap:.35rem; border:1px solid currentColor; border-radius:999px; padding:0 .55rem; font-size:.78rem; font-family:var(--mono); white-space:nowrap; vertical-align:middle; line-height:1.5}
+.stp i{display:inline-block; width:.62rem; height:.62rem; border-radius:50%; border:1.5px solid currentColor; box-sizing:border-box}
+.st-sim{color:#5cc8da} .st-sim i{background:currentColor}
+.st-mod{color:#f0954a} .st-mod i{background:linear-gradient(90deg, currentColor 50%, transparent 50%)}
+.st-plan{color:#b4a9cf} .st-plan i{border-style:dotted}
+.st-fut{color:#7d7196} .st-fut i{border-style:dotted; opacity:.7}
+.st-off{color:#81749e} .st-off i{border-style:dashed}
+.stlist{display:flex; flex-direction:column; gap:.5rem} .strow{display:flex; gap:.75rem; align-items:baseline} .strow .stp{flex:none; min-width:9.5rem; justify-content:flex-start}
+.stlegend{display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; font-size:.8rem; color:var(--muted); min-width:0} .stlegend > span{display:block; min-width:0; max-width:100%} .stlegend > span .stp, .stlegend > span svg{margin-right:.4rem}
+.chippage, .chipblks{min-width:0} .blk span .stp{margin-right:.3rem}
+.figimg{display:block; max-width:100%; width:auto; height:auto; max-height:42vh; margin:0 auto; border-radius:8px; background:#fff}   /* a tall figure (the layout) mustn't push the plots off the page */
+svg.dg.mini{max-height:42vh}
+.focus .side .status{margin:.45rem 0 0; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; color:var(--faint); font-size:.8rem}
+.blk .stp{font-size:.7rem}
+</style>
+</head>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="https://www.zerotoasiccourse.com" title="Zero to ASIC Course" aria-label="Zero to ASIC Course"><svg viewBox="0 0 3401.5 3401.6" aria-hidden="true"><g fill="currentColor" transform="matrix(1.3333333,0,0,-1.3333333,1322.7806,2078.743)"><g transform="matrix(5,0,0,5,-1133.86,-1133.8572)"><path transform="translate(338.1049,200.4037)" d="m 0,0 66.389,-22.676 -214.282,-56.036 15.083,29.348 h -110.97 l 131.522,261.79 H -274.566 C -296.924,174.5 -309.75,130.285 -309.75,83.061 c 0,-111.623 71.706,-206.523 171.573,-241.105 l 36.387,72.291 73.68,29.884 -57.325,-114.332 c 10.101,-1.237 20.385,-1.857 30.803,-1.857 61.288,0 117.509,21.622 161.506,57.626 L 57.358,113.964 Z"/><path transform="translate(283.4731,538.5829)" d="M 0,0 C -66.422,0 -126.907,-25.385 -172.292,-66.974 H 35.485 l -131.84,-261.941 h 47.291 l 11.221,22.308 42.174,-14.398 127.86,254.031 73.127,-339.567 c 31.288,42.342 49.784,94.716 49.784,151.423 C 255.102,-114.231 140.887,0 0,0"/></g></g></svg></a><span><a href="https://www.zerotoasiccourse.com" title="Zero to ASIC Course"><small>Zero to ASIC Course</small></a><a id="home" href="#step=0" title="Back to the first page"><b>433.92 MHz QPSK PLL</b></a></span></div>
+  <nav class="crumbs" aria-label="Level" id="crumbs"></nav>
+  <div class="ctl" id="ctl">
+  <div class="navbtns">
+    <button type="button" id="prev" aria-label="Previous step">&#8592;<span class="bt"> Back</span></button>
+    <span id="stepno" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="Next step"><span class="bt">Next </span>&#8594;</button>
+    <button type="button" id="helpbtn" aria-label="Keyboard shortcuts">?</button>
+  </div>
+  </div>
+</header>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<main id="main"><div class="loading">Loading…</div></main>
+<div class="capbar" id="capbar" hidden></div>
+<footer>
+  <button type="button" id="fbbtn" hidden aria-pressed="false" title="Feedback mode: click anything on the page to leave a note (f)">Feedback</button>
+  <span><a href="https://www.zerotoasiccourse.com/?utm_source=pll_explainer">Zero to ASIC Course</a> · <a href="https://www.zerotoasiccourse.com/newsletter/?utm_source=pll_explainer" id="nlfoot">Newsletter</a> · <a href="https://github.com/mattvenn/ihp-433-pll">github.com/mattvenn/ihp-433-pll</a> · <a class="mwc" href="https://github.com/mattvenn/ihp-433-pll#how-it-was-made" target="_blank" rel="noopener">Made with Gen AI</a></span>
+</footer>
+<div class="nl" id="nl" hidden role="dialog" aria-modal="true" aria-labelledby="nlh">
+  <form id="nlform" novalidate>
+    <h2 id="nlh">Enjoying the PLL?</h2>
+    <p>Get the Zero to ASIC Course newsletter: interviews, videos and news from the world of open source silicon, projects like Tiny Tapeout, and special offers for the course. Unsubscribe any time.</p>
+    <div class="row">
+      <input type="email" id="nlemail" name="EMAIL" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <button type="submit" class="go" id="nlgo">Subscribe</button>
+    </div>
+    <input class="hp" type="text" name="b_5d5a474f6c30e153ec17de7b5_eada08e6e4" tabindex="-1" value="" aria-hidden="true">
+    <div class="msg" id="nlmsg" aria-live="polite"></div>
+    <button type="button" class="later" id="nlclose">No thanks</button>
+  </form>
+</div>
+<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helph">
+  <div>
+    <h2 id="helph">Keys</h2>
+    <ul>
+      <li><kbd>→</kbd> or <kbd>Space</kbd>: next step of the tour (after the last, back to the first); <kbd>←</kbd>: back</li>
+      <li><kbd>Esc</kbd>: up one level</li>
+      <li><kbd>1</kbd>–<kbd>9</kbd>: go to that step; two digits quickly for steps 10 and up (<kbd>1</kbd> <kbd>2</kbd>: step 12)</li>
+      <li><kbd>f</kbd>: feedback mode: click anything to leave a note for the AI (on the claude.ai copy)</li>
+      <li><kbd>e</kbd>: edit the words on the page (on the claude.ai copy they save for the AI to merge; served by <code>edit.py</code>, straight to text.md)</li>
+      <li><kbd>?</kbd>: this help</li>
+    </ul>
+    <p>The URL keeps the step (<code>#step=7</code>) so a take can restart at the same place.</p>
+    <button type="button" class="close" id="helpclose">Close</button>
+  </div>
+</div>
+<script>
+const PAYLOAD = "/*__PAYLOAD__*/";
+const BRAND_JPG = "/*__BRAND__*/";   // Zero to ASIC header art behind the top bar (brand_header.jpg)
+if (BRAND_JPG.length > 20) document.documentElement.style.setProperty('--brandimg', `url(data:image/jpeg;base64,${BRAND_JPG})`);
+
+// ------------------------------------------------------------------ analytics + newsletter
+/* Google Analytics 4: only on a real web host (not file:, localhost / edit.py or a LAN address), and only once GA_ID is set.
+   Events: explainer_step (page, step), explainer_cp (corner, supply), explainer_bias (fingers), explainer_feedback, newsletter_shown / _subscribe / _dismiss */
+const GA_ID = 'G-2HQ02ESFZB';   // the GA4 web stream that zerotoasiccourse.com sends to (through its tag manager, GTM-PL32RC6)
+const GA_ON = !!GA_ID && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+if (GA_ON) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', GA_ID);
+}
+const track = (ev, p = {}) => { if (GA_ON) gtag('event', ev, p); };
+
+/* after NL_AFTER interactions (a new page, a button on a figure) offer the newsletter, once;
+   closing it or subscribing keeps it away for NL_QUIET_DAYS (per browser). ?nl in the URL shows it straight away (testing) */
+const NL_AFTER = 10, NL_QUIET_DAYS = 30;
+const NL_MC = 'https://zerotoasiccourse.us7.list-manage.com/subscribe/post-json?u=5d5a474f6c30e153ec17de7b5&id=eada08e6e4&f_id=006046e4f0';
+const nl = {n: 0, open: false};
+const nlGet = () => { try { return +localStorage.getItem('nl_quiet_until') || 0; } catch (e) { return 0; } };
+const nlQuiet = () => { try { localStorage.setItem('nl_quiet_until', Date.now() + NL_QUIET_DAYS * 864e5); } catch (e) {} };
+function interacted(ev, p) {
+  track(ev, p);
+  if (++nl.n === NL_AFTER) setTimeout(nlShow, 600);   // a moment after the click, so it doesn't land on top of the new page mid-read
+}
+function nlShow(force) {
+  if (nl.open || S.edit || (!force && nlGet() > Date.now())) return;
+  nl.open = true; $('nl').hidden = false; $('nlmsg').textContent = ''; $('nlmsg').className = 'msg';
+  $('nlemail').focus(); track('newsletter_shown', {after: nl.n});
+}
+function nlHide(why) {
+  if (!nl.open) return;
+  nl.open = false; $('nl').hidden = true; nlQuiet();
+  if (why) track('newsletter_dismiss', {how: why});
+}
+/* Mailchimp's JSONP endpoint, so the reader stays on the page; same list, interest groups and tag as the website's form */
+function nlSubmit(e) {
+  e.preventDefault();
+  const email = $('nlemail').value.trim(), msg = $('nlmsg');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'msg bad'; msg.textContent = 'Please enter a valid email address.'; return; }
+  if ($('nlform').querySelector('.hp').value) return;   // the bot trap was filled in
+  const cb = 'nlcb' + Date.now(), sc = document.createElement('script');
+  const q = new URLSearchParams({EMAIL: email, tags: '3895983', 'group[81839][1]': '', 'group[81839][2]': '', 'group[81839][8]': '', c: cb});
+  const done = (ok, text) => {
+    clearTimeout(t); delete window[cb]; sc.remove(); $('nlgo').disabled = false;
+    msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.textContent = text;
+    track('newsletter_subscribe', {result: ok ? 'ok' : 'error'});
+    if (ok) { nlQuiet(); setTimeout(() => nlHide(), 2500); }
+  };
+  const fallback = 'Could not reach the sign-up form. You can subscribe at zerotoasiccourse.com/newsletter.';
+  const t = setTimeout(() => done(false, fallback), 10000);
+  window[cb] = r => {
+    const text = (new DOMParser().parseFromString(r.msg || '', 'text/html').body.textContent || '').replace(/^\d+ - /, '');
+    if (/captcha/i.test(text)) {   // Mailchimp wants a captcha, which JSONP can't show: finish on its own page, from a real click
+      clearTimeout(t); delete window[cb]; sc.remove(); $('nlgo').disabled = false; track('newsletter_subscribe', {result: 'captcha'});
+      msg.className = 'msg'; msg.innerHTML = 'One more step: Mailchimp needs to check you\'re not a robot. <button type="button" class="go" id="nlmc">Continue ↗</button>';
+      $('nlmc').onclick = () => nlPost(email);
+      return;
+    }
+    if (r.result === 'success') done(true, 'Thanks! Check your inbox to confirm.');
+    else done(false, /already subscribed/i.test(text) ? 'You are already subscribed, thanks!' : text || fallback);
+  };
+  sc.onerror = () => done(false, fallback);
+  nl.fields = q;
+  sc.src = NL_MC + '&' + q; $('nlgo').disabled = true; msg.className = 'msg'; msg.textContent = 'Subscribing…';
+  document.head.appendChild(sc);
+}
+/* the website's plain form post, in a new tab: Mailchimp shows its captcha there and finishes the sign-up */
+function nlPost(email) {
+  const f = document.createElement('form');
+  f.method = 'post'; f.target = '_blank'; f.action = NL_MC.replace('/post-json?', '/post?');
+  for (const [k, v] of nl.fields) if (k !== 'c') { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = k === 'EMAIL' ? email : v; f.appendChild(i); }
+  document.body.appendChild(f); f.submit(); f.remove();
+  track('newsletter_subscribe', {result: 'mailchimp_page'}); nlQuiet();
+  $('nlmsg').className = 'msg ok'; $('nlmsg').textContent = 'Finish in the Mailchimp tab, then check your inbox to confirm. Thanks!';
+}
+const REPO = 'https://github.com/mattvenn/ihp-433-pll/blob/main/';
+const RAW = 'https://raw.githubusercontent.com/mattvenn/ihp-433-pll/main/';
+// 3D view of a layout cell in the TT GDS viewer (IHP SG13G2 layers; CMOS5L is SG13G2's MOS without the bipolar)
+const GDS = (n, dir = 'layout') => 'https://gds-viewer.tinytapeout.com/?url=' + RAW + dir + '/' + n + '.gds&pdk=ihp-sg13g2';
+let D = null;                       // decoded payload
+const S = {level: 'story', focus: null, block: null, step: 0};
+
+// ------------------------------------------------------------------ data
+// ------------------------------------------------------------------ data
+async function load() {
+  const bin = Uint8Array.from(atob(PAYLOAD), c => c.charCodeAt(0));
+  const txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+function dec(tr, scale = 1) {
+  if (!tr) return null;
+  const r = atob(tr.b), n = r.length, x = new Float32Array(n), y = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    x[i] = tr.t0 + (tr.t1 - tr.t0) * i / (n - 1);
+    y[i] = (tr.lo + (tr.hi - tr.lo) * r.charCodeAt(i) / 255) * scale;
+  }
+  return {x, y};
+}
+
+// ------------------------------------------------------------------ plotting
+function ticks(lo, hi, n = 5) {
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => span / s <= n) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const fmt = v => (Math.abs(v) >= 1e5 ? (v / 1e3).toFixed(0) + 'k' : Math.abs(v) >= 1000 ? v.toFixed(0) : Math.abs(v) >= 10 ? +v.toFixed(1) + '' : +v.toPrecision(3) + '').replace(/^-/, '−');   // a real minus sign
+let plotId = 0;
+const PLOTS = {};
+/* opts: series [{d:{x,y}, color, label, w, pts}], xl, yl, h, ylim, xlim, xlog, ylog, hl [{y,color,label}], vl [{x,color,label}], bands [{x0,x1,color}] */
+/* plots are drawn at the real pixel width of their column (GEO.w), with heights scaled by GEO.ph to fit the screen
+   and text in CSS pixels (GEO.f), so a wide column doesn't make a tall plot */
+const GEO = {w: 800, ph: 1, f: 14};
+function plot(opts) {
+  const F = GEO.f, W = GEO.w, H = Math.max(Math.round((opts.h || 250) * GEO.ph), Math.min(opts.h || 250, 140)), L = Math.round(F * 4.7), R = opts.y2lim ? Math.round(F * 4.2) : 14, T = 12, Bm = Math.round(F * 3);   // y2lim: a second axis on the right for series with y2: true
+  const id = 'p' + (plotId++);
+  const tx = opts.xlog ? Math.log10 : v => v, ty = opts.ylog ? Math.log10 : v => v;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  opts.series.forEach(s => { if (s.band) { s.band.x.forEach((X, i) => { x0 = Math.min(x0, tx(X)); x1 = Math.max(x1, tx(X)); y0 = Math.min(y0, ty(s.band.lo[i])); y1 = Math.max(y1, ty(s.band.hi[i])); }); return; }
+    if (!s.d || s.y2) return; for (let i = 0; i < s.d.x.length; i++) {
+    const X = tx(s.d.x[i]), Y = ty(s.d.y[i]); if (!isFinite(X) || !isFinite(Y)) continue;
+    x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } });
+  if (opts.xlim) [x0, x1] = opts.xlim.map(tx);
+  if (opts.ylim) [y0, y1] = opts.ylim.map(ty); else { const p = (y1 - y0) * 0.08 || 1; y0 -= p; y1 += p; }
+  const sx = v => L + (opts.xrev ? x1 - tx(v) : tx(v) - x0) / (x1 - x0) * (W - L - R),   /* xrev: x runs right to left */ sy = v => T + (1 - (ty(v) - y0) / (y1 - y0)) * (H - T - Bm);
+  const sy2 = opts.y2lim ? v => T + (1 - (v - opts.y2lim[0]) / (opts.y2lim[1] - opts.y2lim[0])) * (H - T - Bm) : sy;
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${opts.aria || opts.yl || 'plot'}" id="${id}">`;
+  (opts.bands || []).forEach(b => g += `<rect x="${Math.min(sx(b.x0), sx(b.x1))}" y="${T}" width="${Math.abs(sx(b.x1) - sx(b.x0))}" height="${H - T - Bm}" fill="${b.color}"/>`);
+  const xt = opts.xlog ? [1e-2, 0.1, 1, 10, 100, 1e3, 1e4, 1e5, 1e6].filter(v => tx(v) >= x0 - 1e-9 && tx(v) <= x1 + 1e-9) : ticks(x0, x1, 6);
+  const yt = opts.ylog ? [1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100, 1000].filter(v => ty(v) >= y0 && ty(v) <= y1) : ticks(y0, y1, 4);
+  xt.forEach(v => g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H - Bm}" stroke="#271e40"/><text x="${sx(v)}" y="${H - Bm + F + 4}" fill="#9f94bb" font-size="${F}" text-anchor="middle">${opts.xfmt ? opts.xfmt(v) : fmt(v)}</text>`);
+  yt.forEach(v => g += `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="#271e40"/><text x="${L - 8}" y="${sy(v) + F * .36}" fill="${opts.ycolor || '#9f94bb'}" font-size="${F}" text-anchor="end">${opts.yfmt ? opts.yfmt(v) : fmt(v)}</text>`);
+  if (opts.y2lim) {
+    ticks(opts.y2lim[0], opts.y2lim[1], 4).forEach(v => g += `<text x="${W - R + 8}" y="${sy2(v) + F * .36}" fill="${opts.y2color || '#9f94bb'}" font-size="${F}">${fmt(v)}</text>`);
+    if (opts.y2l) g += `<text x="${W - 4}" y="${T + F}" fill="${opts.y2color || '#9f94bb'}" font-size="${F}" text-anchor="end">${opts.y2l}</text>`;
+  }
+  if (opts.xl) g += `<text x="${(L + W - R) / 2}" y="${H - 6}" fill="#9f94bb" font-size="${F}" text-anchor="middle">${opts.xl}</text>`;
+  if (opts.yl && opts.yl.length <= 3) g += `<text x="4" y="${T + F}" fill="${opts.ycolor || '#9f94bb'}" font-size="${F}">${opts.yl}</text>`;
+  else if (opts.yl) g += `<text transform="translate(${F + 2} ${(T + H - Bm) / 2}) rotate(-90)" fill="#9f94bb" font-size="${F}" text-anchor="middle">${opts.yl}</text>`;
+  (opts.hl || []).forEach(h => g += `<line x1="${L}" x2="${W - R}" y1="${sy(h.y)}" y2="${sy(h.y)}" stroke="${h.color}" stroke-dasharray="6 5" stroke-width="1.5"/>` + (h.label ? `<text x="${h.left ? L + 6 : W - R - 6}" y="${sy(h.y) - 6}" fill="${h.color}" font-size="${F}" text-anchor="${h.left ? 'start' : 'end'}">${h.label}</text>` : ''));
+  (opts.vl || []).forEach(h => g += `<line class="vl ${h.cls || ''}" x1="${sx(h.x)}" x2="${sx(h.x)}" y1="${T}" y2="${H - Bm}" stroke="${h.color}" stroke-width="2"/>` + (h.label ? `<text x="${sx(h.x) + (sx(h.x) > W - 90 ? -6 : 6)}" y="${h.bottom ? H - Bm - 6 : T + F + 2}" fill="${h.color}" font-size="${F}" text-anchor="${sx(h.x) > W - 90 ? 'end' : 'start'}">${h.label}</text>` : ''));
+  const sy1 = sy;
+  g += `<clipPath id="${id}c"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - Bm}"/></clipPath><g clip-path="url(#${id}c)">`;
+  opts.series.forEach(s => {
+    const sy = s.y2 ? sy2 : sy1;
+    if (s.band) { const b = s.band, up = Array.from(b.x, (X, i) => `${sx(X).toFixed(1)},${sy(b.hi[i]).toFixed(1)}`), dn = Array.from(b.x, (X, i) => `${sx(X).toFixed(1)},${sy(b.lo[i]).toFixed(1)}`).reverse();
+      g += `<polygon points="${up.concat(dn).join(' ')}" fill="${s.color}" fill-opacity="${s.op || .55}" stroke="${s.color}" stroke-width="0.6"/>`; return; }
+    if (!s.d) return;
+    if (s.pts) { for (let i = 0; i < s.d.x.length; i++) g += `<circle cx="${sx(s.d.x[i])}" cy="${sy(s.d.y[i])}" r="5" fill="${s.color}"/>`; return; }
+    let p = '';
+    for (let i = 0; i < s.d.x.length; i++) { const Y = s.d.y[i]; if (!isFinite(ty(Y))) continue; p += (s.step && i ? `${sx(s.d.x[i]).toFixed(1)},${sy(s.d.y[i - 1]).toFixed(1)} ` : '') + `${sx(s.d.x[i]).toFixed(1)},${sy(Y).toFixed(1)} `; }
+    g += `<polyline points="${p}" fill="none" stroke="${s.color}" stroke-width="${s.w || 1.6}" stroke-linejoin="round" opacity="${s.op || 1}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>`;
+  });
+  g += `</g><line class="cur" x1="0" x2="0" y1="${T}" y2="${H - Bm}" stroke="#ffffff55" visibility="hidden"/></svg>`;
+  PLOTS[id] = {opts, sx, x0, x1, L, W, R, tx};
+  const leg = opts.series.filter(s => s.label).map(s => `<span><i style="${s.dash ? `background:none; border-top:2px dashed ${s.color}; height:0` : `background:${s.color}`}"></i>${s.label}</span>`).join('');   // dashed lines get a dashed key
+  return `<div class="plot" data-plot="${id}">${leg ? `<div class="legend">${leg}</div>` : ''}${g}<div class="hov" hidden></div></div>`;
+}
+function wirePlots(root) {
+  root.querySelectorAll('.plot').forEach(el => {
+    const P = PLOTS[el.dataset.plot]; if (!P) return;
+    const svg = el.querySelector('svg'), cur = svg.querySelector('.cur'), hov = el.querySelector('.hov');
+    const show = e => {
+      const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * P.W;
+      if (vx < P.L || vx > P.W - P.R) return;
+      const fr = (vx - P.L) / (P.W - P.L - P.R), X = P.x0 + (P.opts.xrev ? 1 - fr : fr) * (P.x1 - P.x0), xv = P.opts.xlog ? Math.pow(10, X) : X;
+      if (P.opts.tips) {   // a plot of dots: snap to the nearest one and show its description
+        const d = P.opts.series.find(s => s.pts).d; let i = 0;
+        d.x.forEach((v, k) => { if (Math.abs(v - xv) < Math.abs(d.x[i] - xv)) i = k; });
+        cur.setAttribute('x1', P.sx(d.x[i])); cur.setAttribute('x2', P.sx(d.x[i])); cur.setAttribute('visibility', 'visible');
+        hov.textContent = P.opts.tips(i); hov.hidden = false; return;
+      }
+      cur.setAttribute('x1', vx); cur.setAttribute('x2', vx); cur.setAttribute('visibility', 'visible');
+      const lines = [`${P.opts.xl ? P.opts.xl.split(' (')[0] : 'x'} ${fmt(xv)}`];
+      P.opts.series.forEach(s => { if (!s.d || !s.label || s.pts) return;
+        let i = 0, n = s.d.x.length; while (i < n - 1 && s.d.x[i] < xv) i++;
+        lines.push(`${s.label.split(':')[0]} ${fmt(s.d.y[i])}`); });
+      hov.textContent = lines.join('\n'); hov.hidden = false;
+    };
+    svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);   // touch: a tap shows the readout
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; cur.setAttribute('visibility', 'hidden'); hov.hidden = true; });   // and it stays after the finger lifts
+  });
+}
+/* a number in running text gets a fixed-width slot, so changing it never rewraps the line */
+const N = (t, ch = 8, align = 'right') => `<span class="num" style="min-width:${ch}ch; text-align:${align}">${t}</span>`;
+function fig(title, body, src) {
+  const ft = title || src ? `<div class="ft"><span title="${String(title).replace(/<[^>]*>/g, '')}">${title}</span>${src ? `<span class="src">${src}</span>` : ''}</div>` : '';
+  return `<div class="fig">${ft}${body}</div>`;
+}
+const NODATA = what => `<div class="nodata">No ${what} data in this build: the results file is missing (gendata.py lists it).</div>`;
+// ------------------------------------------------------------------ words
+/* every heading, page text and tour caption is in docs/explainer/text.md (gendata.py embeds it; edit.py serves it live).
+   Press e to type into the page: edit mode shows the raw text, and edits save back to text.md through edit.py. */
+let TEXT = {};
+const pageId = () => S.block || (S.level + (S.focus ? ':' + S.focus : ''));
+const T = (id, f) => (TEXT[id] || {})[f] || '';
+const nm = id => T(id, 'name') || id;
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* {name} in the page text: numbers from the results files */
+const FILL = {
+  pn1: () => (D.pn ? D.pn.L['1e+06'].toFixed(1) : '-80.7').replace('-', '−') + ' dBc/Hz',
+  pn10: () => (D.pn ? D.pn.L['1e+07'].toFixed(1) : '-103.9').replace('-', '−') + ' dBc/Hz',
+};
+const prose = t => t.replace(/\{(\w+)\}/g, (m, k) => FILL[k] ? FILL[k]() : m).split(/\n\s*\n/).map(x => `<p>${xrefs(x)}</p>`).join('');
+/* a heading or text: formatted normally, raw and editable in edit mode */
+const ed = (id, f, tag, attrs, html) => {
+  if (!S.edit) return `<${tag} ${attrs}>${html}</${tag}>`;
+  const cls = (attrs.match(/class="([^"]*)"/) || [])[1] || '', rest = attrs.replace(/class="[^"]*"/, '');
+  return `<${tag} ${rest} class="${cls} editable${f === 'body' ? ' edbody' : ''}" contenteditable="plaintext-only" spellcheck="true" data-id="${id}" data-f="${f}">${esc(T(id, f))}</${tag}>`;
+};
+// ------------------------------------------------------------------ blocks
+/* lvl: story (the opening and closing pages) or the diagram section the block is in (loop, vco, tx, dig).
+   st: the block's status, as the diagram draws it (STL). doc: the write-up behind it; gds: a layout cell in layout/;
+   code: the script or model the numbers come from */
+const B = {
+  intro: {lvl: 'story', more: false, plot: () => figIntro()},
+  ref: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', plot: () => figRef()},
+  pfd: {lvl: 'loop', st: 'plan', doc: 'docs/cp_results.md', code: 'sim/cp/cp_lock.py', plot: () => figPfd()},
+  cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cplib.py', plot: () => figCp()},
+  lf: {lvl: 'loop', st: 'mod', doc: 'model/README.md', code: 'model/cp_spurs.py', plot: () => figLf()},
+  div: {lvl: 'loop', st: 'plan', doc: 'model/README.md', code: 'model/pll_model.py', plot: () => figDiv()},
+  bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/bias_dac_ring.py', plot: () => figBias()},
+  cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/coarse_dac.py', plot: () => figCdac()},
+  fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/fine/fine_leg_full.py', plot: () => figFine()},
+  ring: {lvl: 'vco', st: 'sim', doc: 'docs/vco_results.md', gds: 'ring5', code: 'sim/pn/isf.py', plot: () => figRing()},
+  quad: {lvl: 'tx', st: 'plan', doc: 'docs/history.md', plot: () => figQuad()},
+  pi: {lvl: 'tx', st: 'mod', doc: 'model/README.md', code: 'model/tx_spectrum.py', plot: () => figPi()},
+  ls: {lvl: 'tx', st: 'plan', doc: 'STATUS.md', plot: () => figLs()},
+  drv: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/pn_mask.py', plot: () => figDrv()},
+  board: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/etsi_mask.py', plot: () => figBoard()},
+  rx: {lvl: 'tx', st: 'fut', doc: 'README.md', plot: () => ''},
+  ctl: {lvl: 'dig', st: 'plan', doc: 'STATUS.md', plot: () => figCtl()},
+  supply: {lvl: 'dig', doc: 'CLAUDE.md', plot: () => figSupply()},
+  more: {lvl: 'story', more: false, plot: () => figMore()},
+};
+const HALF = {loop: 'Reference and loop', vco: 'VCO and tuning', tx: 'Transmitter', dig: 'Digital and supplies'};
+/* status: [short tag in the diagram, name, what it means] */
+const STL = {
+  sim: ['sim', 'simulated', 'transistor level, schematic simulations'],
+  mod: ['model', 'sized / modelled', 'values chosen and checked with a model or ideal parts; no transistor-level design yet'],
+  plan: ['planned', 'planned', 'decided, not designed yet'],
+  fut: ['later', 'later', 'a later stage of the project'],
+  off: ['', 'off chip', 'on the demo board'],
+};
+const STC = {sim: '#5cc8da', mod: '#f0954a', plan: '#b4a9cf', fut: '#7d7196', off: '#81749e'};   // blue, orange, grey: no red or green
+const stPill = st => st && STL[st] ? `<span class="stp st-${st}" style="color:${STC[st]}" title="${STL[st][2]}"><i></i>${STL[st][1]}</span>` : '';   // inline colour: .blk span would grey it
+
+// ------------------------------------------------------------------ figures
+const ro = (label, val, cls = '', tip = '') => `<div class="ro"${tip ? ` title="${tip}"` : ''}><small>${label}</small><b class="${cls}">${String(val).replace(/(^|[\s(\/])-(?=\d)/g, '$1−')}</b></div>`;   // a real minus sign
+const NA = '<span style="color:var(--faint)">–</span>';
+/* an existing figure from docs/img, embedded by gendata.py */
+function figImg(key, title, src, maxh) {
+  const im = D.img && D.img[key];
+  if (!im) return NODATA(key);
+  return fig(title, `<a href="${REPO}docs/img/${IMGFILE[key] || key + '.png'}" target="_blank" rel="noopener" title="Open the full-size figure"><img class="figimg" src="data:${im.m};base64,${im.b}" alt="${String(title).replace(/<[^>]*>/g, '').replace(/"/g, '')}" style="aspect-ratio:${im.w}/${im.h}${maxh ? '; max-height:' + maxh : ''}"></a>`, src);
+}
+const IMGFILE = {model_pn_ring: 'model_phase_noise_ring.png'};
+/* a small table: rows of cells, the first row the header */
+const tbl = rows => `<table class="regs"><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+/* log-spaced points */
+const logspace = (a, b, n) => Array.from({length: n}, (_, i) => Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * i / (n - 1)));
+
+/* the status of every block page, for the opening page's list */
+function stList() {
+  const ids = Object.keys(B).filter(id => B[id].st && B[id].st !== 'off');
+  return ['sim', 'mod', 'plan', 'fut'].map(s => {
+    const l = ids.filter(id => B[id].st === s);
+    return l.length ? `<div class="strow">${stPill(s)}<span>${l.map(id => `<button type="button" class="xref" data-block="${id}">${T(id, 'short') || nm(id)}</button>`).join(', ')}</span></div>` : '';
+  }).join('');
+}
+function figIntro() {
+  return `<div class="readouts">${ro('carrier', '433.92 MHz')}${ro('ring VCO, 4 × the carrier', '1735.68 MHz')}${ro('reference, from the RP2350', '25 MHz')}${ro('divider N = 1735.68 / 25', '69.4272')}${ro('loop bandwidth, phase margin', '1 MHz, 60°')}</div>` +
+    fig('where each block is (click one to open its page)', `<div class="stlist">${stList()}</div>`, 'at the time of writing') +
+    fig('the whole chip', `<div class="dgwrap">${dgSVG({cls: 'mini'})}</div>`, 'functional diagram');
+}
+function figRef() {
+  return `<div class="readouts">${ro('reference', '25 MHz')}${ro('its harmonics nearest the carrier', '425 / 450 MHz')}${ro('closest to 433.92 MHz', '8.92 MHz away')}${ro('its phase noise', 'not measured', 'mid')}</div>` +
+    fig('how much of the reference\'s phase noise reaches each point (inside the loop bandwidth)', tbl([['where', 'multiplied by', 'in dB'], ['the ring, 1735.68 MHz', 'N = 69.43', '+36.8 dB'], ['the carrier, 433.92 MHz', 'N / 4 = 17.36', '+24.8 dB']]), '20 log10 of the ratio');
+}
+function figPfd() {
+  return `<div class="readouts">${ro('reset delay', 'about 200 ps')}${ro('compares', '25 MHz with f_div')}${ro('in the simulations', 'behavioural', 'mid', 'two XSPICE flip-flops and an AND gate in sim/cp/cp_lock.py')}</div>` +
+    figImg('pfd_timing', 'UP and DN for a reference edge that arrives first', 'docs/img/pfd_timing.png, illustration, not to scale');
+}
+
+/* the charge pump: DC match (plain mirrors against the replica loop) and the closed-loop lock */
+const CP_CORNERS = ['tt', 'ss', 'ff', 'sf', 'fs'], CP_VDD = ['1.14', '1.2', '1.26'];
+function cpMismatch(d) {   // worst |UP − DN| / mean over the Vctrl window 0.34-0.93 V, in %
+  let w = 0; d.vc.forEach((v, i) => { if (v >= 0.34 - 1e-6 && v <= 0.93 + 1e-6) w = Math.max(w, Math.abs(d.up[i] - d.dn[i]) / ((d.up[i] + d.dn[i]) / 2)); });
+  return w * 100;
+}
+function figCp() {
+  const c = D.cp; if (!c) return NODATA('charge pump');
+  let h = '';
+  if (c.dc) {
+    const cor = S.cpCor || 'tt', vdd = S.cpVdd || '1.14', k = `${cor}_${vdd}`, pl = c.dc.plain[k], rp = c.dc.rep[k];
+    const seg = (key, vals, cur, lab) => `<div class="seg small" role="group" aria-label="${lab}">${vals.map(v => `<button type="button" data-${key}="${v}" aria-pressed="${v === cur}">${v}${key === 'cpvdd' ? ' V' : ''}</button>`).join('')}</div>`;
+    h += `<div class="segrow"><span>corner</span>${seg('cpcor', CP_CORNERS, cor, 'process corner')}<span>supply</span>${seg('cpvdd', CP_VDD, vdd, 'supply voltage')}</div>`;
+    h += `<div class="readouts">${ro('UP / DN mismatch, plain mirrors', cpMismatch(pl).toFixed(1) + ' %', '', 'worst over Vctrl 0.34-0.93 V')}${ro('with the replica-bias loop', cpMismatch(rp).toFixed(2) + ' %', '', 'worst over Vctrl 0.34-0.93 V, both amplifiers real')}${ro('worst reference spur, 45 runs', '−74.7 dBc', '', 'docs/cp_results.md Table III')}${ro('settling after an N step', '1.6-1.8 µs', '', 'to within 100 kHz at the VCO')}</div>`;
+    const mk = (d, f) => ({x: d.vc, y: d[f]});
+    h += fig(`UP and DN current against Vctrl, ${cor}, ${vdd} V, 27 °C`, plot({series: [
+      {d: mk(pl, 'up'), color: 'var(--sig)', label: 'UP, plain mirrors', w: 1.6, dash: '6 4'}, {d: mk(pl, 'dn'), color: 'var(--tx)', label: 'DN, plain mirrors', w: 1.6, dash: '6 4'},
+      {d: mk(rp, 'up'), color: 'var(--sig)', label: 'UP, replica loop', w: 2.6}, {d: mk(rp, 'dn'), color: 'var(--tx)', label: 'DN, replica loop', w: 1.6}],
+      xl: 'Vctrl (V)', yl: 'current (µA)', h: 200, bands: [{x0: 0.34, x1: 0.93, color: '#ffffff08'}]}), 'sim/cp/results/cp_dc*.json');
+  }
+  if (c.lock) {
+    const L = c.lock, labs = {'0.4': 'N + 0.4', '-0.4': 'N − 0.4', '0': 'N', '0.0': 'N'};
+    const vl = [{x: L.t_on, color: '#b4a9cf88', label: 'clocks start', bottom: true}].concat(L.steps.map(([t, dn]) => ({x: t * 1e6, color: '#b4a9cf88', label: labs[String(dn)] || 'N ' + dn, bottom: true})));
+    h += fig('closed loop: the VCO\'s frequency minus N × 25 MHz, one point per reference cycle', plot({series: [{d: {x: L.t, y: L.f}, color: 'var(--sig)', w: 1.8}],
+      xl: 'time (µs)', yl: 'error (MHz)', h: 190, vl, xlim: [0, L.t[L.t.length - 1]]}), 'sim/cp/results/cp_lock_tt_1.2.json, tt, 1.2 V');
+    h += fig('the control voltage and the UP source\'s gate pb, which the replica loop sets', plot({series: [{d: {x: L.t, y: L.vctrl}, color: 'var(--sig)', label: 'Vctrl', w: 1.8}, {d: {x: L.t, y: L.pb}, color: 'var(--tx)', label: 'pb', w: 1.8}],
+      xl: 'time (µs)', yl: 'V', h: 150, xlim: [0, L.t[L.t.length - 1]]}), 'the same run');
+  }
+  return h;
+}
+
+/* the loop filter: the open-loop gain computed here from the chosen values */
+const LF = {c1: 9.28e-12, c2: 0.718e-12, r: 64e3, icp: 178e-6, kvco: 41.3e6, n: 69.4272};
+function lfG(f) {   // open-loop gain G(j 2 pi f): Icp / 2pi * Z(s) * 2pi Kvco / s / N, as model/pll_model.py transfer()
+  const {c1, c2, r, icp, kvco, n} = LF, ct = c1 + c2, w = 2 * Math.PI * f;
+  // Z = (1 + s R C1) / (s Ct (1 + s R C1 C2 / Ct)); G = Icp Kvco Z / (s N); complex arithmetic with s = j w
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const num = [1, w * r * c1], den = mul([0, w * ct], [1, w * r * c1 * c2 / ct]);
+  const z = div(num, den), g = div(mul([icp * kvco, 0], z), [0, w * n]);
+  return g;
+}
+function figLf() {
+  const f = logspace(1e4, 1e8, 240), g = f.map(lfG), mag = g.map(z => 20 * Math.log10(Math.hypot(z[0], z[1]))), ph = g.map(z => Math.atan2(z[1], z[0]) * 180 / Math.PI);
+  let i = 0; while (i < f.length - 1 && mag[i + 1] > 0) i++;
+  const u = mag[i] / (mag[i] - mag[i + 1]), fc = f[i] * Math.pow(f[i + 1] / f[i], u), z = lfG(fc), pm = 180 + Math.atan2(z[1], z[0]) * 180 / Math.PI;
+  const fz = 1 / (2 * Math.PI * LF.r * LF.c1), fp = (LF.c1 + LF.c2) / (2 * Math.PI * LF.r * LF.c1 * LF.c2), x = f.map(v => v / 1e6);
+  return `<div class="readouts">${ro('C1', '9.28 pF')}${ro('R', '64 kΩ')}${ro('C2', '0.72 pF')}${ro('zero', (fz / 1e3).toFixed(0) + ' kHz')}${ro('third pole', (fp / 1e6).toFixed(2) + ' MHz')}${ro('crossover, computed here', (fc / 1e6).toFixed(2) + ' MHz')}${ro('phase margin, computed here', pm.toFixed(1) + '°')}${ro('MOS capacitor area', '1,100 µm²', '', 'about; model/README.md Table VI')}</div>` +
+    fig('open-loop gain: charge pump 178 µA, this filter, Kvco 41.3 MHz/V, ÷ 69.43', plot({series: [{d: {x, y: mag}, color: 'var(--sig)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'gain (dB)', h: 180, ylim: [-60, 80],
+      hl: [{y: 0, color: '#b4a9cf', label: '0 dB', left: true}], vl: [{x: fc / 1e6, color: 'var(--tx)', label: `${(fc / 1e6).toFixed(2)} MHz`}]}), 'computed in the page from the values') +
+    fig('open-loop phase', plot({series: [{d: {x, y: ph}, color: 'var(--tx)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'phase (°)', h: 150, ylim: [-185, -85],
+      hl: [{y: -180, color: '#b4a9cf', label: '−180°', left: true}], vl: [{x: fc / 1e6, color: 'var(--sig)', label: `${pm.toFixed(0)}° margin`}]}), 'the same');
+}
+function figDiv() {
+  return `<div class="readouts">${ro('N on average', '69.4272')}${ro('ΣΔ modulator', 'MASH-1-1-1')}${ro('phase error at the carrier, 1 kHz - 12.5 MHz', '4.03° rms', '', 'model, 1 MHz bandwidth; VCO 54 %, ΣΔ 44 %')}${ro('with a 10-phase divider (option)', '2.04° rms', '', 'model, about 2.26 MHz bandwidth; not decided')}</div>` +
+    figImg('model_pn_ring', 'Fig. 2 of the model: phase noise at the carrier per source, and against loop bandwidth', 'docs/img/model_phase_noise_ring.png, model/pll_model.py');
+}
+
+/* bias reference B + DAC + ring against temperature, for 11, 12 or 13 CTAT fingers */
+function figBias() {
+  const rows = D.bias; if (!rows) return NODATA('bias');
+  const cs = [...new Set(rows.map(r => r.c))], c = S.biasC || 12, sel = rows.filter(r => r.c === c), T = [20, 30, 40];
+  const col = {ss: 'var(--sig)', tt: '#f1edf8', ff: 'var(--tx)'}, dash = {ss: '6 4', tt: '', ff: '2 3'};
+  const series = sel.map(r => ({d: {x: T, y: r.f.map(v => v - r.f[1])}, color: col[r.corner], label: `${r.corner}: ${r.f[1].toFixed(0)} MHz at 30 °C`, w: 2.2, dash: dash[r.corner]}))
+    .concat(sel.map(r => ({d: {x: T, y: r.f.map(v => v - r.f[1])}, color: col[r.corner], pts: true})));
+  return `<div class="segrow"><span>CTAT fingers (with 13 PTAT)</span><div class="seg small" role="group" aria-label="CTAT fingers">${cs.map(v => `<button type="button" data-biasc="${v}" aria-pressed="${v === c}">${v}${v === 12 ? ' (chosen)' : ''}</button>`).join('')}</div></div>` +
+    `<div class="readouts">${sel.map(r => ro(`drift 20-40 °C, ${r.corner}`, (r.drift > 0 ? '+' : '') + r.drift.toFixed(1) + ' MHz')).join('')}</div>` +
+    fig(`ring frequency change from 30 °C: bias B, the coarse DAC at code 16 and the ring, all transistor level`, plot({series, xl: 'temperature (°C)', yl: 'change (MHz)', h: 220, ylim: [-11, 11], xlim: [19, 41],
+      hl: [{y: 0, color: '#81749e'}]}), 'sim/dac/results/bias_dac_ring_code16.txt');
+}
+function figCdac() {
+  const d = D.cdac; if (!d) return NODATA('coarse DAC');
+  const at = (cor, vg) => d.rows.find(r => r.corner === cor && Math.abs(r.vg - vg) < 1e-6), code = Array.from({length: 64}, (_, i) => i);
+  const col = {ss: 'var(--sig)', tt: '#f1edf8', ff: 'var(--tx)'}, tt = at('tt', 0.15);
+  const series = ['ss', 'tt', 'ff'].map(c => { const r = at(c, 0.15); return {d: {x: code, y: code.map(k => r.base + k * r.lsb)}, color: col[c], label: `${c}: ${r.lsb.toFixed(2)} µA per code`, w: 2, step: true}; });
+  return `<div class="readouts">${ro('one code (LSB), tt', tt.lsb.toFixed(2) + ' µA')}${ro('base, tt', tt.base.toFixed(0) + ' µA')}${ro('code 63, tt', tt.full.toFixed(0) + ' µA')}${d.mc.sigma ? ro(`σ, step 31→32 (${d.mc.chips} chips)`, d.mc.sigma.toFixed(2) + ' LSB', '', 'Monte Carlo with mismatch, tt, vg 0.15 V') : ''}${d.mc.largest ? ro('largest step, any chip', d.mc.largest.toFixed(2) + ' LSB', '', 'under 1.4: no gaps the fine leg can\'t fill') + ro('smallest step, any chip', d.mc.smallest.toFixed(2) + ' LSB', '', 'over 0: the DAC never goes backwards') : ''}</div>` +
+    fig('current the DAC draws from vg against its code, vg 0.15 V, 27 °C', plot({series, xl: 'code', yl: 'current (µA)', h: 190}), 'base + code × LSB from sim/dac/results/coarse_dac.txt') +
+    figImg('vbf_settling', 'bias settling after a code change, through the vbf filter', 'docs/img/vbf_settling.png, sim/dac/vbf_settling.py, tt');
+}
+function figFine() {
+  const r = D.fine; if (!r) return NODATA('fine leg');
+  const k = r.map(x => x.kmid), g = r.map(x => x.range);
+  return `<div class="readouts">${ro('Kvco in the middle of the window', `${Math.min(...k).toFixed(0)}-${Math.max(...k).toFixed(0)} MHz/V`)}${ro('tuning range over a 0.4 V window', `${Math.min(...g).toFixed(1)}-${Math.max(...g).toFixed(1)} MHz`)}${ro('Vctrl windows, all cases', '0.34-0.93 V')}${ro('mirror pole', '447 MHz', '', 'about 0.1° of lag at a 1 MHz loop')}</div>` +
+    fig('Kvco and range per corner and vg', tbl([['corner', 'vg', 'Vctrl window', 'Kvco (MHz/V)', 'range']].concat(r.map(x => [x.corner, x.vg.toFixed(2) + ' V', `${x.win[0].toFixed(2)}-${x.win[1].toFixed(2)} V`, `${x.kv[0].toFixed(0)}-${x.kv[1].toFixed(0)}, mid ${x.kmid.toFixed(1)}`, x.range.toFixed(1) + ' MHz']))), 'sim/fine/results/fine_leg_full.txt') +
+    figImg('fine_leg_full', 'the complete fine leg on the ring', 'docs/img/fine_leg_full.png');
+}
+/* ring phase noise by the ISF (impulse sensitivity function) method, with its largest contributors */
+const PN_STYLE = {total: ['#f1edf8', 2.6, '', 'total'], 'ring PMOS flicker': ['var(--sig)', 1.6, '', 'ring PMOS flicker'], 'ring PMOS thermal': ['var(--sig)', 1.4, '6 4', 'ring PMOS thermal'],
+  'ring NMOS flicker': ['var(--vco)', 1.4, '2 3', 'ring NMOS flicker'], 'feed: base leg': ['var(--tx)', 1.6, '', 'DAC base leg'], 'feed: R vbb->base': ['var(--tx)', 1.4, '6 4', 'base filter resistor'],
+  'VDD (100 nV/rtHz, assumed)': ['#81749e', 1.4, '6 4', 'supply noise (assumed)']};
+function figRing() {
+  const p = D.pn; let h = '';
+  if (p) {
+    const x = p.f.map(v => v / 1e6);
+    const series = Object.entries(p.curves).filter(([k]) => PN_STYLE[k]).reverse().map(([k, y]) => ({d: {x, y}, color: PN_STYLE[k][0], w: PN_STYLE[k][1], dash: PN_STYLE[k][2] || undefined, label: PN_STYLE[k][3]}));
+    h += `<div class="readouts">${ro('this run, code 16', (p.f0 / 1e6).toFixed(1) + ' MHz')}${ro('dBc/Hz at 1 MHz offset', p.L['1e+06'].toFixed(1))}${ro('dBc/Hz at 10 MHz', p.L['1e+07'].toFixed(1))}${p.p_ring_mw ? ro('ring power', (p.p_ring_mw * 1e3).toFixed(0) + ' µW') : ''}${p.k_i ? ro('tuning by current', p.k_i.toFixed(1) + ' MHz/µA') : ''}</div>`;
+    h += fig('free-running phase noise and its largest contributors', plot({series, xlog: true, xl: 'offset from the carrier (MHz)', yl: 'dBc/Hz', h: 230, ylim: [-130, -10], xlim: [0.01, 10]}), 'sim/pn/results/ring_pn_bf.json, tt, schematic');
+  } else h += NODATA('phase noise');
+  return h + figImg('ring5_layout', 'the ring core\'s layout, 8.5 × 9.6 µm: PMOS at the top, NMOS below', 'layout/ring5.gds, docs/img/ring5_layout.png', '22vh');
+}
+/* the ÷4: a two-flip-flop Johnson counter, drawn ideal */
+const lanes = (rows, gap, w = 1.8) => rows.map(([d, label, color, dash], i) => ({d: {x: d.x, y: d.y.map(v => v - i * gap)}, label, color, w, dash, step: true}));
+function figQuad() {
+  const P = 1e3 / 1735.68, N = 12, sq = f => { const x = [], y = []; for (let k = 0; k <= N * 2; k++) { x.push(k * P / 2); y.push(f(k)); } return {x, y}; };
+  const vco = sq(k => k % 2 ? 0 : 1), I = sq(k => Math.floor(k / 2) % 4 < 2 ? 1 : 0), Q = sq(k => { const m = (Math.floor(k / 2) + 3) % 4; return m < 2 ? 1 : 0; });
+  return `<div class="readouts">${ro('in', '1735.68 MHz')}${ro('out', '4 × 433.92 MHz')}${ro('I to Q', '90°, one ring period')}</div>` +
+    fig('ring clock in, I and Q out (ideal flip-flops)', plot({series: lanes([[vco, 'ring, 1735.68 MHz', 'var(--vco)'], [I, 'I, 433.92 MHz', 'var(--sig)'], [Q, 'Q: one ring period, 90°, later', 'var(--tx)']], 1.6),
+      xl: 'time (ns)', yl: 'each signal, offset', h: 230, yfmt: () => ''}), 'illustration');
+}
+function figPi() {
+  return `<div class="readouts">${ro('modulation', 'offset QPSK')}${ro('symbol rate', '25 k symbols/s')}${ro('RC on each tap weight', 'about 4 µs')}${ro('99 % bandwidth', '122 kHz')}${ro('channel', '200 kHz')}${ro('worst margin to the ETSI masks at +10 dBm', '26.6 dB', '', 'model, within ±1.6 MHz')}</div>` +
+    figImg('etsi_mask', 'against the ETSI EN 300 220-1 masks', 'docs/img/etsi_mask.png, model/etsi_mask.py');
+}
+function figLs() {
+  return `<div class="readouts">${ro('from', '1.2 V core')}${ro('to', '3.3 V VAPWR')}${ro('at', '433.92 MHz')}</div>`;
+}
+function figDrv() {
+  return `<div class="readouts">${ro('output power', 'about +5 dBm', 'mid', 'scaled from earlier radios, not simulated on IHP')}${ro('supply', 'VAPWR 3.3 V')}${ro('phase-noise margin', '5.5 dB', '', 'to the ETSI mask in a 200 kHz channel at +5 dBm, model/pn_mask.py')}${ro('Tiny Tapeout analog switch', '12.6 Ω', '', 'simulated, sim/pad/tt_asw_3v3.spice')}</div>` +
+    fig('why the driver is not on the 1.2 V core', tbl([['', 'on the 1.2 V core', 'on 3.3 V VAPWR'], ['output power (estimate)', 'about −3 dBm', 'about +5 dBm'], ['its 12 mA through about 5 Ω of grid', '60 mV on the ring\'s supply', 'off the ring\'s supply'], ['ring moves by', 'about 34 MHz (563 MHz/V)', 'not at all'], ['phase-noise margin, 200 kHz channel', '13.5 dB', '5.5 dB']]), 'CLAUDE.md, model/results/pn_mask.txt') +
+    fig('output power of my earlier radios, at 3.3 V', tbl([['radio', 'process', 'output power'], ['FSK radio', 'GF180', '+6.3 dBm (simulated)'], ['OOK radio', 'sky130', '+3.2 to +4 dBm']]), 'the estimate scales from these');
+}
+function figBoard() {
+  return `<div class="readouts">${ro('3rd harmonic without a filter', 'about −11.7 dBc', '', 'model/README.md, square-wave output into 50 Ω')}${ro('limit above 1 GHz', '−30 dBm')}${ro('filter needed', 'about 20-30 dB at the 3rd')}${ro('GF180 board filter, simulated', '−55 to −60 dBc', 'mid', 'a paper design, not built or measured')}</div>`;
+}
+function figCtl() {
+  return fig('what the control logic will do', tbl([['part', 'job', 'status'], ['coarse-code search', 'count the ring against the 25 MHz reference, pick the coarse DAC code nearest 1735.68 MHz', stPill('plan')],
+    ['lock detector', 'check that f_div stays in step with the reference', stPill('plan')], ['ΣΔ modulator', 'third-order MASH: set the divider\'s N each cycle so it averages 69.4272', stPill('plan')],
+    ['SPI registers', 'the RP2350 writes the codes and settings and reads the status', stPill('plan')], ['symbols to tap weights', 'how the data reaches the interpolator: not decided', stPill('plan')]]), 'Verilog, STATUS.md roadmap');
+}
+function figSupply() {
+  return fig('the two supplies', tbl([['rail', 'voltage', 'what it powers'], ['VDPWR', '1.2 V ± 5 %', 'the core: ring, bias, DACs, fine leg, the charge pump\'s sources and output stages, the logic (and Tiny Tapeout\'s own multiplexer)'],
+    ['VAPWR', '3.3 V', 'the charge pump\'s two amplifiers (hv input pairs), the TX driver; only our project and the analog multiplexers']]), 'CLAUDE.md, docs/cp_results.md') +
+    `<div class="readouts">${ro('2 × 2 tiles without VAPWR', '419.52 × 313.74 µm')}${ro('2 × 2 tiles with VAPWR', '404.16 × 313.74 µm')}${ro('RC filter on the amplifiers\' VAPWR', 'open', 'mid')}</div>`;
+}
+function figMore() {
+  const L = [['Status', 'STATUS.md', 'where the design is, the roadmap'], ['How it was made', 'README.md#how-it-was-made', 'who did what: me and the AI'],
+    ['VCO results', 'docs/vco_results.md', 'the ring, devices, tuning'], ['Charge pump', 'docs/cp_results.md', 'topology, mismatch, spurs, lock'],
+    ['System model', 'model/README.md', 'phase noise, spurs, the TX spectrum, ETSI masks'], ['Verification', 'docs/verification.md', 'every check with its run command'],
+    ['History', 'docs/history.md', 'each block\'s decisions and why'], ['This explainer\'s source', 'docs/explainer/README.md', 'where every number comes from']];
+  return `<div class="links"><a class="secondary" href="https://github.com/mattvenn/ihp-433-pll" target="_blank" rel="noopener">GitHub repo ↗</a></div>
+    <div class="morelist">${L.map(([t, u, d]) => `<a href="${REPO + u}" target="_blank" rel="noopener"><b>${t} ↗</b><span>${d}</span></a>`).join('')}</div>`;
+}
+
+// ------------------------------------------------------------------ chip pages
+/* narrow screens: the diagram's labels are too small to read or tap, so each section is cropped and its blocks are also buttons underneath */
+const DGVB = {loop: '0 0 1120 205', vco: '0 200 1120 220', tx: '0 412 1120 196', dig: '870 0 250 646'};
+function chipBlocks(f) {
+  const ti = id => { const i = TOUR.findIndex(t => t.block === id); return i < 0 ? 99 : i; };
+  if (!f) return Object.entries(HALF).map(([k, n]) => `<button type="button" class="blk ${k}" data-go="chip:${k}"><b>${n}</b><span>${T('chip:' + k, 'sub')}</span></button>`).join('');
+  return Object.keys(B).filter(id => B[id].lvl === f).sort((a, b) => ti(a) - ti(b))
+    .map(id => `<button type="button" class="blk ${f}" data-block="${id}"><b>${nm(id)}</b><span>${stPill(B[id].st)} ${T(id, 'sub')}</span></button>`).join('');
+}
+const stLegend = () => `<div class="stlegend">${['sim', 'mod', 'plan', 'fut'].map(s => `<span>${stPill(s)} ${STL[s][2]}</span>`).join('')}<span><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="none" stroke="#81749e" stroke-dasharray="5 3"/></svg> off chip (the demo board)</span></div>`;
+function chipPage() {
+  const f = S.focus, nar = !fits();
+  return `<div class="chippage">
+  ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : `<p class="lede">${xrefs(T('chip', 'body'))}</p>`}
+  <div class="dgwrap">${dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
+  ${stLegend()}
+  ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
+  </div>`;
+}
+
+// ------------------------------------------------------------------ the functional diagram (drawn by hand from STATUS.md, CLAUDE.md and docs/cp_results.md)
+const DGC = {loop: '#5cc8da', vco: '#c39bff', bias: '#ffd166', tx: '#f2a23a', dig: '#94a3b8', en: '#94a3b8', pad: '#f1edf8', board: '#81749e', sup: '#8fb8ff', fut: '#7d7196'};
+const DG = {
+  // [id, name, sub, x, y, w, h, colour group, section, status]
+  blocks: [
+    ['rp', 'RP2350', 'off chip: 25 MHz', 20, 30, 110, 56, 'board', 'loop', 'off'],
+    ['xrefb', 'ref. buffer', '25 MHz in', 160, 30, 120, 56, 'loop', 'loop', 'plan'],
+    ['xpfd', 'PFD', '200 ps reset', 310, 30, 110, 56, 'loop', 'loop', 'plan'],
+    ['xcp', 'charge pump', '178 µA', 460, 20, 130, 76, 'loop', 'loop', 'sim'],
+    ['xlf', 'loop filter', '9.28p · 64k · 0.72p', 630, 20, 150, 76, 'loop', 'loop', 'mod'],
+    ['xdiv', 'divider ÷ N', 'N ≈ 69.43', 440, 122, 160, 54, 'loop', 'loop', 'plan'],
+    ['xbias', 'bias B', 'PTAT + CTAT', 20, 232, 120, 56, 'bias', 'vco', 'sim'],
+    ['xfilt', 'RC filters', 'vbf, vbbf', 170, 232, 140, 56, 'bias', 'vco', 'sim'],
+    ['xcdac', 'coarse DAC', '6 bit + base', 340, 232, 130, 56, 'vco', 'vco', 'sim'],
+    ['xfine', 'fine leg', 'Vctrl → current', 640, 214, 140, 56, 'vco', 'vco', 'sim'],
+    ['xring', 'ring VCO', '1.74 GHz', 520, 300, 140, 80, 'vco', 'vco', 'sim'],
+    ['xquad', '÷ 4', 'I / Q, 433.92 MHz', 540, 450, 120, 56, 'tx', 'tx', 'plan'],
+    ['xpi', 'interpolator', 'offset QPSK', 330, 450, 150, 56, 'tx', 'tx', 'mod'],
+    ['xls', 'level shifter', '1.2 → 3.3 V', 170, 450, 130, 56, 'tx', 'tx', 'plan'],
+    ['xdrv', 'TX driver', '3.3 V, +5 dBm', 20, 450, 130, 56, 'tx', 'tx', 'plan'],
+    ['pad:tx', 'pads', '', 55, 525, 60, 22, 'pad', 'tx', ''],
+    ['board', 'board', 'low-pass, antenna', 20, 560, 130, 40, 'board', 'tx', 'plan'],
+    ['xrx', 'receiver', 'mixers, baseband', 700, 450, 150, 56, 'fut', 'tx', 'fut'],
+    ['macro', 'control logic', 'Verilog', 880, 22, 160, 568, 'dig', 'dig', 'plan'],
+    ['pad:spi', 'SPI', 'RP2350', 1056, 45, 56, 22, 'pad', 'dig', ''], ['pad:data', 'data', 'RP2350', 1056, 509, 56, 22, 'pad', 'dig', ''],
+    ['sup:vd', 'VDPWR 1.2 V', 'core', 20, 614, 500, 26, 'sup', 'dig', ''], ['sup:va', 'VAPWR 3.3 V', 'amplifiers, TX', 540, 614, 500, 26, 'sup', 'dig', ''],
+  ],
+  // the control logic's parts, drawn inside it so each one can be picked: [id, name, x, y, w, h]
+  sub: [['macro:spi', 'SPI registers', 892, 36, 136, 40], ['macro:lock', 'lock detector', 892, 86, 136, 40], ['macro:sd', 'ΣΔ modulator', 892, 136, 136, 40],
+    ['macro:cal', 'coarse-code search', 892, 370, 136, 40], ['macro:sym', 'symbols → weights', 892, 500, 136, 40]],
+  // [net, class, from, to, points, label options]
+  wires: [
+    ['', 'loop', 'rp', 'xrefb', [[130, 58], [160, 58]]],
+    ['', 'loop', 'xrefb', 'xpfd', [[280, 58], [310, 58]]],
+    ['UP', 'loop', 'xpfd', 'xcp', [[420, 46], [460, 46]]], ['DN', 'loop', 'xpfd', 'xcp', [[420, 72], [460, 72]], {pos: [440, 86, 'middle']}],
+    ['Vctrl', 'loop', 'xcp', 'xlf', [[590, 58], [630, 58]]],
+    ['Vctrl', 'loop', 'xlf', 'xfine', [[705, 96], [705, 214]], {pos: [709, 200, 'start']}],
+    ['f_div', 'loop', 'xdiv', 'xpfd', [[440, 149], [365, 149], [365, 86]], {pos: [402, 145, 'middle']}],
+    ['f_div: count, lock', 'dig', 'xdiv', 'macro:lock', [[590, 122], [590, 106], [892, 106]], {pos: [830, 102, 'middle']}],
+    ['N each cycle', 'dig', 'macro:sd', 'xdiv', [[892, 156], [600, 156]], {pos: [830, 152, 'middle']}],
+    ['vb', 'bias', 'xbias', 'xfilt', [[140, 260], [170, 260]]],
+    ['', 'bias', 'xfilt', 'xcdac', [[310, 260], [340, 260]]],
+    ['vg', 'vco', 'xcdac', 'xring', [[470, 260], [495, 260], [495, 330], [520, 330]], {pos: [499, 300, 'start']}],
+    ['vg', 'vco', 'xfine', 'xring', [[690, 270], [690, 286], [630, 286], [630, 300]], {pos: [694, 284, 'start']}],
+    ['1.74 GHz', 'vco', 'xring', 'xdiv', [[560, 300], [560, 176]], {pos: [564, 236, 'start']}],
+    ['code, 6 bit', 'en', 'macro:cal', 'xcdac', [[892, 392], [405, 392], [405, 288]], {pos: [800, 388, 'middle']}],
+    ['1.74 GHz', 'vco', 'xring', 'xquad', [[600, 380], [600, 450]], {pos: [604, 430, 'start']}],
+    ['4 taps', 'tx', 'xquad', 'xpi', [[540, 478], [480, 478]], {pos: [510, 472, 'middle']}],
+    ['', 'tx', 'xpi', 'xls', [[330, 478], [300, 478]]], ['', 'tx', 'xls', 'xdrv', [[170, 478], [150, 478]]],
+    ['', 'tx', 'xdrv', 'pad:tx', [[85, 506], [85, 525]]], ['', 'tx', 'pad:tx', 'board', [[85, 547], [85, 560]]],
+    ['later', 'fut', 'xquad', 'xrx', [[660, 478], [700, 478]], {pos: [680, 472, 'middle']}],
+    ['symbols', 'en', 'macro:sym', 'xpi', [[892, 522], [410, 522], [410, 506]], {pos: [800, 518, 'middle']}],
+    ['', 'dig', 'pad:spi', 'macro:spi', [[1056, 56], [1028, 56]]], ['', 'dig', 'pad:data', 'macro:sym', [[1056, 520], [1028, 520]]],
+  ],
+};
+/* one-sentence descriptions, shown when the mouse is over a block */
+const TIP = {
+  rp: 'The RP2350 microcontroller on the demo board makes the 25 MHz reference clock. Its phase noise is not measured yet.',
+  xrefb: 'Reference input buffer: squares up the 25 MHz clock from the pin for the PFD. Planned.',
+  xpfd: 'Phase-frequency detector (PFD): compares the reference with the divided ring and turns the difference into UP and DN pulses. A 200 ps reset delay means there is no dead zone. Behavioural in the simulations so far.',
+  xcp: 'Charge pump: pushes 178 µA into the loop filter for as long as UP is on, and pulls it out for DN. Simulated at transistor level.',
+  xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth; MOS capacitors, as CMOS5L has no MIM.',
+  xdiv: 'Feedback divider: divides the 1.74 GHz ring by N, 69.4272 on average, so it can be compared with the 25 MHz reference. Planned.',
+  xbias: 'Bias reference B: adds a current that rises with temperature (PTAT) to one that falls (CTAT), so the ring hardly moves with temperature or the process corner.',
+  xfilt: 'RC filters on the DAC\'s two bias lines: about 100 kHz on the bits\' line vbf, 1.5 MΩ and 10 pF on the base\'s line vbbf. They keep the reference\'s noise off the ring.',
+  xcdac: 'Coarse DAC (digital-to-analog converter): a base current of about 146 µA plus 6 binary bits of about 1.7 µA, drawn from the ring\'s bottom rail vg. Set once by calibration.',
+  xfine: 'Fine tuning leg: turns the loop\'s control voltage into a small extra current from vg, 40-48 MHz per volt at the ring.',
+  xring: 'Ring VCO (voltage-controlled oscillator): five inverters in a loop at 1.74 GHz, 4 × the carrier. The current drawn from its bottom rail vg sets its speed. The core is laid out.',
+  xquad: 'Divide by 4: two flip-flops turn the 1.74 GHz ring into four 433.92 MHz square waves exactly 90° apart. Planned.',
+  xpi: 'Phase interpolator: a current-steering pair per tap, the tail currents as weights, blends neighbouring taps to set the carrier\'s phase for each offset-QPSK symbol. The weights are smoothed by an RC of about 4 µs. Modelled.',
+  xls: 'Level shifter: lifts the 1.2 V signal to 3.3 V for the driver. Planned.',
+  xdrv: 'TX (transmit) driver: on the 3.3 V VAPWR supply with high-voltage (hv) devices, about +5 dBm. An estimate, not simulated yet.',
+  'pad:tx': 'The analog pins: Tiny Tapeout\'s analog switch (12.6 Ω, simulated) and the pad.',
+  board: 'On the demo board: a low-pass filter for the harmonics, then the antenna. Planned.',
+  xrx: 'The receiver comes later; the same I and Q clocks will drive its mixers.',
+  macro: 'Control logic, in Verilog: calibration, lock detection, the ΣΔ modulator and the SPI registers. Planned.',
+  'macro:spi': 'SPI (Serial Peripheral Interface) registers: the RP2350 sets the codes and reads the status here.',
+  'macro:lock': 'Lock detector: checks that the divided ring stays in step with the reference.',
+  'macro:sd': 'ΣΔ (sigma-delta) modulator, third-order MASH: picks the divider\'s whole-number N each cycle so it averages 69.4272.',
+  'macro:cal': 'Coarse-code search: counts the ring against the reference and picks the coarse DAC code nearest 1.74 GHz.',
+  'macro:sym': 'Symbols to tap weights: how the data reaches the interpolator is not decided yet.',
+  'pad:spi': 'SPI pins from the RP2350. Which pins: not decided.',
+  'pad:data': 'The data to send, from the RP2350. Which pins: not decided.',
+  'sup:vd': 'VDPWR, 1.2 V: the core supply (also Tiny Tapeout\'s own multiplexer and controller).',
+  'sup:va': 'VAPWR, 3.3 V: a separate supply on the 2-tile-high templates, only for our project and the analog multiplexers.',
+};
+const tipAttr = t => t ? ` data-tip="${esc(t).replace(/"/g, '&quot;')}"` : '';
+// explainer page <-> diagram boxes
+const B2DG = {ref: ['rp', 'xrefb'], pfd: ['xpfd'], cp: ['xcp'], lf: ['xlf'], div: ['xdiv', 'macro:sd'], bias: ['xbias', 'xfilt'], cdac: ['xcdac'], fine: ['xfine'], ring: ['xring'],
+  quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cal', 'pad:spi', 'pad:data'],
+  supply: ['sup:vd', 'sup:va'], intro: [], more: []};
+const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
+const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
+const DGDASH = {sim: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
+/* the status tag, straddling a block's top edge at its right end */
+const dgTag = (st, x, y) => st && STL[st] && STL[st][0] ? `<g pointer-events="none"><rect x="${x - 50}" y="${y - 7}" width="46" height="13" rx="6.5" fill="#0c0818" stroke="${STC[st]}"/><text x="${x - 27}" y="${y + 3}" font-size="8.5" text-anchor="middle" fill="${STC[st]}" font-family="var(--mono)">${STL[st][0]}</text></g>` : '';
+/* opts: hl (diagram ids to light; everything else dims), small (no net labels), cls, vb (viewBox) */
+function dgSVG(opts = {}) {
+  const hl = opts.hl ? new Set(opts.hl) : null, on = id => !hl || hl.has(id) || (id === 'macro' && [...hl].some(h => h.startsWith('macro:')));
+  const netOn = w => !hl || hl.has(w[2]) || hl.has(w[3]);
+  const DIM = .2, o = [];
+  o.push(`<svg class="dg ${opts.cls || ''}" viewBox="${opts.vb || '0 0 1120 646'}" role="img" aria-label="Functional diagram: the reference and loop on top, the VCO and its tuning in the middle, the transmitter below, the control logic on the right and the supplies at the foot">`);
+  o.push(`<defs>${Object.entries(DGC).map(([k, c]) => `<marker id="dga-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join('')}</defs>`);
+  o.push(`<line x1="8" y1="205" x2="870" y2="205" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="418" x2="870" y2="418" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="607" x2="1112" y2="607" stroke="#382c5a" stroke-dasharray="4 4"/>`);
+  const lab = (h, x, y, c) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c}" letter-spacing="1" opacity="${!hl || DGHALF[h].some(on) ? 1 : DIM}">${HALF[h].toUpperCase()}</text>`;
+  o.push(lab('loop', 12, 16, DGC.loop), lab('vco', 12, 222, DGC.vco), lab('tx', 12, 435, DGC.tx), lab('dig', 880, 14, DGC.dig));
+  for (const w of DG.wires) {
+    const [n, cls, , , pts, opt = {}] = w, col = DGC[cls], lit = netOn(w), P = pts.map(p => p.join(',')).join(' ');
+    o.push(`<polyline points="${P}" fill="none" stroke="${col}" stroke-width="${hl && lit ? 2.6 : 1.6}" ${cls === 'en' || cls === 'fut' ? 'stroke-dasharray="5 3"' : ''} marker-end="url(#dga-${cls})" opacity="${lit ? 1 : DIM}"/>`);
+    if (opts.small || !n) continue;
+    let x, y, anchor = 'middle';
+    if (opt.pos) [x, y, anchor] = opt.pos;
+    else { const a = pts[0], b = pts[1]; if (a[1] === b[1]) { x = (a[0] + b[0]) / 2; y = a[1] - 4; } else { x = a[0] + 4; y = (a[1] + b[1]) / 2; anchor = 'start'; } }
+    o.push(`<text x="${x}" y="${y}" font-size="9" text-anchor="${anchor}" fill="${col}" font-family="var(--mono)" opacity="${lit ? 1 : DIM}">${n}</text>`);
+  }
+  for (const [id, name, sub, x, y, w, h, g, , st] of DG.blocks) {
+    const col = DGC[g], pad = g === 'pad', lit = on(id), sel = hl && lit && !pad && id !== 'macro', bid = DG2B[id];
+    const dash = DGDASH[st] ? ` stroke-dasharray="${DGDASH[st]}"` : '';
+    o.push(`<g opacity="${lit ? (st === 'fut' ? .6 : 1) : DIM}"${tipAttr(TIP[id])}${bid ? ` class="hit dgb" role="button" tabindex="0" data-block="${bid}" aria-label="${nm(bid)}"` : ''}>`);
+    o.push(`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="${pad ? 0 : 3}" fill="${col}" fill-opacity="${pad ? .9 : sel ? .3 : id === 'macro' ? .06 : .12}" stroke="${col}" stroke-width="${sel ? 3 : 1.5}"${dash}/>`);
+    if (pad) o.push(`<text x="${x + w / 2}" y="${y + 15}" font-size="10" text-anchor="middle" fill="#090612" font-family="var(--mono)">${name}</text>` + (opts.small || !sub ? '' : `<text x="${x + w / 2}" y="${y - 4}" font-size="9" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`));
+    else if (id === 'macro') o.push(`<text x="${x + w / 2}" y="${y + 250}" font-size="13" font-weight="600" text-anchor="middle" fill="#f1edf8">${name}</text><text x="${x + w / 2}" y="${y + 266}" font-size="10" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
+    else if (g === 'sup') o.push(`<text x="${x + 8}" y="${y + 17}" font-size="12" font-weight="600" fill="#f1edf8">${name}<tspan fill="#b4a9cf" font-weight="400" font-family="var(--mono)" font-size="10">  ${sub}</tspan></text>`);
+    else {
+      o.push(`<text x="${x + 8}" y="${y + 20}" font-size="13" font-weight="600" fill="#f1edf8">${name}</text>`);
+      if (sub && h > 26) o.push(`<text x="${x + 8}" y="${y + 34}" font-size="10" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
+    }
+    o.push(id === 'macro' ? '' : dgTag(st, x + w - 2, y), '</g>');   // the logic's parts are all planned: no tag on the box under the section label
+  }
+  for (const [id, name, x, y, w, h] of DG.sub) {
+    const lit = on(id), sel = hl && lit;
+    o.push(`<g opacity="${lit ? 1 : DIM}"${tipAttr(TIP[id])} class="hit dgb" role="button" tabindex="0" data-block="${DG2B[id]}" aria-label="${nm(DG2B[id])}">
+      <rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${DGC.dig}" fill-opacity="${sel ? .35 : .15}" stroke="${DGC.dig}" stroke-width="${sel ? 3 : 1}" stroke-dasharray="2 3"/>
+      <text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="11" text-anchor="middle" fill="#f1edf8">${name}</text></g>`);
+  }
+  // the ring's five inverters, inside its box
+  const ringOn = on('xring') ? 1 : DIM;
+  for (let i = 0; i < 5; i++) { const x0 = 534 + i * 24; o.push(`<path d="M${x0} 344 L${x0} 362 L${x0 + 14} 353 Z" fill="#090612" stroke="${DGC.vco}" stroke-width="1.2" opacity="${ringOn}" pointer-events="none"/>`); }
+  o.push(`<path d="M${548} 353 H558 M572 353 H582 M596 353 H606 M620 353 H630 M644 353 H650 V370 H528 V353 H534" fill="none" stroke="${DGC.vco}" stroke-width="1" opacity="${ringOn}" pointer-events="none"/>`);
+  return o.join('') + '</svg>';
+}
+
+// ------------------------------------------------------------------ tour
+const TOUR = [
+  {level: 'story', block: 'intro'},
+  {level: 'chip', block: null},
+  {level: 'chip', focus: 'loop', block: null},
+  {level: 'chip', block: 'ref'},
+  {level: 'chip', block: 'pfd'},
+  {level: 'chip', block: 'cp'},
+  {level: 'chip', block: 'lf'},
+  {level: 'chip', block: 'div'},
+  {level: 'chip', focus: 'vco', block: null},
+  {level: 'chip', block: 'bias'},
+  {level: 'chip', block: 'cdac'},
+  {level: 'chip', block: 'fine'},
+  {level: 'chip', block: 'ring'},
+  {level: 'chip', focus: 'tx', block: null},
+  {level: 'chip', block: 'quad'},
+  {level: 'chip', block: 'pi'},
+  {level: 'chip', block: 'ls'},
+  {level: 'chip', block: 'drv'},
+  {level: 'chip', block: 'board'},
+  {level: 'chip', block: 'rx'},
+  {level: 'chip', focus: 'dig', block: null},
+  {level: 'chip', block: 'ctl'},
+  {level: 'chip', block: 'supply'},
+  {level: 'story', block: 'more'},
+];
+
+/* [[block|words]] in a page's text links those words to that block's page; [words](https://...) links out; **words** is bold */
+const xrefs = t => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, id, w) => B[id] ? `<button type="button" class="xref" data-block="${id}">${w}</button>` : w)
+  .replace(/\[([^\[\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, w, u) => `<a href="${u}" target="_blank" rel="noopener">${w}</a>`)
+  .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+const bodyId = id => id;
+function focusPage(id) {
+  const b = B[id];
+  useGeo('detail');
+  const plots = b.plot();
+  useGeo('stage');
+  const links = b.more === false ? [] : [`<a class="primary" href="${REPO + b.doc}" target="_blank" rel="noopener">More details ↗</a>`];
+  if (b.gds) links.push(`<a class="secondary" href="${GDS(b.gds)}" target="_blank" rel="noopener">Layout ↗</a>`);
+  if (b.code) links.push(`<a class="secondary" href="${REPO + b.code}" target="_blank" rel="noopener">Script ↗</a>`);
+  return `<div class="focus">
+    <div class="side">
+      <div>${ed(id, 'name', 'h2', 'id="dh"', nm(id))}${ed(id, 'sub', 'p', 'class="sub"', T(id, 'sub'))}${b.st ? `<p class="status">${stPill(b.st)}<span>${STL[b.st][2]}</span></p>` : ''}${S.edit ? `<p class="sub">breadcrumb: ${ed(id, 'short', 'span', '', '')}</p>` : ''}</div>
+      ${S.edit ? ed(bodyId(id), 'body', 'div', '', '') : prose(T(bodyId(id), 'body'))}
+      ${links.length ? `<div class="links">${links.join('')}</div>` : ''}
+    </div>
+    <div class="fplots"${COL.pz < 1 ? ` style="zoom:${COL.pz}"` : ''}>${plots || ''}</div>
+  </div>`;
+}
+// ------------------------------------------------------------------ render
+const $ = id => document.getElementById(id);
+const COL = {stage: {w: 800, ph: 1}, detail: {w: 800, ph: 1}, z: 1, pz: 1, key: ''};   // z scales the whole page, pz only the plot column
+const useGeo = c => { GEO.w = Math.floor(COL[c].w / COL.z / (c === 'detail' ? COL.pz : 1)); GEO.ph = COL[c].ph; GEO.f = Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * .82); };
+const fits = () => innerWidth > 1000 && innerHeight > 620;   // a desktop-sized window: the page is fixed to the screen; narrower or shorter ones scroll at full text size (CSS: the min-height:621px media queries)
+const inner = el => el.firstElementChild;
+/* build, measure, and rebuild until the page fits the screen: first at the real column widths,
+   then with shorter plots (down to 45 %), and only then by scaling the whole page down */
+function render() {
+  const key = [S.level, S.focus, S.block, innerWidth, innerHeight].join('|');
+  if (key !== COL.key) { COL.key = key; COL.stage.ph = COL.detail.ph = 1; COL.z = COL.pz = 1; }
+  let built = false;
+  for (let pass = 0; pass < 10; pass++) {
+    build(); built = true;
+    const el = document.querySelector('.stage'), cs = getComputedStyle(el), fp = el.querySelector('.fplots');
+    const w = Math.floor(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), wp = fp ? Math.floor(fp.getBoundingClientRect().width / COL.z) : COL.detail.w;
+    let again = false;
+    if (Math.abs(w - COL.stage.w) > 2) { COL.stage.w = w; again = true; }
+    if (Math.abs(wp * COL.z - COL.detail.w) > 2) { COL.detail.w = Math.floor(wp * COL.z); again = true; }
+    if (again) continue;
+    if (!fits()) break;
+    const room = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), h = inner(el).getBoundingClientRect().height;
+    if (h <= room + 1) break;
+    const box = fp || el, over = h - room;
+    const ph = [...box.querySelectorAll('.plot svg, svg.strip')].reduce((a, s) => a + s.getBoundingClientRect().height, 0);
+    if (fp) {
+      // a block page: the text column keeps its size on every page; only the plots give way
+      const sd = el.querySelector('.focus .side'), fh = fp.getBoundingClientRect().height;
+      const side = [...sd.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + parseFloat(getComputedStyle(sd).rowGap || 0) * COL.z * (sd.children.length - 1);
+      const above = el.querySelector('.focus').getBoundingClientRect().top - inner(el).getBoundingClientRect().top;
+      if (above + side > room + 1) { COL.z = Math.floor(COL.z * room / (above + side) * 1000) / 1000; continue; }
+      if (COL.detail.ph > .45 && ph > 0) COL.detail.ph = Math.max(.45, COL.detail.ph * Math.max(.3, (ph - over) / ph) - .01);
+      else COL.pz = Math.floor(COL.pz * (fh - over) / fh * 1000) / 1000;
+    } else if (COL.stage.ph > .45 && ph > 0) COL.stage.ph = Math.max(.45, COL.stage.ph * Math.max(.3, (ph - over) / ph) - .01);
+    else COL.z = Math.floor(COL.z * room / h * 1000) / 1000;
+    built = false;
+  }
+  if (!built) build();   // the last pass changed a size: draw it
+}
+function build() {
+  plotId = 0; for (const k in PLOTS) delete PLOTS[k];
+  const main = $('main');
+  useGeo('stage');
+  const page = S.block && B[S.block] ? focusPage(S.block) : chipPage();
+  main.innerHTML = `<section class="stage" aria-label="${S.block ? nm(S.block) : S.level}"><div class="inner"${COL.z < 1 ? ` style="zoom:${COL.z}; --sidemax:${(30 / COL.z).toFixed(2)}rem"` : ''}>${page}</div></section>`;
+  wirePlots(main);
+  // breadcrumbs follow the tour: Story › idea, or Chip › Oscillator / Transmitter / Receiver › block; the last one is this page
+  const half = S.focus || (S.block && HALF[B[S.block].lvl] ? B[S.block].lvl : null);
+  const path = S.level === 'story'
+    ? [['Story', 'data-step="0"'], [S.block ? T(S.block, 'short') || nm(S.block) : '']]
+    : [['Chip', 'data-step="1"']].concat(half ? [[HALF[half], `data-go="chip:${half}"`]] : [], S.block ? [[T(S.block, 'short') || nm(S.block)]] : []);
+  $('crumbs').innerHTML = path.map(([t, act], k) => k === path.length - 1 ? `<button type="button" aria-current="page">${t}</button>` : `<button type="button" ${act}>${t}</button>`).join('<span class="sep">›</span>');
+  // the step follows the page however you got there (tour, a click in the diagram, a key, the breadcrumb)
+  const at = t => t.level === S.level && (t.focus || null) === S.focus && (t.block || null) === S.block;
+  let onTour = at(TOUR[S.step]);
+  if (!onTour) { const i = TOUR.findIndex(at); if (i >= 0) { S.step = i; onTour = true; } }
+  if (onTour) history.replaceState(null, '', '#step=' + S.step);
+  const pk = pageId();   // analytics: a new page counts once, however it was reached
+  if (pk !== nl.page) { const ev = {page: pk, step: onTour ? S.step + 1 : 0}; if (nl.page == null) track('explainer_step', ev); else interacted('explainer_step', ev); nl.page = pk; }
+  $('stepno').textContent = `${onTour ? S.step + 1 : '–'} / ${TOUR.length}`;
+  const cb = $('capbar'); cb.hidden = !S.edit;
+  if (S.edit && !cb.contains(document.activeElement)) cb.innerHTML = `<b>EDIT</b> <span class="capl">tour caption${onTour ? ' (step ' + (S.step + 1) + ')' : ''}:</span> ${ed(pageId(), 'cap', 'span', '', '')} <span id="edstat">${edStat}</span> <span class="capl">e: done</span>`;
+  fbPins();
+  useGeo('stage');
+  document.body.style.setProperty('--ctlh', fits() ? '0px' : $('ctl').offsetHeight + 'px');   // the bottom bar (narrow screens) mustn't cover the end of the page
+}
+function go(where, block = null) { const [level, focus] = where.split(':'); S.level = level; S.focus = focus || null; S.block = block; render(); }
+const nextStep = () => setStep((S.step + 1) % TOUR.length);   // the last step wraps to the first
+function prevStep() { setStep(S.step > 0 ? S.step - 1 : TOUR.length - 1); }   // back from the first page: the last
+function setStep(i) {
+  S.step = Math.max(0, Math.min(TOUR.length - 1, i));
+  const t = TOUR[S.step];
+  S.level = t.level; S.focus = t.focus || null; S.block = t.block;
+  history.replaceState(null, '', '#step=' + S.step);
+  render();
+}
+
+// ------------------------------------------------------------------ events
+document.addEventListener('click', e => {
+  const cc = e.target.closest('[data-cpcor],[data-cpvdd]');
+  if (cc) { if (cc.dataset.cpcor) S.cpCor = cc.dataset.cpcor; else S.cpVdd = cc.dataset.cpvdd; render(); interacted('explainer_cp', {corner: S.cpCor || 'tt', vdd: S.cpVdd || '1.14'}); return; }
+  const bc = e.target.closest('[data-biasc]');
+  if (bc) { S.biasC = +bc.dataset.biasc; render(); interacted('explainer_bias', {fingers: S.biasC}); return; }
+  const st = e.target.closest('[data-step]');
+  if (st) { setStep(+st.dataset.step); return; }
+  const t = e.target.closest('[data-go],[data-block]');
+  if (!t) return;
+  if (t.dataset.go) { go(t.dataset.go); return; }
+  const id = t.dataset.block;
+  if (!B[id]) return;
+  S.block = id; S.level = B[id].lvl === 'story' ? 'story' : 'chip'; S.focus = null;
+  render();
+});
+const digits = {n: null, t: 0};
+document.addEventListener('keydown', e => {
+  if (nl.open) { if (e.key === 'Escape') nlHide('esc'); return; }
+  if (FB.pop) { if (e.key === 'Escape') fbClose(); return; }   // typing a note must not drive the tour   // the newsletter box: typing an email must not drive the tour
+  if (e.target.isContentEditable) {   // typing in edit mode: no shortcuts; Enter ends a one-line field, Esc leaves the field
+    if (e.key === 'Escape' || (e.key === 'Enter' && e.target.dataset.f !== 'body')) { e.preventDefault(); e.target.blur(); }
+    return;
+  }
+  if (e.target.closest && e.target.closest('.hit') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.closest('.hit').dispatchEvent(new MouseEvent('click', {bubbles: true})); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  // the number keys jump to that tour step; a second digit within 0.8 s makes a two-digit step (1 then 2: step 12)
+  if (/^[0-9]$/.test(e.key)) {
+    e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur();
+    const now = performance.now(), two = digits.n != null && now - digits.t < 800 ? digits.n * 10 + +e.key : null;
+    const n = two != null && two <= TOUR.length ? two : +e.key;
+    digits.n = two != null && two <= TOUR.length ? null : n; digits.t = now;
+    if (n >= 1 && n <= TOUR.length) setStep(n - 1);
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); if (e.key === 'ArrowRight') nextStep(); else prevStep(); return; }
+  if (e.target.tagName === 'INPUT') return;
+  if (!$('help').hidden) { if (e.key === 'Escape' || e.key === '?') { $('help').hidden = true; } return; }
+  const k = e.key;
+  if (k === 'Escape' && FB.on) { fbToggle(); return; }
+  if (k === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); nextStep(); }
+  else if (k === 'Escape') { if (S.block) { S.block = null; if (S.level === 'story') S.level = 'chip'; } else if (S.focus) S.focus = null; render(); }
+  else if (k === 'f' && FB.db) fbToggle();
+  else if (k === 'Escape' && FB.on) fbToggle();
+  else if (k === 'e') { S.edit = !S.edit; if (S.edit && location.protocol === 'file:') edStat = 'not saved: open the page through docs/explainer/edit.py'; render(); }
+  else if (k === '?') $('help').hidden = false;
+});
+let edStat = '', saveT = null, dirty = {};   // dirty: only the fields edited here are sent, so edits made elsewhere in text.md survive
+const setStat = t => { edStat = t; const el = $('edstat'); if (el) el.textContent = t; };
+/* on the claude.ai copy (FB.db: the page's database) edits save there instead, collection "text", one document per page
+   with all its fields; the AI merges them into text.md and rebuilds. They show straight away, here and on reload. */
+let txChain = Promise.resolve();
+function saveTextDb() {
+  const ids = Object.keys(dirty); dirty = {};
+  txChain = txChain.then(async () => {   // one write at a time per document
+    try { for (const id of ids) await FB.db.collection('text').doc(id).set(Object.assign({}, TEXT[id], {at: Date.now()})); setStat('saved: the AI merges it into text.md'); }
+    catch (err) { ids.forEach(id => dirty[id] = Object.assign({}, TEXT[id])); setStat('not saved: ' + (err.code || err.message || err)); }
+  });
+}
+async function txLoad() {   // edits saved here but not yet merged into text.md
+  if (!FB.db || !D) return;
+  try { const snap = await FB.db.collection('text').get(); if (!snap.docs.length) return;
+    snap.docs.forEach(d => { const v = Object.assign({}, d.data()); delete v.at; TEXT[d.id] = Object.assign({}, TEXT[d.id], v); }); render(); } catch (err) {}
+}
+async function saveText() {
+  if (FB.db) return saveTextDb();
+  if (location.protocol === 'file:') { setStat('not saved: open the page through docs/explainer/edit.py'); return; }
+  try { const r = await fetch('save', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dirty)}); if (r.ok) dirty = {}; setStat(r.ok ? 'saved to text.md' : 'save failed (' + r.status + ')'); }
+  catch (err) { setStat('save failed: ' + err.message); }
+}
+document.addEventListener('input', e => {
+  const el = e.target.closest && e.target.closest('[data-f]'); if (!el || !el.isContentEditable) return;
+  const v = el.innerText.replace(/ /g, ' ').replace(/\n$/, '');
+  (TEXT[el.dataset.id] = TEXT[el.dataset.id] || {})[el.dataset.f] = v; (dirty[el.dataset.id] = dirty[el.dataset.id] || {})[el.dataset.f] = v;
+  setStat('editing…'); clearTimeout(saveT); saveT = setTimeout(saveText, 700);
+});
+$('nlform').addEventListener('submit', nlSubmit);
+$('nlclose').onclick = () => nlHide('button');
+$('nl').addEventListener('click', e => { if (e.target === $('nl')) nlHide('backdrop'); });
+$('nlfoot').addEventListener('click', e => { e.preventDefault(); nlShow(true); });
+/* the diagrams' hover descriptions: mouse only (a touch screen has the block buttons and pages instead) */
+document.addEventListener('mousemove', e => {
+  const tip = $('tip'), t = e.target.closest && e.target.closest('svg.dg [data-tip]');
+  if (!t) { tip.hidden = true; return; }
+  if (tip.textContent !== t.dataset.tip) tip.textContent = t.dataset.tip;
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect(), x = e.clientX + 14, y = e.clientY + 18;
+  tip.style.left = Math.min(x, innerWidth - r.width - 8) + 'px';
+  tip.style.top = (y + r.height > innerHeight - 8 ? e.clientY - r.height - 10 : y) + 'px';
+});
+document.addEventListener('mouseleave', () => { $('tip').hidden = true; });
+$('prev').onclick = prevStep;
+$('next').onclick = nextStep;
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (D) render(); }, 100); });
+$('helpbtn').onclick = () => { $('help').hidden = false; $('helpclose').focus(); };
+$('helpclose').onclick = () => { $('help').hidden = true; };
+$('home').onclick = e => { e.preventDefault(); setStep(0); };   // header title: back to the first page
+// ------------------------------------------------------------------ feedback mode
+/* On the claude.ai copy the page can keep notes in its database (capability db): press Feedback (or f), click
+   anything, type a note. Each note records the page, the tour step, what was clicked and where, so Claude can read
+   them all back (collection "feedback"). Elsewhere (the repo's file, GitHub Pages) claude.use is missing and the
+   button stays hidden. */
+const FB = {db: null, on: false, notes: [], pop: null};
+const fbEsc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+/* what was clicked, in words: the figure title, a diagram block, a heading, a readout, or the element's own text */
+function fbWhat(el) {
+  const clip = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  const dg = el.closest('[data-block]'); if (dg && el.closest('svg.dg')) return 'diagram block: ' + clip(dg.getAttribute('aria-label') || dg.dataset.block);
+  const ro = el.closest('.ro'); if (ro) return 'readout: ' + clip(ro.innerText);
+  const f = el.closest('.fig'); if (f) { const t = f.querySelector('.ft span'); return 'figure: ' + clip(t ? t.innerText : '') + (el.closest('.legend') ? ' (legend)' : ''); }
+  const h = el.closest('h1, h2, .sub, .stat'); if (h) return 'heading: ' + clip(h.innerText);
+  const p = el.closest('p, li, .lede, td, button, a'); if (p) return (p.tagName === 'P' ? 'text: ' : p.tagName.toLowerCase() + ': ') + clip(p.innerText);
+  return el.tagName.toLowerCase() + ': ' + clip(el.innerText || el.getAttribute('aria-label') || '');
+}
+function fbToggle() {
+  FB.on = !FB.on; fbClose();
+  document.body.classList.toggle('fbmode', FB.on); $('fbbtn').setAttribute('aria-pressed', FB.on);
+  let bar = $('fbbar');
+  if (FB.on && !bar) { bar = document.createElement('div'); bar.id = 'fbbar'; bar.className = 'fbbar'; bar.textContent = 'Feedback mode: click anything to leave a note · f or Esc to finish'; document.body.appendChild(bar); }
+  if (!FB.on && bar) bar.remove();
+  fbPins();
+}
+function fbClose() { if (FB.pop) { FB.pop.remove(); FB.pop = null; } }
+function fbPlace(pop, x, y) {
+  document.body.appendChild(pop);
+  const r = pop.getBoundingClientRect();
+  pop.style.left = Math.max(16, Math.min(innerWidth - r.width - 16, x + 12)) + 'px';
+  pop.style.top = Math.max(16, Math.min(innerHeight - r.height - 16, y + 12)) + 'px';
+}
+/* the note box: a new note at a click, or an existing one (n) to read, mark done or delete */
+function fbOpen(x, y, ctx, n) {
+  fbClose();
+  const pop = document.createElement('div'); pop.className = 'fbpop'; FB.pop = pop;
+  if (n) {
+    pop.innerHTML = `<small>${fbEsc(n.page)} · ${fbEsc(n.what)}</small><div class="txt"></div><div class="row"><span>${new Date(n.at).toLocaleString()}</span><button type="button" data-fb="del">Delete</button><button type="button" data-fb="done">${n.done ? 'Reopen' : 'Done'}</button><button type="button" class="go" data-fb="close">Close</button></div>`;
+    pop.querySelector('.txt').textContent = n.text;
+  } else {
+    pop.innerHTML = `<small>${fbEsc(ctx.page)} · ${fbEsc(ctx.what)}</small><textarea id="fbtext" placeholder="What should change here?" aria-label="Your note"></textarea><div class="row"><span id="fbstat"></span><button type="button" data-fb="close">Cancel</button><button type="button" class="go" data-fb="save">Save note</button></div>`;
+  }
+  pop.addEventListener('click', async e => {
+    const b = e.target.closest('[data-fb]'); if (!b) return;
+    const a = b.dataset.fb;
+    if (a === 'close') return fbClose();
+    try {
+      if (a === 'save') {
+        const text = $('fbtext').value.trim(); if (!text) { $('fbstat').textContent = 'Type a note first'; return; }
+        b.disabled = true; $('fbstat').textContent = 'Saving…';
+        await FB.db.collection('feedback').add(Object.assign({text, at: Date.now(), done: false}, ctx));
+        fbClose(); interacted('explainer_feedback', {page: ctx.page});
+      } else if (a === 'done') { await FB.db.collection('feedback').doc(n.id).update({done: !n.done}); fbClose(); }
+      else if (a === 'del') { await FB.db.collection('feedback').doc(n.id).delete(); fbClose(); }
+    } catch (err) { const st = pop.querySelector('#fbstat') || pop.querySelector('.row span'); if (st) st.textContent = 'Not saved: ' + (err.code || err.message || err); b.disabled = false; }
+  });
+  fbPlace(pop, x, y);
+  const ta = pop.querySelector('textarea'); if (ta) ta.focus();
+}
+/* numbered pins for this page's notes, placed where they were clicked (fractions of the page panel) */
+function fbPins() {
+  document.querySelectorAll('.fbpin').forEach(p => p.remove());
+  if (!FB.on) return;
+  const st = document.querySelector('.stage'); if (!st) return;
+  st.style.position = 'relative';
+  FB.notes.filter(n => n.page === pageId()).forEach((n, i) => {
+    const pin = document.createElement('button'); pin.type = 'button';
+    pin.className = 'fbpin' + (n.done ? ' done' : ''); pin.textContent = i + 1; pin.title = n.text;
+    pin.style.left = (n.fx * 100) + '%'; pin.style.top = (n.fy * 100) + '%';
+    pin.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); fbOpen(e.clientX, e.clientY, null, n); });
+    st.appendChild(pin);
+  });
+}
+/* in feedback mode a click anywhere in the page panel opens the note box instead of doing what it normally does */
+document.addEventListener('click', e => {
+  if (!FB.on || e.target.closest('.fbpop, .fbpin, header, footer, .ctl, #fbbar')) return;
+  const st = e.target.closest('.stage'); if (!st) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = st.getBoundingClientRect();
+  fbOpen(e.clientX, e.clientY, {page: pageId(), step: S.step + 1, title: S.block ? nm(S.block) : S.level + (S.focus ? ':' + S.focus : ''),
+    what: fbWhat(e.target),
+    fx: +((e.clientX - r.left) / r.width).toFixed(4), fy: +((e.clientY - r.top) / r.height).toFixed(4), vw: innerWidth, vh: innerHeight});
+}, true);
+$('fbbtn').onclick = () => fbToggle();
+(async () => {
+  for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 100));   // the viewer may attach it a moment after load
+  if (!(window.claude && window.claude.use)) return;
+  const db = await window.claude.use('db').catch(() => null);
+  if (!db) return;
+  FB.db = db; $('fbbtn').hidden = false; txLoad();
+  db.collection('feedback').orderBy('at').onSnapshot(snap => {
+    FB.notes = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+    $('fbbtn').textContent = FB.notes.length ? `Feedback (${FB.notes.filter(n => !n.done).length})` : 'Feedback';
+    fbPins();
+  }, () => {});
+})();
+load().then(async d => {
+  D = d; TEXT = D.text || {}; txLoad();
+  if (/^(localhost|127\.)/.test(location.hostname)) { const t = await fetch('text.json').then(r => r.ok ? r.json() : null).catch(() => null); if (t) TEXT = t; }   // edit.py: the file as it is now
+  const m = location.hash.match(/step=(\d+)/);
+  setStep(m ? +m[1] : 0);
+  if (/[?&]nl\b/.test(location.search)) nlShow(true);
+  if (document.fonts) document.fonts.ready.then(() => { COL.key = ''; render(); });   // re-fit once the web fonts have their real size
+}).catch(err => { $('main').innerHTML = `<div class="nodata">Could not load the embedded data (${err}). This page needs a browser with DecompressionStream (Chrome 80+, Firefox 113+, Safari 16.4+).</div>`; });
+</script>
+</body>
+</html>
