@@ -1,6 +1,6 @@
 Charge pump supply current, tt 27 C, VDD 1.2 V, VAPWR 3.3 V, Vctrl 0.6 V, idle (both sources to the dummy node)
 Includes the ideal bias reference currents (178 uA per source reference; the amplifiers' bias references).
-          all real: VDD   681.3 uA (0.818 mW), VAPWR   294.3 uA (0.971 mW)
- ideal replica amp: VDD   482.1 uA (0.579 mW), VAPWR    90.2 uA (0.298 mW)
+          all real: VDD   681.2 uA (0.817 mW), VAPWR   334.5 uA (1.104 mW)
+ ideal replica amp: VDD   482.0 uA (0.578 mW), VAPWR   130.5 uA (0.431 mW)
       ideal buffer: VDD   632.7 uA (0.759 mW), VAPWR   204.0 uA (0.673 mW)
         both ideal: VDD   433.5 uA (0.520 mW), VAPWR    -0.0 uA (-0.000 mW)

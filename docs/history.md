@@ -52,3 +52,6 @@ figures are in `docs/vco_results.md`.
 - **2026-12-11: coarse DAC and fine leg resized (Matt).** With B the coarse DAC only covers the resistor corner:
   6 bits of about 11 MHz over ±20 %. Drift left about 8 MHz, so the fine leg needs Kvco about 40-50 MHz/V (was
   130 MHz/V with a 45 MHz step and 35 MHz of drift).
+- **2026-12-21: dummy buffer re-sized (Matt).** Its charge depended on the previous pulse (2.5 % after a change of
+  direction) because the 7 MHz first cut didn't settle in 40 ns. A larger C_dum didn't help. Chosen from a sweep: 40/0.45 µm
+  pair, 40 µA tail, Cc 2 pF: 17 MHz, 58°. Cost: 40 µA and 2 dB of static spur (`docs/cp_results.md`, Result 5).

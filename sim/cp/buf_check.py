@@ -56,7 +56,7 @@ wrdata ac_{cd*1e12:g}_{vc}.dat mag(t) ph(t)
 .end
 """))
 logs = run(b, decks) if os.environ.get('REPLOT') is None else {n: open(os.path.join(b, n + '.log')).read() for n, _ in decks}
-print("Dummy-node buffer (first cut), 27 C. Sizes:", {k: v for k, v in B.items()})
+print("Dummy-node buffer, 27 C. Sizes:", {k: v for k, v in B.items()})
 print("\nDC follower error v(dummy) - Vctrl, mV, C_dum 2 pF, no load current; supply current at Vctrl 0.6 V")
 print(f"{'corner':>6} {'VDD':>5} {'0.34 V':>8} {'0.60 V':>8} {'0.93 V':>8} {'worst 0.34-0.93':>16} {'I VAPWR':>9} {'I VDD':>8}")
 for c in ("tt", "ss", "ff", "sf", "fs"):

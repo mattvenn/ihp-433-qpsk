@@ -21,7 +21,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from cplib import build_dir, run, LIBS, cpnet, bufnet, RESULTS   # noqa: E402
+from cplib import build_dir, run, LIBS, cpnet, bufnet, B_FIRST, RESULTS   # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tstop", type=float, default=26e-6)
@@ -35,6 +35,7 @@ ap.add_argument("--tmax", type=float, default=200e-12, help="largest time step")
 ap.add_argument("--reltol", type=float, default=1e-4)
 ap.add_argument("--keep", type=float, default=0.5e-6, help="full-resolution data saved for the last this many s")
 ap.add_argument("--tag", default="")
+ap.add_argument("--first-cut", action="store_true", help="the first-cut dummy buffer instead of the chosen one")
 A = ap.parse_args()
 
 F_REF, F_VCO = 25e6, 4 * 433.92e6
@@ -63,11 +64,12 @@ deck = f"""* closed-loop lock: transistor charge pump, behavioural PFD / VCO / d
 C2f vctrl 0 {C2}
 Rf vctrl c1n {R}
 C1f c1n 0 {C1}
-{bufnet()}
+{bufnet(B_FIRST if A.first_cut else None)}
 {cpnet(replica="real")}
 * VCO + divider as a phase integrator (cycles), N as a voltage
 Vn nn 0 PWL({pwl_n})
-Bpe 0 pe I = time > {T_ON} ? ({F_VCO} + {A.kvco} * (min(max(v(vctrl), 0), 1.2) - 0.6)) / v(nn) - {F_REF} : 0
+* switched on over 1 ns: a hard step at T_ON can stop the solver (timestep too small)
+Bpe 0 pe I = min(1, max(0, (time - {T_ON}) / 1n)) * (({F_VCO} + {A.kvco} * (min(max(v(vctrl), 0), 1.2) - 0.6)) / v(nn) - {F_REF})
 Cpe pe 0 1
 Rpe pe 0 1e15
 Bref refa0 0 V = {EN} * ({sq.format(ph=f'{F_REF} * time')})

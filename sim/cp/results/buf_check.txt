@@ -1,27 +1,27 @@
-Dummy-node buffer (first cut), 27 C. Sizes: {'itail': 2e-05, 'wpin': 20, 'lpin': 1.0, 'wnl': 20, 'lnl': 2.0, 'wpo': 50, 'lpo': 0.45, 'wno': 20, 'lno': 1.0, 'isink': 5e-05, 'cc': 2e-12, 'rz': 2000.0, 'wtl': 20, 'ltl': 1.0}
+Dummy-node buffer, 27 C. Sizes: {'itail': 4e-05, 'wpin': 40, 'lpin': 0.45, 'wnl': 20, 'lnl': 2.0, 'wpo': 50, 'lpo': 0.45, 'wno': 20, 'lno': 1.0, 'isink': 5e-05, 'cc': 2e-12, 'rz': 2000.0, 'wtl': 40, 'ltl': 1.0}
 
 DC follower error v(dummy) - Vctrl, mV, C_dum 2 pF, no load current; supply current at Vctrl 0.6 V
 corner   VDD   0.34 V   0.60 V   0.93 V  worst 0.34-0.93   I VAPWR    I VDD
-    tt  1.14    -3.75    -3.62    -3.65            -3.75    90.2uA   48.7uA
-    tt  1.20    -2.94    -2.83    -2.84            -2.94    90.2uA   48.7uA
-    tt  1.26    -2.21    -2.12    -2.12            -2.21    90.2uA   48.8uA
-    ss  1.14    -5.26    -5.13    -5.16            -5.26    90.2uA   48.5uA
-    ss  1.20    -4.32    -4.19    -4.19            -4.32    90.2uA   48.5uA
-    ss  1.26    -3.50    -3.38    -3.37            -3.50    90.2uA   48.5uA
-    ff  1.14    -2.34    -2.26    -2.29            -2.34    90.2uA   49.0uA
-    ff  1.20    -1.61    -1.55    -1.58            -1.61    90.2uA   49.0uA
-    ff  1.26    -0.92    -0.89    -0.93            -0.93    90.3uA   49.0uA
-    sf  1.14    -3.54    -3.34    -3.35            -3.54    90.2uA   48.6uA
-    sf  1.20    -2.78    -2.61    -2.60            -2.78    90.2uA   48.6uA
-    sf  1.26    -2.08    -1.93    -1.93            -2.08    90.3uA   48.6uA
-    fs  1.14    -4.00    -3.93    -3.99            -4.00    90.2uA   48.9uA
-    fs  1.20    -3.14    -3.07    -3.10            -3.14    90.2uA   48.9uA
-    fs  1.26    -2.36    -2.31    -2.33            -2.36    90.2uA   48.9uA
+    tt  1.14    -6.32    -5.08    -4.92            -6.32   130.4uA   48.7uA
+    tt  1.20    -5.39    -4.21    -4.04            -5.39   130.5uA   48.7uA
+    tt  1.26    -4.51    -3.40    -3.25            -4.51   130.5uA   48.7uA
+    ss  1.14    -7.86    -6.73    -6.58            -7.86   130.3uA   48.5uA
+    ss  1.20    -6.82    -5.72    -5.54            -6.82   130.4uA   48.5uA
+    ss  1.26    -5.90    -4.84    -4.65            -5.90   130.5uA   48.5uA
+    ff  1.14    -4.83    -3.54    -3.41            -4.83   130.5uA   49.0uA
+    ff  1.20    -3.92    -2.73    -2.61            -3.92   130.5uA   49.0uA
+    ff  1.26    -2.99    -1.96    -1.87            -2.99   130.6uA   49.0uA
+    sf  1.14    -7.35    -4.89    -4.65            -7.35   130.4uA   48.6uA
+    sf  1.20    -6.43    -4.07    -3.82            -6.43   130.5uA   48.6uA
+    sf  1.26    -5.52    -3.28    -3.06            -5.52   130.5uA   48.6uA
+    fs  1.14    -6.02    -5.31    -5.22            -6.02   130.4uA   48.9uA
+    fs  1.20    -5.06    -4.38    -4.27            -5.06   130.4uA   48.9uA
+    fs  1.26    -4.17    -3.54    -3.43            -4.17   130.5uA   48.9uA
 
 Open-loop gain (tt, VDD 1.14 V): DC gain, unity-gain frequency, phase margin
-  C_dum 0.5 pF, Vctrl 0.34: A0  66.7 dB, f_u    7.3 MHz, PM  82.6 deg
-  C_dum 0.5 pF, Vctrl 0.93: A0  61.4 dB, f_u    7.1 MHz, PM  83.0 deg
-  C_dum   2 pF, Vctrl 0.34: A0  66.7 dB, f_u    7.1 MHz, PM  75.0 deg
-  C_dum   2 pF, Vctrl 0.93: A0  61.4 dB, f_u    6.9 MHz, PM  75.7 deg
-  C_dum   5 pF, Vctrl 0.34: A0  66.7 dB, f_u    6.6 MHz, PM  62.6 deg
-  C_dum   5 pF, Vctrl 0.93: A0  61.4 dB, f_u    6.5 MHz, PM  63.9 deg
+  C_dum 0.5 pF, Vctrl 0.34: A0  65.8 dB, f_u   18.8 MHz, PM  74.0 deg
+  C_dum 0.5 pF, Vctrl 0.93: A0  61.0 dB, f_u   18.8 MHz, PM  74.4 deg
+  C_dum   2 pF, Vctrl 0.34: A0  65.8 dB, f_u   17.1 MHz, PM  58.1 deg
+  C_dum   2 pF, Vctrl 0.93: A0  61.0 dB, f_u   17.2 MHz, PM  58.7 deg
+  C_dum   5 pF, Vctrl 0.34: A0  65.8 dB, f_u   13.9 MHz, PM  42.1 deg
+  C_dum   5 pF, Vctrl 0.93: A0  61.0 dB, f_u   14.0 MHz, PM  42.8 deg

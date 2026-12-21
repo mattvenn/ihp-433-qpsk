@@ -1,5 +1,5 @@
 closed loop at tt, VDD 1.2 V, Kvco 41.3 MHz/V, C1 9.28 pF C2 0.718 pF R 64 kOhm, Icp from the transistor pump
-start    at   0.4 us: f within 100 kHz after  2.88 us, |phase err| < 5 ps after  3.76 us; last us: Vctrl 0.600 V, f_err    +0.5 kHz, UP-DN +2.08 ps, dummy-Vctrl -2.85 mV, rep-Vctrl +0.78 mV, pb 0.777 V
-N +0.4   at   8.0 us: f within 100 kHz after  1.76 us, |phase err| < 5 ps after  5.28 us; last us: Vctrl 0.842 V, f_err    +2.0 kHz, UP-DN -1.04 ps, dummy-Vctrl -2.84 mV, rep-Vctrl +0.77 mV, pb 0.774 V
-N -0.4   at  14.0 us: f within 100 kHz after  1.84 us, |phase err| < 5 ps after  5.96 us; last us: Vctrl 0.358 V, f_err    +3.3 kHz, UP-DN +6.56 ps, dummy-Vctrl -2.94 mV, rep-Vctrl +0.80 mV, pb 0.784 V
-N +0.0   at  20.0 us: f within 100 kHz after  1.64 us, |phase err| < 5 ps after  4.52 us; last us: Vctrl 0.600 V, f_err    -0.9 kHz, UP-DN +1.88 ps, dummy-Vctrl -2.82 mV, rep-Vctrl +0.79 mV, pb 0.777 V
+start    at   0.4 us: f within 100 kHz after  2.92 us, |phase err| < 5 ps after  4.12 us; last us: Vctrl 0.600 V, f_err    -1.2 kHz, UP-DN +2.60 ps, dummy-Vctrl -4.20 mV, rep-Vctrl +0.79 mV, pb 0.777 V
+N +0.4   at   8.0 us: f within 100 kHz after  1.80 us, |phase err| < 5 ps after  1.88 us; last us: Vctrl 0.842 V, f_err    -5.3 kHz, UP-DN -0.52 ps, dummy-Vctrl -4.04 mV, rep-Vctrl +0.78 mV, pb 0.774 V
+N -0.4   at  14.0 us: f within 100 kHz after  1.92 us, |phase err| < 5 ps after  5.96 us; last us: Vctrl 0.358 V, f_err    -2.7 kHz, UP-DN +7.40 ps, dummy-Vctrl -5.16 mV, rep-Vctrl +0.83 mV, pb 0.784 V
+N +0.0   at  20.0 us: f within 100 kHz after  1.68 us, |phase err| < 5 ps after  5.76 us; last us: Vctrl 0.600 V, f_err    -2.8 kHz, UP-DN +2.50 ps, dummy-Vctrl -4.20 mV, rep-Vctrl +0.79 mV, pb 0.777 V

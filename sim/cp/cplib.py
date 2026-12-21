@@ -22,7 +22,7 @@ LIBS = ".lib cornerMOSlv.lib mos_{c}\n.lib cornerMOShv.lib mos_{c}\n"
 P = dict(icp=178e-6, wps=320, lps=0.5, wns=160, lns=1.0, wpsw=24, lpsw=0.13, wnsw=20, lnsw=0.13, cdum=2e-12, rs=4,
          # replica amplifier: bufnet with a slow first stage and a fast output stage (the replica transistor adds
          # 30-40 dB of loop gain; first cut, Claude 2026-12-20): PM 65 deg at tt
-         repamp=dict(itail=2e-6, cc=10e-12, rz=1e3, isink=200e-6, wpo=200, wno=80))
+         repamp=dict(wpin=20, lpin=1.0, wtl=20, itail=2e-6, cc=10e-12, rz=1e3, isink=200e-6, wpo=200, wno=80))
 
 
 def hn(name, d, g, s, w, l, m=1, b="0"):
@@ -70,10 +70,12 @@ def cpnet(p=None, replica=None):
 
 # real buffer: PMOS-input (hv) OTA on VAPWR, NMOS (hv) mirror load, output stage an hv PMOS common source with its
 # source on the 1.2 V rail and an hv NMOS sink; Miller compensation. Follower: output (dummy) to the inverting input.
-# first cut (Claude, 2026-12-20, for Matt to review): 20 uA tail; the output stage only supplies the average current,
-# because a capacitor on the dummy node (cdum in P) absorbs each cycle's +/-178 uA for up to about 1 ns
-B = dict(itail=20e-6, wpin=20, lpin=1.0, wnl=20, lnl=2.0, wpo=50, lpo=0.45, wno=20, lno=1.0, isink=50e-6,
-         cc=2e-12, rz=2e3, wtl=20, ltl=1.0)
+# The output stage only supplies the average current, because a capacitor on the dummy node (cdum in P) absorbs each
+# cycle's +/-178 uA for up to about 1 ns. Input pair, tail and Cc: Matt's choice from buf_sweep.py (2026-12-21), so that
+# the buffer settles between pulses (f_u 17 MHz, PM 58 deg). The rest is the first cut (Claude, 2026-12-20).
+B = dict(itail=40e-6, wpin=40, lpin=0.45, wnl=20, lnl=2.0, wpo=50, lpo=0.45, wno=20, lno=1.0, isink=50e-6,
+         cc=2e-12, rz=2e3, wtl=40, ltl=1.0)
+B_FIRST = dict(itail=20e-6, wpin=20, lpin=1.0, wtl=20)      # what the first cut had instead (7 MHz, 75 deg)
 
 
 def bufnet(p=None, inp="vctrl", inn="dummy", out="dummy", tag=""):

@@ -1,0 +1,17 @@
+Dummy buffer sweep: ss, VDD 1.14 V, 27 C, C_dum 2 pF. f_u and PM: worst of Vctrl 0.34 / 0.93 V; charge at 0.93 V
+error = first UP pulse - third UP pulse; idle, before = dummy - Vctrl settled, and just before that first UP pulse
+
+        pair, tail, Cc  f_u MHz  PM deg  error fC  error %  idle mV  before mV
+             first cut      6.7    74.9     -4.91    -2.52     -5.1      -11.7
+  20/0.45, 20 uA, 2 pF      9.0    70.6     -3.95    -2.04     -6.0      -11.4
+  40/0.45, 20 uA, 2 pF     10.9    66.2     -2.91    -1.50     -5.3       -9.6
+  80/0.45, 20 uA, 2 pF     12.7    61.7     -1.78    -0.92     -4.8       -8.1
+  20/0.45, 20 uA, 1 pF     16.5    55.5      0.42     0.22     -6.0       -6.2
+  40/0.45, 20 uA, 1 pF     19.5    49.4      2.38     1.25     -5.3       -2.9
+  80/0.45, 20 uA, 1 pF     22.0    43.4      3.83     2.01     -4.8       -0.2
+  20/0.45, 40 uA, 2 pF     13.6    63.7     -1.38    -0.72     -7.6      -10.1
+  40/0.45, 40 uA, 2 pF     16.7    57.7      0.47     0.24     -6.6       -6.7
+  80/0.45, 40 uA, 2 pF     19.8    51.5      2.05     1.08     -5.8       -3.6
+  20/0.45, 40 uA, 1 pF     23.5    46.9      3.10     1.63     -7.6       -3.6
+  40/0.45, 40 uA, 1 pF     27.9    39.7      2.24     1.17     -6.6       -2.7
+  80/0.45, 40 uA, 1 pF     31.9    32.8     -0.37    -0.19     -5.8       -4.5

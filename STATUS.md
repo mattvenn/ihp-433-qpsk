@@ -1,15 +1,27 @@
-# Status (2026-12-11)
+# Status (2026-12-21)
 
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
+
+## Resume here (2026-12-21)
+**Charge pump.** Matt re-sized the dummy buffer: 40/0.45 µm pair, 40 µA tail, Cc 2 pF, now the default in
+`sim/cp/cplib.py` (`docs/cp_results.md`, Result 5). It settles between pulses, which the first cut didn't: rms charge error
+0.08-0.37 % (was 0.37-0.77 %) over 5 corners, phase margin 58°. Next, in this order:
+1. **Replica amplifier: explain it, then review its size together.** Still the AI's first cut; Matt hasn't been through
+   the replica loop yet. Its slow slewing sets the start-up time (2.9 µs).
+2. The buffer's offset (up to −7.9 mV): it sets the worst static spur, −72.7 dBc.
+3. A real PFD driving the switches; Monte Carlo of the replica against the main sources; 20-40 °C.
+4. The charge error's effect on the PLL's phase noise (sigma-delta folding).
+
+The explainer (`docs/explainer.html`) still quotes the first cut's numbers (−74.7 dBc).
 
 ## Where the design is
 - **VCO:** a 5-stage single-ended ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm) on 1.2 V low-voltage devices, fed from
   its bottom rail vg by a current. 1.74 GHz at tt takes about 205-230 µA.
 - **Coarse tuning (Matt's sizing, checked with an ideal source):** a 30 µA always-on base plus a 6-bit current DAC
-  with a 7 µA step, 30-471 µA. 1.74 GHz falls at codes 23-28 across ss / tt / ff. The step per code is about 45 MHz
+  with a 7 µA step, 30-471 µA. **Superseded by 6 bits × 1.7 µA with bias B: item 1b of the roadmap.** 1.74 GHz falls at codes 23-28 across ss / tt / ff. The step per code is about 45 MHz
   mid-range (33-70 MHz end to end).
-- **Fine tuning:** not designed yet. A small analog current leg driven by the loop filter.
+- **Fine tuning:** a small analog current leg driven by the loop filter, sized (next steps, item 1).
 - **Rejected:** tuning by one starving transistor's gate voltage. About 200 MHz per 10 mV, and the corners spread
   by more than 3× at the same voltage, against about ±5 % at the same current.
 
@@ -109,7 +121,7 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 4. **Phase-domain loop model (Python):** bandwidth (0.5-1.25 MHz), charge-pump current against filter C, R / C / C2 and
    phase margin, sigma-delta order, its noise and fractional spurs against the ETSI mask.
 5. **PFD** with a reset delay (no dead zone).
-6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing) **First simulations done (2026-12-20, `docs/cp_results.md`):** current steering (Matt's topology and switches: PMOS 24/0.13, NMOS 20/0.13 to cancel the injection) + dummy buffer + a replica-bias loop (added after plain mirrors mismatched by up to 25 %: lv NMOS r_o is low even at long L). Both amplifiers 3.3 V hv, output stage hung from 1.2 V, first cut by the AI. Real amplifiers: DC mismatch ≤ 0.1 %, gain mismatch ≤ 0.15 %, static charge ≤ 2 fC, spur −74.7 dBc worst; replica loop PM ≥ 53° (it oscillated at first). **Next: review the buffer sizing together (Matt)**, then real PFD drive, Monte Carlo, power (1.8 mW incl. ideal references).
+6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing) **First simulations done (2026-12-20, `docs/cp_results.md`):** current steering (Matt's topology and switches: PMOS 24/0.13, NMOS 20/0.13 to cancel the injection) + dummy buffer + a replica-bias loop (added after plain mirrors mismatched by up to 25 %: lv NMOS r_o is low even at long L). Both amplifiers 3.3 V hv, output stage hung from 1.2 V, first cut by the AI. Real amplifiers, with Matt's dummy buffer (2026-12-21): DC mismatch ≤ 0.1 %, gain mismatch ≤ 0.7 %, static charge ≤ 2.6 fC, spur −72.7 dBc worst; replica loop PM ≥ 53° (it oscillated at first); 1.9 mW incl. ideal references. **Next: see "Resume here".**
 7. **Loop filter:** MOS capacitors, C against Vctrl.
 8. **Fractional-N feedback divider:** N about 69.4 (1735.68 / 25 MHz): prescaler at 1.74 GHz, multi-modulus divider,
    sigma-delta modulator (Verilog). Option: a 10-phase (multi-phase) divider from the ring's taps, 20 dB less ΣΔ noise,
