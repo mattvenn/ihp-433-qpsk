@@ -1,0 +1,26 @@
+* op-point capacitances of lv NMOS 2.5/0.13 and PMOS 5/0.13, pre_layout 1 vs 0
+.lib cornerMOSlv.lib mos_tt
+.param vgate=0.6 vdrain=0.6
+Vg g 0 {vgate}
+Vd d 0 {vdrain}
+Vdd vdd 0 1.2
+xn1 d g 0 0 sg13_lv_nmos w=2.5u l=0.13u ng=1 pre_layout=1
+xn0 d g 0 0 sg13_lv_nmos w=2.5u l=0.13u ng=1 pre_layout=0
+xp1 d g vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 pre_layout=1
+xp0 d g vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 pre_layout=0
+.control
+set width=1000
+foreach vg 0 0.3 0.6 0.9 1.2
+ foreach vd 0 0.6 1.2
+  alterparam vgate=$vg
+  alterparam vdrain=$vd
+  reset
+  op
+  echo "ROW N1 $vg $vd" $&@n.xn1.nsg13_lv_nmos[cgg] $&@n.xn1.nsg13_lv_nmos[cgd] $&@n.xn1.nsg13_lv_nmos[cgs] $&@n.xn1.nsg13_lv_nmos[cgb] $&@n.xn1.nsg13_lv_nmos[cdd] $&@n.xn1.nsg13_lv_nmos[cgdol] $&@n.xn1.nsg13_lv_nmos[cgsol] $&@n.xn1.nsg13_lv_nmos[cjd]
+  echo "ROW N0 $vg $vd" $&@n.xn0.nsg13_lv_nmos[cgg] $&@n.xn0.nsg13_lv_nmos[cgd] $&@n.xn0.nsg13_lv_nmos[cgs] $&@n.xn0.nsg13_lv_nmos[cgb] $&@n.xn0.nsg13_lv_nmos[cdd] $&@n.xn0.nsg13_lv_nmos[cgdol] $&@n.xn0.nsg13_lv_nmos[cgsol] $&@n.xn0.nsg13_lv_nmos[cjd]
+  echo "ROW P1 $vg $vd" $&@n.xp1.nsg13_lv_pmos[cgg] $&@n.xp1.nsg13_lv_pmos[cgd] $&@n.xp1.nsg13_lv_pmos[cgs] $&@n.xp1.nsg13_lv_pmos[cgb] $&@n.xp1.nsg13_lv_pmos[cdd] $&@n.xp1.nsg13_lv_pmos[cgdol] $&@n.xp1.nsg13_lv_pmos[cgsol] $&@n.xp1.nsg13_lv_pmos[cjd]
+  echo "ROW P0 $vg $vd" $&@n.xp0.nsg13_lv_pmos[cgg] $&@n.xp0.nsg13_lv_pmos[cgd] $&@n.xp0.nsg13_lv_pmos[cgs] $&@n.xp0.nsg13_lv_pmos[cgb] $&@n.xp0.nsg13_lv_pmos[cdd] $&@n.xp0.nsg13_lv_pmos[cgdol] $&@n.xp0.nsg13_lv_pmos[cgsol] $&@n.xp0.nsg13_lv_pmos[cjd]
+ end
+end
+.endc
+.end

@@ -1,0 +1,27 @@
+Extracted ring (layout/ring5.gds -> layout/pex/ring5.spice) against the schematic (2 fF per node).
+Ideal current feed on vg, 100 fF on vg, 27 C; feed current 160-320 uA.
+sch = schematic; pex = extraction as written by magic; pex_pl0 = the same with pre_layout=0.
+
+At 1.74 GHz:
+    corner  netlist    I uA    vg V  MHz/uA
+ ss 1.14 V      sch   219.5   0.150    6.06
+ ss 1.14 V      pex   227.9   0.136    5.82
+ ss 1.14 V  pex_pl0   164.0   0.208    8.32
+  tt 1.2 V      sch   205.6   0.285    6.46
+  tt 1.2 V      pex   213.4   0.272    6.20
+  tt 1.2 V  pex_pl0   160.0   0.331    8.74   OUT OF SWEEP: the target lies beyond the end, value clamped
+
+Slowdown at equal current (f_sch / f_pex), at the current the schematic needs for 1.74 GHz and at 220 uA:
+  ss      pex: at 219 uA 1.740 / 1.691 GHz = 1.0289; at 220 uA 1.0289; extra current for 1.74 GHz +8.4 uA, vg change -13.8 mV
+  ss  pex_pl0: at 219 uA 1.740 / 2.182 GHz = 0.7975; at 220 uA 0.7975; extra current for 1.74 GHz -55.5 uA, vg change +58.5 mV
+  tt      pex: at 206 uA 1.740 / 1.692 GHz = 1.0286; at 220 uA 1.0286; extra current for 1.74 GHz +7.8 uA, vg change -12.7 mV
+  tt  pex_pl0: at 206 uA 1.740 / 2.197 GHz = 0.7918; at 220 uA 0.7914; extra current for 1.74 GHz -45.6 uA, vg change +46.1 mV
+
+Extracted capacitance per ring node (fF; total = everything on the node, coupling included), against the schematic's 2 fF to ground:
+ node  total  to VDD  to VSS  to vg  to ring   ring neighbours
+   a1   2.57    0.85    0.80   0.39     0.53   a2 0.23, a3 0.04, a4 0.04, a5 0.23
+   a2   2.23    1.05    0.25   0.48     0.44   a1 0.23, a3 0.22
+   a3   2.23    1.05    0.23   0.48     0.47   a1 0.04, a2 0.22, a4 0.22
+   a4   2.23    1.05    0.23   0.48     0.47   a1 0.04, a3 0.22, a5 0.22
+   a5   2.24    1.05    0.25   0.48     0.45   a1 0.23, a4 0.22
+Node a(k) is stage k's input (gate pad) and stage k-1's output (drain); a1 also carries the Metal3 loop return.

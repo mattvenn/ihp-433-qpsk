@@ -1,0 +1,61 @@
+*********************************************************
+*** NGSPICE file created by KLayout-PEX 0.3.12
+*** -----------------------------------------------------
+***     Extraction Engine: KPEX/2.5D
+***     Technology: ihp_sg13g2
+***     Date: 2026-12-09 22:10:44
+*********************************************************
+
+.SUBCKT ring5 VSS vg a5 a2 a3 a4 a1 VDD
+M$1 a1 a5 vg VSS sg13_lv_nmos L=0.13U W=2.5U AS=0.85P AD=0.85P PS=5.68U
++ PD=5.68U rfmode=0
+M$2 a5 a4 vg VSS sg13_lv_nmos L=0.13U W=2.5U AS=0.85P AD=0.85P PS=5.68U
++ PD=5.68U rfmode=0
+M$3 a4 a3 vg VSS sg13_lv_nmos L=0.13U W=2.5U AS=0.85P AD=0.85P PS=5.68U
++ PD=5.68U rfmode=0
+M$4 a3 a2 vg VSS sg13_lv_nmos L=0.13U W=2.5U AS=0.85P AD=0.85P PS=5.68U
++ PD=5.68U rfmode=0
+M$5 a2 a1 vg VSS sg13_lv_nmos L=0.13U W=2.5U AS=0.85P AD=0.85P PS=5.68U
++ PD=5.68U rfmode=0
+M$6 a1 a5 VDD VDD sg13_lv_pmos L=0.13U W=5U AS=1.7P AD=1.7P PS=10.68U PD=10.68U
++ rfmode=0
+M$7 a5 a4 VDD VDD sg13_lv_pmos L=0.13U W=5U AS=1.7P AD=1.7P PS=10.68U PD=10.68U
++ rfmode=0
+M$8 a4 a3 VDD VDD sg13_lv_pmos L=0.13U W=5U AS=1.7P AD=1.7P PS=10.68U PD=10.68U
++ rfmode=0
+M$9 a3 a2 VDD VDD sg13_lv_pmos L=0.13U W=5U AS=1.7P AD=1.7P PS=10.68U PD=10.68U
++ rfmode=0
+M$10 a2 a1 VDD VDD sg13_lv_pmos L=0.13U W=5U AS=1.7P AD=1.7P PS=10.68U
++ PD=10.68U rfmode=0
+Cext_1 a1 a2 336.863a
+Cext_2 a1 a3 35.7423a
+Cext_3 a1 a4 35.4741a
+Cext_4 a1 a5 266.631a
+Cext_5 a1 vg 365.281a
+Cext_6 a2 a3 328.499a
+Cext_7 a2 vg 466.87a
+Cext_8 a3 a4 328.499a
+Cext_9 a3 vg 466.87a
+Cext_10 a4 a5 328.499a
+Cext_11 a4 vg 466.87a
+Cext_12 a5 vg 463.38a
+Cext_13 VDD a1 603.826a
+Cext_14 VDD a2 840.853a
+Cext_15 VDD a3 840.853a
+Cext_16 VDD a4 840.853a
+Cext_17 VDD a5 834.453a
+Cext_18 VDD VSUBS 1.84353f
+Cext_19 VSS a1 1.16556a
+Cext_20 VSS a2 0.177956a
+Cext_21 VSS a3 0.177956a
+Cext_22 VSS a4 0.177956a
+Cext_23 VSS a5 0.177956a
+Cext_24 VSS vg 848.225a
+Cext_25 VSS VSUBS 678.138a
+Cext_26 VSUBS a1 1.70348f
+Cext_27 VSUBS a2 1.06636f
+Cext_28 VSUBS a3 1.04383f
+Cext_29 VSUBS a4 1.04383f
+Cext_30 VSUBS a5 1.15063f
+Cext_31 VSUBS vg 960.716a
+.ENDS ring5

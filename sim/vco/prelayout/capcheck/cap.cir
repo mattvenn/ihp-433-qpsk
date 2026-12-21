@@ -1,0 +1,25 @@
+* op-point capacitances of lv NMOS 2.5/0.13 and PMOS 5/0.13, pre_layout 1 vs 0
+.lib cornerMOSlv.lib mos_tt
+.param vgate=0.6 vdrain=0.6
+Vg g 0 {vgate}
+Vd d 0 {vdrain}
+Vdd vdd 0 1.2
+xn1 d g 0 0 sg13_lv_nmos w=2.5u l=0.13u ng=1 pre_layout=1
+xn0 d g 0 0 sg13_lv_nmos w=2.5u l=0.13u ng=1 pre_layout=0
+xp1 d g vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 pre_layout=1
+xp0 d g vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 pre_layout=0
+.control
+foreach vg 0 0.3 0.6 0.9 1.2
+ foreach vd 0 0.6 1.2
+  alterparam vgate=$vg
+  alterparam vdrain=$vd
+  reset
+  op
+  echo "VG $vg VD $vd"
+  foreach dev xn1.nsg13_lv_nmos xn0.nsg13_lv_nmos xp1.nsg13_lv_pmos xp0.nsg13_lv_pmos
+   print @n.$dev[cgg] @n.$dev[cgd] @n.$dev[cgs] @n.$dev[cgb] @n.$dev[cdd] @n.$dev[cgdol] @n.$dev[cgsol]
+  end
+ end
+end
+.endc
+.end

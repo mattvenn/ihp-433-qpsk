@@ -1,0 +1,11 @@
+pre_layout check (2026-12-09), tt 1.2 V 27 C, ideal 206 uA feed, ring5_v1 (build/prelayout). Scripts: ringcheck/run.py, capcheck/cap2.cir, kpex_breakdown.py.
+Ring frequency:
+  schematic pl=1, 2 fF/node      1.7415 GHz
+  schematic pl=0, 2.0..5.0 fF    2.2795 2.2215 2.1664 2.1141 2.0642 2.0167 1.9713 GHz  (1/f slope 0.0229 ns per fF)
+  schematic pl=1, 2.5 / 3.0 fF   1.7072 / 1.6743 GHz
+  magic pl=1 / pl=0              1.6940 / 2.2008 GHz
+  kpex 2.5D pl=1 / pl=0          1.6397 / 2.1075 GHz  (VSUBS tied to VSS)
+Grounded-C equivalents per ring node: pre_layout 0->1 = +5.9 fF; magic extraction = +0.7 fF; kpex 2.5D = +1.55 fF.
+Op-point (vd 0.6, vg 0.6): pre_layout 1 -> 0 changes, per device:
+  NMOS 2.5/0.13: cgg 0.93->0.61, cgdol 1.51->1.20, cgsol 1.58->1.25 fF
+  PMOS 5/0.13:   cgg 1.97->0.89, cgdol 2.42->1.75, cgsol 2.59->1.86 fF

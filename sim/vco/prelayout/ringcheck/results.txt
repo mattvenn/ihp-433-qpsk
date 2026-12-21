@@ -1,0 +1,14 @@
+sch_pl1                       1.7415 GHz
+sch_pl0_c2.0                  2.2795 GHz
+sch_pl0_c2.5                  2.2215 GHz
+sch_pl0_c3.0                  2.1664 GHz
+sch_pl0_c3.5                  2.1141 GHz
+sch_pl0_c4.0                  2.0642 GHz
+sch_pl0_c4.5                  2.0167 GHz
+sch_pl0_c5.0                  1.9713 GHz
+sch_pl1_c2.5                  1.7072 GHz
+sch_pl1_c3.0                  1.6743 GHz
+magic_pl1                     1.6940 GHz
+magic_pl0                     2.2008 GHz
+kpex_pl1                      1.6397 GHz
+kpex_pl0                      2.1075 GHz

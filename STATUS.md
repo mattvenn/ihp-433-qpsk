@@ -39,7 +39,7 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    vg 0.136 V); at ss, 1.14 V, 1.74 GHz: 216 µA, **vg 0.150 V**, the schematic's value. Folding the NMOS too costs
    about 10 mV of vg (narrow fingers), so it stays unfolded. `pre_layout` settled: keep the default 1 with magic and
    kpex (0 drops about 5.9 fF of gate overlap per node that no extractor adds back; notes in
-   build/prelayout/prelayout_findings.txt). Still to add: the DAC and its wiring on vg.
+   sim/vco/prelayout/prelayout_findings.txt). Still to add: the DAC and its wiring on vg.
 3. Reduce the ring's capacitance per stage or its supply need: e.g. 3 stages instead of 5 (the ÷4 gives the
    quadrature), about 3/5 of the current at the same frequency; likely costs phase noise.
 4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.
@@ -146,4 +146,4 @@ finger; build wide devices from 2 µm fingers and re-check the DAC's 10 µm devi
 ## To do (not urgent)
 - **Ask IHP about `pre_layout`.** Post on the IHP-Open-PDK GitHub discussions: what is the flag meant for, and should
   it stay 1 for magic- and kpex-extracted netlists? We keep 1 for now (findings: about 5.9 fF of gate overlap per node
-  that neither extractor adds back; `build/prelayout/prelayout_findings.txt`), but IHP doesn't document it.
+  that neither extractor adds back; `sim/vco/prelayout/prelayout_findings.txt`), but IHP doesn't document it.
