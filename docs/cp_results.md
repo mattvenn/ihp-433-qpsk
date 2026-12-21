@@ -164,14 +164,13 @@ and 0.6 V (Table III), which stays the number to use.
 **Is the floor between the harmonics from the simulator?** I re-ran the loop started in lock (`cp_lock.py --locked`)
 three ways, and checked the result with `sim/cp/cp_lock_spur.py` (`docs/img/cp_lock_spur.png`).
 
-| Run | 25 MHz spur at the carrier | median between the harmonics |
+| Run (re-sized dummy buffer, 2026-12-21) | 25 MHz spur at the carrier | median between the harmonics |
 |---|---|---|
-| time step ≤ 200 ps, 3 µs | −107 dBc | 5.8 µV |
-| ≤ 5 ps, reltol 1e-5, 3 µs | −111 dBc | 3.0 µV |
-| ≤ 5 ps, 10 µs, last 100 cycles | −121 dBc | 2.2 µV |
+| time step ≤ 200 ps, 3 µs | −106 dBc | 3.6 µV |
+| ≤ 5 ps, reltol 1e-5, 3 µs | −111 dBc | 3.5 µV |
+| ≤ 5 ps, 10 µs, last 100 cycles | −123 dBc | 2.0 µV |
 
-The table is with the first-cut dummy buffer. With the re-sized one (2026-12-21) the first two runs give −106 and
-−111 dBc.
+The first-cut buffer gave −107, −111 and −121 dBc.
 
 - Tighter steps reduce the floor but don't remove it.
 - A longer run doesn't remove it either, so it isn't the loop settling.
