@@ -33,7 +33,7 @@ Tapeout. Built in stages: **the PLL first, then a QPSK transmitter, then the rec
 |---|---|---|
 | Carrier | 433.92 MHz | the same band as the FSK radio |
 | Reference | 25 MHz from the RP2350 | harmonics at 425 / 450 MHz, 8.9 MHz clear of the carrier |
-| Divider | fractional-N, N ≈ 17.36 | 433.92 isn't a whole multiple of 25 |
+| Divider (input decided 2026-12-22, Matt) | fractional-N **from the ring: N ≈ 69.43** (1735.68 / 25 MHz), first stage at 1.74 GHz | 433.92 isn't a whole multiple of 25. From the ÷4 output (N ≈ 17.36, 434 MHz, standard cells) each step is 4 × longer (2300 against 575 ps): sigma-delta noise +12 dB, 11.1° rms at 1 MHz (6.3° at its best bandwidth, 550 kHz) against 4.0° (`model/pll_model.py --sd-step 4`) |
 | VCO | **ring only**, at about 1.74 GHz (4 × carrier) | Tiny Tapeout reserves the top metals: no usable inductor |
 | Quadrature | ÷4 divider from the 4× ring | exact 90° I/Q (the FSK radio's 5-stage taps gave 72°) |
 | Tuning | segmented current DAC (coarse band, calibrated once) + a small analog current leg on the loop filter (fine, low VCO gain) | Matt's GF180 approach, known to work |

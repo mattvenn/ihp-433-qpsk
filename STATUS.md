@@ -4,6 +4,20 @@ Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in 
 with its run command in `docs/verification.md`.
 
 ## Resume here (2026-12-22)
+**Divider (started 2026-12-22, Matt).** Input from the ring, N ≈ 69.43 (from the ÷4 output: steps 4 × longer, sigma-delta
+noise +12 dB, 11.1° against 4.0° rms; `CLAUDE.md`). Multi-modulus chain of 6 ÷2/3 cells (64-127; third-order
+sigma-delta swings about 66-73; second order nearly ties on rms and is 5.5 dB quieter at 10 MHz: check against the
+ETSI mask, `model/pn_mask.py`, later; the order is a Verilog choice). **First cell at 1.74 GHz must be custom:** a
+standard-cell flip-flop ÷2 works at ss to 2.0 GHz (`sim/div/ff_maxfreq.py`), but a standard-cell ÷2/3 fails at
+1.80 GHz at ss in ÷3 (`sim/div/div23_std.py`): no margin for layout. **Matt's TSPC ÷2/3 cell** (sketch 2026-12-22): main
+TSPC flip-flop (2 PMOS-clocked + 2 NMOS-clocked stages) with D = NOR(Q, hold); hold flip-flop with a clocked
+NAND(Q, ctl) first stage; 30 transistors; sizes NMOS 2 / PMOS 4 µm, stacked devices doubled, main stage 4 doubled
+again. **First test (`sim/div/div23_tspc.py`, tt, 1.74 GHz, ideal clock straight onto the 8 clock gates): ÷2 and ÷3
+both work, clock-to-Q 73-100 ps** (standard cell about 200). **Next:** ss / ff and the maximum frequency; the clock
+buffer from the ring (about 48 µm of clock gate, about 100 fF); then the chain's modulus-control logic and the
+sigma-delta (Verilog). Figures: `docs/img/divider_options.png`, `div23_waveforms.png`, `div23_blocks.png`,
+`tspc_*.png`.
+
 **PFD done at schematic level (Matt's design, `docs/cp_results.md` Result 6).** Standard-cell logic: per side an
 edge-to-pulse (clk NAND clk through 5 `inv_1`; 3 is too short, the latch doesn't flip) into a NAND SR latch; reset
 R̄ = NAND(AND of both Qs, the same through 2 `inv_1`). Driver per switch gate: an AND (PMOS gates) or OR (NMOS gates)

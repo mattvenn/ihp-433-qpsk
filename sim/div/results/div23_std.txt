@@ -1,0 +1,11 @@
+Standard-cell /2/3 cell (2 x sg13g2_dfrbp_1, nor2 + and2, one gate per loop), clock through 2 x inv_1 from
+80 ps source edges. OK = the output rises exactly once per 2 (ctl 0) or 3 (ctl 1) clock rises over the last
+40 clock cycles. ss at 1.14 V and 40 C; tt 1.2 V; ff 1.26 V, both 27 C.
+
+corner divide    1.25G    1.50G    1.74G    2.00G    2.50G
+    ss     /2       OK       OK       OK     FAIL     FAIL
+    ss     /3       OK       OK       OK     FAIL     FAIL
+    tt     /2       OK       OK       OK       OK       OK
+    tt     /3       OK       OK       OK       OK       OK
+    ff     /2       OK       OK       OK       OK       OK
+    ff     /3       OK       OK       OK       OK       OK

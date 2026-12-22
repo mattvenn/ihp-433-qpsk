@@ -1,0 +1,8 @@
+sg13g2_dfrbp_1 as a /2 (D = Q_N), clock through 2 x inv_1 (80 ps source edges), loaded by a 2nd flip-flop.
+OK = Q rises exactly once per 2 clock rises over the last 40 clock cycles; tcq = clock rise to Q change, ps.
+
+corner   VDD  T C      1.50G      1.74G      2.00G      2.50G      3.00G      3.50G
+    ss  1.14   40   OK  278ps   OK  282ps   OK  285ps       FAIL       FAIL       FAIL
+    ss  1.14   27   OK  282ps   OK  282ps   OK  285ps       FAIL       FAIL       FAIL
+    tt  1.20   27   OK  200ps   OK  202ps   OK  200ps   OK  200ps   OK  202ps       FAIL
+    ff  1.26   27   OK  140ps   OK  140ps   OK  140ps   OK  140ps   OK  142ps   OK  143ps
