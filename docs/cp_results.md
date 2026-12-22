@@ -5,8 +5,9 @@
 Schematic simulations of the charge pump for the 10 pF / 178 µA loop filter, at 27 °C, with ideal UP / DN drive (30 ps
 edges). Matt chose the topology and the switch sizes by hand in a design session; the AI (Claude) sized the current
 sources, added the replica-bias loop after the first results, sized both amplifiers as a first cut, and
-ran every simulation here. Matt then re-sized the dummy buffer (Result 5); the numbers below are with his sizes. At the time of writing: no layout, no Monte Carlo, no real PFD drive, no temperature
-sweep.
+ran every simulation here. Matt then re-sized the dummy buffer (Result 5); the numbers below are with his sizes. Result 6
+adds Matt's PFD and driver in place of the ideal drive. At the time of writing: no layout, no Monte Carlo, no
+temperature sweep.
 
 ## Topology
 
@@ -235,6 +236,90 @@ Going faster still made the error worse again, with the opposite sign and less p
 
 How much the charge error adds to the PLL's phase noise is not worked out yet.
 
+## Result 6: a real PFD drives the pump (Matt's latch PFD and driver, 2026-12-22)
+
+**Problem.** A phase-frequency detector (PFD) built from the PDK's standard cells (two `sg13g2_dfrbp_1` flip-flops, an
+AND, unskewed drivers) resets in 352 / 433 / 531 ps (ff / tt / ss) even with no delay chain, about 2 × the 200 ps
+target, and its switch gates cross mid-supply (0.5-0.7 V). Neither switch of a pair is fully on during the
+changeover, so the source drains x / y jump by up to 68 / 111 mV and the static charge reaches −8.6 fC (a reference
+spur of about −62 dBc) (`sim/cp/results/cp_pfd_base.txt`).
+
+**Fix (Matt's design; the AI built the netlist and ran it).** Standard cells for the logic, a custom driver per
+switch gate:
+- **Set:** an edge-to-pulse per side, the clock NAND the clock through 5 `inv_1` (odd: an active-low pulse on the rising
+  edge only), into a NAND SR latch (S̄ into the Q gate, R̄ into the Q̄ gate), one `inv_1` on each latch output.
+  With 3 inverters the pulse is about 60 ps wide and the latch doesn't flip even at tt: Q rises to 0.78 V, Q̄ never
+  falls, and the latch falls back. 5 inverters give 96 / 122 / 152 ps (ff / tt / ss); 7 gain nothing.
+- **Reset:** the AND of both true Qs; R̄ = NAND(rst, rst through 2 `inv_1`): asserted after the delay, released one
+  NAND delay after rst falls. Shared by both latches.
+- **Make-before-break:** the turn-off edge of each switch gate is delayed, the turn-on edge isn't, so the incoming
+  switch is on before the outgoing one turns off at every corner. PMOS switches turn off on a rising gate: AND(sig,
+  sig through 2 `inv_1`) delays the rise. NMOS switches turn off on a falling gate: OR delays the fall.
+- **Taper:** two symmetric stages after the AND / OR, NMOS 2 / PMOS 4 µm then NMOS 7 / PMOS 15 µm (L 0.13 µm), sized
+  for a 20 ps edge into about 50 fF (24 × 0.13 µm of gate plus overlap and fringe): 60 fC in 20 ps is 3 mA, from
+  424 / 209 µA per µm (NMOS / PMOS, gate and drain at 1.2 V, tt). The last stage is unskewed: the AND / OR set the
+  crossing.
+
+**Evidence** (`sim/cp/results/cp_pfd_nov.txt`, 27 runs: tt / ss / ff, Vctrl 0.36 / 0.6 / 0.84 V, the divider edge
+0 / ±50 ps from the reference, 27 °C, VDD 1.2 V).
+
+**Table VII.** Standard-cell PFD against Matt's latch PFD and driver, worst case over the 27 runs.
+
+| | Standard cells, unskewed drivers | Latch PFD + non-overlap driver |
+|---|---|---|
+| PMOS switch gates cross at | 0.49-0.58 V | 0.00-0.02 V |
+| NMOS switch gates cross at | 0.54-0.73 V | 1.15-1.19 V |
+| x / y jump | 68 / 111 mV | 28 / 35 mV |
+| Static charge, 0 ps | −3.4 to −8.6 fC | +0.1 to −3.3 fC |
+| Reference spur (scaled from −2.55 fC → −72.7 dBc) | about −62 dBc | about −70 dBc |
+| UP / DN pulse, ff / tt / ss | 352 / 433 / 531 ps | 292 / 358 / 435 ps |
+| Set and reset asserted together | | never |
+
+The charge at ±50 ps is about ±9 fC around the static value (50 ps × 178 µA = 8.9 fC): no kink. The static charge
+is near 0 at Vctrl 0.36 V and −2.6 to −3.3 fC at 0.84 V; the pump with ideal drive has the opposite trend (−2.6 fC at
+0.34 V, −0.3 to −1.4 fC at 0.93 V), so the real drive interacts with the switches near the top of the range; not
+explained yet.
+
+**Decisions (Matt, 2026-12-22).** Kept as above. Neither the −3.3 fC nor the 292 ps reset (against 200 ps) is worth
+improving now: the spur is about 14 dB under the floor set by the loop filter's MOS gate leakage (−56 dBc,
+`model/cp_spurs.py`) and about 29 dB under the ETSI limit, and the 200 ps was a minimum for linearity, not an
+optimum. The longer reset costs pump noise (both currents on for 0.7-1.1 % of the cycle): check it in the loop model.
+Revisit both after extraction.
+
+**Limits.** Schematic only, 27 °C, VDD 1.2 V; no Monte Carlo (the latch and the AND / OR paths' mismatch); the
+supply spikes from the 3 mA edges are not modelled (ideal VDD).
+
+    tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov --corners tt,ss,ff --tag nov
+
+## Result 7: the pump's noise in the loop (2026-12-22)
+
+**Question.** The latch PFD's reset (292-435 ps) is longer than the 200 ps target, and the pump's sources reach Vctrl
+for that long every cycle (0.73-1.09 % of the time). Does its noise matter? The loop model had only a generic floor
+for it (a PLL figure of merit of −205 dBc/Hz: −94 dBc/Hz in band at the VCO).
+
+**Method** (`sim/cp/cp_noise.py`). ngspice `.noise` of the real pump (replica amplifier and dummy buffer) with both
+switches on, as during the overlap; the output current into Vctrl through a noiseless 1 Ω (a normal 1 Ω's own
+4kT/R reads 129 pA/√Hz and swamped the first run). Times the on-time fraction, referred to the input
+(÷ (I_cp / 2π)²), into `model/pll_model.py --cp-noise` in place of the generic floor.
+
+**Result.** 28-30 pA/√Hz white above about 300 kHz, rising with flicker noise to 155-172 pA/√Hz at 10 kHz, nearly the
+same at every corner and Vctrl. In band at the VCO: −90 to −93 dBc/Hz at 10 kHz, −100 at 100 kHz, −106 at 1 MHz
+(`sim/cp/results/cp_noise.txt`). In the loop (I_cp 178 µA, 1 MHz, worst run ss / Vctrl 0.84 V): **0.22° rms of
+the 4.00° total, under 1 % of the power** (generic floor: 0.58°, 2 %); the ring and the sigma-delta noise are 55 %
+and 45 % (`model/results/pll_model_cpsim.txt`, `docs/img/model_phase_noise_cpsim.png`). Below about 3 kHz the
+pump's flicker noise is the largest term at the carrier (−92 dBc/Hz at 1 kHz), which adds little to the integral.
+
+**Conclusion.** The longer reset is harmless: cutting it to 200 ps would lower the pump's noise by about 2.6 dB,
+which changes the total by less than 0.01°.
+
+**Limits.** The 178 µA references are ideal (noiseless): the real bias network's noise reaches Vctrl through the
+same on-time and is not in this. The PFD's own timing jitter (latch, AND / OR, taper) is not modelled.
+
+![Loop model with the simulated pump noise](img/model_phase_noise_cpsim.png)
+
+**Fig. 8.** Phase noise at the carrier with the simulated pump (pfd_cp, orange): 0.22° rms of 4.00° (top); each
+source's rms against loop bandwidth (bottom).
+
 ## Power
 
 **Table VI.** Supply current, tt, Vctrl 0.6 V, idle (`cp_power.txt`).
@@ -250,8 +335,8 @@ sink mirror); a real bias network would mirror from a few µA. The replica ampli
 largest real cost.
 
 ## What's open
-- Real PFD drive: the UP / UPb edges come from logic, with skew between them, and the switches' gates are big
-  (24 µm, about 40 fF).
+- Real PFD drive: done (Result 6). Still open there: the −3.3 fC at Vctrl 0.84 V, the PFD's mismatch, and the
+  supply spikes from the drivers' 3 mA edges (local decoupling).
 - Monte Carlo: random mismatch between the replica and the main sources, and in the amplifiers (σ of the offset).
 - The buffer's offset: −2 to −8 mV costs 1-1.5 fC, and the re-sized buffer made it slightly worse; a balanced first stage (the load mirror's V_DS mismatch causes
   it) would help.

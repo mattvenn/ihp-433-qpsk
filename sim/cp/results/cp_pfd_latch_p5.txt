@@ -1,0 +1,14 @@
+latch PFD + charge pump: simple drivers {'wn_up': 2.0, 'wp_up': 3.0, 'wn_dn': 2.0, 'wp_dn': 3.0, 'tgn': 0.74, 'tgp': 1.12}, latch PFD, 5 inverters in the set pulse, 2 in the reset delay, 27 C, VDD 1.2 V
+t_up / t_dn: how long each flop's Q is high (dt = 0: the reset time). cross: voltage where each pair of switch
+gates cross, on the 1st and 2nd edge of the pulse. x / y jump: how far the source drains move (a gap's symptom)
+
+corner Vctrl  dt ps     Q fC  t_up ps  t_dn ps  cross up/upb V  cross dn/dnb V x jump mV y jump mV Rb lo ps  set u/d ps  fight
+    tt  0.60      0    -7.66      362      362       0.57/0.67       0.57/0.68        64       102      225   122/122      0.0
+    tt  0.60     50     3.40      402      352       0.56/0.66       0.58/0.68        63       102      226   122/123      0.0
+    tt  0.60    -50   -18.40      348      400       0.54/0.67       0.57/0.68        64       101      225   122/122      0.0
+    ss  0.60      0    -8.99      443      443       0.55/0.68       0.58/0.70        69       110      279   152/152      0.0
+    ss  0.60     50     1.57      479      430       0.55/0.68       0.57/0.69        68       110      277   151/152      0.0
+    ss  0.60    -50   -19.27      426      477       0.56/0.68       0.58/0.71        69       110      279   152/151      0.0
+    ff  0.60      0    -5.76      297      297       0.54/0.63       0.55/0.68        57        90      183    96/96       0.0
+    ff  0.60     50     5.72      337      287       0.51/0.62       0.55/0.70        56        90      184    97/98       0.0
+    ff  0.60    -50   -16.88      285      335       0.52/0.63       0.57/0.69        57        90      183    97/97       0.0

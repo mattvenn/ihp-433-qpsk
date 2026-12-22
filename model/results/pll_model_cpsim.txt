@@ -1,0 +1,25 @@
+
+PLL phase-domain model: carrier 433.92 MHz, VCO 1.7357 GHz (/4), f_ref 25.0 MHz, N_total 69.427
+Loop: BW 1000 kHz, PM 60 deg (check 60.0), Kvco 41 MHz/V at the VCO
+      Icp 178.0 uA, C1 9.3 pF, C2 0.72 pF, R 63.93 kOhm, zero 268 kHz, pole 3732 kHz
+Assumptions: VCO from sim/pn/results/ring_pn_bf.json, ref floor -140 dBc/Hz, charge pump simulated (ss_0.84), MASH-3
+
+Carrier phase noise L(df), dBc/Hz:
+      source         1k        10k       100k      1000k     10000k
+   reference     -112.2     -114.8     -114.9     -115.2     -144.0
+      pfd_cp      -92.4     -102.3     -111.3     -117.6     -145.6
+         vco     -109.5      -97.4      -91.7      -92.6     -115.5
+ sigma_delta     -227.8     -187.8     -147.6     -107.9     -101.5
+   r_thermal     -181.7     -161.7     -142.0     -133.4     -162.0
+       total      -92.3      -96.1      -91.6      -92.5     -101.3
+
+rms phase error at the carrier, 1 kHz - 12.5 MHz: 4.00 deg -> QPSK EVM about 7.0 %
+      source  deg rms  share of power
+   reference     0.21              0 %
+      pfd_cp     0.22              0 %
+         vco     2.96             55 %
+ sigma_delta     2.67             45 %
+   r_thermal     0.02              0 %
+
+Settling (linear) of a 1 MHz frequency step to within 1 kHz: 2.6 us
+Bandwidth sweep: lowest total 3.96 deg rms at 965 kHz

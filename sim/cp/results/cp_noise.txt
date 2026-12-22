@@ -1,0 +1,15 @@
+Charge-pump output current noise, both switches on (real replica + dummy buffer, ideal 178 uA references),
+27 C, VDD 1.2 V. In-band L at the VCO = S_i x d / (Icp/2pi)^2 / 2 x N^2, Icp 178 uA, N 69.4
+(carrier: 12 dB lower), d = t_on / T from the latch PFD. Columns: sqrt(S_i) in pA/rtHz, then L at the VCO in
+dBc/Hz, at each offset.
+
+corner Vctrl   d % | pA/rtHz      10k     100k     300k    1000k | L VCO        10k     100k     300k    1000k
+    tt  0.36  0.90 |            156.1     54.3     37.0     28.5 |             -91.8   -101.0   -104.3   -106.6
+    tt  0.60  0.90 |            167.5     57.8     38.9     29.5 |             -91.2   -100.5   -103.9   -106.3
+    tt  0.84  0.90 |            170.8     58.8     39.4     29.8 |             -91.1   -100.3   -103.8   -106.2
+    ss  0.36  1.09 |            157.1     54.5     36.9     28.3 |             -90.9   -100.1   -103.5   -105.8
+    ss  0.60  1.09 |            167.2     57.4     38.4     28.9 |             -90.4    -99.7   -103.2   -105.6
+    ss  0.84  1.09 |            169.7     58.2     38.9     29.2 |             -90.3    -99.6   -103.1   -105.5
+    ff  0.36  0.73 |            155.0     54.2     37.1     28.8 |             -92.8   -101.9   -105.2   -107.4
+    ff  0.60  0.73 |            167.6     58.1     39.3     30.1 |             -92.1   -101.3   -104.7   -107.0
+    ff  0.84  0.73 |            171.8     59.3     39.9     30.3 |             -91.9   -101.1   -104.6   -107.0

@@ -60,6 +60,9 @@ def args_():
     a.add_argument("--ref-floor", type=float, default=-140, help="reference phase-noise floor at f_ref, dBc/Hz")
     a.add_argument("--ref-corner", type=float, default=1e3, help="reference 1/f corner, Hz")
     a.add_argument("--pll-fom", type=float, default=-205, help="PFD + charge pump figure of merit, dBc/Hz")
+    a.add_argument("--cp-noise", default=None,
+                   help="simulated charge-pump noise (sim/cp/results/cp_noise.json) instead of --pll-fom")
+    a.add_argument("--cp-key", default="ss_0.84", help="which run in --cp-noise (corner_Vctrl; ss_0.84 is the worst)")
     a.add_argument("--sd-step", type=float, default=1.0,
                    help="divider step in VCO periods (1 = whole cycles; 0.1 = a 10-phase divider): SD noise x step^2")
     a.add_argument("--sd-order", type=int, default=3, help="MASH sigma-delta order (0 = integer-N, no SD noise)")
@@ -125,8 +128,15 @@ def noise(f, p, lf, n):
     out = {}
     lref = 10 ** (p.ref_floor / 10) * (1 + p.ref_corner / f)
     out["reference"] = 2 * lref * np.abs(h_lp) ** 2
-    lpfd = 10 ** ((p.pll_fom + 10 * np.log10(p.f_ref) + 20 * np.log10(n)) / 10)
-    out["pfd_cp"] = 2 * lpfd * np.abs(g / (1 + g)) ** 2   # the in-band floor already includes the x N^2
+    if p.cp_noise:
+        # simulated pump: input-referred S_phi (rad^2/Hz, already x the on-time fraction), x N^2 in band. Outside
+        # the simulated band (1 kHz - 100 MHz): flat. The PFD's own timing jitter is not in it.
+        c = json.load(open(p.cp_noise))[p.cp_key]["spectrum"]
+        s_phi = np.interp(np.log10(f), np.log10(c["f"]), c["s_phi"])
+        out["pfd_cp"] = s_phi * np.abs(h_lp) ** 2
+    else:
+        lpfd = 10 ** ((p.pll_fom + 10 * np.log10(p.f_ref) + 20 * np.log10(n)) / 10)
+        out["pfd_cp"] = 2 * lpfd * np.abs(g / (1 + g)) ** 2   # the in-band floor already includes the x N^2
     lvco = vco_l(f, p)
     out["vco"] = 2 * lvco * np.abs(h_hp) ** 2
     if p.sd_order > 0:
@@ -188,7 +198,9 @@ def main():
     vco_txt = (f"VCO from {os.path.relpath(p.vco_file, REPO)}" if p.vco_file != "none" else
                f"VCO FOM {p.vco_fom} dBc/Hz at {p.vco_power*1e3:.2f} mW (1/f^3 corner {p.vco_corner/1e3:.0f} kHz)")
     print(f"Assumptions: {vco_txt}, "
-          f"ref floor {p.ref_floor} dBc/Hz, PLL FOM {p.pll_fom} dBc/Hz, MASH-{p.sd_order}\n")
+          f"ref floor {p.ref_floor} dBc/Hz, "
+          + (f"charge pump simulated ({p.cp_key})" if p.cp_noise else f"PLL FOM {p.pll_fom} dBc/Hz")
+          + f", MASH-{p.sd_order}\n")
 
     print(f"Carrier phase noise L(df), dBc/Hz:")
     offs = [1e3, 10e3, 100e3, 1e6, 10e6]

@@ -14,7 +14,7 @@ PDKARGS=(); PRE=
 if [ -n "${OSIC_PDK_ROOT:-}" ]; then
   PDKARGS=(-v "$OSIC_PDK_ROOT:/pdkci:ro"); PRE='export PDK_ROOT=/pdkci; '
 fi
-ENVARGS=(); for v in REPLOT VDD WN CORNERS TARGET TAG; do [ -n "${!v:-}" ] && ENVARGS+=(-e "$v=${!v}"); done
+ENVARGS=(); for v in REPLOT VDD WN CORNERS TARGET TAG MAXPAR; do [ -n "${!v:-}" ] && ENVARGS+=(-e "$v=${!v}"); done
 exec docker run --rm -i -v "$REPO:$REPO" "${PDKARGS[@]}" "${ENVARGS[@]}" \
   -e PDK_ROOT=/foss/pdks -e PDK=ihp-sg13g2 -e MPLCONFIGDIR=/tmp \
   -w "$REPO" --entrypoint /bin/bash hpretl/iic-osic-tools:2026.05 -lc "$PRE$(printf '%q ' "$@")" 2>&1 \

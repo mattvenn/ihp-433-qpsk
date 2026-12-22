@@ -3,8 +3,18 @@
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
 
-## Resume here (2026-12-21)
-**Next (PFD, item 2a):** Matt designs a custom PFD block to replace the standard cells, which give a 352-531 ps reset against the 200 ps target. Per side: edge-to-pulse (clk NAND clk through 3 inverters, active-low set; set pulse longer than the latch's flip time at ss, shorter than the reset at ff, e.g. 60-100 ps), a NAND SR latch, reset from NAND of both Qs plus a short delay, then the matched inverter / transmission-gate drivers with skewed last stages. Open question to Matt: draw it in xschem, or give topology and sizes for a netlist option in `sim/cp/cp_pfd.py`.
+## Resume here (2026-12-22)
+**PFD done at schematic level (Matt's design, `docs/cp_results.md` Result 6).** Standard-cell logic: per side an
+edge-to-pulse (clk NAND clk through 5 `inv_1`; 3 is too short, the latch doesn't flip) into a NAND SR latch; reset
+R̄ = NAND(AND of both Qs, the same through 2 `inv_1`). Driver per switch gate: an AND (PMOS gates) or OR (NMOS gates)
+of the signal and its copy through 2 `inv_1` delays only the turn-off edge (make-before-break at every corner), then a
+symmetric 2-stage taper, 2/4 then 7/15 µm (20 ps edge into about 50 fF). Result over tt / ss / ff, Vctrl 0.36-0.84 V:
+gates cross at the rails, static charge +0.1 to −3.3 fC (spur about −70 dBc, was −62), UP / DN pulse 292 / 358 / 435
+ps. **Kept (Matt):** the −3.3 fC (at Vctrl 0.84 V, not explained yet) and the 292 ps reset (target was 200 ps) are not
+worth improving now: the spur is 14 dB under the MOS-leakage floor (−56 dBc); revisit after extraction.
+**Pump noise checked (`docs/cp_results.md` Result 7):** simulated, it is 0.22° of the loop's 4.00° rms (under 1 %;
+the generic floor assumed 0.58°), so the longer reset is harmless. **Next:** choose the next block, the loop filter's
+MOS capacitors or the fractional-N divider.
 
 **Charge pump.** Matt re-sized the dummy buffer: 40/0.45 µm pair, 40 µA tail, Cc 2 pF, now the default in
 `sim/cp/cplib.py` (`docs/cp_results.md`, Result 5). It settles between pulses, which the first cut didn't: rms charge error
@@ -19,8 +29,8 @@ with its run command in `docs/verification.md`.
    UP follow DN's own drift (NMOS r_o). The loop tolerates it: 1.01-1.16 MHz, phase margin 60.0-59.7°. **Kept as it is (Matt,
    2026-12-21):** layout will move it anyway; revisit after extraction.
 2. The buffer's offset (up to −7.9 mV): it sets the worst static spur, −72.7 dBc, about 31 dB under the ETSI limit at +5 dBm. **Accepted for now (Matt, 2026-12-21);** recheck with Monte Carlo (random offset adds to it).
-2a. **Next block: the PFD (started 2026-12-21).** Tri-state PFD (2 DFFs + AND, reset through an inverter delay chain). Dead-zone sweep (`sim/cp/cp_deadzone.py`, `docs/img/cp_deadzone.png`, ideal 30 ps edges): no dead zone even at 50 ps (current steering), but a gain kink near zero (+10-14 % at 50 ps, +1.5-2 % at 150 ps, < 1 % at 200 ps). **Reset target (Matt): 200 ps at ff, about 260 ps at ss.** Recheck with the real PFD's edges. **Drive plan (Matt):** PDK standard cells (`sg13g2_dfrbp_1`, `and2`, inverters / `dlygate`); take only Q, make the complement with an inverter matched by a transmission gate (as the FSK TX driver), then skewed last stages so the switches make-before-break: PMOS switch gates cross low (big NMOS, small PMOS), NMOS switch gates cross high (big PMOS, small NMOS). Hardest at Vctrl 0.36 V (PMOS source about 0.45 V). Sketch `docs/img/gate_crossing.png`. **Standard-cell baseline** (`sim/cp/cp_pfd.py --corners tt,ss,ff --tag base`, unskewed last inverters, `sim/cp/results/cp_pfd_base.txt`, 7 min): reset with NO delay chain already 352 / 433 / 531 ps (ff / tt / ss), about 2 x the 200 ps target; static charge −3.4 to −8.6 fC (ideal drive: about −1.4 fC), so a reference spur up to about −62 dBc; gates cross mid-supply (0.5-0.7 V); x / y jump up to 68 / 111 mV. **Matt's direction:** a custom PFD block (edge-set latch + reset + built-in matched, skewed drivers) instead of standard cells.
-3. A real PFD driving the switches; Monte Carlo of the replica against the main sources; 20-40 °C.
+2a. **PFD: done at schematic level (2026-12-22), see "Resume here" and `docs/cp_results.md` Result 6.** History: Tri-state PFD (2 DFFs + AND, reset through an inverter delay chain). Dead-zone sweep (`sim/cp/cp_deadzone.py`, `docs/img/cp_deadzone.png`, ideal 30 ps edges): no dead zone even at 50 ps (current steering), but a gain kink near zero (+10-14 % at 50 ps, +1.5-2 % at 150 ps, < 1 % at 200 ps). **Reset target (Matt): 200 ps at ff, about 260 ps at ss.** Recheck with the real PFD's edges. **Drive plan (Matt):** PDK standard cells (`sg13g2_dfrbp_1`, `and2`, inverters / `dlygate`); take only Q, make the complement with an inverter matched by a transmission gate (as the FSK TX driver), then skewed last stages so the switches make-before-break: PMOS switch gates cross low (big NMOS, small PMOS), NMOS switch gates cross high (big PMOS, small NMOS). Hardest at Vctrl 0.36 V (PMOS source about 0.45 V). Sketch `docs/img/gate_crossing.png`. **Standard-cell baseline** (`sim/cp/cp_pfd.py --corners tt,ss,ff --tag base`, unskewed last inverters, `sim/cp/results/cp_pfd_base.txt`, 7 min): reset with NO delay chain already 352 / 433 / 531 ps (ff / tt / ss), about 2 x the 200 ps target; static charge −3.4 to −8.6 fC (ideal drive: about −1.4 fC), so a reference spur up to about −62 dBc; gates cross mid-supply (0.5-0.7 V); x / y jump up to 68 / 111 mV. **Matt's direction:** a custom PFD block (edge-set latch + reset + built-in matched, skewed drivers) instead of standard cells.
+3. Monte Carlo of the replica against the main sources, and of the PFD paths; 20-40 °C.
 4. The charge error's effect on the PLL's phase noise (sigma-delta folding).
 
 The explainer (`docs/explainer.html`) still quotes the first cut's numbers (−74.7 dBc).
@@ -130,7 +140,7 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 3. **Ring phase noise** at 1.74 GHz with the DAC and fine leg attached: sets the loop bandwidth.
 4. **Phase-domain loop model (Python):** bandwidth (0.5-1.25 MHz), charge-pump current against filter C, R / C / C2 and
    phase margin, sigma-delta order, its noise and fractional spurs against the ETSI mask.
-5. **PFD** with a reset delay (no dead zone).
+5. **PFD** with a reset delay (no dead zone). **Done (2026-12-22, Matt's latch PFD and driver).**
 6. **Charge pump:** matched up / down over Vctrl 0.34-0.93 V. (sizing) **First simulations done (2026-12-20, `docs/cp_results.md`):** current steering (Matt's topology and switches: PMOS 24/0.13, NMOS 20/0.13 to cancel the injection) + dummy buffer + a replica-bias loop (added after plain mirrors mismatched by up to 25 %: lv NMOS r_o is low even at long L). Both amplifiers 3.3 V hv, output stage hung from 1.2 V, first cut by the AI. Real amplifiers, with Matt's dummy buffer (2026-12-21): DC mismatch ≤ 0.1 %, gain mismatch ≤ 0.7 %, static charge ≤ 2.6 fC, spur −72.7 dBc worst; replica loop PM ≥ 53° (it oscillated at first); 1.9 mW incl. ideal references. **Next: see "Resume here".**
 7. **Loop filter:** MOS capacitors, C against Vctrl.
 8. **Fractional-N feedback divider:** N about 69.4 (1735.68 / 25 MHz): prescaler at 1.74 GHz, multi-modulus divider,
