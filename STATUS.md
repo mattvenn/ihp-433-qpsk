@@ -1,15 +1,25 @@
-# Status (2026-12-21)
+# Status (2026-12-22)
 
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
 
 ## Resume here (2026-12-21)
+**Next (PFD, item 2a):** Matt designs a custom PFD block to replace the standard cells, which give a 352-531 ps reset against the 200 ps target. Per side: edge-to-pulse (clk NAND clk through 3 inverters, active-low set; set pulse longer than the latch's flip time at ss, shorter than the reset at ff, e.g. 60-100 ps), a NAND SR latch, reset from NAND of both Qs plus a short delay, then the matched inverter / transmission-gate drivers with skewed last stages. Open question to Matt: draw it in xschem, or give topology and sizes for a netlist option in `sim/cp/cp_pfd.py`.
+
 **Charge pump.** Matt re-sized the dummy buffer: 40/0.45 µm pair, 40 µA tail, Cc 2 pF, now the default in
 `sim/cp/cplib.py` (`docs/cp_results.md`, Result 5). It settles between pulses, which the first cut didn't: rms charge error
 0.08-0.37 % (was 0.37-0.77 %) over 5 corners, phase margin 58°. Next, in this order:
-1. **Replica amplifier: explain it, then review its size together.** Still the AI's first cut; Matt hasn't been through
-   the replica loop yet. Its slow slewing sets the start-up time (2.9 µs).
-2. The buffer's offset (up to −7.9 mV): it sets the worst static spur, −72.7 dBc.
+1. **Replica amplifier: reviewed with Matt (2026-12-21), kept as sized.** Slow first stage (2 µA, 10 pF: slews at
+   0.2 V/µs) so that the ×30 of replica gain still lands the loop crossover below the other poles; strong output stage
+   (200 µA) to push pb's pole (MPS + MPSr gates, about 2-3 pF) above it. **Decisions (Matt):** the slow start-up
+   (about 1.4 µs, once at power-up) is fine; the 200 µA is a possible later saving but only a few % of the power
+   budget. Schematics: `docs/img/cp_schematic.png`, `cp_amp_schematic.png`, `cp_repamp_schematic.png`
+   (`docs/img/gen_cp_schematic.py`).
+1a. **Pump current is about 204 µA at Vctrl 0.6 V, not 178 µA**, and moves 180-210 µA across Vctrl. The replica makes
+   UP follow DN's own drift (NMOS r_o). The loop tolerates it: 1.01-1.16 MHz, phase margin 60.0-59.7°. **Kept as it is (Matt,
+   2026-12-21):** layout will move it anyway; revisit after extraction.
+2. The buffer's offset (up to −7.9 mV): it sets the worst static spur, −72.7 dBc, about 31 dB under the ETSI limit at +5 dBm. **Accepted for now (Matt, 2026-12-21);** recheck with Monte Carlo (random offset adds to it).
+2a. **Next block: the PFD (started 2026-12-21).** Tri-state PFD (2 DFFs + AND, reset through an inverter delay chain). Dead-zone sweep (`sim/cp/cp_deadzone.py`, `docs/img/cp_deadzone.png`, ideal 30 ps edges): no dead zone even at 50 ps (current steering), but a gain kink near zero (+10-14 % at 50 ps, +1.5-2 % at 150 ps, < 1 % at 200 ps). **Reset target (Matt): 200 ps at ff, about 260 ps at ss.** Recheck with the real PFD's edges. **Drive plan (Matt):** PDK standard cells (`sg13g2_dfrbp_1`, `and2`, inverters / `dlygate`); take only Q, make the complement with an inverter matched by a transmission gate (as the FSK TX driver), then skewed last stages so the switches make-before-break: PMOS switch gates cross low (big NMOS, small PMOS), NMOS switch gates cross high (big PMOS, small NMOS). Hardest at Vctrl 0.36 V (PMOS source about 0.45 V). Sketch `docs/img/gate_crossing.png`. **Standard-cell baseline** (`sim/cp/cp_pfd.py --corners tt,ss,ff --tag base`, unskewed last inverters, `sim/cp/results/cp_pfd_base.txt`, 7 min): reset with NO delay chain already 352 / 433 / 531 ps (ff / tt / ss), about 2 x the 200 ps target; static charge −3.4 to −8.6 fC (ideal drive: about −1.4 fC), so a reference spur up to about −62 dBc; gates cross mid-supply (0.5-0.7 V); x / y jump up to 68 / 111 mV. **Matt's direction:** a custom PFD block (edge-set latch + reset + built-in matched, skewed drivers) instead of standard cells.
 3. A real PFD driving the switches; Monte Carlo of the replica against the main sources; 20-40 °C.
 4. The charge error's effect on the PLL's phase noise (sigma-delta folding).
 
