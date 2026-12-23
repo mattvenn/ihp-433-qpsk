@@ -27,6 +27,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--tstop", type=float, default=26e-6)
 ap.add_argument("--corner", default="tt")
 ap.add_argument("--vdd", type=float, default=1.2)
+ap.add_argument("--temp", type=float, default=27)
 ap.add_argument("--kvco", type=float, default=41.3e6)
 ap.add_argument("--analyse-only", action="store_true")
 ap.add_argument("--locked", action="store_true",
@@ -44,7 +45,7 @@ C1, C2, R = 9.28e-12, 0.718e-12, 64.0e3          # model/pll_model.py loop_filte
 T_ON = 40e-9 if A.locked else 0.4e-6
 STEPS = [] if A.locked else [(8e-6, +0.4), (14e-6, -0.4), (20e-6, 0.0)]
 v = A.vdd
-name = f"cp_lock_{A.corner}_{v}" + ("_locked" if A.locked else "") + A.tag
+name = f"cp_lock_{A.corner}_{v}" + ("" if A.temp == 27 else f"_{A.temp:g}C") + ("_locked" if A.locked else "") + A.tag
 b = build_dir("cp_lock")
 
 pwl_n = f"0 {N0}"
@@ -57,7 +58,7 @@ EN = f"min(1, max(0, (time - {T_ON - 15e-9}) / 10e-9))"
 sq = "0.6 + 0.6 * tanh(sin(2 * pi * ({ph})) / 0.01)"      # about 30 ps edges at 25 MHz
 
 deck = f"""* closed-loop lock: transistor charge pump, behavioural PFD / VCO / divider
-{LIBS.format(c=A.corner)}.temp 27
+{LIBS.format(c=A.corner)}.temp {A.temp:g}
 {f"Vdd vdd 0 {v}" if A.locked else f"Vdd vdd 0 PWL(0 0 200n {v})"}
 {f"Vap vapwr 0 {3.3 * v / 1.2:.4f}" if A.locked else f"Vap vapwr 0 PWL(0 0 200n {3.3 * v / 1.2:.4f})"}
 * loop filter (third order, model/pll_model.py): C2 on Vctrl, R + C1 in series
@@ -136,7 +137,7 @@ json.dump(dict(t=t[zm].tolist(), **{k: w[k][zm].tolist() for k in ("vctrl", "dum
 ct = np.array(out["t"])
 fe = np.array(out["f_err"])
 pe_ps = (np.array(out["up"]) - np.array(out["dn"])) * 1e12
-print(f"closed loop at {A.corner}, VDD {v} V, Kvco {A.kvco/1e6:.1f} MHz/V, C1 {C1*1e12:.2f} pF C2 {C2*1e12:.3f} pF "
+print(f"closed loop at {A.corner}, VDD {v} V, {A.temp:g} C, Kvco {A.kvco/1e6:.1f} MHz/V, C1 {C1*1e12:.2f} pF C2 {C2*1e12:.3f} pF "
       f"R {R/1e3:.0f} kOhm, Icp from the transistor pump")
 events = [(T_ON, "start")] + [(s, f"N {'+' if dn_ >= 0 else ''}{dn_:.1f}") for s, dn_ in STEPS]
 for i, (ts, lab) in enumerate(events):

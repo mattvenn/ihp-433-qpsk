@@ -1,0 +1,80 @@
+tt 20 0.15: per-finger Monte Carlo, 200 chips, tt, 20 C, vg 0.15 V: step 31->32 mean 0.998, sigma 0.0858 LSB; 4-sigma 0.655 .. 1.342
+tt 20 0.15: largest step 1.273, smallest 0.726 LSB; single-unit step sigma 0.0110
+tt 20 0.15: every step, mean +- 4 sigma: 0.655 .. 1.342 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+tt 20 0.15: duplicate chips: none
+tt 20 0.13: per-finger Monte Carlo, 200 chips, tt, 20 C, vg 0.13 V: step 31->32 mean 0.996, sigma 0.0953 LSB; 4-sigma 0.615 .. 1.377
+tt 20 0.13: largest step 1.284, smallest 0.720 LSB; single-unit step sigma 0.0096
+tt 20 0.13: every step, mean +- 4 sigma: 0.615 .. 1.377 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+tt 20 0.13: duplicate chips: none
+tt 40 0.15: per-finger Monte Carlo, 200 chips, tt, 40 C, vg 0.15 V: step 31->32 mean 0.990, sigma 0.0901 LSB; 4-sigma 0.630 .. 1.351
+tt 40 0.15: largest step 1.210, smallest 0.693 LSB; single-unit step sigma 0.0106
+tt 40 0.15: every step, mean +- 4 sigma: 0.630 .. 1.351 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+tt 40 0.15: duplicate chips: none
+tt 40 0.13: per-finger Monte Carlo, 200 chips, tt, 40 C, vg 0.13 V: step 31->32 mean 1.001, sigma 0.0847 LSB; 4-sigma 0.662 .. 1.339
+tt 40 0.13: largest step 1.194, smallest 0.764 LSB; single-unit step sigma 0.0110
+tt 40 0.13: every step, mean +- 4 sigma: 0.662 .. 1.339 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+tt 40 0.13: duplicate chips: none
+ss 20 0.15: per-finger Monte Carlo, 200 chips, ss, 20 C, vg 0.15 V: step 31->32 mean 0.998, sigma 0.0938 LSB; 4-sigma 0.623 .. 1.373
+ss 20 0.15: largest step 1.232, smallest 0.792 LSB; single-unit step sigma 0.0113
+ss 20 0.15: every step, mean +- 4 sigma: 0.623 .. 1.373 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ss 20 0.15: duplicate chips: none
+ss 20 0.13: per-finger Monte Carlo, 200 chips, ss, 20 C, vg 0.13 V: step 31->32 mean 1.005, sigma 0.0886 LSB; 4-sigma 0.650 .. 1.359
+ss 20 0.13: largest step 1.241, smallest 0.802 LSB; single-unit step sigma 0.0111
+ss 20 0.13: every step, mean +- 4 sigma: 0.650 .. 1.359 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ss 20 0.13: duplicate chips: none
+ss 40 0.15: per-finger Monte Carlo, 200 chips, ss, 40 C, vg 0.15 V: step 31->32 mean 0.993, sigma 0.0870 LSB; 4-sigma 0.645 .. 1.341
+ss 40 0.15: largest step 1.214, smallest 0.734 LSB; single-unit step sigma 0.0118
+ss 40 0.15: every step, mean +- 4 sigma: 0.645 .. 1.341 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ss 40 0.15: duplicate chips: none
+ss 40 0.13: per-finger Monte Carlo, 200 chips, ss, 40 C, vg 0.13 V: step 31->32 mean 0.999, sigma 0.0819 LSB; 4-sigma 0.672 .. 1.327
+ss 40 0.13: largest step 1.259, smallest 0.749 LSB; single-unit step sigma 0.0105
+ss 40 0.13: every step, mean +- 4 sigma: 0.672 .. 1.327 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ss 40 0.13: duplicate chips: none
+ff 20 0.15: per-finger Monte Carlo, 200 chips, ff, 20 C, vg 0.15 V: step 31->32 mean 1.007, sigma 0.0852 LSB; 4-sigma 0.666 .. 1.348
+ff 20 0.15: largest step 1.255, smallest 0.795 LSB; single-unit step sigma 0.0108
+ff 20 0.15: every step, mean +- 4 sigma: 0.666 .. 1.348 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ff 20 0.15: duplicate chips: none
+ff 20 0.13: per-finger Monte Carlo, 200 chips, ff, 20 C, vg 0.13 V: step 31->32 mean 1.002, sigma 0.0853 LSB; 4-sigma 0.661 .. 1.343
+ff 20 0.13: largest step 1.229, smallest 0.781 LSB; single-unit step sigma 0.0113
+ff 20 0.13: every step, mean +- 4 sigma: 0.661 .. 1.343 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ff 20 0.13: duplicate chips: none
+ff 40 0.15: per-finger Monte Carlo, 200 chips, ff, 40 C, vg 0.15 V: step 31->32 mean 1.001, sigma 0.0887 LSB; 4-sigma 0.646 .. 1.356
+ff 40 0.15: largest step 1.294, smallest 0.775 LSB; single-unit step sigma 0.0104
+ff 40 0.15: every step, mean +- 4 sigma: 0.646 .. 1.356 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ff 40 0.15: duplicate chips: none
+ff 40 0.13: per-finger Monte Carlo, 200 chips, ff, 40 C, vg 0.13 V: step 31->32 mean 0.993, sigma 0.0832 LSB; 4-sigma 0.660 .. 1.326
+ff 40 0.13: largest step 1.265, smallest 0.723 LSB; single-unit step sigma 0.0109
+ff 40 0.13: every step, mean +- 4 sigma: 0.660 .. 1.326 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+ff 40 0.13: duplicate chips: none
+sf 20 0.15: per-finger Monte Carlo, 200 chips, sf, 20 C, vg 0.15 V: step 31->32 mean 1.005, sigma 0.0923 LSB; 4-sigma 0.636 .. 1.375
+sf 20 0.15: largest step 1.232, smallest 0.809 LSB; single-unit step sigma 0.0121
+sf 20 0.15: every step, mean +- 4 sigma: 0.636 .. 1.375 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+sf 20 0.15: duplicate chips: none
+sf 20 0.13: per-finger Monte Carlo, 200 chips, sf, 20 C, vg 0.13 V: step 31->32 mean 1.002, sigma 0.0894 LSB; 4-sigma 0.644 .. 1.360
+sf 20 0.13: largest step 1.227, smallest 0.805 LSB; single-unit step sigma 0.0112
+sf 20 0.13: every step, mean +- 4 sigma: 0.644 .. 1.360 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+sf 20 0.13: duplicate chips: none
+sf 40 0.15: per-finger Monte Carlo, 200 chips, sf, 40 C, vg 0.15 V: step 31->32 mean 1.003, sigma 0.0872 LSB; 4-sigma 0.654 .. 1.352
+sf 40 0.15: largest step 1.216, smallest 0.799 LSB; single-unit step sigma 0.0100
+sf 40 0.15: every step, mean +- 4 sigma: 0.654 .. 1.352 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+sf 40 0.15: duplicate chips: none
+sf 40 0.13: per-finger Monte Carlo, 200 chips, sf, 40 C, vg 0.13 V: step 31->32 mean 0.998, sigma 0.0808 LSB; 4-sigma 0.675 .. 1.322
+sf 40 0.13: largest step 1.239, smallest 0.756 LSB; single-unit step sigma 0.0101
+sf 40 0.13: every step, mean +- 4 sigma: 0.675 .. 1.322 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+sf 40 0.13: duplicate chips: none
+fs 20 0.15: per-finger Monte Carlo, 200 chips, fs, 20 C, vg 0.15 V: step 31->32 mean 0.998, sigma 0.0972 LSB; 4-sigma 0.609 .. 1.387
+fs 20 0.15: largest step 1.272, smallest 0.729 LSB; single-unit step sigma 0.0123
+fs 20 0.15: every step, mean +- 4 sigma: 0.609 .. 1.387 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+fs 20 0.15: duplicate chips: none
+fs 20 0.13: per-finger Monte Carlo, 200 chips, fs, 20 C, vg 0.13 V: step 31->32 mean 0.990, sigma 0.0833 LSB; 4-sigma 0.657 .. 1.324
+fs 20 0.13: largest step 1.311, smallest 0.720 LSB; single-unit step sigma 0.0107
+fs 20 0.13: every step, mean +- 4 sigma: 0.657 .. 1.324 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+fs 20 0.13: duplicate chips: none
+fs 40 0.15: per-finger Monte Carlo, 200 chips, fs, 40 C, vg 0.15 V: step 31->32 mean 0.996, sigma 0.0812 LSB; 4-sigma 0.672 .. 1.321
+fs 40 0.15: largest step 1.247, smallest 0.711 LSB; single-unit step sigma 0.0112
+fs 40 0.15: every step, mean +- 4 sigma: 0.672 .. 1.321 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+fs 40 0.15: duplicate chips: none
+fs 40 0.13: per-finger Monte Carlo, 200 chips, fs, 40 C, vg 0.13 V: step 31->32 mean 1.012, sigma 0.0901 LSB; 4-sigma 0.651 .. 1.372
+fs 40 0.13: largest step 1.225, smallest 0.782 LSB; single-unit step sigma 0.0094
+fs 40 0.13: every step, mean +- 4 sigma: 0.651 .. 1.372 LSB (worst code 31 -> 32); pass (monotonic, and within the fine leg's 1.4 steps): PASS
+fs 40 0.13: duplicate chips: none

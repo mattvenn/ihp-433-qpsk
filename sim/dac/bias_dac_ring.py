@@ -14,11 +14,12 @@ sys.path.insert(0, os.path.join(REPO, "sim", "bias"))
 import biaslib
 from biaslib import build_dir, header, nm, pm, res, ring_freq, run
 
-CODE = int(sys.argv[1]) if len(sys.argv) > 1 else 37
-CS = tuple(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else (8, 9, 10, 11, 12)
 AP = 13
 CORNERS, TEMPS = ("ss", "tt", "ff"), (20, 30, 40)
 RING = biaslib.RING.replace("Fring vg 0 Vo -1\n", "")
+if __name__ == "__main__":
+    CODE = int(sys.argv[1]) if len(sys.argv) > 1 else 37
+    CS = tuple(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else (8, 9, 10, 11, 12)
 
 
 def circuit(ac, code):
@@ -55,16 +56,21 @@ wrdata {name}.dat v(n1r) v(vg)
 """
 
 
-b = build_dir(f"bias_dac_ring_{CODE}")
-decks = [(f"c{ac}_{c}_{t}", deck(ac, c, t, f"c{ac}_{c}_{t}")) for ac in CS for c in CORNERS for t in TEMPS]
-run(b, decks)
-print(f"Bias B + DAC + ring, all transistor level, code {CODE}, 1.2 V, resistors typical; {AP} PTAT + c CTAT fingers")
-print(f"{'c':>3} {'corner':>6} {'f20 MHz':>9} {'f30 MHz':>9} {'f40 MHz':>9} {'MHz/C':>7} {'20-40 C MHz':>12} {'vg30 V':>7}")
-for ac in CS:
-    for c in CORNERS:
-        f, vg = {}, {}
-        for t in TEMPS:
-            f[t], vg[t] = ring_freq(b, f"c{ac}_{c}_{t}")
-        d = f[40] - f[20]
-        print(f"{ac:3d} {c:>6} {f[20]/1e6:9.1f} {f[30]/1e6:9.1f} {f[40]/1e6:9.1f} {d/20/1e6:+7.3f} {d/1e6:+12.2f} "
-              f"{vg[30]:7.3f}")
+def main():
+    b = build_dir(f"bias_dac_ring_{CODE}")
+    decks = [(f"c{ac}_{c}_{t}", deck(ac, c, t, f"c{ac}_{c}_{t}")) for ac in CS for c in CORNERS for t in TEMPS]
+    run(b, decks)
+    print(f"Bias B + DAC + ring, all transistor level, code {CODE}, 1.2 V, resistors typical; {AP} PTAT + c CTAT fingers")
+    print(f"{'c':>3} {'corner':>6} {'f20 MHz':>9} {'f30 MHz':>9} {'f40 MHz':>9} {'MHz/C':>7} {'20-40 C MHz':>12} {'vg30 V':>7}")
+    for ac in CS:
+        for c in CORNERS:
+            f, vg = {}, {}
+            for t in TEMPS:
+                f[t], vg[t] = ring_freq(b, f"c{ac}_{c}_{t}")
+            d = f[40] - f[20]
+            print(f"{ac:3d} {c:>6} {f[20]/1e6:9.1f} {f[30]/1e6:9.1f} {f[40]/1e6:9.1f} {d/20/1e6:+7.3f} {d/1e6:+12.2f} "
+                  f"{vg[30]:7.3f}")
+
+
+if __name__ == "__main__":
+    main()

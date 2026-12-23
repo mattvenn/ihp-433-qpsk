@@ -22,14 +22,18 @@ ap.add_argument("--only-ac", action="store_true")
 ap.add_argument("--corner", default="tt")
 ap.add_argument("--vdd", type=float, default=1.2)
 ap.add_argument("--vctrl", type=float, default=0.6)
+ap.add_argument("--temp", type=float, default=27)
+ap.add_argument("--no-gate-load", action="store_true",
+                help="old loop break: MI2's gate load left off rep (results before 2026-12-23)")
+ap.add_argument("--tag", default="", help="own build directory (parallel runs)")
 A = ap.parse_args()
 kv = lambda s: {k: float(v) for k, v in (x.split("=") for x in s.split(",") if x)}
 PO, RO, BO = kv(A.p), kv(A.rep), kv(A.buf)
 PO["repamp"] = dict(P["repamp"], **RO)
-b = build_dir("osc_check")
+b = build_dir("osc_check" + (f"_{A.tag}" if A.tag else ""))
 v, vc, T, TR, TRST = A.vdd, A.vctrl, 40e-9, 30e-12, 200e-12
 pul = lambda lo, hi: f"PULSE({lo} {hi} 1n {TR} {TR} {TRST - TR} {T})"
-HEAD = f"""{LIBS.format(c=A.corner)}.temp 27
+HEAD = f"""{LIBS.format(c=A.corner)}.temp {A.temp:g}
 Vdd vdd 0 {v}
 Vap vapwr 0 {3.3 * v / 1.2:.3f}
 Vc vctrl 0 {vc}
@@ -57,10 +61,14 @@ echo "S $&dmin $&dmax $&pmin $&pmax $&q"
 .endc
 .end
 """))
-# replica loop gain: amp + input fed from rep through 1 GH, AC injected through 1 F
-net = cpnet(dict(PO), replica="real").replace("XMI2_r o1_r rep ", "XMI2_r o1_r repin ")
-assert "repin" in net
-decks.append(("repac", f"""* replica loop gain
+# replica loop gain. Default (2026-12-23): Middlebrook double injection at MI2's gate (the wire rep -> MI2 gate is
+# broken by a 0 V source Vinj, so every load stays in place, MI2's gate capacitance included): run V injects a voltage
+# in series (Tv = -v(rep)/v(xg)), run I injects a current into rep (Ti = i_y / i_x); T = (Tv Ti - 1) / (Tv + Ti + 2).
+# --no-gate-load: the old break (input fed from rep through 1 GH, MI2's gate load off rep).
+if A.no_gate_load:
+    net = cpnet(dict(PO), replica="real").replace("XMI2_r o1_r rep ", "XMI2_r o1_r repin ")
+    assert "repin" in net
+    decks.append(("repac", f"""* replica loop gain
 {HEAD}Edum dummy 0 vctrl 0 1
 Vup up 0 0
 Vupb upb 0 {v}
@@ -77,6 +85,25 @@ wrdata repac.dat mag(t) ph(t)
 .endc
 .end
 """))
+else:
+    net = cpnet(dict(PO), replica="real").replace("XMI2_r o1_r rep ", "XMI2_r o1_r xg ")
+    assert " xg " in net
+    for run_, vac, iac in (("V", 1, 0), ("I", 0, 1)):
+        decks.append((f"rep{run_}", f"""* replica loop gain, Middlebrook {run_} injection
+{HEAD}Edum dummy 0 vctrl 0 1
+Vup up 0 0
+Vupb upb 0 {v}
+Vdn dn 0 0
+Vdnb dnb 0 {v}
+{net}Vinj xg rep dc 0 ac {vac}
+Iinj 0 rep dc 0 ac {iac}
+.nodeset v(pb)=0.78
+.control
+ac dec 40 1e3 1e10
+wrdata rep{run_}.dat v(rep) v(xg) i(Vinj)
+.endc
+.end
+"""))
 logs = run(b, decks)
 print("overrides: cp", {k: v for k, v in PO.items() if k != "repamp"}, "replica amp", RO, "buffer", BO)
 for n in ("repideal_bufreal", "repreal_bufideal"):
@@ -87,8 +114,20 @@ for n in ("repideal_bufreal", "repreal_bufideal"):
             print(f"{n:>18}: last cycle dummy {x[0]:.4f}-{x[1]:.4f} V, pb {x[2]:.4f}-{x[3]:.4f} V, Q {x[4]*1e15:+.2f} fC")
         else:
             print(n, "FAILED")
-d = np.loadtxt(os.path.join(b, "repac.dat"))
-f, mag, ph = d[:, 0], d[:, 1], np.degrees(np.unwrap(d[:, 3]))
+if A.no_gate_load:
+    d = np.loadtxt(os.path.join(b, "repac.dat"))
+    f, mag, ph = d[:, 0], d[:, 1], np.degrees(np.unwrap(d[:, 3]))
+else:
+    # wrdata of complex vectors: f, re, im per vector (the frequency column repeats per vector)
+    dv = np.loadtxt(os.path.join(b, "repV.dat")); di = np.loadtxt(os.path.join(b, "repI.dat"))
+    cv = lambda d, k: d[:, 3 * k + 1] + 1j * d[:, 3 * k + 2]
+    f = dv[:, 0]
+    Tv = -cv(dv, 0) / cv(dv, 1)
+    ix = -cv(di, 2)                    # into the MI2 side: from rep through Vinj to xg
+    Ti = (1 - ix) / ix                 # i_y = 1 - i_x (1 A injected into rep)
+    T = (Tv * Ti - 1) / (Tv + Ti + 2)
+    np.savetxt(os.path.join(b, "repac.dat"), np.column_stack([f, np.abs(T), f, np.angle(T)]))
+    mag, ph = np.abs(T), np.degrees(np.unwrap(np.angle(T)))
 k = np.where(mag < 1)[0]
 if len(k):
     k = k[0]

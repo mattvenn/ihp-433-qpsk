@@ -1,0 +1,13 @@
+{
+"bias_dac_ring_pvt": 10.3,
+"clkbuf_pvt": 11.8,
+"cp_mc_ff": 6.0,
+"cp_mc_nomm": 0.3,
+"cp_mc_ss": 6.0,
+"cp_mc_tt": 6.2,
+"cp_pfd_pvt": 73.5,
+"dac_mc": 23.5,
+"div23_pvt": 10.3,
+"ref_b_startup_pvt": 0.3,
+"rep_stab_pvt": 17.5
+}

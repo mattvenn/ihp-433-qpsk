@@ -1,0 +1,7 @@
+Charge pump Monte Carlo, 200 chips, ss, VDD 1.14 V, 40 C; real replica and buffer; every finger its own instance
+ Vctrl          I_up uA          I_dn uA             (up-dn)/mean %            buffer error mV
+           mean   sigma     mean   sigma     mean   sigma    +-4sig     mean   sigma    +-4sig
+  0.34    174.6    2.36    174.5    1.24    0.030   1.371     5.513    -7.79    1.86     15.25
+  0.60    191.6    2.52    192.0    1.31   -0.179   1.345     5.561    -6.55    1.86     13.97
+  0.93    194.8    2.55    195.0    1.33   -0.112   1.341     5.474    -6.36    1.85     13.76
+duplicate chips: none  (with --nomm every chip must be identical)

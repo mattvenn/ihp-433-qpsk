@@ -1,0 +1,37 @@
+Matt's TSPC /2/3 cell (30 transistors, Matt's sizing rules), ideal clock with 80 ps edges onto the clock gates,
+Q loaded with 20 fF. Over the last 40 clock cycles: OK = Q rises once per 2 (ctl 0) or 3 (ctl 1) clock rises.
+
+clk->Q is measured per edge (to Q rising, to Q falling): a median over both mixes the two delays
+differently in /2 and /3 and once made /3 look 35 ps faster than /2.
+
+corner  f GHz divide result clk->Qr ps clk->Qf ps hold pulse ps Q period ps
+    ss   1.20     /2     OK        128         56             0        1667
+    ss   1.74     /2     OK        128         56             0        1149
+    ss   2.20     /2     OK        128         60             0         909
+    ss   2.70     /2     OK        128        110             0         741
+    ss   3.20     /2   FAIL        130         39             0         938
+    ss   1.20     /3     OK        128         58           791        2500
+    ss   1.74     /3     OK        128         58           533        1724
+    ss   2.20     /3     OK        128         62           411        1364
+    ss   2.70     /3     OK        128        114           328        1111
+    ss   3.20     /3   FAIL        130         48           603        1250
+    tt   1.20     /2     OK        100         46             0        1667
+    tt   1.74     /2     OK        100         46             0        1149
+    tt   2.20     /2     OK        100         46             0         909
+    tt   2.70     /2     OK        100         46             0         741
+    tt   3.20     /2     OK        100         54             0         625
+    tt   1.20     /3     OK        100         46           803        2500
+    tt   1.74     /3     OK        100         46           544        1724
+    tt   2.20     /3     OK        100         46           424        1364
+    tt   2.70     /3     OK        100         48           340        1111
+    tt   3.20     /3     OK        100         58           280         938
+    ff   1.20     /2     OK         80         39             0        1667
+    ff   1.74     /2     OK         80         39             0        1149
+    ff   2.20     /2     OK         80         39             0         909
+    ff   2.70     /2     OK         80         39             0         741
+    ff   3.20     /2     OK         80         39             0         625
+    ff   1.20     /3     OK         80         39           811        2500
+    ff   1.74     /3     OK         80         39           553        1724
+    ff   2.20     /3     OK         80         39           433        1364
+    ff   2.70     /3     OK         80         39           348        1111
+    ff   3.20     /3     OK         80         39           291         938

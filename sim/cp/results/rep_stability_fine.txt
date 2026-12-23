@@ -1,0 +1,90 @@
+== ss 1.14 20 0.40
+replica loop: A0 79.7 dB, f_u 9.4 MHz, PM 79.1 deg
+== ss 1.14 20 0.45
+replica loop: A0 81.6 dB, f_u 11.9 MHz, PM 76.1 deg
+== ss 1.14 20 0.50
+replica loop: A0 84.8 dB, f_u 15.8 MHz, PM 70.2 deg
+== ss 1.14 20 0.55
+replica loop: A0 89.3 dB, f_u 23.7 MHz, PM 56.2 deg
+== ss 1.14 20 0.60
+replica loop: A0 92.1 dB, f_u 26.6 MHz, PM 43.4 deg
+== ss 1.14 20 0.65
+replica loop: A0 91.6 dB, f_u 23.7 MHz, PM 40.3 deg
+== ss 1.14 20 0.70
+replica loop: A0 89.8 dB, f_u 20.0 MHz, PM 42.9 deg
+== ss 1.14 20 0.75
+replica loop: A0 88.0 dB, f_u 17.8 MHz, PM 46.9 deg
+== ss 1.14 20 0.80
+replica loop: A0 86.3 dB, f_u 15.8 MHz, PM 52.3 deg
+== ss 1.14 40 0.40
+replica loop: A0 78.9 dB, f_u 8.9 MHz, PM 78.3 deg
+== ss 1.14 40 0.45
+replica loop: A0 80.7 dB, f_u 10.6 MHz, PM 75.8 deg
+== ss 1.14 40 0.50
+replica loop: A0 83.6 dB, f_u 14.1 MHz, PM 70.2 deg
+== ss 1.14 40 0.55
+replica loop: A0 87.7 dB, f_u 20.0 MHz, PM 58.1 deg
+== ss 1.14 40 0.60
+replica loop: A0 90.6 dB, f_u 22.4 MHz, PM 45.2 deg
+== ss 1.14 40 0.65
+replica loop: A0 90.5 dB, f_u 21.1 MHz, PM 40.5 deg
+== ss 1.14 40 0.70
+replica loop: A0 89.0 dB, f_u 18.8 MHz, PM 41.8 deg
+== ss 1.14 40 0.75
+replica loop: A0 87.3 dB, f_u 16.8 MHz, PM 45.8 deg
+== ss 1.14 40 0.80
+replica loop: A0 85.7 dB, f_u 15.0 MHz, PM 51.3 deg
+== ss 1.1 40 0.40
+replica loop: A0 79.7 dB, f_u 9.4 MHz, PM 77.5 deg
+== ss 1.1 40 0.45
+replica loop: A0 82.2 dB, f_u 12.6 MHz, PM 73.1 deg
+== ss 1.1 40 0.50
+replica loop: A0 86.3 dB, f_u 17.8 MHz, PM 64.1 deg
+== ss 1.1 40 0.55
+replica loop: A0 90.4 dB, f_u 23.7 MHz, PM 49.4 deg
+== ss 1.1 40 0.60
+replica loop: A0 91.5 dB, f_u 23.7 MHz, PM 41.1 deg
+== ss 1.1 40 0.65
+replica loop: A0 90.2 dB, f_u 21.1 MHz, PM 40.4 deg
+== ss 1.1 40 0.70
+replica loop: A0 88.2 dB, f_u 17.8 MHz, PM 44.5 deg
+== ss 1.1 40 0.75
+replica loop: A0 86.3 dB, f_u 15.8 MHz, PM 49.4 deg
+== ss 1.1 40 0.80
+replica loop: A0 84.3 dB, f_u 14.1 MHz, PM 55.6 deg
+== sf 1.14 20 0.40
+replica loop: A0 79.8 dB, f_u 9.4 MHz, PM 79.5 deg
+== sf 1.14 20 0.45
+replica loop: A0 81.2 dB, f_u 11.2 MHz, PM 76.8 deg
+== sf 1.14 20 0.50
+replica loop: A0 83.4 dB, f_u 14.1 MHz, PM 71.4 deg
+== sf 1.14 20 0.55
+replica loop: A0 86.6 dB, f_u 17.8 MHz, PM 60.4 deg
+== sf 1.14 20 0.60
+replica loop: A0 89.1 dB, f_u 20.0 MHz, PM 48.0 deg
+== sf 1.14 20 0.65
+replica loop: A0 89.5 dB, f_u 20.0 MHz, PM 43.3 deg
+== sf 1.14 20 0.70
+replica loop: A0 88.7 dB, f_u 18.8 MHz, PM 44.2 deg
+== sf 1.14 20 0.75
+replica loop: A0 87.6 dB, f_u 17.8 MHz, PM 47.2 deg
+== sf 1.14 20 0.80
+replica loop: A0 86.3 dB, f_u 15.8 MHz, PM 52.6 deg
+== tt 1.14 20 0.40
+replica loop: A0 79.5 dB, f_u 9.4 MHz, PM 79.5 deg
+== tt 1.14 20 0.45
+replica loop: A0 80.6 dB, f_u 10.6 MHz, PM 77.8 deg
+== tt 1.14 20 0.50
+replica loop: A0 82.4 dB, f_u 12.6 MHz, PM 74.3 deg
+== tt 1.14 20 0.55
+replica loop: A0 85.1 dB, f_u 15.8 MHz, PM 66.6 deg
+== tt 1.14 20 0.60
+replica loop: A0 88.0 dB, f_u 20.0 MHz, PM 53.1 deg
+== tt 1.14 20 0.65
+replica loop: A0 89.1 dB, f_u 20.0 MHz, PM 46.2 deg
+== tt 1.14 20 0.70
+replica loop: A0 88.5 dB, f_u 18.8 MHz, PM 45.8 deg
+== tt 1.14 20 0.75
+replica loop: A0 87.4 dB, f_u 17.8 MHz, PM 48.3 deg
+== tt 1.14 20 0.80
+replica loop: A0 86.1 dB, f_u 15.8 MHz, PM 53.6 deg

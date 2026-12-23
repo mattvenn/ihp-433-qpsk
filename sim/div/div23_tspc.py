@@ -23,49 +23,28 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bias"))
-from biaslib import build_dir, run, nm, pm   # noqa: E402
+from biaslib import build_dir, run, pvt, pvt_name   # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tspclib import cell   # noqa: E402
 
-L = 0.13
-WN, WP = 2.0, 4.0
-CASES = {"ss": (1.14, 40), "tt": (1.2, 27), "ff": (1.26, 27)}
+CASES = {"ss": (1.14, 40), "tt": (1.2, 27), "ff": (1.26, 27)}   # a bare corner name keeps its old supply / temperature
 NCYC = 60
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--corners", default="tt")
+ap.add_argument("--corners", default="tt", help="corner list (biaslib.pvt): tt,ss / full / ss@1.10@40")
 ap.add_argument("--freqs", default="1.74", help="GHz, comma separated")
+ap.add_argument("--analyse-only", action="store_true")
+ap.add_argument("--save", default="", help="extra nodes to write, comma separated (e.g. d,a,bb,x)")
 A = ap.parse_args()
 b = build_dir("div23_tspc")
+COND = [(c,) + CASES[c] if c in CASES and "@" not in c else None for c in A.corners.split(",")]
+COND = [x for x in COND if x] + [x for tok in A.corners.split(",") if tok not in CASES for x in pvt(tok)]
 
 
-def pstage(pre, inp, out, wp=WP, wn=WN):
-    """PMOS-clocked stage: VDD - P(in) - P(clk) - out - N(in) - GND (stacked PMOS doubled)."""
-    return (pm(f"{pre}pi", f"{pre}m", inp, "vdd", 2 * wp, L) + pm(f"{pre}pc", out, "ck", f"{pre}m", 2 * wp, L)
-            + nm(f"{pre}ni", out, inp, "0", wn, L))
+EXTRA = "".join(f" v({n})" for n in A.save.split(",") if n)
 
 
-def nstage(pre, inp, out, wp=WP, wn=WN):
-    """NMOS-clocked stage: VDD - P(in) - out - N(clk) - N(in) - GND (stacked NMOS doubled)."""
-    return (pm(f"{pre}pi", out, inp, "vdd", wp, L) + nm(f"{pre}nc", out, "ck", f"{pre}m", 2 * wn, L)
-            + nm(f"{pre}ni", f"{pre}m", inp, "0", 2 * wn, L))
-
-
-def cell():
-    s = "* main flip-flop\n"
-    s += pstage("S1", "d", "a") + pstage("S2", "a", "bb") + nstage("S3", "bb", "x")
-    s += nstage("S4", "x", "q", wp=2 * WP, wn=2 * WN)                      # drives NOR, hold flop, next cell: x2
-    s += "* NOR(q, hold) -> d: PMOS in series (doubled), NMOS in parallel\n"
-    s += pm("Npq", "nm", "q", "vdd", 2 * WP, L) + pm("Nph", "d", "hold", "nm", 2 * WP, L)
-    s += nm("Nnq", "d", "q", "0", WN, L) + nm("Nnh", "d", "hold", "0", WN, L)
-    s += "* hold flip-flop: first stage a PMOS-clocked NAND(q, ctl)\n"
-    s += pm("H1pq", "h1m", "q", "vdd", 2 * WP, L) + pm("H1pc", "h1m", "ctl", "vdd", 2 * WP, L)
-    s += pm("H1pk", "ha", "ck", "h1m", 2 * WP, L)
-    s += nm("H1nq", "ha", "q", "h1n", 2 * WN, L) + nm("H1nc", "h1n", "ctl", "0", 2 * WN, L)
-    s += pstage("H2", "ha", "hb") + nstage("H3", "hb", "hx") + nstage("H4", "hx", "hold")
-    return s
-
-
-def deck(c, f, ctl, name):
-    v, t = CASES[c]
+def deck(c, v, t, f, ctl, name):
     T = 1 / f
     return f"""* TSPC /2/3 cell at {f/1e9:.2f} GHz, ctl {ctl}
 .lib cornerMOSlv.lib mos_{c}
@@ -77,20 +56,21 @@ Vck ck 0 PULSE(0 {v} 0.1n 80p 80p {T/2-80e-12} {T})
 .ic v(q)=0 v(hold)=0
 .control
 tran 1p {NCYC*T + 0.1e-9} 0 2p
-wrdata {name}.txt v(ck) v(q) v(hold) i(Vck)
+wrdata {name}.txt v(ck) v(q) v(hold) i(Vck){EXTRA}
 .endc
 .end
 """
 
 
 keys, decks = [], []
-for c in A.corners.split(","):
+for c, v, t in COND:
     for ctl in (0, 1):
         for fg in [float(x) for x in A.freqs.split(",")]:
-            n = f"{c}_{ctl}_{fg:.2f}"
-            keys.append((c, ctl, fg * 1e9, n))
-            decks.append((n, deck(c, fg * 1e9, ctl, n)))
-run(b, decks)
+            n = (f"{c}_{ctl}_{fg:.2f}" if (c, v, t) == ((c,) + CASES.get(c, (0, 0))) else f"{pvt_name(c, v, t)}_{ctl}_{fg:.2f}")
+            keys.append((c, v, t, ctl, fg * 1e9, n))
+            decks.append((n, deck(c, v, t, fg * 1e9, ctl, n)))
+if not A.analyse_only:
+    run(b, decks)
 
 
 def cross(t, y, v, rising=True):
@@ -101,23 +81,46 @@ def cross(t, y, v, rising=True):
 
 print("Matt's TSPC /2/3 cell (30 transistors, Matt's sizing rules), ideal clock with 80 ps edges onto the clock gates,")
 print("Q loaded with 20 fF. Over the last 40 clock cycles: OK = Q rises once per 2 (ctl 0) or 3 (ctl 1) clock rises.\n")
-print(f"{'corner':>6} {'f GHz':>6} {'divide':>6} {'result':>6} {'clk->Q ps':>9} {'hold pulse ps':>13} {'Q period ps':>11}")
-for c, ctl, f, n in keys:
-    v = CASES[c][0]
+print("clk->Q is measured per edge (to Q rising, to Q falling): a median over both mixes the two delays")
+print("differently in /2 and /3 and once made /3 look 35 ps faster than /2.\n")
+print(f"{'corner':>6} {'VDD':>5} {'T':>3} {'f GHz':>6} {'divide':>6} {'result':>6} {'clk->Qr ps':>10} {'clk->Qf ps':>10} {'hold pulse ps':>13} {'Q period ps':>11}")
+RES = {}
+for c, v, tc, ctl, f, n in keys:
     d = np.loadtxt(os.path.join(b, n + ".txt"))
     t, ck, q, hold = d[:, 0], d[:, 1], d[:, 3], d[:, 5]
     t0 = t[-1] - 40 / f
     rc, rq = cross(t, ck, v), cross(t, q, v)
     rc, rq = rc[rc > t0], rq[rq > t0]
     k = 3 if ctl else 2
-    ok = abs(len(rq) - len(rc) / k) <= 0.5
-    s = q > v / 2
-    qx = t[1:][s[1:] != s[:-1]]
-    qx = qx[qx > t0]
-    tcq = [qx[qx > r][0] - r for r in rc[:-1] if np.any(qx > r) and qx[qx > r][0] - r < 0.5 / f]
+    qp = np.diff(rq)                                   # every Q period k clocks (+-5 %): catches one missed cycle
+    ok = abs(len(rq) - len(rc) / k) <= 0.5 and len(qp) > 3 and bool(np.all(np.abs(qp * f - k) < 0.05 * k))
+    RES[(c, v, tc, ctl, f)] = ok
+    fq = cross(t, q, v, rising=False)
+    fq = fq[fq > t0]
+
+    def tcq(qe):
+        return [qe[qe > r][0] - r for r in rc[:-1] if np.any(qe > r) and qe[qe > r][0] - r < 1 / f]
+    tr, tf = tcq(rq), tcq(fq)
     hu, hd = cross(t, hold, v), cross(t, hold, v, rising=False)
     hu = hu[hu > t0]
     hw = [hd[hd > u][0] - u for u in hu if np.any(hd > u)]
     per = np.median(np.diff(rq)) if len(rq) > 1 else 0
-    print(f"{c:>6} {f/1e9:6.2f} {'/3' if ctl else '/2':>6} {'OK' if ok else 'FAIL':>6} "
-          f"{np.median(tcq)*1e12 if tcq else 0:9.0f} {np.median(hw)*1e12 if hw else 0:13.0f} {per*1e12:11.0f}")
+    print(f"{c:>6} {v:5.2f} {tc:3.0f} {f/1e9:6.2f} {'/3' if ctl else '/2':>6} {'OK' if ok else 'FAIL':>6} "
+          f"{np.median(tr)*1e12 if tr else 0:10.0f} {np.median(tf)*1e12 if tf else 0:10.0f} "
+          f"{np.median(hw)*1e12 if hw else 0:13.0f} {per*1e12:11.0f}")
+
+# highest frequency that works with every lower one working too (the first failure ends the run of passes)
+fl = sorted({f for *_, f in RES})
+print("\nHighest working frequency (all lower ones work too), GHz, and margin over 1.74 GHz")
+print(f"{'corner':>6} {'VDD':>5} {'T':>3} {'/2':>6} {'/3':>6} {'margin':>7}")
+for c, v, tc in COND:
+    mx = []
+    for ctl in (0, 1):
+        m = 0
+        for f in fl:
+            if RES.get((c, v, tc, ctl, f)):
+                m = f
+            else:
+                break
+        mx.append(m)
+    print(f"{c:>6} {v:5.2f} {tc:3.0f} {mx[0]/1e9:6.2f} {mx[1]/1e9:6.2f} {min(mx)/1.74e9:6.2f}x")

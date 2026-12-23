@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bias"))
-from biaslib import build_dir, run, grab, nm, pm, _fing   # noqa: E402,F401
+from biaslib import build_dir, run, grab, nm, pm, _fing, dev   # noqa: E402,F401
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RESULTS = os.path.join(REPO, "sim", "cp", "results")
@@ -27,12 +27,12 @@ P = dict(icp=178e-6, wps=320, lps=0.5, wns=160, lns=1.0, wpsw=24, lpsw=0.13, wns
 
 def hn(name, d, g, s, w, l, m=1, b="0"):
     w, m = _fing(w, m)
-    return f"X{name} {d} {g} {s} {b} sg13_hv_nmos w={w}u l={l}u ng=1 m={m:g}\n"
+    return dev(name, d, g, s, b, "sg13_hv_nmos", w, l, m)
 
 
 def hp(name, d, g, s, w, l, m=1, b="vapwr"):
     w, m = _fing(w, m)
-    return f"X{name} {d} {g} {s} {b} sg13_hv_pmos w={w}u l={l}u ng=1 m={m:g}\n"
+    return dev(name, d, g, s, b, "sg13_hv_pmos", w, l, m)
 
 
 def cpnet(p=None, replica=None):

@@ -1,0 +1,12 @@
+Matt's TSPC /2/3 cell (30 transistors, Matt's sizing rules), ideal clock with 80 ps edges onto the clock gates,
+Q loaded with 20 fF. Over the last 40 clock cycles: OK = Q rises once per 2 (ctl 0) or 3 (ctl 1) clock rises.
+
+corner  f GHz divide result clk->Q ps hold pulse ps Q period ps
+    ss   2.80     /2   FAIL       126             0         718
+    ss   2.90     /2   FAIL       124             0        1034
+    ss   3.00     /2   FAIL       132             0        1000
+    ss   3.10     /2   FAIL        74             0         484
+    ss   2.80     /3     OK       126           323        1071
+    ss   2.90     /3     OK       131           339        1034
+    ss   3.00     /3   FAIL       143           619        1333
+    ss   3.10     /3   FAIL        80           615        1290

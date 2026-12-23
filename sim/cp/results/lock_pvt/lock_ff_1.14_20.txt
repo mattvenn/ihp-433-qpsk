@@ -1,0 +1,54 @@
+2.19211e-05
+ Reference value :  2.20013e-05
+ Reference value :  2.20917e-05
+ Reference value :  2.21821e-05
+ Reference value :  2.22801e-05
+ Reference value :  2.23611e-05
+ Reference value :  2.24413e-05
+ Reference value :  2.25399e-05
+ Reference value :  2.26203e-05
+ Reference value :  2.27200e-05
+ Reference value :  2.28011e-05
+ Reference value :  2.28852e-05
+ Reference value :  2.29916e-05
+ Reference value :  2.30811e-05
+ Reference value :  2.31613e-05
+ Reference value :  2.32638e-05
+ Reference value :  2.33611e-05
+ Reference value :  2.34413e-05
+ Reference value :  2.35401e-05
+ Reference value :  2.36410e-05
+ Reference value :  2.37212e-05
+ Reference value :  2.38199e-05
+ Reference value :  2.39199e-05
+ Reference value :  2.40011e-05
+ Reference value :  2.40998e-05
+ Reference value :  2.41998e-05
+ Reference value :  2.42811e-05
+ Reference value :  2.43613e-05
+ Reference value :  2.44782e-05
+ Reference value :  2.45611e-05
+ Reference value :  2.46413e-05
+ Reference value :  2.47375e-05
+ Reference value :  2.48398e-05
+ Reference value :  2.49213e-05
+ Reference value :  2.50153e-05
+ Reference value :  2.51197e-05
+ Reference value :  2.52011e-05
+ Reference value :  2.52813e-05
+ Reference value :  2.53801e-05
+ Reference value :  2.54810e-05
+ Reference value :  2.55612e-05
+ Reference value :  2.56497e-05
+ Reference value :  2.57598e-05
+ Reference value :  2.58411e-05
+ Reference value :  2.59219e-05
+No. of Data Rows : 406005
+DONE
+Note: Simulation executed from .control section 
+
+closed loop at ff, VDD 1.14 V, 20 C, Kvco 41.3 MHz/V, C1 9.28 pF C2 0.718 pF R 64 kOhm, Icp from the transistor pump
+start    at   0.4 us: f within 100 kHz after  2.76 us, |phase err| < 5 ps after  3.44 us; last us: Vctrl 0.600 V, f_err    +3.0 kHz, UP-DN +2.08 ps, dummy-Vctrl -3.64 mV, rep-Vctrl +0.53 mV, pb 0.762 V
+N +0.4   at   8.0 us: f within 100 kHz after  1.68 us, |phase err| < 5 ps after  5.60 us; last us: Vctrl 0.842 V, f_err    -1.9 kHz, UP-DN -1.35 ps, dummy-Vctrl -3.50 mV, rep-Vctrl +0.52 mV, pb 0.758 V
+N -0.4   at  14.0 us: f within 100 kHz after  1.84 us, |phase err| < 5 ps after  5.96 us; last us: Vctrl 0.358 V, f_err    -0.5 kHz, UP-DN +6.56 ps, dummy-Vctrl -4.60 mV, rep-Vctrl +0.57 mV, pb 0.769 V
+N +0.0   at  20.0 us: f within 100 kHz after  1.60 us, |phase err| < 5 ps after  5.80 us; last us: Vctrl 0.600 V, f_err    +0.5 kHz, UP-DN +2.19 ps, dummy-Vctrl -3.64 mV, rep-Vctrl +0.53 mV, pb 0.762 V

@@ -1,0 +1,3 @@
+fs 20 C vg 0.15: 2000 chips from 5 seeds; worst step 31 -> 32: mean 1.003, sigma 0.0909 (+- 0.0014) LSB; every step mean +- 4 sigma 0.640 .. 1.367 LSB; largest seen 1.309, smallest 0.715; PASS; duplicate chips: none
+sf 20 C vg 0.15: 2000 chips from 5 seeds; worst step 31 -> 32: mean 1.003, sigma 0.0904 (+- 0.0014) LSB; every step mean +- 4 sigma 0.642 .. 1.365 LSB; largest seen 1.307, smallest 0.717; PASS; duplicate chips: none
+tt 20 C vg 0.13: 2000 chips from 5 seeds; worst step 31 -> 32: mean 1.003, sigma 0.0904 (+- 0.0014) LSB; every step mean +- 4 sigma 0.641 .. 1.365 LSB; largest seen 1.307, smallest 0.717; PASS; duplicate chips: none

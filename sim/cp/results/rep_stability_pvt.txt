@@ -1,0 +1,360 @@
+== ss 1.14 20 0.34
+  repideal_bufreal: last cycle dummy 0.3308-0.3331 V, pb 0.6747-0.6747 V, Q -2.29 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.6744-0.6765 V, Q -0.87 fC
+replica loop: A0 78.4 dB, f_u 8.4 MHz, PM 80.5 deg
+== ss 1.14 20 0.6
+  repideal_bufreal: last cycle dummy 0.5929-0.5938 V, pb 0.6691-0.6691 V, Q -1.01 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.6688-0.6710 V, Q -0.57 fC
+replica loop: A0 92.1 dB, f_u 26.6 MHz, PM 43.4 deg
+== ss 1.14 20 0.93
+  repideal_bufreal: last cycle dummy 0.9232-0.9250 V, pb 0.6645-0.6645 V, Q -1.33 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.6643-0.6663 V, Q +0.39 fC
+replica loop: A0 80.1 dB, f_u 10.0 MHz, PM 72.7 deg
+== ss 1.14 40 0.34
+  repideal_bufreal: last cycle dummy 0.3308-0.3332 V, pb 0.6853-0.6853 V, Q -2.32 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.6850-0.6871 V, Q -0.94 fC
+replica loop: A0 77.7 dB, f_u 7.5 MHz, PM 80.3 deg
+== ss 1.14 40 0.6
+  repideal_bufreal: last cycle dummy 0.5933-0.5941 V, pb 0.6793-0.6794 V, Q -1.06 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.6791-0.6813 V, Q -0.60 fC
+replica loop: A0 90.6 dB, f_u 22.4 MHz, PM 45.2 deg
+== ss 1.14 40 0.93
+  repideal_bufreal: last cycle dummy 0.9236-0.9254 V, pb 0.6746-0.6746 V, Q -1.26 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.6744-0.6764 V, Q +0.39 fC
+replica loop: A0 79.2 dB, f_u 8.9 MHz, PM 73.2 deg
+== ss 1.2 20 0.34
+  repideal_bufreal: last cycle dummy 0.3315-0.3341 V, pb 0.7350-0.7350 V, Q -2.24 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7347-0.7368 V, Q -0.94 fC
+replica loop: A0 78.1 dB, f_u 7.9 MHz, PM 81.1 deg
+== ss 1.2 20 0.6
+  repideal_bufreal: last cycle dummy 0.5939-0.5948 V, pb 0.7282-0.7282 V, Q -1.08 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7279-0.7302 V, Q -0.64 fC
+replica loop: A0 88.9 dB, f_u 22.4 MHz, PM 54.7 deg
+== ss 1.2 20 0.93
+  repideal_bufreal: last cycle dummy 0.9242-0.9259 V, pb 0.7242-0.7243 V, Q -1.02 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7241-0.7261 V, Q +0.41 fC
+replica loop: A0 83.5 dB, f_u 13.3 MHz, PM 61.8 deg
+== ss 1.2 40 0.34
+  repideal_bufreal: last cycle dummy 0.3316-0.3342 V, pb 0.7456-0.7456 V, Q -2.22 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7453-0.7474 V, Q -1.03 fC
+replica loop: A0 77.5 dB, f_u 7.5 MHz, PM 80.4 deg
+== ss 1.2 40 0.6
+  repideal_bufreal: last cycle dummy 0.5942-0.5952 V, pb 0.7384-0.7385 V, Q -1.13 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7382-0.7405 V, Q -0.65 fC
+replica loop: A0 87.3 dB, f_u 18.8 MHz, PM 56.6 deg
+== ss 1.2 40 0.93
+  repideal_bufreal: last cycle dummy 0.9246-0.9263 V, pb 0.7343-0.7344 V, Q -0.89 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7342-0.7362 V, Q +0.42 fC
+replica loop: A0 82.9 dB, f_u 12.6 MHz, PM 61.0 deg
+== ss 1.26 20 0.34
+  repideal_bufreal: last cycle dummy 0.3321-0.3350 V, pb 0.7953-0.7953 V, Q -2.16 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7950-0.7972 V, Q -1.06 fC
+replica loop: A0 78.0 dB, f_u 7.9 MHz, PM 81.1 deg
+== ss 1.26 20 0.6
+  repideal_bufreal: last cycle dummy 0.5946-0.5958 V, pb 0.7876-0.7876 V, Q -1.27 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7873-0.7897 V, Q -0.75 fC
+replica loop: A0 84.8 dB, f_u 15.8 MHz, PM 67.3 deg
+== ss 1.26 20 0.93
+  repideal_bufreal: last cycle dummy 0.9251-0.9267 V, pb 0.7837-0.7837 V, Q -0.73 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7835-0.7856 V, Q +0.31 fC
+replica loop: A0 85.6 dB, f_u 15.0 MHz, PM 54.6 deg
+== ss 1.26 40 0.34
+  repideal_bufreal: last cycle dummy 0.3322-0.3351 V, pb 0.8059-0.8059 V, Q -2.12 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8056-0.8078 V, Q -1.08 fC
+replica loop: A0 77.4 dB, f_u 7.5 MHz, PM 80.4 deg
+== ss 1.26 40 0.6
+  repideal_bufreal: last cycle dummy 0.5949-0.5961 V, pb 0.7979-0.7979 V, Q -1.31 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7977-0.8000 V, Q -0.78 fC
+replica loop: A0 83.6 dB, f_u 14.1 MHz, PM 67.2 deg
+== ss 1.26 40 0.93
+  repideal_bufreal: last cycle dummy 0.9255-0.9271 V, pb 0.7938-0.7938 V, Q -0.68 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7936-0.7958 V, Q +0.39 fC
+replica loop: A0 85.0 dB, f_u 14.1 MHz, PM 53.6 deg
+== tt 1.14 20 0.34
+  repideal_bufreal: last cycle dummy 0.3321-0.3346 V, pb 0.7208-0.7208 V, Q -2.05 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7205-0.7227 V, Q -0.92 fC
+replica loop: A0 78.5 dB, f_u 8.4 MHz, PM 80.9 deg
+== tt 1.14 20 0.6
+  repideal_bufreal: last cycle dummy 0.5946-0.5955 V, pb 0.7141-0.7142 V, Q -0.99 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7139-0.7162 V, Q -0.42 fC
+replica loop: A0 88.0 dB, f_u 20.0 MHz, PM 53.1 deg
+== tt 1.14 20 0.93
+  repideal_bufreal: last cycle dummy 0.9249-0.9271 V, pb 0.7091-0.7091 V, Q -0.81 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7089-0.7109 V, Q +0.52 fC
+replica loop: A0 80.4 dB, f_u 10.0 MHz, PM 73.3 deg
+== tt 1.14 40 0.34
+  repideal_bufreal: last cycle dummy 0.3321-0.3346 V, pb 0.7317-0.7317 V, Q -2.08 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7314-0.7336 V, Q -0.96 fC
+replica loop: A0 77.8 dB, f_u 7.9 MHz, PM 80.1 deg
+== tt 1.14 40 0.6
+  repideal_bufreal: last cycle dummy 0.5950-0.5958 V, pb 0.7247-0.7247 V, Q -1.00 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7244-0.7267 V, Q -0.40 fC
+replica loop: A0 86.5 dB, f_u 16.8 MHz, PM 55.4 deg
+== tt 1.14 40 0.93
+  repideal_bufreal: last cycle dummy 0.9252-0.9274 V, pb 0.7195-0.7195 V, Q -0.64 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7193-0.7213 V, Q +0.55 fC
+replica loop: A0 79.5 dB, f_u 8.9 MHz, PM 73.7 deg
+== tt 1.2 20 0.34
+  repideal_bufreal: last cycle dummy 0.3327-0.3354 V, pb 0.7811-0.7811 V, Q -2.00 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7808-0.7831 V, Q -0.98 fC
+replica loop: A0 78.4 dB, f_u 8.4 MHz, PM 81.0 deg
+== tt 1.2 20 0.6
+  repideal_bufreal: last cycle dummy 0.5954-0.5963 V, pb 0.7735-0.7736 V, Q -1.10 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7733-0.7757 V, Q -0.54 fC
+replica loop: A0 84.8 dB, f_u 15.8 MHz, PM 64.2 deg
+== tt 1.2 20 0.93
+  repideal_bufreal: last cycle dummy 0.9258-0.9278 V, pb 0.7689-0.7689 V, Q -0.54 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7688-0.7709 V, Q +0.44 fC
+replica loop: A0 83.6 dB, f_u 13.3 MHz, PM 62.9 deg
+== tt 1.2 40 0.34
+  repideal_bufreal: last cycle dummy 0.3327-0.3355 V, pb 0.7919-0.7920 V, Q -1.97 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7917-0.7939 V, Q -1.01 fC
+replica loop: A0 77.7 dB, f_u 7.5 MHz, PM 80.7 deg
+== tt 1.2 40 0.6
+  repideal_bufreal: last cycle dummy 0.5957-0.5966 V, pb 0.7841-0.7842 V, Q -1.11 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7839-0.7863 V, Q -0.55 fC
+replica loop: A0 83.5 dB, f_u 13.3 MHz, PM 65.5 deg
+== tt 1.2 40 0.93
+  repideal_bufreal: last cycle dummy 0.9261-0.9282 V, pb 0.7793-0.7793 V, Q -0.46 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7792-0.7813 V, Q +0.45 fC
+replica loop: A0 83.0 dB, f_u 12.6 MHz, PM 62.1 deg
+== tt 1.26 20 0.34
+  repideal_bufreal: last cycle dummy 0.3332-0.3363 V, pb 0.8414-0.8414 V, Q -1.82 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8411-0.8434 V, Q -1.00 fC
+replica loop: A0 78.3 dB, f_u 8.4 MHz, PM 81.0 deg
+== tt 1.26 20 0.6
+  repideal_bufreal: last cycle dummy 0.5959-0.5971 V, pb 0.8333-0.8333 V, Q -1.16 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8330-0.8355 V, Q -0.64 fC
+replica loop: A0 82.5 dB, f_u 12.6 MHz, PM 71.1 deg
+== tt 1.26 20 0.93
+  repideal_bufreal: last cycle dummy 0.9266-0.9285 V, pb 0.8284-0.8285 V, Q -0.30 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8283-0.8305 V, Q +0.48 fC
+replica loop: A0 85.6 dB, f_u 15.8 MHz, PM 54.8 deg
+== tt 1.26 40 0.34
+  repideal_bufreal: last cycle dummy 0.3333-0.3364 V, pb 0.8522-0.8523 V, Q -1.81 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8520-0.8543 V, Q -1.08 fC
+replica loop: A0 77.7 dB, f_u 7.5 MHz, PM 80.7 deg
+== tt 1.26 40 0.6
+  repideal_bufreal: last cycle dummy 0.5962-0.5974 V, pb 0.8439-0.8439 V, Q -1.14 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8437-0.8461 V, Q -0.64 fC
+replica loop: A0 81.5 dB, f_u 11.2 MHz, PM 70.9 deg
+== tt 1.26 40 0.93
+  repideal_bufreal: last cycle dummy 0.9269-0.9289 V, pb 0.8388-0.8389 V, Q -0.21 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8387-0.8409 V, Q +0.48 fC
+replica loop: A0 85.1 dB, f_u 14.1 MHz, PM 55.0 deg
+== ff 1.14 20 0.34
+  repideal_bufreal: last cycle dummy 0.3333-0.3359 V, pb 0.7695-0.7695 V, Q -1.75 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7692-0.7715 V, Q -0.94 fC
+replica loop: A0 78.7 dB, f_u 8.4 MHz, PM 81.2 deg
+== ff 1.14 20 0.6
+  repideal_bufreal: last cycle dummy 0.5962-0.5969 V, pb 0.7619-0.7620 V, Q -0.79 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7617-0.7641 V, Q -0.23 fC
+replica loop: A0 84.4 dB, f_u 15.0 MHz, PM 63.3 deg
+== ff 1.14 20 0.93
+  repideal_bufreal: last cycle dummy 0.9264-0.9290 V, pb 0.7564-0.7564 V, Q -0.30 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7563-0.7584 V, Q +0.51 fC
+replica loop: A0 80.8 dB, f_u 10.6 MHz, PM 73.0 deg
+== ff 1.14 40 0.34
+  repideal_bufreal: last cycle dummy 0.3333-0.3360 V, pb 0.7806-0.7806 V, Q -1.88 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7804-0.7827 V, Q -1.06 fC
+replica loop: A0 78.0 dB, f_u 7.9 MHz, PM 80.4 deg
+== ff 1.14 40 0.6
+  repideal_bufreal: last cycle dummy 0.5965-0.5972 V, pb 0.7728-0.7728 V, Q -0.77 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7726-0.7749 V, Q -0.23 fC
+replica loop: A0 83.2 dB, f_u 13.3 MHz, PM 63.9 deg
+== ff 1.14 40 0.93
+  repideal_bufreal: last cycle dummy 0.9268-0.9294 V, pb 0.7671-0.7671 V, Q -0.21 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7670-0.7690 V, Q +0.53 fC
+replica loop: A0 80.0 dB, f_u 9.4 MHz, PM 73.3 deg
+== ff 1.2 20 0.34
+  repideal_bufreal: last cycle dummy 0.3338-0.3368 V, pb 0.8298-0.8298 V, Q -1.64 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8295-0.8319 V, Q -1.02 fC
+replica loop: A0 78.6 dB, f_u 8.4 MHz, PM 81.2 deg
+== ff 1.2 20 0.6
+  repideal_bufreal: last cycle dummy 0.5968-0.5977 V, pb 0.8217-0.8217 V, Q -0.77 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8215-0.8239 V, Q -0.33 fC
+replica loop: A0 82.3 dB, f_u 12.6 MHz, PM 69.5 deg
+== ff 1.2 20 0.93
+  repideal_bufreal: last cycle dummy 0.9272-0.9297 V, pb 0.8163-0.8163 V, Q -0.06 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8162-0.8184 V, Q +0.49 fC
+replica loop: A0 83.9 dB, f_u 14.1 MHz, PM 62.7 deg
+== ff 1.2 40 0.34
+  repideal_bufreal: last cycle dummy 0.3339-0.3369 V, pb 0.8409-0.8409 V, Q -1.67 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8407-0.8430 V, Q -1.15 fC
+replica loop: A0 78.0 dB, f_u 7.9 MHz, PM 80.4 deg
+== ff 1.2 40 0.6
+  repideal_bufreal: last cycle dummy 0.5970-0.5980 V, pb 0.8326-0.8326 V, Q -0.75 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8324-0.8348 V, Q -0.34 fC
+replica loop: A0 81.4 dB, f_u 11.2 MHz, PM 69.6 deg
+== ff 1.2 40 0.93
+  repideal_bufreal: last cycle dummy 0.9275-0.9301 V, pb 0.8270-0.8270 V, Q +0.09 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8269-0.8291 V, Q +0.54 fC
+replica loop: A0 83.3 dB, f_u 12.6 MHz, PM 62.9 deg
+== ff 1.26 20 0.34
+  repideal_bufreal: last cycle dummy 0.3343-0.3377 V, pb 0.8901-0.8901 V, Q -1.53 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8899-0.8922 V, Q -1.19 fC
+replica loop: A0 78.6 dB, f_u 8.4 MHz, PM 81.3 deg
+== ff 1.26 20 0.6
+  repideal_bufreal: last cycle dummy 0.5972-0.5984 V, pb 0.8817-0.8818 V, Q -0.70 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8815-0.8840 V, Q -0.44 fC
+replica loop: A0 81.3 dB, f_u 11.2 MHz, PM 72.6 deg
+== ff 1.26 20 0.93
+  repideal_bufreal: last cycle dummy 0.9280-0.9303 V, pb 0.8759-0.8759 V, Q +0.19 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8758-0.8781 V, Q +0.44 fC
+replica loop: A0 85.8 dB, f_u 15.8 MHz, PM 56.0 deg
+== ff 1.26 40 0.34
+  repideal_bufreal: last cycle dummy 0.3345-0.3378 V, pb 0.9012-0.9012 V, Q -1.61 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.9010-0.9034 V, Q -1.13 fC
+replica loop: A0 78.0 dB, f_u 7.9 MHz, PM 80.5 deg
+== ff 1.26 40 0.6
+  repideal_bufreal: last cycle dummy 0.5975-0.5987 V, pb 0.8926-0.8927 V, Q -0.62 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8924-0.8949 V, Q -0.42 fC
+replica loop: A0 80.5 dB, f_u 10.0 MHz, PM 72.5 deg
+== ff 1.26 40 0.93
+  repideal_bufreal: last cycle dummy 0.9283-0.9307 V, pb 0.8866-0.8866 V, Q +0.27 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8865-0.8888 V, Q +0.44 fC
+replica loop: A0 85.3 dB, f_u 15.0 MHz, PM 54.9 deg
+== sf 1.14 20 0.34
+  repideal_bufreal: last cycle dummy 0.3314-0.3336 V, pb 0.7470-0.7471 V, Q -2.17 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7468-0.7490 V, Q -0.90 fC
+replica loop: A0 78.7 dB, f_u 8.4 MHz, PM 81.0 deg
+== sf 1.14 20 0.6
+  repideal_bufreal: last cycle dummy 0.5949-0.5956 V, pb 0.7408-0.7408 V, Q -0.84 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7406-0.7428 V, Q -0.24 fC
+replica loop: A0 89.1 dB, f_u 20.0 MHz, PM 48.0 deg
+== sf 1.14 20 0.93
+  repideal_bufreal: last cycle dummy 0.9252-0.9277 V, pb 0.7359-0.7359 V, Q -0.66 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7358-0.7378 V, Q +0.52 fC
+replica loop: A0 80.9 dB, f_u 10.6 MHz, PM 71.8 deg
+== sf 1.14 40 0.34
+  repideal_bufreal: last cycle dummy 0.3311-0.3334 V, pb 0.7581-0.7581 V, Q -2.28 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7578-0.7600 V, Q -0.90 fC
+replica loop: A0 78.0 dB, f_u 7.9 MHz, PM 80.2 deg
+== sf 1.14 40 0.6
+  repideal_bufreal: last cycle dummy 0.5952-0.5959 V, pb 0.7515-0.7515 V, Q -0.86 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7513-0.7535 V, Q -0.23 fC
+replica loop: A0 87.7 dB, f_u 17.8 MHz, PM 49.2 deg
+== sf 1.14 40 0.93
+  repideal_bufreal: last cycle dummy 0.9255-0.9280 V, pb 0.7465-0.7465 V, Q -0.50 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7464-0.7483 V, Q +0.53 fC
+replica loop: A0 80.1 dB, f_u 9.4 MHz, PM 72.3 deg
+== sf 1.2 20 0.34
+  repideal_bufreal: last cycle dummy 0.3320-0.3345 V, pb 0.8073-0.8073 V, Q -2.07 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8070-0.8093 V, Q -0.98 fC
+replica loop: A0 78.5 dB, f_u 8.4 MHz, PM 81.0 deg
+== sf 1.2 20 0.6
+  repideal_bufreal: last cycle dummy 0.5957-0.5964 V, pb 0.8000-0.8000 V, Q -0.91 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7998-0.8021 V, Q -0.36 fC
+replica loop: A0 86.1 dB, f_u 16.8 MHz, PM 59.0 deg
+== sf 1.2 20 0.93
+  repideal_bufreal: last cycle dummy 0.9260-0.9284 V, pb 0.7956-0.7956 V, Q -0.41 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7955-0.7976 V, Q +0.47 fC
+replica loop: A0 84.0 dB, f_u 14.1 MHz, PM 61.0 deg
+== sf 1.2 40 0.34
+  repideal_bufreal: last cycle dummy 0.3317-0.3343 V, pb 0.8183-0.8183 V, Q -2.17 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8181-0.8203 V, Q -1.01 fC
+replica loop: A0 77.8 dB, f_u 7.9 MHz, PM 80.2 deg
+== sf 1.2 40 0.6
+  repideal_bufreal: last cycle dummy 0.5959-0.5967 V, pb 0.8107-0.8108 V, Q -0.91 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8105-0.8129 V, Q -0.36 fC
+replica loop: A0 84.8 dB, f_u 15.0 MHz, PM 59.9 deg
+== sf 1.2 40 0.93
+  repideal_bufreal: last cycle dummy 0.9263-0.9288 V, pb 0.8062-0.8062 V, Q -0.30 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8061-0.8082 V, Q +0.49 fC
+replica loop: A0 83.4 dB, f_u 12.6 MHz, PM 61.3 deg
+== sf 1.26 20 0.34
+  repideal_bufreal: last cycle dummy 0.3326-0.3354 V, pb 0.8675-0.8676 V, Q -1.96 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8673-0.8695 V, Q -0.97 fC
+replica loop: A0 78.4 dB, f_u 8.4 MHz, PM 81.1 deg
+== sf 1.26 20 0.6
+  repideal_bufreal: last cycle dummy 0.5962-0.5972 V, pb 0.8596-0.8596 V, Q -0.99 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8593-0.8617 V, Q -0.48 fC
+replica loop: A0 83.2 dB, f_u 13.3 MHz, PM 68.2 deg
+== sf 1.26 20 0.93
+  repideal_bufreal: last cycle dummy 0.9268-0.9291 V, pb 0.8551-0.8551 V, Q -0.22 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8550-0.8572 V, Q +0.51 fC
+replica loop: A0 85.9 dB, f_u 15.8 MHz, PM 54.0 deg
+== sf 1.26 40 0.34
+  repideal_bufreal: last cycle dummy 0.3323-0.3352 V, pb 0.8785-0.8786 V, Q -2.03 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8783-0.8806 V, Q -1.10 fC
+replica loop: A0 77.8 dB, f_u 7.5 MHz, PM 80.8 deg
+== sf 1.26 40 0.6
+  repideal_bufreal: last cycle dummy 0.5965-0.5975 V, pb 0.8704-0.8704 V, Q -0.96 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8701-0.8726 V, Q -0.48 fC
+replica loop: A0 82.2 dB, f_u 11.9 MHz, PM 68.3 deg
+== sf 1.26 40 0.93
+  repideal_bufreal: last cycle dummy 0.9271-0.9294 V, pb 0.8656-0.8657 V, Q -0.11 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8656-0.8678 V, Q +0.47 fC
+replica loop: A0 85.4 dB, f_u 15.0 MHz, PM 52.9 deg
+== fs 1.14 20 0.34
+  repideal_bufreal: last cycle dummy 0.3321-0.3348 V, pb 0.6959-0.6959 V, Q -2.04 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.6956-0.6978 V, Q -0.97 fC
+replica loop: A0 78.3 dB, f_u 8.4 MHz, PM 80.8 deg
+== fs 1.14 20 0.6
+  repideal_bufreal: last cycle dummy 0.5943-0.5953 V, pb 0.6888-0.6888 V, Q -1.13 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.6885-0.6908 V, Q -0.57 fC
+replica loop: A0 86.7 dB, f_u 18.8 MHz, PM 59.7 deg
+== fs 1.14 20 0.93
+  repideal_bufreal: last cycle dummy 0.9246-0.9264 V, pb 0.6836-0.6836 V, Q -0.94 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.6834-0.6855 V, Q +0.42 fC
+replica loop: A0 79.9 dB, f_u 9.4 MHz, PM 74.6 deg
+== fs 1.14 40 0.34
+  repideal_bufreal: last cycle dummy 0.3323-0.3350 V, pb 0.7065-0.7066 V, Q -2.07 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7063-0.7085 V, Q -1.01 fC
+replica loop: A0 77.6 dB, f_u 7.5 MHz, PM 80.5 deg
+== fs 1.14 40 0.6
+  repideal_bufreal: last cycle dummy 0.5946-0.5956 V, pb 0.6992-0.6992 V, Q -1.17 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.6989-0.7012 V, Q -0.61 fC
+replica loop: A0 85.2 dB, f_u 15.8 MHz, PM 61.3 deg
+== fs 1.14 40 0.93
+  repideal_bufreal: last cycle dummy 0.9249-0.9268 V, pb 0.6938-0.6938 V, Q -0.85 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.6936-0.6956 V, Q +0.47 fC
+replica loop: A0 79.0 dB, f_u 8.9 MHz, PM 74.3 deg
+== fs 1.2 20 0.34
+  repideal_bufreal: last cycle dummy 0.3327-0.3357 V, pb 0.7562-0.7562 V, Q -1.93 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7559-0.7581 V, Q -1.00 fC
+replica loop: A0 78.2 dB, f_u 7.9 MHz, PM 81.3 deg
+== fs 1.2 20 0.6
+  repideal_bufreal: last cycle dummy 0.5950-0.5962 V, pb 0.7484-0.7484 V, Q -1.27 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7481-0.7505 V, Q -0.70 fC
+replica loop: A0 83.6 dB, f_u 14.1 MHz, PM 69.2 deg
+== fs 1.2 20 0.93
+  repideal_bufreal: last cycle dummy 0.9255-0.9273 V, pb 0.7435-0.7435 V, Q -0.58 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7434-0.7455 V, Q +0.38 fC
+replica loop: A0 83.3 dB, f_u 13.3 MHz, PM 63.6 deg
+== fs 1.2 40 0.34
+  repideal_bufreal: last cycle dummy 0.3328-0.3359 V, pb 0.7669-0.7669 V, Q -1.90 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.7666-0.7688 V, Q -1.03 fC
+replica loop: A0 77.6 dB, f_u 7.5 MHz, PM 80.6 deg
+== fs 1.2 40 0.6
+  repideal_bufreal: last cycle dummy 0.5953-0.5965 V, pb 0.7588-0.7589 V, Q -1.28 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.7586-0.7610 V, Q -0.71 fC
+replica loop: A0 82.5 dB, f_u 12.6 MHz, PM 69.0 deg
+== fs 1.2 40 0.93
+  repideal_bufreal: last cycle dummy 0.9259-0.9277 V, pb 0.7537-0.7537 V, Q -0.57 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.7536-0.7557 V, Q +0.40 fC
+replica loop: A0 82.7 dB, f_u 11.9 MHz, PM 63.9 deg
+== fs 1.26 20 0.34
+  repideal_bufreal: last cycle dummy 0.3332-0.3366 V, pb 0.8165-0.8166 V, Q -1.92 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8163-0.8185 V, Q -1.14 fC
+replica loop: A0 78.2 dB, f_u 7.9 MHz, PM 81.4 deg
+== fs 1.26 20 0.6
+  repideal_bufreal: last cycle dummy 0.5956-0.5970 V, pb 0.8083-0.8083 V, Q -1.29 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8081-0.8105 V, Q -0.79 fC
+replica loop: A0 81.9 dB, f_u 11.9 MHz, PM 73.4 deg
+== fs 1.26 20 0.93
+  repideal_bufreal: last cycle dummy 0.9264-0.9280 V, pb 0.8031-0.8031 V, Q -0.36 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8030-0.8052 V, Q +0.34 fC
+replica loop: A0 85.4 dB, f_u 15.0 MHz, PM 56.7 deg
+== fs 1.26 40 0.34
+  repideal_bufreal: last cycle dummy 0.3334-0.3368 V, pb 0.8272-0.8272 V, Q -1.82 fC
+  repreal_bufideal: last cycle dummy 0.3400-0.3400 V, pb 0.8269-0.8292 V, Q -1.11 fC
+replica loop: A0 77.6 dB, f_u 7.5 MHz, PM 80.6 deg
+== fs 1.26 40 0.6
+  repideal_bufreal: last cycle dummy 0.5959-0.5974 V, pb 0.8188-0.8188 V, Q -1.28 fC
+  repreal_bufideal: last cycle dummy 0.6000-0.6000 V, pb 0.8185-0.8210 V, Q -0.79 fC
+replica loop: A0 81.0 dB, f_u 10.6 MHz, PM 73.0 deg
+== fs 1.26 40 0.93
+  repideal_bufreal: last cycle dummy 0.9267-0.9284 V, pb 0.8133-0.8134 V, Q -0.31 fC
+  repreal_bufideal: last cycle dummy 0.9300-0.9300 V, pb 0.8132-0.8154 V, Q +0.42 fC
+replica loop: A0 84.8 dB, f_u 14.1 MHz, PM 55.7 deg

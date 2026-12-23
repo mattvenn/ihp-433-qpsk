@@ -78,14 +78,30 @@ def _fing(w, m):
     return (WF, m * w / WF) if w > WF else (w, m)
 
 
+# MC_EXPAND=1: every finger its own instance (m = 1). The PDK draws its W / L mismatch (dw 4 nm, dl 2 nm) once per
+# instance without dividing by m (Vth and mobility do scale with m), so one m = 160 instance makes the whole device's
+# W / L error common: far too pessimistic for Monte Carlo. A fractional m adds one narrower finger.
+MC_EXPAND = os.environ.get("MC_EXPAND") == "1"
+
+
+def dev(name, d, g, s, b, model, w, l, m):
+    if not (MC_EXPAND and m > 1):
+        return f"X{name} {d} {g} {s} {b} {model} w={w}u l={l}u ng=1 m={m:g}\n"
+    n, frac = int(m + 1e-9), m - int(m + 1e-9)
+    out = "".join(f"X{name}_f{i} {d} {g} {s} {b} {model} w={w}u l={l}u ng=1 m=1\n" for i in range(n))
+    if frac * w > 0.15:                      # min width 0.15 um; a smaller remainder is dropped
+        out += f"X{name}_fr {d} {g} {s} {b} {model} w={frac * w:.4f}u l={l}u ng=1 m=1\n"
+    return out
+
+
 def nm(name, d, g, s, w, l, m=1, b="0"):
     w, m = _fing(w, m)
-    return f"X{name} {d} {g} {s} {b} sg13_lv_nmos w={w}u l={l}u ng=1 m={m:g}\n"
+    return dev(name, d, g, s, b, "sg13_lv_nmos", w, l, m)
 
 
 def pm(name, d, g, s, w, l, m=1, b="vdd"):
     w, m = _fing(w, m)
-    return f"X{name} {d} {g} {s} {b} sg13_lv_pmos w={w}u l={l}u ng=1 m={m:g}\n"
+    return dev(name, d, g, s, b, "sg13_lv_pmos", w, l, m)
 
 
 def res(name, a, b, typ, w, l):
@@ -474,3 +490,39 @@ def area(netlist):
         elif any(r in p for r in ("rsil", "rppd", "rhigh")):
             ar += float(kv["w"]) * float(kv["l"]) * 1e12; nr += 1
     return nt, nr, at_, ar
+
+
+# ---------------------------------------------------------------- corner sets (shared by every bench)
+PVT_CORNERS = ("ss", "tt", "ff", "sf", "fs")
+PVT_VDDS = (1.16, 1.2, 1.23)          # regulator 1.2 V +-2 % minus about 15 mV of TT power-network drop, rounded out
+                                      # (Matt, 2026-12-23; was 1.14 / 1.26 = +-5 % until night 1)
+PVT_TEMPS = (20, 40)                  # bench use, room temperature (CLAUDE.md)
+
+
+def pvt(spec, vdd=1.2, temp=27):
+    """Corner list from a spec: 'full' (5 MOS corners x 1.14 / 1.2 / 1.26 V x 20 / 40 C), a bare corner name
+    ('tt': at vdd, temp), or explicit 'ss@1.10@40'; comma separated, in order, duplicates dropped.
+    Returns [(corner, vdd, temp)]. VAPWR, where a bench uses it, scales with VDD (3.3 * v / 1.2): both rails low or high
+    together; the rails swept separately is not covered here."""
+    out = []
+    for tok in spec.split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if tok == "full":
+            out += [(c, v, t) for c in PVT_CORNERS for v in PVT_VDDS for t in PVT_TEMPS]
+        elif "@" in tok:
+            c, v, t = tok.split("@")
+            out.append((c, float(v), float(t)))
+        else:
+            out.append((tok, vdd, temp))
+    seen, res_ = set(), []
+    for x in out:
+        if x not in seen:
+            seen.add(x)
+            res_.append(x)
+    return res_
+
+
+def pvt_name(c, v, t):
+    return f"{c}_{v:.2f}_{t:g}"

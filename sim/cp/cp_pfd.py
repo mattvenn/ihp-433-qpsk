@@ -34,6 +34,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cplib import build_dir, run, LIBS, cpnet, bufnet, nm, pm, RESULTS   # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "bias"))
+from biaslib import pvt, pvt_name   # noqa: E402
 
 STD = "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice"
 # Driver sizes (um, L = 0.13 um). Defaults are an UNSKEWED starting point (PMOS about 1.5 x NMOS, as sg13g2_inv_1),
@@ -49,7 +51,7 @@ NOV = dict(n1=2.0, p1=4.0, lnu=7.0, lpu=15.0, lnd=7.0, lpd=15.0, ndel=2)
 T, V = 40e-9, 1.2
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--corners", default="tt")
+ap.add_argument("--corners", default="tt", help="biaslib.pvt list; a bare name runs at 1.2 V, 27 C")
 ap.add_argument("--vctrl", default="0.36,0.6,0.84")
 ap.add_argument("--dts", default="0,50,-50", help="divider edge later than reference by this many ps")
 ap.add_argument("--sizes", default="{}", help="JSON overrides of D")
@@ -139,13 +141,13 @@ def drivers_nov(q, pre, a, bb):
 drivers = drivers_nov if A.drv == "nov" else drivers_simple
 
 
-def deck(c, vc, dt):
+def deck(c, V, tc, vc, dt):
     pul = lambda d: f"PULSE(0 {V} {1e-9 + d} 50p 50p {T / 2 - 50e-12} {T})"
     return f"""* {A.pfd} PFD + charge pump
 {LIBS.format(c=c)}.include {STD}
-.temp 27
+.temp {tc}
 Vdd vdd 0 {V}
-Vap vapwr 0 3.3
+Vap vapwr 0 {3.3 * V / 1.2:.4f}
 Vc vctrl 0 {vc}
 Vr refi 0 {pul(0)}
 Vd divi 0 {pul(dt)}
@@ -164,7 +166,7 @@ wrdata wave {" ".join(f"v({n})" for n in SIG)} i(Vc)
 """
 
 
-def analyse(path):
+def analyse(path, V=V):
     d = np.loadtxt(path)
     t = d[:, 0]
     w = {n: d[:, 2 * k + 1] for k, n in enumerate(SIG + ["ic"])}
@@ -191,37 +193,52 @@ def analyse(path):
 
 
 keys, decks = [], []
-for c in A.corners.split(","):
+for c, vv, tc in pvt(A.corners, 1.2, 27):
     for vc in [float(x) for x in A.vctrl.split(",")]:
         for dt in [float(x) * 1e-12 for x in A.dts.split(",")]:
-            n = f"{c}_{vc:.2f}_{dt*1e12:+.0f}"
-            keys.append((c, vc, dt, n))
-            decks.append((n, deck(c, vc, dt).replace("wrdata wave", f"wrdata {n}.txt")))
+            pre = c if (vv, tc) == (1.2, 27) else pvt_name(c, vv, tc)
+            n = f"{pre}_{vc:.2f}_{dt*1e12:+.0f}"
+            keys.append((c, vv, tc, vc, dt, n))
+            decks.append((n, deck(c, vv, tc, vc, dt).replace("wrdata wave", f"wrdata {n}.txt")))
 if not A.analyse_only:
     run(b, decks)
 R = {}
-for c, vc, dt, n in keys:
+for c, vv, tc, vc, dt, n in keys:
     try:
-        R[n] = analyse(os.path.join(b, n + ".txt"))
+        R[n] = analyse(os.path.join(b, n + ".txt"), vv)
     except Exception as e:                              # noqa: BLE001
         print("FAILED", n, e)
 
 desc = (f"{A.ndly} delay cells in the reset path" if A.pfd == "dff" else
         f"latch PFD, {A.pinv} inverters in the set pulse, {A.rinv} in the reset delay")
-print(f"{A.pfd} PFD + charge pump: {A.drv} drivers {DS}, {desc}, 27 C, VDD 1.2 V")
+print(f"{A.pfd} PFD + charge pump: {A.drv} drivers {DS}, {desc}; VAPWR = 3.3 V x VDD / 1.2 V")
 print("t_up / t_dn: how long each flop's Q is high (dt = 0: the reset time). cross: voltage where each pair of switch")
 print("gates cross, on the 1st and 2nd edge of the pulse. x / y jump: how far the source drains move (a gap's symptom)\n")
-print(f"{'corner':>6} {'Vctrl':>5} {'dt ps':>6} {'Q fC':>8} {'t_up ps':>8} {'t_dn ps':>8} {'cross up/upb V':>15} "
+print(f"{'corner':>6} {'VDD':>5} {'T':>3} {'Vctrl':>5} {'dt ps':>6} {'Q fC':>8} {'t_up ps':>8} {'t_dn ps':>8} {'cross up/upb V':>15} "
       f"{'cross dn/dnb V':>15} {'x jump mV':>9} {'y jump mV':>9}"
       + (f" {'Rb lo ps':>7} {'set u/d ps':>11} {'fight':>6}" if A.pfd == "latch" else ""))
-for c, vc, dt, n in keys:
+for c, vv, tc, vc, dt, n in keys:
     if n not in R:
         continue
     r = R[n]
     f2 = lambda v: "/".join(f"{x:.2f}" for x in v)
-    print(f"{c:>6} {vc:5.2f} {dt*1e12:6.0f} {r['q']*1e15:8.2f} {r['t_up']*1e12:8.0f} {r['t_dn']*1e12:8.0f} "
+    print(f"{c:>6} {vv:5.2f} {tc:3.0f} {vc:5.2f} {dt*1e12:6.0f} {r['q']*1e15:8.2f} {r['t_up']*1e12:8.0f} {r['t_dn']*1e12:8.0f} "
           f"{f2(r['cross_up']):>15} {f2(r['cross_dn']):>15} {r['x_jump']*1e3:9.0f} {r['y_jump']*1e3:9.0f}", end="")
     if "t_sbu" in r:
         print(f" {r['t_rstb']*1e12:8.0f} {r['t_sbu']*1e12:5.0f}/{r['t_sbd']*1e12:<5.0f} {r['t_fight']*1e12:6.1f}", end="")
     print()
 json.dump(dict(sizes=DS, drv=A.drv, pfd=A.pfd, ndly=A.ndly, pinv=A.pinv, rinv=A.rinv, runs=R), open(os.path.join(RESULTS, f"cp_pfd{TAG}.json"), "w"), indent=1)
+
+# bounding corners: which condition sets each limit (static charge at dt = 0, reset time, crossings)
+z = [(n, k) for k in keys for n in [k[-1]] if n in R and k[4] == 0]
+if z:
+    print("\nBounding conditions at dt = 0 (corner, VDD, T, Vctrl)")
+    pick = lambda f, key: f(z, key=lambda nk: key(R[nk[0]]))
+    for lab, f, key, unit, sc in (("most negative Q", min, lambda r: r["q"], "fC", 1e15),
+                                  ("most positive Q", max, lambda r: r["q"], "fC", 1e15),
+                                  ("longest UP pulse", max, lambda r: r["t_up"], "ps", 1e12),
+                                  ("shortest UP pulse", min, lambda r: r["t_up"], "ps", 1e12),
+                                  ("highest up/upb crossing", max, lambda r: max(r["cross_up"] or [0]), "V", 1),
+                                  ("lowest dn/dnb crossing", min, lambda r: min(r["cross_dn"] or [9]), "V", 1)):
+        n, k = pick(f, key)
+        print(f"  {lab:>24}: {key(R[n])*sc:8.2f} {unit} at {k[0]} {k[1]:.2f} V {k[2]:.0f} C, Vctrl {k[3]:.2f}")

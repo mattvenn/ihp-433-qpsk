@@ -1,0 +1,12 @@
+{
+"cp_mc_ff_1000": 28.5,
+"cp_mc_fs_hi": 5.8,
+"cp_mc_fs_lo": 5.3,
+"cp_mc_sf_hi": 5.5,
+"cp_mc_sf_lo": 5.5,
+"dac_mc_2000": 37.8,
+"dac_ring_codes": 19.7,
+"div23_ext": 3.5,
+"lock_pvt": 21.5,
+"rep_fine": 7.3
+}
