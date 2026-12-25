@@ -1,0 +1,29 @@
+Clock buffer (Matt's sizing): ring n1 -> 9 fF -> self-biased S1 0.5/1 (rhigh 0.5 x 24 um) -> S2 2/4 -> S3 8/16
+cell: 2026-12-24 (3-input H1, mod_out latch); S4a scale 1.15
+-> S4a 8/16 (x scale) into the TSPC /2/3 cell, S4b 8/16 into 50 fF (TX /4 placeholder). Ideal feed current, ideal supply.
+
+    corner_V_T  I uA  f ring    f /2    f /3  vg ring   vg /2   vg /3   (GHz, V)
+    ss_1.16_40   200   1.623   1.585   1.585    0.191   0.192   0.192
+    ss_1.16_40   230   1.804   1.763   1.763    0.158   0.160   0.160
+    ss_1.16_40   260   1.977   1.933   1.933    0.127   0.129   0.129
+    tt_1.20_27   170   1.505   1.466   1.466    0.324   0.326   0.326
+    tt_1.20_27   200   1.704   1.662   1.662    0.291   0.293   0.293
+    tt_1.20_27   230   1.894   1.849   1.849    0.261   0.262   0.262
+    ff_1.23_20   140   1.369   1.328   1.328    0.448   0.450   0.450
+    ff_1.23_20   170   1.589   1.546   1.546    0.414   0.416   0.416
+    ff_1.23_20   200   1.798   1.752   1.752    0.383   0.385   0.385
+
+At 1.74 GHz (interpolated in current): extra current and vg lost to the tap; slowdown at equal current
+    corner_V_T I ring uA I tap uA  vg ring  vg tap  dvg mV slowdown %
+    ss_1.16_40     219.4    226.1    0.170   0.164     5.5       2.29
+    tt_1.20_27     205.7    212.5    0.285   0.280     5.1       2.47
+    ff_1.23_20     191.6    198.2    0.392   0.387     5.0       2.73
+
+Buffer at the current nearest 1.74 GHz
+    corner_V_T mode  f GHz S1 swing S1 dc V duty % tr ps tf ps n1->ck ps divides
+    ss_1.16_40   /2  1.763     0.71   0.588   45.1    65    60       345      OK
+    ss_1.16_40   /3  1.763     0.71   0.588   45.1    67    61       345      OK
+    tt_1.20_27   /2  1.662     0.72   0.608   48.2    53    50       273      OK
+    tt_1.20_27   /3  1.662     0.72   0.608   48.3    54    49       273      OK
+    ff_1.23_20   /2  1.752     0.72   0.628   49.0    43    42       216      OK
+    ff_1.23_20   /3  1.752     0.72   0.628   49.0    44    42       215      OK

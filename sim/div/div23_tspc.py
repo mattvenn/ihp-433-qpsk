@@ -34,13 +34,22 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--corners", default="tt", help="corner list (biaslib.pvt): tt,ss / full / ss@1.10@40")
 ap.add_argument("--freqs", default="1.74", help="GHz, comma separated")
 ap.add_argument("--analyse-only", action="store_true")
+ap.add_argument("--nand3", action="store_true", help="H1 as NAND(q, p, modin): '/3' = p 1, modin 1; '/2' = p 0, modin 1")
+ap.add_argument("--modout", action="store_true", help="with --nand3: add mod_out = AND(d, modin) (and2_1) and the wider NOR")
+ap.add_argument("--latch", action="store_true", help="with --modout: mod_out through the falling-edge latch")
 ap.add_argument("--save", default="", help="extra nodes to write, comma separated (e.g. d,a,bb,x)")
 A = ap.parse_args()
-b = build_dir("div23_tspc")
+b = build_dir("div23_tspc3l" if A.latch else "div23_tspc3m" if A.modout else "div23_tspc3" if A.nand3 else "div23_tspc")
+if A.modout:
+    A.save = ",".join(x for x in ["modout"] + A.save.split(",") if x)
 COND = [(c,) + CASES[c] if c in CASES and "@" not in c else None for c in A.corners.split(",")]
 COND = [x for x in COND if x] + [x for tok in A.corners.split(",") if tok not in CASES for x in pvt(tok)]
 
 
+STD = "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice"
+# mod_out's load: the faster cell's H1 modin devices (NMOS 3 x 2 um, PMOS 2 x 4 um gates)
+LOAD = (f".include {STD}\n" + "".join(f"XLn{i} 0 modout 0 0 sg13_lv_nmos w=2u l=0.13u ng=1 m=1\n" for i in range(3))
+        + "".join(f"XLp{i} vdd modout vdd vdd sg13_lv_pmos w=4u l=0.13u ng=1 m=1\n" for i in range(2)))
 EXTRA = "".join(f" v({n})" for n in A.save.split(",") if n)
 
 
@@ -50,9 +59,10 @@ def deck(c, v, t, f, ctl, name):
 .lib cornerMOSlv.lib mos_{c}
 .temp {t}
 Vdd vdd 0 {v}
-Vctl ctl 0 {v * ctl}
+{f"Vp p 0 {v * ctl}{chr(10)}Vm modin 0 {v}" if A.nand3 else f"Vctl ctl 0 {v * ctl}"}
 Vck ck 0 PULSE(0 {v} 0.1n 80p 80p {T/2-80e-12} {T})
-{cell()}Cq q 0 20f
+{cell(nand3=A.nand3, modout=A.modout, modlatch=A.latch)}Cq q 0 20f
+{LOAD if A.modout else ""}
 .ic v(q)=0 v(hold)=0
 .control
 tran 1p {NCYC*T + 0.1e-9} 0 2p
@@ -79,6 +89,9 @@ def cross(t, y, v, rising=True):
     return t[1:][m]
 
 
+if A.nand3:
+    print("H1 as a 3-input NAND(q, p, modin), stack ha-modin-q-p, NMOS 3 x 2 um each, third PMOS 2 x 4 um (Matt, 2026-12-24);")
+    print("'/3' is p = 1, modin = 1; '/2' is p = 0, modin = 1 (p alone must block the swallow).\n")
 print("Matt's TSPC /2/3 cell (30 transistors, Matt's sizing rules), ideal clock with 80 ps edges onto the clock gates,")
 print("Q loaded with 20 fF. Over the last 40 clock cycles: OK = Q rises once per 2 (ctl 0) or 3 (ctl 1) clock rises.\n")
 print("clk->Q is measured per edge (to Q rising, to Q falling): a median over both mixes the two delays")
@@ -108,6 +121,19 @@ for c, v, tc, ctl, f, n in keys:
     print(f"{c:>6} {v:5.2f} {tc:3.0f} {f/1e9:6.2f} {'/3' if ctl else '/2':>6} {'OK' if ok else 'FAIL':>6} "
           f"{np.median(tr)*1e12 if tr else 0:10.0f} {np.median(tf)*1e12 if tf else 0:10.0f} "
           f"{np.median(hw)*1e12 if hw else 0:13.0f} {per*1e12:11.0f}")
+
+if A.modout:   # mod_out = AND(d, modin): delay from the clock's rising edge (mid-swing) to mod_out's edges
+    print("\nmod_out (modin held high, so mod_out = d): clock rise -> mod_out rise / fall, ps (budget: about 310 ps for rise)")
+    for c, v, tc, ctl, f, n in keys:
+        d = np.loadtxt(os.path.join(b, n + ".txt"))
+        t, ck, mo = d[:, 0], d[:, 1], d[:, 9]
+        t0 = t[-1] - 40 / f
+        rc = cross(t, ck, v); rc = rc[rc > t0]
+        mr, mf = cross(t, mo, v), cross(t, mo, v, rising=False)
+        def dl(e):
+            return [e[e > r][0] - r for r in rc if np.any(e > r) and e[e > r][0] - r < 1 / f]
+        r_, f_ = dl(mr), dl(mf)
+        print(f"{c:>6} {v:5.2f} {tc:3.0f} {f/1e9:6.2f} {'/3' if ctl else '/2':>3}  rise {np.median(r_)*1e12 if r_ else 0:5.0f}  fall {np.median(f_)*1e12 if f_ else 0:5.0f}")
 
 # highest frequency that works with every lower one working too (the first failure ends the run of passes)
 fl = sorted({f for *_, f in RES})

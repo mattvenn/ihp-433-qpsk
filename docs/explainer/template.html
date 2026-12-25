@@ -91,6 +91,12 @@ svg text{font-family:var(--sans)}
 .focus .side h2{margin:0; font-family:var(--mono); font-weight:500; font-size:1.45rem}
 .focus .side .top{display:flex; justify-content:space-between; gap:1rem; align-items:flex-start}
 .focus .side .sub{color:var(--muted); margin:.15rem 0 0}
+.livebox svg.live{width:100%; height:auto; max-height:30vh; display:block} .livebox svg.live.sch{max-height:48vh}
+.flow{animation:flow 1s linear infinite} @keyframes flow{from{stroke-dashoffset:28} to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.flow{animation:none}}
+.segrow input[type=range]{accent-color:var(--sig); width:min(16rem, 40vw)} .playbtn{font:inherit; font-size:.8rem; background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:.15rem .5rem; cursor:pointer} .playbtn[aria-pressed=true]{border-color:var(--sig)}
+code{font-family:var(--mono); font-size:.85em; color:var(--muted)}
+.focus .side ul.facts{margin:0 0 .2rem; padding-left:1.1rem} .focus .side ul.facts li{margin:.15rem 0}
 .focus .side .stat{color:var(--faint); font-family:var(--mono); font-size:.8rem; margin:.35rem 0 0}
 .focus .side p{margin:0}
 .fplots{display:flex; flex-direction:column; gap:.9rem; min-width:0}
@@ -299,7 +305,7 @@ if (BRAND_JPG.length > 20) document.documentElement.style.setProperty('--brandim
 
 // ------------------------------------------------------------------ analytics + newsletter
 /* Google Analytics 4: only on a real web host (not file:, localhost / edit.py or a LAN address), and only once GA_ID is set.
-   Events: explainer_step (page, step), explainer_cp (corner, supply), explainer_bias (fingers), explainer_feedback, newsletter_shown / _subscribe / _dismiss */
+   Events: explainer_step (page, step), explainer_cp (corner, supply), explainer_bias (fingers, corner, play), explainer_rep (corner), explainer_mmd (cells, n, bit, zoom, play), explainer_sd (order), explainer_feedback, newsletter_shown / _subscribe / _dismiss */
 const GA_ID = 'G-2HQ02ESFZB';   // the GA4 web stream that zerotoasiccourse.com sends to (through its tag manager, GTM-PL32RC6)
 const GA_ON = !!GA_ID && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
 window.dataLayer = window.dataLayer || [];
@@ -501,7 +507,8 @@ const FILL = {
   pn1: () => (D.pn ? D.pn.L['1e+06'].toFixed(1) : '-80.7').replace('-', '−') + ' dBc/Hz',
   pn10: () => (D.pn ? D.pn.L['1e+07'].toFixed(1) : '-103.9').replace('-', '−') + ' dBc/Hz',
 };
-const prose = t => t.replace(/\{(\w+)\}/g, (m, k) => FILL[k] ? FILL[k]() : m).split(/\n\s*\n/).map(x => `<p>${xrefs(x)}</p>`).join('');
+const prose = t => t.replace(/\{(\w+)\}/g, (m, k) => FILL[k] ? FILL[k]() : m).split(/\n\s*\n/).map(x => /^- /.test(x.trim())
+  ? `<ul class="facts">${x.trim().split('\n').map(l => `<li>${xrefs(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${xrefs(x)}</p>`).join('');   // '- ' lines: a bullet list
 /* a heading or text: formatted normally, raw and editable in edit mode */
 const ed = (id, f, tag, attrs, html) => {
   if (!S.edit) return `<${tag} ${attrs}>${html}</${tag}>`;
@@ -515,10 +522,13 @@ const ed = (id, f, tag, attrs, html) => {
 const B = {
   intro: {lvl: 'story', more: false, plot: () => figIntro()},
   ref: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', plot: () => figRef()},
-  pfd: {lvl: 'loop', st: 'plan', doc: 'docs/cp_results.md', code: 'sim/cp/cp_lock.py', plot: () => figPfd()},
+  pfd: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_pfd.py', plot: () => figPfd()},
   cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cplib.py', plot: () => figCp()},
+  rep: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_dc_pb.py', plot: () => figRep()},
   lf: {lvl: 'loop', st: 'mod', doc: 'model/README.md', code: 'model/cp_spurs.py', plot: () => figLf()},
   div: {lvl: 'loop', st: 'plan', doc: 'model/README.md', code: 'model/pll_model.py', plot: () => figDiv()},
+  mmd: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmd()},
+  mmdsd: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmdSd()},
   bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/bias_dac_ring.py', plot: () => figBias()},
   cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/coarse_dac.py', plot: () => figCdac()},
   fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/fine/fine_leg_full.py', plot: () => figFine()},
@@ -578,12 +588,12 @@ function figRef() {
     fig('how much of the reference\'s phase noise reaches each point (inside the loop bandwidth)', tbl([['where', 'multiplied by', 'in dB'], ['the ring, 1735.68 MHz', 'N = 69.43', '+36.8 dB'], ['the carrier, 433.92 MHz', 'N / 4 = 17.36', '+24.8 dB']]), '20 log10 of the ratio');
 }
 function figPfd() {
-  return `<div class="readouts">${ro('reset delay', 'about 200 ps')}${ro('compares', '25 MHz with f_div')}${ro('in the simulations', 'behavioural', 'mid', 'two XSPICE flip-flops and an AND gate in sim/cp/cp_lock.py')}</div>` +
+  return `<div class="readouts">${ro('UP / DN pulse, ff / tt / ss', '292 / 358 / 435 ps', '', '1.2 V, 27 °C, docs/cp_results.md Result 6')}${ro('pulse, full corners', '265-495 ps', '', '5 corners × 1.14 / 1.2 / 1.26 V × 20 / 40 °C, sim/cp/results/cp_pfd_nov_pvt.txt')}${ro('static charge, full corners', '−4.25 to +0.53 fC', '', 'sim/cp/results/cp_pfd_nov_pvt.txt, Bounding conditions')}${ro('reference spur from it', 'about −70 dBc', '', 'tt / ss / ff, 1.2 V, 27 °C, scaled from Table III')}${ro('in the lock runs', 'still behavioural', 'mid', 'two XSPICE flip-flops and an AND gate in sim/cp/cp_lock.py')}</div>` +
     figImg('pfd_timing', 'UP and DN for a reference edge that arrives first', 'docs/img/pfd_timing.png, illustration, not to scale');
 }
 
 /* the charge pump: DC match (plain mirrors against the replica loop) and the closed-loop lock */
-const CP_CORNERS = ['tt', 'ss', 'ff', 'sf', 'fs'], CP_VDD = ['1.14', '1.2', '1.26'];
+const CP_CORNERS = ['tt', 'ss', 'ff', 'sf', 'fs'], CP_VDD = ['1.16', '1.2', '1.23'];   // the supply corners from 2026-12-23 (sim/cp/cp_dc_pb.py)
 function cpMismatch(d) {   // worst |UP − DN| / mean over the Vctrl window 0.34-0.93 V, in %
   let w = 0; d.vc.forEach((v, i) => { if (v >= 0.34 - 1e-6 && v <= 0.93 + 1e-6) w = Math.max(w, Math.abs(d.up[i] - d.dn[i]) / ((d.up[i] + d.dn[i]) / 2)); });
   return w * 100;
@@ -592,15 +602,15 @@ function figCp() {
   const c = D.cp; if (!c) return NODATA('charge pump');
   let h = '';
   if (c.dc) {
-    const cor = S.cpCor || 'tt', vdd = S.cpVdd || '1.14', k = `${cor}_${vdd}`, pl = c.dc.plain[k], rp = c.dc.rep[k];
+    const cor = S.cpCor || 'tt', vdd = S.cpVdd || '1.16', k = `${cor}_${vdd}`, pl = c.dc.plain[k], rp = c.dc.rep[k];
     const seg = (key, vals, cur, lab) => `<div class="seg small" role="group" aria-label="${lab}">${vals.map(v => `<button type="button" data-${key}="${v}" aria-pressed="${v === cur}">${v}${key === 'cpvdd' ? ' V' : ''}</button>`).join('')}</div>`;
     h += `<div class="segrow"><span>corner</span>${seg('cpcor', CP_CORNERS, cor, 'process corner')}<span>supply</span>${seg('cpvdd', CP_VDD, vdd, 'supply voltage')}</div>`;
-    h += `<div class="readouts">${ro('UP / DN mismatch, plain mirrors', cpMismatch(pl).toFixed(1) + ' %', '', 'worst over Vctrl 0.34-0.93 V')}${ro('with the replica-bias loop', cpMismatch(rp).toFixed(2) + ' %', '', 'worst over Vctrl 0.34-0.93 V, both amplifiers real')}${ro('worst reference spur, 45 runs', '−74.7 dBc', '', 'docs/cp_results.md Table III')}${ro('settling after an N step', '1.6-1.8 µs', '', 'to within 100 kHz at the VCO')}</div>`;
+    h += `<div class="readouts">${ro('UP / DN mismatch, plain mirrors', cpMismatch(pl).toFixed(1) + ' %', '', 'worst over Vctrl 0.34-0.93 V')}${ro('with the replica-bias loop', cpMismatch(rp).toFixed(2) + ' %', '', 'worst over Vctrl 0.34-0.93 V, both amplifiers real')}${ro('random UP / DN mismatch, Monte Carlo', 'σ 1.32-1.46 %', '', '200-1000 chips per condition, ±4σ up to 5.9 %, sim/cp/results/cp_mc_*.txt')}${ro('worst static reference spur, 45 runs', '−72.7 dBc', '', 'docs/cp_results.md Table III, the earlier ±5 % supply corners, 27 °C')}${c.lockpvt ? ro(`lock within 100 kHz, ${c.lockpvt.n} conditions`, `${c.lockpvt.start[0].toFixed(1)}-${c.lockpvt.start[1].toFixed(1)} µs from start`, '', 'after the clocks start; behavioural PFD and VCO; sim/cp/results/lock_pvt/') + ro('after each N step', `${c.lockpvt.step[0].toFixed(1)}-${c.lockpvt.step[1].toFixed(1)} µs`, '', '±10 / 20 MHz steps, the same 31 conditions') : ''}</div>`;
     const mk = (d, f) => ({x: d.vc, y: d[f]});
     h += fig(`UP and DN current against Vctrl, ${cor}, ${vdd} V, 27 °C`, plot({series: [
       {d: mk(pl, 'up'), color: 'var(--sig)', label: 'UP, plain mirrors', w: 1.6, dash: '6 4'}, {d: mk(pl, 'dn'), color: 'var(--tx)', label: 'DN, plain mirrors', w: 1.6, dash: '6 4'},
       {d: mk(rp, 'up'), color: 'var(--sig)', label: 'UP, replica loop', w: 2.6}, {d: mk(rp, 'dn'), color: 'var(--tx)', label: 'DN, replica loop', w: 1.6}],
-      xl: 'Vctrl (V)', yl: 'current (µA)', h: 200, bands: [{x0: 0.34, x1: 0.93, color: '#ffffff08'}]}), 'sim/cp/results/cp_dc*.json');
+      xl: 'Vctrl (V)', yl: 'current (µA)', h: 200, bands: [{x0: 0.34, x1: 0.93, color: '#ffffff08'}]}), 'sim/cp/results/cp_dc_pb.json');
   }
   if (c.lock) {
     const L = c.lock, labs = {'0.4': 'N + 0.4', '-0.4': 'N − 0.4', '0': 'N', '0.0': 'N'};
@@ -634,9 +644,203 @@ function figLf() {
     fig('open-loop phase', plot({series: [{d: {x, y: ph}, color: 'var(--tx)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'phase (°)', h: 150, ylim: [-185, -85],
       hl: [{y: -180, color: '#b4a9cf', label: '−180°', left: true}], vl: [{x: fc / 1e6, color: 'var(--sig)', label: `${pm.toFixed(0)}° margin`}]}), 'the same');
 }
+/*MMD-BEGIN: the AI's ideal behavioural model of the divider chain; docs/explainer/test_divider.mjs runs this exact text */
+/* Vaucher's modular multi-modulus divider (JSSC 2000): n ÷2/3 cells in a row, N = 2^n + sum p_k 2^k.
+   Cycle-accurate at the ring's rising edges, ideal logic (no delays). Each cell counts its input clock (the ring for
+   cell 1, the faster cell's out otherwise); a new output period starts every 2 input cycles, or 3 when the cell
+   swallows. At that decision point it latches mod_in (from the slower cell; the last cell's is tied high) and
+   swallows if p AND mod_in. mod_out = latched mod_in AND "last input cycle of this period": high for one input cycle,
+   which the faster cell sees at its next decision. At one instant the faster cell samples before the slower one
+   updates (as real flip-flops do, the slower cell's clock edge comes later). The program bits are reloaded when the
+   first cell's mod_out rises: every decision of that chain period is then made. */
+const mmdBits = (N, n) => Array.from({length: n}, (_, k) => ((N - (1 << n)) >> k) & 1);   // [p0 .. p(n-1)], p0 to the first, fastest cell
+/* run the chain for `edges` ring cycles; nextN() gives the next division ratio at each reload.
+   Returns per ring cycle t (after the edge at t): out[k][t], mod[k][t], swl[k][t] (inside cell k's swallowed input cycle),
+   the chain's output edges (out of the last cell rising), each cell's decisions {t, sw, mod}, and the reloads {t, N}. */
+function mmdRun(n, nextN, edges) {
+  const cells = Array.from({length: n}, (_, k) => ({c: 1, L: 2, mlat: k === n - 1 ? 1 : 0, sw: 0, modout: 0}));
+  let N = nextN(), p = mmdBits(N, n);
+  const out = cells.map(() => new Uint8Array(edges)), mod = cells.map(() => new Uint8Array(edges)), swl = cells.map(() => new Uint8Array(edges));
+  const outEdges = [], dec = cells.map(() => []), loads = [{t: -1, N}];
+  for (let t = 0; t < edges; t++) {
+    const m0 = cells[0].modout;
+    let tick = true;   // a rising edge on this cell's clock input
+    for (let k = 0; k < n && tick; k++) {
+      const C = cells[k];
+      tick = false;
+      if (++C.c >= C.L) {   // a new output period: out_k rises, the next cell's clock edge
+        const modIn = k === n - 1 ? 1 : cells[k + 1].modout;   // the slower cell has not updated yet at this instant
+        C.c = 0; C.mlat = modIn; C.sw = p[k] & modIn; C.L = 2 + C.sw;
+        dec[k].push({t, sw: C.sw, mod: modIn});
+        if (k === n - 1) outEdges.push(t);
+        tick = true;
+      }
+      C.modout = C.mlat && C.c === C.L - 1 ? 1 : 0;
+    }
+    if (!m0 && cells[0].modout) { N = nextN(); p = mmdBits(N, n); loads.push({t, N}); }   // reload the program bits
+    cells.forEach((C, k) => { out[k][t] = C.c === 0 ? 1 : 0; mod[k][t] = C.modout; swl[k][t] = C.sw && C.c === 2 ? 1 : 0; });
+  }
+  return {out, mod, swl, outEdges, dec, loads};
+}
+/* the sigma-delta modulator: a B-bit accumulator per stage; order 1 (one accumulator), 2 (MASH 1-1), 3 (MASH 1-1-1).
+   Returns a function giving the next N = nInt + carry combination. An illustration: the order and width aren't decided. */
+function sdMod(order, nInt, frac, B = 24) {
+  const M = 2 ** B, K = Math.round(frac * M), acc = [0, 0, 0], z = [[0, 0], [0, 0], [0, 0]];
+  return () => {
+    let e = K; const c = [0, 0, 0];
+    for (let s = 0; s < order; s++) { acc[s] += e; c[s] = acc[s] >= M ? 1 : 0; acc[s] -= c[s] * M; e = acc[s]; }
+    const y = c[0] + (c[1] - z[1][0]) + (c[2] - 2 * z[2][0] + z[2][1]);   // carries recombined with (1 - z^-1)^(s)
+    z[1] = [c[1], z[1][0]]; z[2] = [c[2], z[2][0]];
+    return nInt + y;
+  };
+}
+const sdExact = (frac, B = 24) => Math.round(frac * 2 ** B) / 2 ** B;   // the fraction the accumulator really adds
+/*MMD-END*/
 function figDiv() {
   return `<div class="readouts">${ro('N on average', '69.4272')}${ro('ΣΔ modulator', 'MASH-1-1-1')}${ro('phase error at the carrier, 1 kHz - 12.5 MHz', '4.03° rms', '', 'model, 1 MHz bandwidth; VCO 54 %, ΣΔ 44 %')}${ro('with a 10-phase divider (option)', '2.04° rms', '', 'model, about 2.26 MHz bandwidth; not decided')}</div>` +
     figImg('model_pn_ring', 'Fig. 2 of the model: phase noise at the carrier per source, and against loop bandwidth', 'docs/img/model_phase_noise_ring.png, model/pll_model.py');
+}
+/* the divider chain pages (mmd: a fixed N; mmdsd: N from a sigma-delta modulator), both on the model above */
+const MMD = {};   // the last run and the drawing's geometry, so stepping redraws only the timing diagram
+const RINGF = 1735.68;
+const mmdFreq = (n, k, N) => n === 6 ? (k === 5 ? (N ? (RINGF / N).toFixed(1) : '25') + ' MHz' : ['870 MHz', '435 MHz', '220 MHz', '110 MHz', '55 MHz'][k]) : '';   // each cell's output, about; the last one 1735.68 / N
+/* the timing diagram of ring cycles [a, b): ring, then out and mod of every cell; swallowed input cycles shaded orange */
+function mmdSvg(r, n, a, b, cur, nLab, bits, G = GEO, N = null) {   // N: a fixed N, for the last cell's frequency label
+  // bits: the program bits to label the mod rows with, or null
+  const F = G.f, W = G.w, LB = Math.round(F * 6.4), R = 6, top = F + 10, rh = Math.round((n > 3 ? 24 : 34) * Math.max(.6, G.ph)), mh = Math.round((n > 3 ? 12 : 16) * Math.max(.6, G.ph)), gap = 5;
+  const x = t => LB + (t - a) / (b - a) * (W - LB - R), px = (W - LB - R) / (b - a);
+  let y = top, g = '';
+  const lab = (t, yy, col, sub) => `<text x="4" y="${yy}" font-size="${F * .86}" fill="${col}" font-family="var(--mono)">${t}</text>` + (sub ? `<text x="${LB - 4}" y="${yy}" font-size="${F * .7}" fill="#81749e" text-anchor="end">${sub}</text>` : '');
+  const wave = (arr, y0, h, col, fill) => {   // a logic level per ring cycle
+    let d = `M${x(a).toFixed(1)} ${(arr[a] ? y0 : y0 + h)}`, f = '';
+    for (let t = a + 1; t <= b; t++) {
+      if (t < b && arr[t] === arr[t - 1]) continue;
+      d += ` H${x(t).toFixed(1)}`; if (t < b) d += ` V${arr[t] ? y0 : y0 + h}`;
+    }
+    if (fill) { let s = null; for (let t = a; t <= b; t++) { const on = t < b && arr[t]; if (on && s == null) s = t; if (!on && s != null) { f += `<rect x="${x(s).toFixed(1)}" y="${y0}" width="${(x(t) - x(s)).toFixed(1)}" height="${h}" fill="${col}" fill-opacity=".22"/>`; s = null; } } }
+    return f + `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+  };
+  // the chain's output periods: dashed lines at the output edges, the count between them
+  const E = r.outEdges.filter(t => t >= a && t <= b);
+  E.forEach((t, i) => { g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 14}" y2="${top + rh + n * (rh + mh + 2 * gap) + gap + 10}" stroke="#f1edf8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
+    if (i) { const m = (x(E[i - 1]) + x(t)) / 2; g += `<text x="${m}" y="${F}" font-size="${F * .9}" fill="#f1edf8" text-anchor="middle">${nLab ? nLab(E[i - 1]) : ''}${t - E[i - 1]} ring cycles</text>`; } });
+  // the cursor: the ring cycle the readouts describe
+  if (cur != null && cur >= a && cur < b) g += `<rect x="${x(cur)}" y="${top - 4}" width="${Math.max(1.5, px)}" height="${rh + n * (rh + mh + 2 * gap) + gap + 4}" fill="#5cc8da" fill-opacity=".28"/>`;
+  // the ring
+  g += lab('ring', y + rh * .7, '#5cc8da', n === 6 ? '1.74 GHz' : '');
+  if (px >= 5) { let d = ''; for (let t = a; t < b; t++) d += `M${x(t).toFixed(1)} ${y + rh}V${y}H${x(t + .5).toFixed(1)}V${y + rh}H${x(t + 1).toFixed(1)}`; g += `<path d="${d}" fill="none" stroke="#5cc8da" stroke-width="1.3"/>`; }
+  else { let d = ''; for (let t = a; t < b; t++) d += `M${x(t).toFixed(1)} ${y}V${y + rh}`; g += `<rect x="${x(a)}" y="${y + rh * .35}" width="${x(b) - x(a)}" height="${rh * .3}" fill="#5cc8da" fill-opacity=".25"/><path d="${d}" stroke="#5cc8da" stroke-width=".8" stroke-opacity=".8"/>`; }
+  y += rh + gap;
+  for (let k = 0; k < n; k++) {
+    // each cell: its mod_out row first, then its out row (Matt, 2026-12-23: mod above out)
+    g += lab(`mod${k + 1}`, y + mh * .9, '#b4a9cf', bits ? `p${k} = ${bits[k]}` : `p${k}`) + wave(r.mod[k], y, mh, '#5cc8da', true);
+    y += mh + gap;
+    // swallowed input cycle of cell k: 2^k ring cycles, shaded across the out row
+    let s = null;
+    for (let t = a; t <= b; t++) { const on = t < b && r.swl[k][t]; if (on && s == null) s = t; if (!on && s != null) {
+      g += `<rect x="${x(s).toFixed(1)}" y="${y - 2}" width="${(x(t) - x(s)).toFixed(1)}" height="${rh + 4}" fill="#f0954a" fill-opacity=".35" rx="2"/>`;
+      if (x(t) - x(s) > F * 2.2) g += `<text x="${(x(s) + x(t)) / 2}" y="${y + rh * .72}" font-size="${F * .72}" fill="#f0954a" text-anchor="middle" font-weight="700" ${HALO}>+${2 ** k}</text>`;
+      s = null; } }
+    g += lab(`out${k + 1}`, y + rh * .7, '#f1edf8', mmdFreq(n, k, N)) + wave(r.out[k], y, rh, '#f1edf8');
+    y += rh + gap;
+  }
+  const H = y + 12;   // room for the dashed period lines, 10 px past the last row
+  return `<svg class="strip" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="timing diagram of the divider chain">${g}</svg>`;
+}
+/* which input cycle of its output period each cell is in at ring cycle t, from its out (high on the first) and swallows */
+function mmdState(r, n, t) {
+  return Array.from({length: n}, (_, k) => {
+    let s = t; while (s > 0 && !(r.out[k][s] && !r.out[k][s - 1])) s--;   // the start of this output period
+    const d = r.dec[k].find(x => x.t === s);
+    return {div: d && d.sw ? 3 : 2, swl: r.swl[k][t]};
+  });
+}
+
+// page A: a fixed N
+function mmdA() {
+  const n = S.mmdCells || 6, N = n === 6 ? (S.mmdN6 || 69) : (S.mmdN2 || 5), per = n === 6 ? 2 : 3;
+  const r = mmdRun(n, () => N, (per + 4) * N), E = r.outEdges, a = E[2], b = E[2 + per];
+  Object.assign(MMD, {r, n, N, a, b, p: mmdBits(N, n), geo: Object.assign({}, GEO)});
+  if (S.mmdT == null || S.mmdT < a || S.mmdT >= b) S.mmdT = a;
+  return MMD;
+}
+function figMmd() {
+  const M = mmdA(), {n, N, p} = M, lo = 2 ** n, hi = 2 ** (n + 1) - 1;
+  const bin = p.slice().reverse().join('');
+  const bits = p.map((v, k) => k).reverse().map(k => `<button type="button" data-mmdbit="${k}" aria-pressed="${!!p[k]}" title="cell ${k + 1}: adds ${2 ** k} ring cycle${k ? 's' : ''}">p${k} ${p[k]}</button>`).join('');
+  const ctl = `<div class="segrow"><span>cells</span><div class="seg small" role="group" aria-label="number of cells">${[2, 6].map(v => `<button type="button" data-mmdcells="${v}" aria-pressed="${v === n}">${v} (N ${2 ** v}-${2 ** (v + 1) - 1})</button>`).join('')}</div>
+    <span>N</span><input type="range" id="mmdN" min="${lo}" max="${hi}" step="1" value="${N}" aria-label="division ratio N"><b id="mmdNv" class="num" style="min-width:4ch">${N}</b>
+    <span>bits</span><div class="seg small" role="group" aria-label="program bits">${bits}</div></div>
+    <div class="segrow"><span>view</span><div class="seg small" role="group" aria-label="view">${(n === 6 ? [['all', 'two periods'], ['zoom', 'zoom: 32 ring cycles']] : [['all', 'three periods']]).map(([v, t]) => `<button type="button" data-mmdzoom="${v}" aria-pressed="${(S.mmdZoom && n === 6 ? 'zoom' : 'all') === v}">${t}</button>`).join('')}</div>
+    <span>cursor: drag across the diagram</span></div>`;
+  const add = p.map((v, k) => v ? 2 ** k : 0).filter(v => v), sum = [lo].concat(add).join('+');
+  const ros = `<div class="readouts">${ro('N − ' + lo + ' in binary, p' + (n - 1) + '…p0', bin)}${ro('N = 2^' + n + ' + the swallows', sum)}${ro('output period, counted in the model', `<span id="mmdPer"></span>`)}${n === 6 ? ro('output frequency, 1735.68 MHz / N', (RINGF / N).toFixed(3) + ' MHz') : ''}${ro('cursor: ring cycle', `<span id="mmdCur"></span>`)}</div>`;
+  return ctl + ros + fig(`the chain at N = ${N}: orange, the input cycle a cell swallows (it divides by 3 for that output period); blue fill, each cell's mod_out`, `<div id="mmdTd" style="cursor:ew-resize;touch-action:none"></div>`, 'the AI\'s ideal behavioural model, not a circuit simulation') +
+    `<div class="readouts" id="mmdCells"></div>`;
+}
+function mmdUpdate() {
+  const el = document.getElementById('mmdTd'); if (!el || !MMD.r) return false;
+  const {r, n, N, a, b} = MMD, t = S.mmdT;
+  let A = a, Bn = b;
+  if (S.mmdZoom && n === 6) {   // a 32-cycle window: kept while the cursor stays inside it
+    A = MMD.zA != null && t >= MMD.zA && t < MMD.zA + 32 ? MMD.zA : Math.max(a, Math.min(b - 32, t - 12)); Bn = A + 32; MMD.zA = A;
+  }
+  MMD.view = [A, Bn];
+  el.innerHTML = mmdSvg(r, n, A, Bn, t, null, MMD.p, MMD.geo, N);
+  const E = r.outEdges; let s = E.filter(e => e <= t).pop();
+  setTxt('mmdPer', `${E[3] - E[2]} ring cycles`);
+  setTxt('mmdCur', `${t - s + 1} of ${N}`);
+  const st = mmdState(r, n, t), c = document.getElementById('mmdCells');
+  if (c) c.innerHTML = st.map((x, k) => ro(`cell ${k + 1} (p${k}${n === 6 ? ', in ' + ['1.74 GHz', '870', '435', '220', '110', '55 MHz'][k] : ''})`, x.swl ? `<span style="color:var(--tx)">swallowing</span>` : `÷${x.div}`)).join('');
+  return true;
+}
+/* drag the cursor: pointer x -> ring cycle, through the same geometry mmdSvg draws with */
+let mmdDrag = false;
+function mmdPoint(e) {
+  const svg = document.querySelector('#mmdTd svg'); if (!svg || !MMD.view) return;
+  const rc = svg.getBoundingClientRect(), W = MMD.geo.w, LB = Math.round(MMD.geo.f * 6.4), R = 6, [A, Bn] = MMD.view;
+  const xv = (e.clientX - rc.left) / rc.width * W;
+  const t = Math.max(A, Math.min(Bn - 1, A + Math.floor((xv - LB) / (W - LB - R) * (Bn - A))));
+  if (t !== S.mmdT) { S.mmdT = t; mmdUpdate(); }
+}
+document.addEventListener('pointerdown', e => { if (e.button || !e.target.closest('#mmdTd')) return; mmdDrag = true; e.preventDefault(); mmdPoint(e); interacted('explainer_mmd', {drag: 1}); });
+document.addEventListener('pointermove', e => { if (mmdDrag) mmdPoint(e); });
+document.addEventListener('pointerup', () => { mmdDrag = false; });
+document.addEventListener('pointercancel', () => { mmdDrag = false; });
+
+// page B: N from the sigma-delta modulator
+const SD_ORD = [[1, 'first order'], [2, 'MASH 1-1'], [3, 'MASH 1-1-1']], SD_SHOW = 48;
+const SDC = {};
+function sdData(order) {
+  if (SDC[order]) return SDC[order];
+  const seq = [], r = mmdRun(6, (g => () => { const v = g(); seq.push(v); return v; })(sdMod(order, 69, 0.4272)), (SD_SHOW + 8) * 74);
+  const g = sdMod(order, 69, 0.4272), avg = [], xs = []; let sum = 0, lo = 99, hi = 0;
+  for (let i = 1; i <= 2 ** 14; i++) { const v = g(); sum += v; lo = Math.min(lo, v); hi = Math.max(hi, v); if (i < 20 || i % Math.ceil(i / 40) === 0) { xs.push(i); avg.push(sum / i); } }
+  const per = r.outEdges.slice(2).map((e, i) => e - r.outEdges[i + 1]);   // period i is N number i of the sequence (one period of latency)
+  return SDC[order] = {seq, r, per, avg: {x: xs, y: avg}, mean: sum / 2 ** 14, lo, hi, n: 2 ** 14};
+}
+function figMmdSd() {
+  const ord = S.sdOrd || 3, D_ = sdData(ord), j = S.sdCyc || 0, seq = D_.seq.slice(0, SD_SHOW);
+  const ctl = `<div class="segrow"><span>sigma-delta order (illustration, not decided)</span><div class="seg small" role="group" aria-label="sigma-delta order">${SD_ORD.map(([v, t]) => `<button type="button" data-sdord="${v}" aria-pressed="${v === ord}">${t}</button>`).join('')}</div>
+    <span>reference cycle</span><button type="button" class="playbtn" data-sdstep="-1" aria-label="previous reference cycle">◀</button><b id="sdCv" class="num" style="min-width:3ch; text-align:center">${j}</b><button type="button" class="playbtn" data-sdstep="1" aria-label="next reference cycle">▶</button></div>`;
+  const mean = D_.mean, ros = `<div class="readouts">${ro('N range', `${D_.lo}-${D_.hi}`)}${ro(`average over ${D_.n.toLocaleString('en-GB')} cycles`, mean.toFixed(4))}${ro('average output frequency', (RINGF / mean).toFixed(4) + ' MHz')}${ro(`cycle ${j}: N, p5…p0`, `${seq[j]}, ${mmdBits(seq[j], 6).reverse().join('')}`)}${ro('its period in the model, ring cycles', D_.per[j])}</div>`;
+  const x = seq.map((_, i) => i);
+  const pl = plot({series: [{d: {x, y: seq}, color: 'var(--sig)', w: 1.4, step: true, op: .6}, {d: {x, y: seq}, color: 'var(--sig)', pts: true}],
+    xl: 'reference cycle', yl: 'N', h: 130, xlim: [-0.5, SD_SHOW - 0.5], ylim: [65.5, 73.5], hl: [{y: 69.4272, color: 'var(--tx)', label: '69.4272'}], vl: [{x: j, color: '#f1edf8', cls: 'tcur'}]});
+  // the bits, one column per reference cycle, on the plot's x axis
+  const F = GEO.f, W = GEO.w, L = Math.round(F * 4.7), R = 14, cw = (W - L - R) / SD_SHOW, rh = Math.max(11, Math.round(15 * GEO.ph)), H = 6 * rh + 4;
+  let bg = '';
+  for (let k = 5; k >= 0; k--) { const yy = (5 - k) * rh + 2; bg += `<text x="${L - 8}" y="${yy + rh * .8}" font-size="${Math.min(F * .72, rh * .85)}" fill="#b4a9cf" text-anchor="end" font-family="var(--mono)">p${k}</text>`;
+    seq.forEach((v, i) => { const on = mmdBits(v, 6)[k]; bg += `<rect x="${(L + i * cw + .8).toFixed(1)}" y="${yy}" width="${(cw - 1.6).toFixed(1)}" height="${rh - 2}" rx="1.5" fill="${on ? '#f0954a' : '#1e1636'}" stroke="${i === j ? '#f1edf8' : 'none'}" data-sdcyc="${i}" style="cursor:pointer"/>`; }); }
+  const bitsSvg = `<svg class="strip" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="program bits per reference cycle">${bg}</svg>`;
+  const av = plot({series: [{d: D_.avg, color: 'var(--sig)', w: 2}], xlog: true, xl: 'reference cycles averaged', yl: 'average N', h: 130, ylim: [69.0, 70.0], xlim: [1, D_.n],
+    hl: [{y: 69.4272, color: 'var(--tx)', label: '69.4272', left: false}]});
+  // the period that starts at output edge m counts N number m - 1 (loaded one period earlier)
+  const r = D_.r, E = r.outEdges, a = E[j + 1], b = E[j + 4], lab = t => `N ${D_.seq[E.indexOf(t) - 1]}: `;
+  const td = mmdSvg(r, 6, a, b, null, lab, null);
+  return ctl + ros + fig('N per reference cycle (orange line: the average wanted) and its program bits p5…p0 (orange: 1; click a cycle)', pl + bitsSvg, 'the AI\'s model, 24-bit accumulators, no dither') +
+    fig(`the chain for cycles ${j}-${j + 2}: each period counts the N loaded for it (cycle ${j} first)`, td, 'the AI\'s ideal behavioural model, not a circuit simulation') +
+    fig('running average of N against the number of reference cycles', av, 'the same model');
 }
 
 /* bias reference B + DAC + ring against temperature, for 11, 12 or 13 CTAT fingers */
@@ -646,10 +850,155 @@ function figBias() {
   const col = {ss: 'var(--sig)', tt: '#f1edf8', ff: 'var(--tx)'}, dash = {ss: '6 4', tt: '', ff: '2 3'};
   const series = sel.map(r => ({d: {x: T, y: r.f.map(v => v - r.f[1])}, color: col[r.corner], label: `${r.corner}: ${r.f[1].toFixed(0)} MHz at 30 °C`, w: 2.2, dash: dash[r.corner]}))
     .concat(sel.map(r => ({d: {x: T, y: r.f.map(v => v - r.f[1])}, color: col[r.corner], pts: true})));
-  return `<div class="segrow"><span>CTAT fingers (with 13 PTAT)</span><div class="seg small" role="group" aria-label="CTAT fingers">${cs.map(v => `<button type="button" data-biasc="${v}" aria-pressed="${v === c}">${v}${v === 12 ? ' (chosen)' : ''}</button>`).join('')}</div></div>` +
+  return biasLive() + `<div class="segrow"><span>CTAT fingers (with 13 PTAT)</span><div class="seg small" role="group" aria-label="CTAT fingers">${cs.map(v => `<button type="button" data-biasc="${v}" aria-pressed="${v === c}">${v}${v === 12 ? ' (chosen)' : ''}</button>`).join('')}</div></div>` +
     `<div class="readouts">${sel.map(r => ro(`drift 20-40 °C, ${r.corner}`, (r.drift > 0 ? '+' : '') + r.drift.toFixed(1) + ' MHz')).join('')}</div>` +
     fig(`ring frequency change from 30 °C: bias B, the coarse DAC at code 16 and the ring, all transistor level`, plot({series, xl: 'temperature (°C)', yl: 'change (MHz)', h: 220, ylim: [-11, 11], xlim: [19, 41],
       hl: [{y: 0, color: '#81749e'}]}), 'sim/dac/results/bias_dac_ring_code16.txt');
+}
+/* ------------------------------------------------------------------ live views: a slider moves numbers and drawings in place (no re-render) */
+const lin = (xs, ys, x) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
+const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = String(t).replace(/(^|[\s(\/])-(?=\d)/g, '$1−'); };
+function moveCursors(x) {   // the vertical line marked cls 'tcur' in every plot on the page
+  document.querySelectorAll('.plot').forEach(el => { const P = PLOTS[el.dataset.plot], ln = el.querySelector('line.tcur'); if (!P || !ln) return;
+    const X = P.sx(Math.max(Math.min(x, P.opts.xlim ? P.opts.xlim[1] : x), P.opts.xlim ? P.opts.xlim[0] : x)); ln.setAttribute('x1', X); ln.setAttribute('x2', X); });
+}
+/* a wire drawn as a thick line plus a row of dots that move along it at a speed set by its current */
+const flowWire = (id, d, color) => `<path id="${id}w" d="${d}" fill="none" stroke="${color}" stroke-opacity=".35" stroke-linecap="round"/><path id="${id}d" class="flow" d="${d}" fill="none" stroke="${color}" stroke-linecap="round" stroke-dasharray="0 14"/>`;
+function setFlow(id, i, scale = 0.42, k = 22, dmin = 2) {   // width = i × scale, dots one period per k / i seconds
+  const w = document.getElementById(id + 'w'), d = document.getElementById(id + 'd'); if (!w || !d) return;
+  w.setAttribute('stroke-width', Math.max(1, i * scale).toFixed(2)); d.setAttribute('stroke-width', Math.max(dmin, i * scale * .75).toFixed(2));
+  d.style.animationDuration = (k / Math.max(i, .5)).toFixed(2) + 's';
+}
+
+/* bias B drawn at transistor level from circuit() in sim/dac/bias_dac_ring.py (start-up devices MS1-MS6 left out).
+   A MOS: drain / source column x (top terminal y - 20, bottom y + 20), centre y; p: PMOS; g: gate on the left (-1) or right (+1) */
+const SCH = '#f1edf8', SCW = '#b4a9cf', HALO = 'stroke="#0c0818" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"';
+function schMos(x, y, p, g, name, size) {
+  const c = x + g * 8, gp = x + g * 13, ge = x + g * 30, sy = p ? y - 10 : y + 10, mx = x + g * 4, d = p ? 1 : -1;
+  const arr = `M${mx + d * g * 2.5} ${sy} L${mx - d * g * 2} ${sy - 3} L${mx - d * g * 2} ${sy + 3}Z`;   // PMOS: into the channel, NMOS: out
+  const lead = p ? `<circle cx="${gp + g * 3}" cy="${y}" r="3" fill="none" stroke="${SCH}" stroke-width="1.3"/><line x1="${gp + g * 6}" x2="${ge}" y1="${y}" y2="${y}"/>` : `<line x1="${gp}" x2="${ge}" y1="${y}" y2="${y}"/>`;
+  const lx = x - g * 12, an = g > 0 ? 'end' : 'start';
+  return `<g stroke="${SCH}" stroke-width="1.3" fill="none"><path d="M${x} ${y - 20}V${y - 10}H${c}M${c} ${y + 10}H${x}V${y + 20}"/><line x1="${c}" x2="${c}" y1="${y - 13}" y2="${y + 13}" stroke-width="2"/>
+    <line x1="${gp}" x2="${gp}" y1="${y - 10}" y2="${y + 10}" stroke-width="2"/>${lead}<path d="${arr}" fill="${SCH}" stroke="none"/></g>
+    <text x="${lx}" y="${y - 3}" font-size="13.5" font-weight="600" text-anchor="${an}" fill="${SCH}" ${HALO}>${name}</text><text x="${lx}" y="${y + 12}" font-size="12" text-anchor="${an}" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
+}
+const schZig = (x, y0, y1, n = 6) => Array.from({length: n}, (_, i) => `L${x + (i % 2 ? -7 : 7)} ${(y0 + (i + 0.5) * (y1 - y0) / n).toFixed(1)}`).join('') + `L${x} ${y1}`;
+function schRes(x, y0, y1, name, size) {   // the zigzag itself is drawn by the column's wire
+  return `<text x="${x + 12}" y="${(y0 + y1) / 2 - 2}" font-size="13.5" font-weight="600" fill="${SCH}" ${HALO}>${name}</text><text x="${x + 12}" y="${(y0 + y1) / 2 + 11}" font-size="12" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
+}
+/* a column's path from y0 to y1 through its devices: {m: centre y, g: gate side} or {r: [top, bottom]} */
+const schCol = (x, y0, y1, items) => `M${x} ${y0}` + items.map(it => it.r ? `V${it.r[0]}` + schZig(x, it.r[0], it.r[1]) : `V${it.m - 10}H${x + it.g * 8}V${it.m + 10}H${x}`).join('') + `V${y1}`;
+const schDot = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="${SCH}"/>`;
+const schLbl = (x, y, t, col = SCW, an = 'start', fs = 12.5) => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${an}" fill="${col}" font-family="var(--mono)" ${HALO}>${t}</text>`;
+const schI = (id, x, y, col) => `<text id="${id}" x="${x}" y="${y}" font-size="14" font-weight="700" fill="${col}" font-family="var(--mono)" ${HALO}></text>`;
+function biasSchematic(B_, cor) {
+  const VY = 34, GY = 296, PY = 66, MY = 172, NY = 240, TB = 102, BN = 118, BZ = 132, JY = 150, sizes = {MP: '2/4 ×2', cp: `2/4 ×${B_.ap}`, cc: `2/4 ×${B_.ac}`};
+  const P = 'var(--tx)', C = 'var(--sig)';
+  // the core columns: flow id: [x, colour, devices top to bottom]
+  const cols = {
+    fA: [70, P, [{m: PY, g: 1}, {m: NY, g: 1}]], fB: [190, P, [{m: PY, g: -1}, {m: MY, g: -1}, {r: [212, 282]}]],
+    fC: [330, C, [{m: PY, g: 1}, {m: NY, g: 1}]], fD: [450, C, [{m: PY, g: -1}, {m: MY, g: -1}, {r: [216, 282]}]]};
+  let wires = '', flows = '', syms = '';
+  for (const [id, [x, col, it]] of Object.entries(cols)) { const d = schCol(x, VY, GY, it); wires += `<path d="${d}"/>`; flows += flowWire(id, d, col); }
+  // summing copies: a PTAT and a CTAT PMOS copy into an NMOS diode, for set A (MD, vb) and set B (MDB, vbb)
+  const sets = [['A', 590, 700, 645, 'MD', '2/5 ×56', 'vb → DAC bits'], ['B', 810, 920, 865, 'MDB', '2/2 ×18', 'vbb → DAC base']];
+  for (const [t, xp, xc, xd, dn, ds, lab] of sets) {
+    const dp = `M${xp} ${VY}V${PY - 10}H${xp - 8}V${PY + 10}H${xp}V${JY}H${xd}`, dc = `M${xc} ${VY}V${PY - 10}H${xc - 8}V${PY + 10}H${xc}V${JY}H${xd}`, dd = schCol(xd, JY, GY, [{m: NY, g: 1}]);
+    wires += `<path d="${dp}"/><path d="${dc}"/><path d="${dd}"/><path d="M${xp - 30} ${PY}V${BN}M${xc - 30} ${PY}V${BZ}"/><path d="M${xd + 30} ${NY}V205H${xd}"/>`;
+    flows += flowWire('fP' + t, dp, P) + flowWire('fC' + t, dc, C) + flowWire('fS' + t, dd, SCH);
+    syms += schMos(xp, PY, true, -1, 'MCP' + t, sizes.cp) + schMos(xc, PY, true, -1, 'MCC' + t, sizes.cc) + schMos(xd, NY, false, 1, dn, ds) +
+      schDot(xp - 30, BN) + schDot(xc - 30, BZ) + schDot(xd, JY) + schDot(xd, 205) + schLbl(xd + 6, 166, lab) +
+      schI('bxP' + t, xp + 6, 102, P) + schI('bxC' + t, xc + 6, 102, C) + schI('bxS' + t, xd + 6, 190, SCH);
+  }
+  // the cores' gate and diode wiring, and the two gate buses (n2, zc) out to the copies
+  wires += `<path d="M100 ${PY}H160V${TB}H190M100 ${NY}V205H70M100 205H130V${MY}H160"/><path d="M360 ${PY}H420V${TB}H450M330 ${MY}H420M450 203H385V${NY}H360"/>
+    <path d="M190 ${BN}H${sets[1][1] - 30}M450 ${BZ}H${sets[1][2] - 30}"/><path d="M40 ${VY}H950M40 ${GY}H950"/>`;
+  syms += schMos(70, PY, true, 1, 'MP1', sizes.MP) + schMos(70, NY, false, 1, 'MN1', '2/4') + schMos(190, PY, true, -1, 'MP2', sizes.MP) + schMos(190, MY, false, -1, 'MN2', '2/4 ×4') +
+    schRes(190, 212, 282, 'R1', 'rppd 0.5/96') + schMos(330, PY, true, 1, 'MPA', sizes.MP) + schMos(330, NY, false, 1, 'MA', '20/1') + schMos(450, PY, true, -1, 'MPB', sizes.MP) +
+    schMos(450, MY, false, -1, 'MB', '20/0.5') + schRes(450, 216, 282, 'RC', 'rppd 0.5/175') +
+    [[160, PY], [100, 205], [70, 205], [190, TB], [190, BN], [420, PY], [450, TB], [330, MY], [450, 203], [450, BZ]].map(([x, y]) => schDot(x, y)).join('') +
+    schLbl(106, 199, 'n1') + schLbl(196, TB - 6, 'n2') + schLbl(196, 207, 'nr') + schLbl(336, MY + 15, 'yc') + schLbl(456, TB - 6, 'zc') + schLbl(456, 216, 'xc') +
+    schI('bxA', 76, 150, P) + schI('bxB', 196, 141, P) + schI('bxC', 336, 154, C) + schI('bxD', 456, 147, C) +
+    schLbl(6, VY + 4, 'VDD') + schLbl(6, GY + 4, '0 V') +
+    `<text x="130" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${P}">PTAT: constant-gm</text><text x="390" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${C}">CTAT: VGS / R</text>
+    <text x="755" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${SCH}">summing copies into the DAC's two diodes</text>` +
+    schLbl(6, 316, 'start-up devices MS1-MS6 not shown; W/L in µm', SCW, 'start', 12) + `<text id="bvT" x="950" y="316" font-size="13" text-anchor="end" fill="${SCW}" font-family="var(--mono)"></text>`;
+  return `<svg class="live sch" viewBox="0 0 990 322" role="img" aria-label="bias reference B at transistor level: the PTAT and CTAT cores and the copies into the DAC's two diodes, with moving dots for each branch's current">
+    <g fill="none" stroke="${SCH}" stroke-width="1.3" stroke-linejoin="round">${wires}</g>${flows}${syms}</svg>`;
+}
+/* bias B: temperature slider and corner buttons over sim/bias/results/bias_tc_sweep.json */
+function biasLive() {
+  const B_ = D.biasT; if (!B_) return NODATA('bias temperature sweep');
+  const cor = S.biasCor || 'tt', c = B_.c[cor], T = S.biasT != null ? S.biasT : 30, t0 = c.t[0], t1 = c.t[c.t.length - 1];
+  const sum = c.t.map((_, i) => c.ptat_a[i] + c.ctat_a[i]), f30 = lin(c.t, c.f, 30);
+  const svg = biasSchematic(B_, cor);
+  const corners = Object.keys(B_.c);
+  const ctl = `<div class="segrow"><span>corner</span><div class="seg small" role="group" aria-label="process corner">${corners.map(v => `<button type="button" data-biascor="${v}" aria-pressed="${v === cor}">${v}</button>`).join('')}</div>
+    <span>temperature</span><input type="range" id="biasT" min="${t0}" max="${t1}" step="0.5" value="${T}" aria-label="temperature, °C"><button type="button" class="playbtn" data-biasplay aria-pressed="${!!S.biasPlay}">${S.biasPlay ? 'stop' : 'play 20-40 °C'}</button></div>`;
+  const ro4 = `<div class="readouts">${ro('PTAT copies', `<span id="brP"></span>`)}${ro('CTAT copies', `<span id="brC"></span>`)}${ro('their sum, into the DAC', `<span id="brS"></span>`)}${ro('ring (change from 30 °C)', `<span id="brF"></span>`)}</div>`;
+  const pl = plot({series: [{d: {x: c.t, y: c.ptat_a}, color: 'var(--tx)', label: 'PTAT copies (µA)', w: 2, dash: '6 4'}, {d: {x: c.t, y: c.ctat_a}, color: 'var(--sig)', label: 'CTAT copies (µA)', w: 2},
+      {d: {x: c.t, y: sum}, color: '#f1edf8', label: 'sum (µA)', w: 2.4}, {d: {x: c.t, y: c.f.map(v => v - f30)}, color: '#f1edf8', label: 'ring, change from 30 °C (MHz, right)', w: 1.6, dash: '2 3', y2: true}],
+    xl: 'temperature (°C)', yl: 'current (µA)', h: 190, xlim: [t0, t1], ylim: [8, 30], y2lim: [-10, 10], y2l: 'MHz', bands: [{x0: 20, x1: 40, color: '#ffffff08'}],
+    vl: [{x: T, color: '#b4a9cf', cls: 'tcur'}]});
+  return ctl + ro4 + fig(`bias B at transistor level, ${cor}, ${B_.vdd} V: simulated branch currents (width and dot speed follow them)`, `<div class="livebox">${svg}</div>`, 'circuit from sim/dac/bias_dac_ring.py; currents from sim/bias/results/bias_tc_sweep.json') +
+    fig(`the same against temperature, ${cor} (shaded: the bench range, 20-40 °C)`, pl, 'sim/bias/bias_tc_sweep.py, transistor level, resistors typical');
+}
+function biasUpdate() {
+  const B_ = D.biasT; if (!B_ || !document.getElementById('biasT')) return false;
+  const c = B_.c[S.biasCor || 'tt'], T = S.biasT != null ? S.biasT : 30;
+  const p = lin(c.t, c.ptat_a, T), q = lin(c.t, c.ctat_a, T), f = lin(c.t, c.f, T), f30 = lin(c.t, c.f, 30);
+  const p30 = lin(c.t, c.ptat_a, 30), q30 = lin(c.t, c.ctat_a, 30), pc = (v, v0) => ((v - v0) / v0 * 100 >= 0 ? '+' : '') + ((v - v0) / v0 * 100).toFixed(1) + ' %';
+  const v = k => lin(c.t, c[k], T), I = {bxA: v('mn1'), bxB: v('ptat_core'), bxC: v('ma'), bxD: v('ctat_core'), bxPA: p, bxCA: q, bxSA: p + q, bxPB: v('ptat_b'), bxCB: v('ctat_b')};
+  I.bxSB = I.bxPB + I.bxCB;
+  for (const [id, i] of Object.entries(I)) { setTxt(id, i.toFixed(2) + ' µA'); setFlow('f' + id.slice(2), i, 0.3, 10, 3); }
+  setTxt('bvT', `${S.biasCor || 'tt'}, ${T.toFixed(1)} °C, ring ${f.toFixed(1)} MHz`);
+  setTxt('brP', `${p.toFixed(2)} µA (${pc(p, p30)})`); setTxt('brC', `${q.toFixed(2)} µA (${pc(q, q30)})`); setTxt('brS', `${(p + q).toFixed(2)} µA (${pc(p + q, p30 + q30)})`); setTxt('brF', `${f.toFixed(1)} MHz (${f - f30 >= 0 ? '+' : ''}${(f - f30).toFixed(2)})`);
+  const sl = document.getElementById('biasT'); if (sl && +sl.value !== T) sl.value = T;
+  moveCursors(T); return true;
+}
+let biasTimer = null;
+function biasPlay(on) {
+  S.biasPlay = on; clearInterval(biasTimer); biasTimer = null;
+  const b = document.querySelector('[data-biasplay]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'stop' : 'play 20-40 °C'; }
+  if (!on) return;
+  let dir = 1; if (S.biasT == null || S.biasT < 20 || S.biasT > 40) S.biasT = 20;
+  biasTimer = setInterval(() => { S.biasT += dir * 0.5; if (S.biasT >= 40) { S.biasT = 40; dir = -1; } if (S.biasT <= 20) { S.biasT = 20; dir = 1; } if (!biasUpdate()) biasPlay(false); }, 90);
+}
+
+/* replica biasing: drag Vctrl, watch UP, DN and pb with plain mirrors and with the replica loop (sim/cp/results/cp_dc_pb.json) */
+function figRep() {
+  const c = D.cp; if (!c || !c.dc || !c.dc.rep) return NODATA('charge pump DC');
+  const cor = S.repCor || 'tt', vdd = '1.2', k = `${cor}_${vdd}`, pl = c.dc.plain[k], rp = c.dc.rep[k], V = S.repV != null ? S.repV : 0.6;
+  const ctl = `<div class="segrow"><span>corner</span><div class="seg small" role="group" aria-label="process corner">${CP_CORNERS.map(v => `<button type="button" data-repcor="${v}" aria-pressed="${v === cor}">${v}</button>`).join('')}</div>
+    <span>Vctrl</span><input type="range" id="repV" min="0.2" max="1.1" step="0.01" value="${V}" aria-label="Vctrl, V"><b id="repVv" class="num" style="min-width:6ch"></b></div>`;
+  const ro4 = `<div class="readouts">${ro('plain mirrors: UP / DN', `<span id="qqP"></span>`)}${ro('mismatch', `<span id="qqPm"></span>`)}${ro('replica loop: UP / DN', `<span id="qqR"></span>`)}${ro('mismatch', `<span id="qqRm"></span>`)}${ro('pb, plain / replica', `<span id="qqB"></span>`)}</div>`;
+  const half = (x0, title, id) => `<text x="${x0 + 150}" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#f1edf8">${title}</text>
+    <text x="${x0 + 10}" y="52" font-size="11" fill="#b4a9cf" font-family="var(--mono)">UP</text><rect id="${id}U" x="${x0 + 40}" y="38" height="20" rx="3" fill="var(--sig)"/><text id="${id}Ut" x="${x0 + 46}" y="80" font-size="11" fill="var(--sig)" font-family="var(--mono)"></text>
+    <text x="${x0 + 10}" y="112" font-size="11" fill="#b4a9cf" font-family="var(--mono)">DN</text><rect id="${id}D" x="${x0 + 40}" y="98" height="20" rx="3" fill="var(--tx)"/><text id="${id}Dt" x="${x0 + 46}" y="140" font-size="11" fill="var(--tx)" font-family="var(--mono)"></text>
+    <text x="${x0 + 10}" y="172" font-size="11" fill="#b4a9cf" font-family="var(--mono)">pb</text><text id="${id}B" x="${x0 + 40}" y="172" font-size="13" font-weight="700" fill="#f1edf8" font-family="var(--mono)"></text>`;
+  const svg = `<svg class="live" viewBox="0 0 640 185" role="img" aria-label="UP and DN currents as bars, plain mirrors on the left, replica loop on the right">${half(0, 'plain mirrors', 'rp')}<line x1="320" x2="320" y1="8" y2="180" stroke="#382c5a"/>${half(330, 'replica-bias loop', 'rr')}</svg>`;
+  const mk = (d, f) => ({x: d.vc, y: d[f]}), vl = [{x: V, color: '#b4a9cf', cls: 'tcur'}], band = [{x0: 0.34, x1: 0.93, color: '#ffffff08'}];
+  return ctl + ro4 + fig(`UP and DN at the Vctrl you pick, ${cor}, ${vdd} V, 27 °C (bars to scale, 0-240 µA)`, `<div class="livebox">${svg}</div>`, 'sim/cp/results/cp_dc_pb.json') +
+    fig('UP and DN against Vctrl (shaded: the loop\'s window, 0.34-0.93 V)', plot({series: [
+      {d: mk(pl, 'up'), color: 'var(--sig)', label: 'UP, plain', w: 1.6, dash: '6 4'}, {d: mk(pl, 'dn'), color: 'var(--tx)', label: 'DN, plain', w: 1.6, dash: '6 4'},
+      {d: mk(rp, 'up'), color: 'var(--sig)', label: 'UP, replica', w: 2.6}, {d: mk(rp, 'dn'), color: 'var(--tx)', label: 'DN, replica', w: 1.6}],
+      xl: 'Vctrl (V)', yl: 'current (µA)', h: 170, xlim: [0.2, 1.1], bands: band, vl}), 'sim/cp/cp_dc_pb.py') +
+    fig('the UP source\'s gate pb: fixed with plain mirrors, moved by the replica loop', plot({series: [
+      {d: mk(pl, 'pb'), color: '#f1edf8', label: 'pb, plain', w: 1.6, dash: '6 4'}, {d: mk(rp, 'pb'), color: '#f1edf8', label: 'pb, replica', w: 2.4}],
+      xl: 'Vctrl (V)', yl: 'pb (V)', h: 130, xlim: [0.2, 1.1], bands: band, vl}), 'the same runs');
+}
+function repUpdate() {
+  const c = D.cp; if (!c || !c.dc || !document.getElementById('repV')) return;
+  const k = `${S.repCor || 'tt'}_1.2`, pl = c.dc.plain[k], rp = c.dc.rep[k], V = S.repV != null ? S.repV : 0.6;
+  const g = (d, f) => lin(d.vc, d[f], V), sc = 260 / 240, mm = (u, d) => { const m = (u - d) / ((u + d) / 2) * 100; return (m >= 0 ? '+' : '') + m.toFixed(Math.abs(m) < 1 ? 2 : 1) + ' %'; };
+  [['rp', pl], ['rr', rp]].forEach(([id, d]) => { const u = g(d, 'up'), n = g(d, 'dn');
+    document.getElementById(id + 'U').setAttribute('width', (u * sc).toFixed(1)); document.getElementById(id + 'D').setAttribute('width', (n * sc).toFixed(1));
+    setTxt(id + 'Ut', u.toFixed(1) + ' µA'); setTxt(id + 'Dt', n.toFixed(1) + ' µA'); setTxt(id + 'B', g(d, 'pb').toFixed(3) + ' V'); });
+  setTxt('repVv', V.toFixed(2) + ' V');
+  setTxt('qqP', `${g(pl, 'up').toFixed(1)} / ${g(pl, 'dn').toFixed(1)} µA`); setTxt('qqPm', mm(g(pl, 'up'), g(pl, 'dn')));
+  setTxt('qqR', `${g(rp, 'up').toFixed(1)} / ${g(rp, 'dn').toFixed(1)} µA`); setTxt('qqRm', mm(g(rp, 'up'), g(rp, 'dn')));
+  setTxt('qqB', `${g(pl, 'pb').toFixed(3)} / ${g(rp, 'pb').toFixed(3)} V`);
+  moveCursors(V);
 }
 function figCdac() {
   const d = D.cdac; if (!d) return NODATA('coarse DAC');
@@ -711,8 +1060,8 @@ function figCtl() {
     ['SPI registers', 'the RP2350 writes the codes and settings and reads the status', stPill('plan')], ['symbols to tap weights', 'how the data reaches the interpolator: not decided', stPill('plan')]]), 'Verilog, STATUS.md roadmap');
 }
 function figSupply() {
-  return fig('the two supplies', tbl([['rail', 'voltage', 'what it powers'], ['VDPWR', '1.2 V ± 5 %', 'the core: ring, bias, DACs, fine leg, the charge pump\'s sources and output stages, the logic (and Tiny Tapeout\'s own multiplexer)'],
-    ['VAPWR', '3.3 V', 'the charge pump\'s two amplifiers (hv input pairs), the TX driver; only our project and the analog multiplexers']]), 'CLAUDE.md, docs/cp_results.md') +
+  return fig('the two supplies', tbl([['rail', 'voltage', 'what it powers'], ['VDPWR', '1.2 V; corners 1.16 / 1.2 / 1.23 V',  'the core: ring, bias, DACs, fine leg, the charge pump\'s sources and output stages, the logic (and Tiny Tapeout\'s own multiplexer)'],
+    ['VAPWR', '3.3 V', 'the charge pump\'s two amplifiers (hv input pairs), the TX driver; only our project and the analog multiplexers']]), 'CLAUDE.md (decided 2026-12-23: regulator ± 2 %, about 15 mV of grid drop), docs/cp_results.md') +
     `<div class="readouts">${ro('2 × 2 tiles without VAPWR', '419.52 × 313.74 µm')}${ro('2 × 2 tiles with VAPWR', '404.16 × 313.74 µm')}${ro('RC filter on the amplifiers\' VAPWR', 'open', 'mid')}</div>`;
 }
 function figMore() {
@@ -751,7 +1100,7 @@ const DG = {
   blocks: [
     ['rp', 'RP2350', 'off chip: 25 MHz', 20, 30, 110, 56, 'board', 'loop', 'off'],
     ['xrefb', 'ref. buffer', '25 MHz in', 160, 30, 120, 56, 'loop', 'loop', 'plan'],
-    ['xpfd', 'PFD', '200 ps reset', 310, 30, 110, 56, 'loop', 'loop', 'plan'],
+    ['xpfd', 'PFD', 'latch, 292-435 ps', 310, 30, 110, 56, 'loop', 'loop', 'sim'],
     ['xcp', 'charge pump', '178 µA', 460, 20, 130, 76, 'loop', 'loop', 'sim'],
     ['xlf', 'loop filter', '9.28p · 64k · 0.72p', 630, 20, 150, 76, 'loop', 'loop', 'mod'],
     ['xdiv', 'divider ÷ N', 'N ≈ 69.43', 440, 122, 160, 54, 'loop', 'loop', 'plan'],
@@ -803,8 +1152,8 @@ const DG = {
 const TIP = {
   rp: 'The RP2350 microcontroller on the demo board makes the 25 MHz reference clock. Its phase noise is not measured yet.',
   xrefb: 'Reference input buffer: squares up the 25 MHz clock from the pin for the PFD. Planned.',
-  xpfd: 'Phase-frequency detector (PFD): compares the reference with the divided ring and turns the difference into UP and DN pulses. A 200 ps reset delay means there is no dead zone. Behavioural in the simulations so far.',
-  xcp: 'Charge pump: pushes 178 µA into the loop filter for as long as UP is on, and pulls it out for DN. Simulated at transistor level.',
+  xpfd: 'Phase-frequency detector (PFD): compares the reference with the divided ring and turns the difference into UP and DN pulses. A reset delay of 292-435 ps (Matt\'s latch PFD, simulated at schematic level) means there is no dead zone.',
+  xcp: 'Charge pump: pushes about 180-210 µA (178 µA design value) into the loop filter for as long as UP is on, and pulls it out for DN. A replica-bias loop matches UP to DN. Simulated at transistor level.',
   xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth; MOS capacitors, as CMOS5L has no MIM.',
   xdiv: 'Feedback divider: divides the 1.74 GHz ring by N, 69.4272 on average, so it can be compared with the 25 MHz reference. Planned.',
   xbias: 'Bias reference B: adds a current that rises with temperature (PTAT) to one that falls (CTAT), so the ring hardly moves with temperature or the process corner.',
@@ -834,7 +1183,7 @@ const tipAttr = t => t ? ` data-tip="${esc(t).replace(/"/g, '&quot;')}"` : '';
 // explainer page <-> diagram boxes
 const B2DG = {ref: ['rp', 'xrefb'], pfd: ['xpfd'], cp: ['xcp'], lf: ['xlf'], div: ['xdiv', 'macro:sd'], bias: ['xbias', 'xfilt'], cdac: ['xcdac'], fine: ['xfine'], ring: ['xring'],
   quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cal', 'pad:spi', 'pad:data'],
-  supply: ['sup:vd', 'sup:va'], intro: [], more: []};
+  supply: ['sup:vd', 'sup:va'], rep: [], mmd: [], mmdsd: [], intro: [], more: []};
 const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
 const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
 const DGDASH = {sim: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
@@ -894,8 +1243,11 @@ const TOUR = [
   {level: 'chip', block: 'ref'},
   {level: 'chip', block: 'pfd'},
   {level: 'chip', block: 'cp'},
+  {level: 'chip', block: 'rep'},
   {level: 'chip', block: 'lf'},
   {level: 'chip', block: 'div'},
+  {level: 'chip', block: 'mmd'},
+  {level: 'chip', block: 'mmdsd'},
   {level: 'chip', focus: 'vco', block: null},
   {level: 'chip', block: 'bias'},
   {level: 'chip', block: 'cdac'},
@@ -917,7 +1269,7 @@ const TOUR = [
 /* [[block|words]] in a page's text links those words to that block's page; [words](https://...) links out; **words** is bold */
 const xrefs = t => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, id, w) => B[id] ? `<button type="button" class="xref" data-block="${id}">${w}</button>` : w)
   .replace(/\[([^\[\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, w, u) => `<a href="${u}" target="_blank" rel="noopener">${w}</a>`)
-  .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
 const bodyId = id => id;
 function focusPage(id) {
   const b = B[id];
@@ -982,6 +1334,7 @@ function build() {
   const page = S.block && B[S.block] ? focusPage(S.block) : chipPage();
   main.innerHTML = `<section class="stage" aria-label="${S.block ? nm(S.block) : S.level}"><div class="inner"${COL.z < 1 ? ` style="zoom:${COL.z}; --sidemax:${(30 / COL.z).toFixed(2)}rem"` : ''}>${page}</div></section>`;
   wirePlots(main);
+  biasUpdate(); repUpdate(); mmdUpdate();   // the live views fill their numbers after each build
   // breadcrumbs follow the tour: Story › idea, or Chip › Oscillator / Transmitter / Receiver › block; the last one is this page
   const half = S.focus || (S.block && HALF[B[S.block].lvl] ? B[S.block].lvl : null);
   const path = S.level === 'story'
@@ -1016,7 +1369,20 @@ function setStep(i) {
 // ------------------------------------------------------------------ events
 document.addEventListener('click', e => {
   const cc = e.target.closest('[data-cpcor],[data-cpvdd]');
-  if (cc) { if (cc.dataset.cpcor) S.cpCor = cc.dataset.cpcor; else S.cpVdd = cc.dataset.cpvdd; render(); interacted('explainer_cp', {corner: S.cpCor || 'tt', vdd: S.cpVdd || '1.14'}); return; }
+  if (cc) { if (cc.dataset.cpcor) S.cpCor = cc.dataset.cpcor; else S.cpVdd = cc.dataset.cpvdd; render(); interacted('explainer_cp', {corner: S.cpCor || 'tt', vdd: S.cpVdd || '1.16'}); return; }
+  const bt = e.target.closest('[data-biascor],[data-repcor],[data-biasplay]');
+  if (bt) { if (bt.dataset.biascor) { S.biasCor = bt.dataset.biascor; render(); interacted('explainer_bias', {corner: S.biasCor}); }
+    else if (bt.dataset.repcor) { S.repCor = bt.dataset.repcor; render(); interacted('explainer_rep', {corner: S.repCor}); }
+    else { biasPlay(!S.biasPlay); interacted('explainer_bias', {play: S.biasPlay}); } return; }
+  const mm = e.target.closest('[data-mmdcells],[data-mmdbit],[data-mmdzoom],[data-sdord],[data-sdstep],[data-sdcyc]');
+  if (mm) { const d = mm.dataset, key = (S.mmdCells || 6) === 6 ? 'mmdN6' : 'mmdN2';
+    if (d.mmdcells) { S.mmdCells = +d.mmdcells; S.mmdT = null; MMD.zA = null; render(); interacted('explainer_mmd', {cells: S.mmdCells}); }
+    else if (d.mmdbit) { S[key] = MMD.N ^ (1 << +d.mmdbit); render(); interacted('explainer_mmd', {bit: +d.mmdbit}); }
+    else if (d.mmdzoom) { S.mmdZoom = d.mmdzoom === 'zoom'; MMD.zA = null; render(); interacted('explainer_mmd', {zoom: S.mmdZoom}); }
+    else if (d.sdord) { S.sdOrd = +d.sdord; render(); interacted('explainer_sd', {order: S.sdOrd}); }
+    else if (d.sdstep) { S.sdCyc = Math.max(0, Math.min(SD_SHOW - 3, (S.sdCyc || 0) + +d.sdstep)); render(); }
+    else if (d.sdcyc) { S.sdCyc = Math.min(SD_SHOW - 3, +d.sdcyc); render(); }
+    return; }
   const bc = e.target.closest('[data-biasc]');
   if (bc) { S.biasC = +bc.dataset.biasc; render(); interacted('explainer_bias', {fingers: S.biasC}); return; }
   const st = e.target.closest('[data-step]');
@@ -1083,6 +1449,14 @@ async function saveText() {
   try { const r = await fetch('save', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dirty)}); if (r.ok) dirty = {}; setStat(r.ok ? 'saved to text.md' : 'save failed (' + r.status + ')'); }
   catch (err) { setStat('save failed: ' + err.message); }
 }
+document.addEventListener('change', e => {   // the divider chain's N slider, on release
+  if (e.target.id === 'mmdN') { S[(S.mmdCells || 6) === 6 ? 'mmdN6' : 'mmdN2'] = +e.target.value; render(); interacted('explainer_mmd', {n: +e.target.value}); const el = $('mmdN'); if (el) el.focus(); }
+});
+document.addEventListener('input', e => {   // the live views' sliders: update in place
+  if (e.target.id === 'biasT') { S.biasT = +e.target.value; if (S.biasPlay) biasPlay(false); biasUpdate(); return; }
+  if (e.target.id === 'repV') { S.repV = +e.target.value; repUpdate(); return; }
+  if (e.target.id === 'mmdN') { setTxt('mmdNv', e.target.value); return; }   // the number follows the drag; the page redraws on release
+});
 document.addEventListener('input', e => {
   const el = e.target.closest && e.target.closest('[data-f]'); if (!el || !el.isContentEditable) return;
   const v = el.innerText.replace(/ /g, ' ').replace(/\n$/, '');

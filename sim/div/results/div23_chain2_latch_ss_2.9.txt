@@ -1,0 +1,9 @@
+Two of Matt's TSPC /2/3 cells as a multi-modulus chain (N = 4 + 2 p1 + p0): cell 1 clocked by the ring, cell 2 by
+cell 1's q; cell 2's mod_out (AND(d, modin), standard cell) drives cell 1's modin; cell 2's modin is tied high (the last
+cell). Each cell is cell(nand3=True, modout=True) from tspclib (Matt's design, 2026-12-24). Netlist and bench by Claude.
+
+ring clock 2.90 GHz. Last 60 ring cycles. mod2: q1 rise -> cell 1's modin rise / fall (after any extra delay; median, ps).
+
+corner   VDD   T  N extra result mod2 r mod2 f  q2 periods (ring cycles) / q1 periods
+    ss  1.16  40  5     -   FAIL      0      0  7 7 7 7 7 7 7 7 / 4 3 4 3 4 3 4 3 4 3
+    ss  1.16  40  7     -   FAIL      0      0  10 10 10 10 10 / 3 3 4 3 3 4 3 3 4 3

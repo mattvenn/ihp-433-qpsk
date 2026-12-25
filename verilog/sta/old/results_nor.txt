@@ -1,0 +1,61 @@
+STA of the sigma-delta gated clock sd_clk = NOR(q5, q6). Written by Claude (2026-12-25), OpenSTA 3.1.0, yosys 0.65.
+Made by: tools/osic-mac bash verilog/sta/run_sta.sh   (synthesis verilog/sta/syn.tcl, STA verilog/sta/sd_clk.sta.tcl)
+Netlist: sd_top synthesised to sg13g2 cells (382 cells including the kept sg13g2_nor2_1 clock gate) plus a
+structural copy of divider cell 6 (verilog/sta/div_cell6.v, as subckt std23 in sim/div/div_chain6.py).
+Clock: q5, period 18.4 ns, 50 % duty (32 ring cycles at 1.74 GHz, the fastest q5 can be), propagated through the NOR.
+The sigma-delta flops are timed as if clocked on every q5 fall (18.4 ns); the real gated clock ticks once per division
+(>= 36.8 ns). nint / frac / rst_n are false paths (quasi-static). Gating check margins: setup 0, hold 0.
+Libs: slow = 1.08 V 125 C, typ = 1.20 V 25 C, fast = 1.32 V -40 C (wider than ours, 1.16-1.23 V, 20-40 C).
+OpenSTA infers the clock gating check on the NOR (path group "gated clock", endpoint "falling clock gating-check").
+Its default hold for an OR-type gate is paired with the q5 rise one period too early (typ slack 18.64 ns, and a q6
+launched by q5 falling passes with 9.45 ns); sd_clk.sta.tcl moves the hold edge one period later for OR-type gates
+only (set_multicycle_path -hold -1), giving clk-to-q of cell 6's flop. AND-type gates keep the default, which is right.
+No wires, no clock tree: the NOR (sg13g2_nor2_1) drives all 57 sigma-delta flops itself (typ 1.13 ns, slew 1.5 ns).
+
+Slack in ns (positive = met):
+
+check                                                                      slow      typ     fast
+NOR clock gating, setup (q6 settled before q5 falls)                      8.807    8.932    9.014
+NOR clock gating, hold (q6 changes after q5 rises)                        0.360    0.242    0.172
+sigma-delta flop -> flop, setup (period 18.4 ns)                         11.314   13.843   15.383
+sigma-delta flop -> flop, hold                                            0.475    0.313    0.199
+p[5] -> cell 6 AND3 -> hold flop, setup (q5 fall -> next q5 rise)         6.546    7.459    8.035
+p[5] -> cell 6 AND3 -> hold flop, hold                                   11.373   10.631   10.145
+p[4:0] settled within 8 ns of q5 falling (max delay)                      5.654    6.438    6.951
+p[4:0] min delay > 0 from q5 falling                                      2.087    1.378    0.913
+cell 6 internal (q6 / hold flops), setup                                  6.546    7.459    8.035
+cell 6 internal, hold                                                     0.429    0.286    0.195
+worst setup / max slack, whole netlist                                    5.654    6.438    6.951
+worst hold / min slack, whole netlist                                     0.360    0.242    0.172
+
+Mutation tests (each must FAIL somewhere; slack in ns):
+  and2       typ   gating_setup      18.134  met
+  and2       typ   gating_hold       -8.958  FAIL
+  and2       typ   plo_max            7.028  met
+  and2       typ   plo_min            0.875  met
+  and2       typ   worst_setup        7.028  met
+  and2       typ   worst_hold        -8.958  FAIL
+  nand2      typ   gating_setup      18.132  met
+  nand2      typ   gating_hold       -8.957  FAIL
+  nand2      typ   plo_max            7.052  met
+  nand2      typ   plo_min            0.851  met
+  nand2      typ   worst_setup        7.052  met
+  nand2      typ   worst_hold        -8.957  FAIL
+  q6fall     fast  gating_setup      18.210  met
+  q6fall     fast  gating_hold       -9.027  FAIL
+  q6fall     fast  plo_max            6.951  met
+  q6fall     fast  plo_min            0.913  met
+  q6fall     fast  worst_setup        0.000  met
+  q6fall     fast  worst_hold        -9.027  FAIL
+  q6fall     slow  gating_setup      17.975  met
+  q6fall     slow  gating_hold       -8.811  FAIL
+  q6fall     slow  plo_max            5.654  met
+  q6fall     slow  plo_min            2.087  met
+  q6fall     slow  worst_setup        0.000  met
+  q6fall     slow  worst_hold        -8.811  FAIL
+  maxd1.0    slow  gating_setup       8.807  met
+  maxd1.0    slow  gating_hold        0.360  met
+  maxd1.0    slow  plo_max           -1.346  FAIL
+  maxd1.0    slow  plo_min            2.087  met
+  maxd1.0    slow  worst_setup       -1.346  FAIL
+  maxd1.0    slow  worst_hold         0.360  met

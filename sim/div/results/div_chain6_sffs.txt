@@ -1,0 +1,35 @@
+The full multi-modulus divider: six /2/3 cells, N = 64 + sum p_k 2^k (64-127). Cells 1-2: Matt's TSPC cell with
+H1 = NAND(q, p, modin), mod_out = AND(d, modin) and the falling-edge latch (tspclib cell(nand3, modout, modlatch),
+Matt 2026-12-24). Cells 3-6: the same logic in IHP standard cells (Matt: standard cells after the first two):
+q = DFF(NOR(q, hold)), hold = DFF(AND3(q, p, modin)), mod_out = AND2(d, modin) through a latch transparent while the
+cell's clock is low (sg13g2_dllrq_1), so mod_out changes on the falling edge as in the TSPC cell. Each cell is clocked
+by the previous cell's q; cell k's modin is cell k+1's mod_out; cell 6's modin is tied high. Netlist and bench by
+Claude; the p bits are static for each run (the reload timing is not tested here).
+
+ring clock 1.74 GHz, 6 chain periods simulated.
+
+corner   VDD   T    N  p5..p0 result  start  q6 periods (ring cycles)
+    sf  1.16  40   64  000000   PASS         64 64 64 64 64
+    sf  1.16  40   69  000101   PASS         69 69 69 69 69
+    sf  1.16  40   70  000110   PASS         70 70 70 70 70
+    sf  1.16  40   85  010101   PASS         85 85 85 85 85
+    sf  1.16  40  106  101010   PASS         106 106 106 106 106
+    sf  1.16  40  127  111111   PASS         127 127 127 127 127
+    fs  1.16  40   64  000000   PASS         65 64 64 64 64
+    fs  1.16  40   69  000101   PASS         70 69 69 69 69
+    fs  1.16  40   70  000110   PASS         71 70 70 70 70
+    fs  1.16  40   85  010101   PASS         86 85 85 85 85
+    fs  1.16  40  106  101010   PASS         107 106 106 106 106
+    fs  1.16  40  127  111111   PASS         128 127 127 127 127
+    sf  1.23  20   64  000000   PASS         64 64 64 64 64
+    sf  1.23  20   69  000101   PASS         69 69 69 69 69
+    sf  1.23  20   70  000110   PASS         70 70 70 70 70
+    sf  1.23  20   85  010101   PASS         85 85 85 85 85
+    sf  1.23  20  106  101010   PASS         106 106 106 106 106
+    sf  1.23  20  127  111111   PASS         127 127 127 127 127
+    fs  1.23  20   64  000000   PASS         65 64 64 64 64
+    fs  1.23  20   69  000101   PASS         70 69 69 69 69
+    fs  1.23  20   70  000110   PASS         71 70 70 70 70
+    fs  1.23  20   85  010101   PASS         86 85 85 85 85
+    fs  1.23  20  106  101010   PASS         107 106 106 106 106
+    fs  1.23  20  127  111111   PASS         128 127 127 127 127

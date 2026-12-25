@@ -27,7 +27,7 @@ is missing; that view then shows a "no data" note and the page still builds. Wit
 without it the PNGs go in as they are.
 
 ## Pages
-The tour has 24 steps:
+The tour has 27 steps:
 - the opening page: what the chip is, where each block is, the whole diagram;
 - the whole chip;
 - the four sections (reference and loop, VCO and tuning, transmitter, digital and supplies), each followed by its
@@ -48,15 +48,18 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 | Opening page: headline numbers | 433.92 MHz, 4 × 433.92 = 1735.68 MHz, 1735.68 / 25 = 69.4272, 1 MHz and 60°: `CLAUDE.md` decisions and `model/README.md` |
 | Opening page: status list, and every diagram tag | the `st` field of each page in `B` (`template.html`), set by hand from `STATUS.md` |
 | Reference | `CLAUDE.md` (harmonics at 425 / 450 MHz); the multiplication by N computed as 20 log10(69.43) and 20 log10(17.36) |
-| PFD | `docs/img/pfd_timing.png` (an illustration); the 200 ps reset and the behavioural model from `docs/cp_results.md` and `sim/cp/cp_lock.py` |
-| Charge pump: UP / DN against Vctrl, with corner and supply buttons | `sim/cp/results/cp_dc.json` (plain mirrors) and `sim/cp/results/cp_dc_repreal_bufreal.json` (replica loop, both amplifiers real); the mismatch readouts are computed in the page over Vctrl 0.34-0.93 V |
+| PFD | `docs/img/pfd_timing.png` (an illustration); Matt's latch PFD from `docs/cp_results.md` Result 6 and `sim/cp/results/cp_pfd_nov_pvt.txt` (Bounding conditions) |
+| Charge pump: UP / DN against Vctrl, with corner and supply buttons | `sim/cp/results/cp_dc_pb.json` (`sim/cp/cp_dc_pb.py`: plain mirrors and the replica loop with both amplifiers real, VDD 1.16 / 1.2 / 1.23 V, 27 °C); the mismatch readouts are computed in the page over Vctrl 0.34-0.93 V |
 | Charge pump: closed-loop lock | `sim/cp/results/cp_lock_tt_1.2.json` (`cyc`: one point per reference cycle; `f_err` is the VCO frequency minus N × 25 MHz) |
-| Charge pump: spur and settling readouts | `docs/cp_results.md` Table III and Result 4 |
+| Charge pump: spur, Monte Carlo and settling readouts | `docs/cp_results.md` Table III (−72.7 dBc), `sim/cp/results/cp_mc_*.txt` (σ, typed in), `sim/cp/results/lock_pvt/*.txt` (settling ranges, parsed by `gendata.py`) |
+| Replica biasing: Vctrl slider, corner buttons, UP / DN bars and pb | `sim/cp/results/cp_dc_pb.json` (tt / ss / ff / sf / fs at 1.2 V); the text's numbers from `cp_dc_pb.txt`, `cp_mc_*.txt`, `rep_cc_sweep.txt` and `docs/cp_results.md` |
 | Loop filter: open-loop gain and phase | computed in the page from C1 9.28 pF, C2 0.718 pF, R 64 kΩ, I_cp 178 µA, Kvco 41.3 MHz/V, N 69.4272, with `model/pll_model.py`'s `transfer()`; it gives 1.00 MHz and 60.0° |
 | Loop filter: area | `model/README.md` Table VI |
 | Divider | `model/README.md` Table III and the multi-phase section; `docs/img/model_phase_noise_ring.png` |
+| Divider chain, a fixed N (`mmd`) and with ΣΔ (`mmdsd`) | the AI's ideal behavioural model in the page (`mmdRun`, `sdMod` between `/*MMD-BEGIN` and `/*MMD-END*/` in `template.html`): Vaucher's modular multi-modulus divider (C. S. Vaucher et al., IEEE JSSC vol. 35, no. 7, July 2000), cycle-accurate at the ring's edges, no gate delays; not a circuit simulation. Chain facts (6 cells, N 64-127, input from the ring) from `STATUS.md` and `CLAUDE.md`; the TSPC cell's pins from `sim/div/tspclib.py`. The ΣΔ orders are an illustration (24-bit accumulators, no dither): the order is not decided. Checked by `test_divider.mjs` (below) |
 | Bias B: drift against temperature, with finger buttons | `sim/dac/results/bias_dac_ring_code16.txt` (bias B + DAC at code 16 + ring, transistor level) |
-| Coarse DAC: current against code | `sim/dac/results/coarse_dac.txt`, vg 0.15 V: base + code × LSB from each corner's measured base and LSB; Monte Carlo readouts from the same file; `docs/img/vbf_settling.png` |
+| Bias B: temperature slider, corner buttons, the animated transistor-level schematic | the drawing (`biasSchematic` in `template.html`) by hand from `circuit()` in `sim/dac/bias_dac_ring.py`, start-up devices MS1-MS6 left out; the currents from `sim/bias/results/bias_tc_sweep.json` (`MAXPAR=2 tools/osic-mac python3 sim/bias/bias_tc_sweep.py`, about 1 minute: the same circuit with an ammeter on each branch, MN1, MA and the start-up devices included, 10-50 °C in 5 °C steps, ss / tt / ff, 1.2 V); the page interpolates between steps. If the circuit's sizes change, update the drawing's labels by hand |
+| Coarse DAC: current against code | `sim/dac/results/coarse_dac.txt`, vg 0.15 V: base + code × LSB from each corner's measured base and LSB; Monte Carlo readouts from the same file; the text's PVT Monte Carlo from `coarse_dac_mc_pvt.txt` and the window from `bias_dac_ring_pvt.txt`; `docs/img/vbf_settling.png` |
 | Fine leg | `sim/fine/results/fine_leg_full.txt` (the table and readouts); `docs/img/fine_leg_full.png` |
 | Ring: phase noise and its contributors | `sim/pn/results/ring_pn_bf.json` (`curve`, `L`) and `ring_pn_bf.txt` (power, K_I) |
 | Ring: layout | `docs/img/ring5_layout.png`; the Layout link opens `layout/ring5.gds` in the Tiny Tapeout GDS viewer (pdk `ihp-sg13g2`) |
@@ -66,8 +69,22 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 | Board filter | `model/README.md` (the ETSI section) |
 | Control logic, supplies | `STATUS.md` roadmap, `CLAUDE.md` decisions |
 
+## Divider chain test
+```
+node docs/explainer/test_divider.mjs      # about 2 s
+```
+It runs the page's own model code (the text between `/*MMD-BEGIN` and `/*MMD-END*/` in `template.html`) and checks:
+for every N of the 6-cell chain (64-127, and 4-7 and 8-15 for 2 and 3 cells) each output period is exactly N ring
+cycles, each cell swallows exactly p_k times (at most once) per period, sees one mod window, and each swallow adds
+2^k ring cycles; with N changing every period (random, and each ΣΔ order) every period equals the N loaded for it;
+the ΣΔ average is 69.4272 to 4 decimals. Then two mutation runs (mod_out not gated by mod_in; the bits reloaded at
+the output edge) that must fail. It prints PASS or FAIL for each and exits non-zero on a failure. Rerun it after any
+change to the model.
+
 ## Editing
 - **Words** (headings, page text, tour captions) are in [`text.md`](text.md), one section per page in tour order.
+  A paragraph whose lines start with `- ` shows as a bullet list. Text added or changed by the AI on 2026-12-23 is in
+  short factual bullets for Matt to rewrite in his own words.
   The format and the `{placeholders}` for simulated numbers are described in `textfile.py`. There are two ways to
   change them:
   - edit `text.md` and rebuild with `gendata.py`;
@@ -82,7 +99,9 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 ## Analytics and newsletter
 These are as in the FSK explainer: the same Google Analytics 4 stream (`G-2HQ02ESFZB`, only on a real web host) and
 the same newsletter box. Its events are `explainer_step`, `explainer_cp` (the charge pump's corner and supply
-buttons), `explainer_bias` (the finger buttons), `explainer_feedback` and `newsletter_*`. Links carry
+buttons), `explainer_bias` (the finger and corner buttons, play), `explainer_rep` (the replica page's corner buttons),
+`explainer_mmd` (the divider chain's cells, N, bits, zoom and play), `explainer_sd` (the ΣΔ order),
+`explainer_feedback` and `newsletter_*`. Links carry
 `utm_source=pll_explainer`.
 
 ## Publishing
@@ -90,23 +109,14 @@ Not published yet. When it is, add the social-preview tags (`canonical`, `og:url
 `template.html`, as in the FSK explainer, with an `og-image.png` beside the page.
 
 ## To do
-- **Temperature and corner sliders (Matt, 2026-12-20).** Start on the bias B page, where it shows best, then any block with corner and temperature data. On the bias B page: a slider for temperature (20-40 °C,
-  wider if data allows) and buttons or a slider for the corner (ss / tt / ff). As they move, animate the circuit:
-  - the PTAT branch's current rising with temperature and the CTAT branch's falling;
-  - their sum staying flat;
-  - the ring's frequency holding still.
-
-  Possible visuals: current shown as moving dots or arrow thickness on a simple schematic, with a live readout of each
-  branch's µA and the ring's MHz. The data needs a temperature × corner sweep of each branch's current and the ring
-  frequency: check `sim/bias/` (`ref_b_corners.py`, `ref_b_ring.py`, `sim/dac/bias_dac_ring.py`) for what is already
-  saved, and add the sweep to `gendata.py`'s inputs if not.
-- **A page on replica biasing (Matt, 2026-12-20).** The idea: build a small always-on copy of a circuit, use a
-  feedback loop to make the copy meet a condition, and send the same bias to the real circuit.
-  - Show it in this charge pump: plain mirrors give 11-25 % UP/DN mismatch across Vctrl, the replica loop gives
-    0.13 % (`docs/cp_results.md`).
-    - An interactive version: drag Vctrl and watch the UP and DN currents with and without the replica, plus pb
-      moving.
-  - Other places the idea is used: Maneatis's self-biased delay cells, current-mode logic swing control, a
-    reference voltage buffered through a replica of the load, bandgap and LDO replica tricks, and replica delay lines
-    in DLLs and memories.
-  - What a replica can't fix: random mismatch, the amplifier's offset, and fast switching effects.
+- **Rewrite the 2026-12-23 bullets in Matt's words** (PFD, charge pump, replica, divider, divider chain, ΣΔ chain, bias B, coarse DAC, supplies).
+- **Supply corners.** Several views still use data from the earlier ±5 % corners (1.14 / 1.26 V): the charge pump's
+  spur, Monte Carlo and lock numbers, the PFD's full-corner run, the divider's corners, the fine leg table and the coarse
+  DAC window. Each says so; replace them as the reruns at 1.16 / 1.23 V arrive.
+- **Temperature and corner sliders on other blocks** (Matt, 2026-12-20): done on the bias B page (2026-12-23); next,
+  any block with corner and temperature data.
+- **Divider chain pages** (`mmd`, `mmdsd`): an ideal behavioural model. When the chain is designed, replace or check
+  it against the transistor-level cell (gate delays, the decision and reload timing), and set the ΣΔ order and
+  accumulator width on the page once chosen.
+- **Replica page, an animated loop:** the page shows the DC result; a drawing of the loop settling (pb against time
+  at start-up, from `sim/cp/results/cp_lock_tt_1.2.json`) would show the loop itself.

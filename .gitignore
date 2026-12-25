@@ -16,3 +16,10 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# cocotb and sby outputs
+verilog/test/sim_build/
+verilog/test/results.xml
+verilog/test/make.log
+verilog/formal/sd_mash111_*/
+verilog/formal/sd_mash111/

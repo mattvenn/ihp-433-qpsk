@@ -1,0 +1,43 @@
+H1 as a 3-input NAND(q, p, modin), stack ha-modin-q-p, NMOS 3 x 2 um each, third PMOS 2 x 4 um (Matt, 2026-12-24);
+'/3' is p = 1, modin = 1; '/2' is p = 0, modin = 1 (p alone must block the swallow).
+
+Matt's TSPC /2/3 cell (30 transistors, Matt's sizing rules), ideal clock with 80 ps edges onto the clock gates,
+Q loaded with 20 fF. Over the last 40 clock cycles: OK = Q rises once per 2 (ctl 0) or 3 (ctl 1) clock rises.
+
+clk->Q is measured per edge (to Q rising, to Q falling): a median over both mixes the two delays
+differently in /2 and /3 and once made /3 look 35 ps faster than /2.
+
+corner   VDD   T  f GHz divide result clk->Qr ps clk->Qf ps hold pulse ps Q period ps
+    ss  1.16  40   2.40     /2     OK        126         76             0         833
+    ss  1.16  40   2.50     /2     OK        126         88             0         800
+    ss  1.16  40   2.60     /2     OK        126        100             0         769
+    ss  1.16  40   2.70     /2     OK        126        110             0         741
+    ss  1.16  40   2.80     /2     OK        128        118             0         714
+    ss  1.16  40   2.90     /2   FAIL        122        126             0        1022
+    ss  1.16  40   3.00     /2   FAIL        126        137             0        1000
+    ss  1.16  40   2.40     /3     OK        128         82           375        1250
+    ss  1.16  40   2.50     /3     OK        128         96           360        1200
+    ss  1.16  40   2.60     /3     OK        128        108           351        1154
+    ss  1.16  40   2.70     /3     OK        128        118           344        1111
+    ss  1.16  40   2.80     /3     OK        128        126           347        1071
+    ss  1.16  40   2.90     /3   FAIL        128        134           637        1379
+    ss  1.16  40   3.00     /3   FAIL        223         82           641         526
+
+mod_out (modin held high, so mod_out = d): clock rise -> mod_out rise / fall, ps (budget: about 310 ps for rise)
+    ss  1.16  40   2.40  /2  rise   256  fall   320
+    ss  1.16  40   2.50  /2  rise   256  fall   318
+    ss  1.16  40   2.60  /2  rise   250  fall   312
+    ss  1.16  40   2.70  /2  rise   247  fall   307
+    ss  1.16  40   2.80  /2  rise   241  fall   303
+    ss  1.16  40   2.90  /2  rise   234  fall   298
+    ss  1.16  40   3.00  /2  rise   292  fall   294
+    ss  1.16  40   2.40  /3  rise   252  fall   324
+    ss  1.16  40   2.50  /3  rise   254  fall   322
+    ss  1.16  40   2.60  /3  rise   248  fall   316
+    ss  1.16  40   2.70  /3  rise   241  fall   309
+    ss  1.16  40   2.80  /3  rise   239  fall   303
+    ss  1.16  40   2.90  /3  rise   228  fall   298
+    ss  1.16  40   3.00  /3  rise   227  fall   295
+
+Highest working frequency (all lower ones work too), GHz, and margin over 1.74 GHz
+corner   VDD   T     /2     /3  margin

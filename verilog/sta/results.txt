@@ -1,0 +1,58 @@
+STA of the sigma-delta clock: mod6 (divider cell 6's mod_out) rising, through sg13g2_buf_8.
+Written by Claude (2026-12-25), OpenSTA 3.1.0, yosys 0.65.
+Made by: tools/osic-mac bash verilog/sta/run_sta.sh   (synthesis verilog/sta/syn.tcl, STA verilog/sta/sd_clk.sta.tcl)
+Netlist: sd_top synthesised to sg13g2 cells (382 cells including the kept clock buffer) plus a structural copy of
+divider cell 6 (verilog/sta/div_cell6.v, as subckt std23 in sim/div/div_chain6.py, with its mod_out and2 + dllrq_1).
+Clocks: q5, period 18.4 ns, 50 % duty (32 ring cycles at 1.74 GHz, the fastest q5 can be). OpenSTA does not propagate
+a clock through a latch (the 57 flops come out unclocked), so mod6 is a generated clock on the latch's Q: rising at a
+q5 fall, period 36.8 ns (the shortest division, N = 64), latency traced from q5 through GATE_N -> Q and the buffer.
+That is valid only while the latch's D is high before q5 falls: checked with no time borrowing (row "cell 6 latch D").
+p[4:0] max delay 7.0 ns = 8.0 - 1.0 ns margin (model's worst gap mod6 rise -> next read 8.29 ns, tt only; the 1 ns
+covers wire and read times at other corners). nint / frac / rst_n are false paths (quasi-static). Estimated clock wire
+0.1 pF on sd_clk; no other wire.
+Libs: slow = 1.08 V 125 C, typ = 1.20 V 25 C, fast = 1.32 V -40 C (wider than ours, 1.16-1.23 V, 20-40 C).
+
+Slack in ns (positive = met):
+
+check                                                                          slow      typ     fast
+sigma-delta flop -> flop, setup (period 36.8 ns)                             29.903   32.343   33.838
+sigma-delta flop -> flop, hold                                                0.463    0.299    0.200
+p[5] -> cell 6 AND3 -> hold flop, setup (mod6 rise -> next q5 rise)           7.734    8.266    8.581
+p[5] -> cell 6 AND3 -> hold flop, hold                                       10.413    9.983    9.718
+p[4:0] settled within 7.0 ns of mod6 rising (max delay)                       5.841    6.244    6.497
+p[4:0] min delay > 0 from mod6 rising                                         1.127    0.730    0.486
+cell 6 latch D high before q5 falls (no borrowing: mod6 edge set by q5)       8.605    8.810    8.930
+cell 6 internal (q6 / hold flops), setup                                      7.734    8.266    8.581
+cell 6 internal, hold                                                         0.429    0.286    0.195
+sigma-delta clock slew at the flops (ns, not a slack)                         0.225    0.152    0.103
+worst setup / max slack, whole netlist                                        5.841    6.244    6.497
+worst hold / min slack, whole netlist                                         0.429    0.286    0.195
+
+Mutation tests (slack in ns, the rows that matter for each):
+  rise_edge     slow  p5_c6_setup     16.429  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  rise_edge     slow  p5_c6_hold       1.677  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  rise_edge     slow  plo_max          5.336  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  rise_edge     fast  p5_c6_setup     17.565  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  rise_edge     fast  p5_c6_hold       0.716  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  rise_edge     fast  plo_max          6.281  met    mod6 as rising at a q5 rise (cell 6's read edge): passes, see below
+  slow_p5       typ   p5_c6_setup     -2.750  FAIL   p[5] through 30 delay cells into cell 6's AND3: must FAIL setup
+  latch_d_fall  typ   latch_d         -0.405  FAIL   cell 6 main flop on q5 falling: latch D changes as it opens, must FAIL
+  maxd1.0       slow  plo_max         -0.159  FAIL   p[4:0] max delay 1.0 ns: must FAIL
+  maxd0.4       fast  plo_max         -0.103  FAIL   p[4:0] max delay 0.4 ns: must FAIL
+  rise_edge passes, and rightly for cell 6: its hold flop reads p[5] on q5 rising, and a p[5] launched by that same
+  edge arrives later than the hold time (it captures the old value cleanly); any q5 edge leaves >= 9.2 ns before the
+  next read. STA with periodic clocks cannot tell the right q5 edge from the wrong one: which edge falls inside the
+  quiet window of cells 1-5 is the read-window model's job (model/div_reload_model.py), not the STA's.
+
+Buffer size (slow / fast; slew at the flops in ns, worst setup and hold slack in ns):
+  buf_4   slew 0.436 / 0.200   sd hold 0.461 / 0.205   p[4:0] max 5.635 / 6.412
+  buf_8   slew 0.225 / 0.103   sd hold 0.463 / 0.200   p[4:0] max 5.841 / 6.497
+  buf_16  slew 0.126 / 0.058   sd hold 0.455 / 0.192   p[4:0] max 5.895 / 6.518
+
+History:
+- 2026-12-25 (first version): sd_clk = NOR(q5, q6), a gated clock. STA passed, including OpenSTA's inferred clock
+  gating check on the NOR (setup 8.8-9.0 ns, hold 0.17-0.36 ns). OpenSTA 3.1.0's default hold for an OR-type gate
+  was paired one q5 period too early (optimistic by 18.4 ns, and blind to a q6 launched by q5 falling); the script
+  moved it with set_multicycle_path -hold -1. Replaced the same day (Matt): the read-window model showed NOR(q5, q6)
+  fires twice per division at N 96-127, while mod6 rises exactly once for all N 64-127. The gating check and the
+  hold correction are gone with it. Old files and results: verilog/sta/old/ (*_nor.*).

@@ -1,0 +1,23 @@
+How late may mod_in arrive? Matt's TSPC /2/3 cell with H1 as NAND(q, p, modin) (cell(nand3=True), Matt 2026-12-24),
+p = 1, clocked by an ideal source; a stand-in for cell 2 (an ideal XSPICE toggle flip-flop clocked by q's rising edge)
+drives modin, so modin is high every other q period and the cell should alternate /3 and /2 (5 clocks per 2 q periods).
+d = delay from q crossing mid-swing (rising) to modin crossing mid-swing; a standard-cell flip-flop plus a gate is
+about 350 ps at ss (sim/div/results/ff_maxfreq.txt: clock-to-Q 282 ps). Netlist and bench by Claude.
+
+clock 1.74 GHz (period 575 ps). Last 40 clock cycles.
+
+corner   VDD   T d set ps d meas ps result  q periods (clocks)
+    ss  1.16  40      100       103   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      150       153   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      200       203   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      225       228   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      250       253   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      275       278   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      300       303   PASS  3 2 3 2 3 2 3 2 3 2 3 2
+    ss  1.16  40      325       328   FAIL  2 2 2 2 2 2 2 2 2 2 2 2
+    ss  1.16  40      350       353   FAIL  2 2 2 2 2 2 2 2 2 2 2 2
+    ss  1.16  40      400       403   PASS  2 3 2 3 2 3 2 3 2 3 2 3
+    ss  1.16  40      450       453   PASS  2 3 2 3 2 3 2 3 2 3 2 3
+    ss  1.16  40      500       503   PASS  2 3 2 3 2 3 2 3 2 3 2 3
+    ss  1.16  40      550       553   PASS  2 3 2 3 2 3 2 3 2 3 2 3
+    ss  1.16  40      600         0   PASS  2 3 2 3 2 3 2 3 2 3 2 3

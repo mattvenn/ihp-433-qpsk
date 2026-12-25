@@ -1,0 +1,24 @@
+The full multi-modulus divider: six /2/3 cells, N = 64 + sum p_k 2^k (64-127). Cells 1-2: Matt's TSPC cell with
+H1 = NAND(q, p, modin), mod_out = AND(d, modin) and the falling-edge latch (tspclib cell(nand3, modout, modlatch),
+Matt 2026-12-24). Cells 3-6: the same logic in IHP standard cells (Matt: standard cells after the first two):
+q = DFF(NOR(q, hold)), hold = DFF(AND3(q, p, modin)), mod_out = AND2(d, modin) through a latch transparent while the
+cell's clock is low (sg13g2_dllrq_1), so mod_out changes on the falling edge as in the TSPC cell. Each cell is clocked
+by the previous cell's q; cell k's modin is cell k+1's mod_out; cell 6's modin is tied high. Netlist and bench by
+Claude; the p bits are static for each run (the reload timing is not tested here).
+
+ring clock 1.74 GHz, 4 chain periods simulated.
+
+corner   VDD   T    N  p5..p0 result  q6 periods (ring cycles)
+    ss  1.16  40   64  000000   PASS  64 64 64
+    ss  1.16  40   65  000001   PASS  65 65 65
+    ss  1.16  40   66  000010   PASS  66 66 66
+    ss  1.16  40   68  000100   PASS  68 68 68
+    ss  1.16  40   69  000101   PASS  69 69 69
+    ss  1.16  40   70  000110   PASS  70 70 70
+    ss  1.16  40   72  001000   PASS  72 72 72
+    ss  1.16  40   73  001001   PASS  73 73 73
+    ss  1.16  40   80  010000   PASS  80 80 80
+    ss  1.16  40   85  010101   PASS  85 85 85
+    ss  1.16  40   96  100000   PASS  96 96 96
+    ss  1.16  40  106  101010   PASS  106 106 106
+    ss  1.16  40  127  111111   PASS  127 127 127

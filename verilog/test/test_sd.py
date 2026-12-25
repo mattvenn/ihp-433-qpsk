@@ -1,0 +1,71 @@
+"""cocotb tests of verilog/rtl/sd_mash111.v against the bit-exact model (model/sd_model.py). Written by Claude."""
+import random
+
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import RisingEdge, FallingEdge
+
+from sd_model import Mash111
+
+W = 16
+
+
+async def start(dut, nint, frac):
+    cocotb.start_soon(Clock(dut.clk, 40, unit="ns").start())    # 25 MHz, as mod1
+    dut.rst_n.value, dut.nint.value, dut.frac.value = 0, nint, frac
+    await RisingEdge(dut.clk)
+    await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
+    m = Mash111(W)
+    assert int(dut.p.value) == m.reset(nint), "p after reset"
+    dut.rst_n.value = 1
+    return m
+
+
+async def compare(dut, m, n, inputs):
+    """n mod1 edges; inputs(k) gives (nint, frac) for edge k. Inputs change on the falling edge, as the bench drives them."""
+    ps = []
+    for k in range(n):
+        nint, frac = inputs(k)
+        dut.nint.value, dut.frac.value = nint, frac
+        await RisingEdge(dut.clk)
+        want = m.step(nint, frac)
+        await FallingEdge(dut.clk)
+        got = int(dut.p.value)
+        assert got == want, f"edge {k}: p = {got}, model {want} (nint {nint}, frac {frac})"
+        ps.append(got)
+    return ps
+
+
+@cocotb.test()
+async def operating_point(dut):
+    """N = 69.4272 (433.92 MHz carrier): bit-exact, N within 66-73, the average exact to the formal bound."""
+    nint, frac, n = 69, 27997, 4000
+    m = await start(dut, nint, frac)
+    ps = await compare(dut, m, n, lambda k: (nint, frac))
+    N = [p + 64 for p in ps]
+    assert min(N) >= 66 and max(N) <= 73, f"N range {min(N)}-{max(N)}"
+    err = sum(N) - n * (nint + frac / 2 ** W)
+    assert abs(err) < 2, f"running error {err:.3f} cycles after {n} edges"
+    dut._log.info(f"N {min(N)}-{max(N)}, mean {sum(N) / n:.5f}, running error {err:+.3f} cycles")
+
+
+@cocotb.test()
+async def integer_n(dut):
+    """frac = 0: every output exactly nint."""
+    m = await start(dut, 70, 0)
+    ps = await compare(dut, m, 200, lambda k: (70, 0))
+    assert set(ps) == {6}, f"p values {set(ps)}"
+
+
+@cocotb.test()
+async def random_inputs(dut):
+    """nint and frac changed at random edges over the whole legal range (nint 67-123): bit-exact."""
+    rng = random.Random(1)
+    seq, cur = [], (69, 27997)
+    for k in range(3000):
+        if rng.random() < 0.02:
+            cur = (rng.randint(67, 123), rng.choice([0, 1, 2 ** W - 1, rng.randrange(2 ** W)]))
+        seq.append(cur)
+    m = await start(dut, *seq[0])
+    await compare(dut, m, len(seq), lambda k: seq[k])

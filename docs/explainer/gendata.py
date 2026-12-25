@@ -4,10 +4,12 @@ base64) into template.html at /*__PAYLOAD__*/.
 
 No simulation runs here: every number comes from a results file or a figure that is already committed.
 Sources (see README.md):
-  sim/cp/results/cp_dc.json, cp_dc_repreal_bufreal.json   charge pump UP / DN currents against Vctrl
+  sim/cp/results/cp_dc_pb.json                            charge pump UP / DN currents and pb against Vctrl
+  sim/cp/results/lock_pvt/*.txt                           closed-loop settling times, 31 conditions
   sim/cp/results/cp_lock_tt_1.2.json                      closed-loop lock, one point per reference cycle
   sim/pn/results/ring_pn_bf.json, ring_pn_bf.txt          ring phase noise by the ISF method
   sim/dac/results/bias_dac_ring_code16.txt                bias B + DAC + ring against temperature
+  sim/bias/results/bias_tc_sweep.json                     bias B branch currents and the ring, 10-50 C, ss / tt / ff
   sim/dac/results/coarse_dac.txt                          coarse DAC currents and Monte Carlo
   sim/fine/results/fine_leg_full.txt                      fine leg Kvco and range
   docs/img/*.png                                          existing figures, embedded as they are
@@ -45,15 +47,12 @@ def rnd(xs, n=4):
 # ------------------------------------------------------------------ charge pump
 def cp():
     out = {}
-    pa, pb = path('sim/cp/results/cp_dc.json'), path('sim/cp/results/cp_dc_repreal_bufreal.json')
-    if pa and pb:
-        dc = {}
-        for name, p in (('plain', pa), ('rep', pb)):
-            d = json.load(open(p))
-            dc[name] = {k: {'vc': rnd(v['vc']), 'up': rnd([x * 1e6 for x in v['iup']]), 'dn': rnd([x * 1e6 for x in v['idn']])}
-                        for k, v in d.items()}
-        out['dc'] = dc
-        report.append('sim     sim/cp/results/cp_dc.json (plain mirrors), cp_dc_repreal_bufreal.json (replica loop, real amplifiers)')
+    pd = path('sim/cp/results/cp_dc_pb.json')
+    if pd:
+        d = json.load(open(pd))
+        out['dc'] = {name: {k: {'vc': rnd(v['vc']), 'up': rnd([x * 1e6 for x in v['iup']]), 'dn': rnd([x * 1e6 for x in v['idn']]),
+                                'pb': rnd(v['pb'], 5)} for k, v in d[name].items()} for name in ('plain', 'rep')}
+        report.append('sim     sim/cp/results/cp_dc_pb.json (plain mirrors and the replica loop, VDD 1.16 / 1.2 / 1.23 V, with pb)')
     pl = path('sim/cp/results/cp_lock_tt_1.2.json')
     if pl:
         d = json.load(open(pl))
@@ -62,6 +61,19 @@ def cp():
                        'vctrl': rnd(c['vctrl']), 'pb': rnd(c['pb']), 'steps': d['steps'], 't_on': d['t_on'] * 1e6,
                        'n0': d['n0'], 'kvco': d['kvco']}
         report.append('sim     sim/cp/results/cp_lock_tt_1.2.json (closed loop, tt, 1.2 V)')
+    lp = path('sim/cp/results/lock_pvt')
+    if lp:
+        st, sp = [], []
+        for f in sorted(os.listdir(lp)):
+            if not f.endswith('.txt'):
+                continue
+            for line in open(os.path.join(lp, f)):
+                m = re.search(r'^(start|N [+-][\d.]+)\s+at .*?f within 100 kHz after\s+([\d.]+) us', line)
+                if m:
+                    (st if m.group(1) == 'start' else sp).append(float(m.group(2)))
+        if st:
+            out['lockpvt'] = {'n': len(st), 'start': [min(st), max(st)], 'step': [min(sp), max(sp)]}
+            report.append(f'sim     sim/cp/results/lock_pvt/ ({len(st)} conditions)')
     return out or None
 
 
@@ -110,6 +122,25 @@ def bias():
                  r'^\s*(\d+)\s+(ss|tt|ff)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([+-][\d.]+)\s+([+-][\d.]+)\s+([\d.]+)\s*$',
                  lambda m: {'c': int(m.group(1)), 'corner': m.group(2), 'f': [float(m.group(i)) for i in (3, 4, 5)],
                             'drift': float(m.group(7)), 'vg': float(m.group(8))})
+
+
+def bias_t():
+    p = path('sim/bias/results/bias_tc_sweep.json')
+    if not p:
+        return None
+    d = json.load(open(p))
+    keys = ('ptat_a', 'ctat_a', 'ptat_b', 'ctat_b', 'ptat_core', 'ctat_core', 'mn1', 'ma', 'f')
+    if any(k not in r for r in d['rows'] for k in keys):
+        raise SystemExit('bias_tc_sweep.json is older than the schematic view: rerun sim/bias/bias_tc_sweep.py')
+    out = {}
+    for r in d['rows']:
+        c = out.setdefault(r['corner'], {'t': [], **{k: [] for k in keys}})
+        c['t'].append(r['t'])
+        for k in keys:
+            c[k].append(round(r[k], 3 if k != 'f' else 2))
+    report.append('sim     sim/bias/results/bias_tc_sweep.json (bias B branches + ring, 10-50 C)')
+    st = max(max(r.get('ms3', 0), r.get('ms6', 0)) for r in d['rows'])   # the start-up injectors' leftover current, uA
+    return {'ap': d['ap'], 'ac': d['ac'], 'code': d['code'], 'vdd': d['vdd'], 'c': out, 'startup_max': st}
 
 
 def cdac():
@@ -182,7 +213,7 @@ def words():
 
 def main():
     sys.path.insert(0, HERE)
-    payload = {'cp': cp(), 'pn': pn(), 'bias': bias(), 'cdac': cdac(), 'fine': fine(),
+    payload = {'cp': cp(), 'pn': pn(), 'bias': bias(), 'biasT': bias_t(), 'cdac': cdac(), 'fine': fine(),
                'img': {k: picture(v) for k, v in IMAGES.items()}, 'text': words()}
     blob = base64.b64encode(gzip.compress(json.dumps(payload, separators=(',', ':'), allow_nan=False).encode(), 9)).decode()
     brand = base64.b64encode(open(os.path.join(HERE, 'brand_header.jpg'), 'rb').read()).decode()   # Zero to ASIC Course header art

@@ -1,0 +1,35 @@
+# Formal proof of the MASH-1-1-1 (verilog/rtl/sd_mash111.v): k-induction, every input free, reset in the first cycle.
+# Tasks: w8 and w16 must PASS. Mutants must FAIL: mutant (a wrong second difference in y) on a_sum, mut_range
+# (nint up to 124) on a_n, mut_reset (a1 not cleared) on a_zero / a_zinv.
+#   cd verilog/formal && sby -f sd_mash111.sby
+[tasks]
+w8
+w16
+mutant
+mut_range mutant_bmc
+mut_reset mutant_bmc
+
+[options]
+w8:     mode prove
+w16:    mode prove
+mutant: mode bmc
+mutant_bmc: mode bmc
+w8:     depth 4
+w16:    depth 4
+mutant: depth 24
+mutant_bmc: depth 24
+
+[engines]
+smtbmc yices
+
+[script]
+w8:     read -formal sd_mash111.v
+w16:    read -formal sd_mash111.v
+mutant: read -formal -DMUTANT_NTF sd_mash111.v
+mut_range: read -formal -DMUTANT_RANGE sd_mash111.v
+mut_reset: read -formal -DMUTANT_RESET sd_mash111.v
+w8:     chparam -set W 8 sd_mash111
+prep -top sd_mash111
+
+[files]
+../rtl/sd_mash111.v

@@ -11,7 +11,7 @@ Format: one section per page, in tour order.
     <page text: blank lines separate paragraphs>
 
 Lines before the first section are comments (kept as they are when the edit server writes the file).
-In page text, [[block|words]] links the words to that block's page, [words](https://...) links out, **words** is bold, and {name} is a number from the
+In page text, a paragraph whose lines start with '- ' is a bullet list; [[block|words]] links the words to that block's page, [words](https://...) links out, **words** is bold, and {name} is a number from the
 simulations (see FILL in template.html).
 """
 import os
@@ -21,13 +21,28 @@ FIELDS = ['name', 'short', 'sub', 'cap']
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'text.md')
 
 
+def join_para(p):
+    """A paragraph's lines joined into one; a bullet list (every item starts with '- ') keeps one line per item,
+    and an item's continuation lines join onto it."""
+    lines = [l.strip() for l in p.strip().split('\n') if l.strip()]
+    if lines and lines[0].startswith('- '):
+        items = []
+        for l in lines:
+            if l.startswith('- ') or not items:
+                items.append(' '.join(l.split()))
+            else:
+                items[-1] += ' ' + ' '.join(l.split())
+        return '\n'.join(items)
+    return ' '.join(' '.join(lines).split())
+
+
 def parse(src):
     """text.md source -> (header lines, {id: {field: value, 'body': text}}) in file order."""
     head, pages, cur, body = [], {}, None, []
     def close():
         if cur is not None:
             paras = re.split(r'\n\s*\n', '\n'.join(body).strip())
-            pages[cur]['body'] = '\n\n'.join(' '.join(p.split('\n')).strip() for p in paras if p.strip())
+            pages[cur]['body'] = '\n\n'.join(join_para(p) for p in paras if p.strip())
     for line in src.split('\n'):
         m = re.match(r'^## (\S+)\s*$', line)
         if m:
@@ -57,7 +72,7 @@ def render(head, pages):
                 out += f'{f}: {v}\n'
         body = str(p.get('body') or '').strip()
         if body:
-            paras = [' '.join(x.split()) for x in re.split(r'\n\s*\n', body.replace('\r', '')) if x.strip()]
+            paras = [join_para(x) for x in re.split(r'\n\s*\n', body.replace('\r', '')) if x.strip()]
             out += '\n' + '\n\n'.join(paras) + '\n'
         out += '\n'
     return out.rstrip('\n') + '\n'

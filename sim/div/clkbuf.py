@@ -34,6 +34,8 @@ ap.add_argument("--corners", default="ss,tt,ff", help="biaslib.pvt list: ss,tt,f
 ap.add_argument("--currents", default="", help="feed currents in uA for every corner (default: per old corner)")
 ap.add_argument("--analyse-only", action="store_true")
 ap.add_argument("--tag", default="")
+ap.add_argument("--newcell", action="store_true", help="the 2026-12-24 cell: 3-input H1, mod_out AND + falling-edge latch (2 more clocked PMOS)")
+ap.add_argument("--s4", type=float, default=1.0, help="width scale of S4a (the inverter into the divider), e.g. 1.15")
 A = ap.parse_args()
 COND = []
 for tok in A.corners.split(","):
@@ -63,12 +65,16 @@ def inv(name, i, o, wn, wp):
 
 BUF = ("Cc n1 g1 9f\n" + res("RFB", "g1", "o1", "rhigh", 0.5, 24) + inv("B1", "g1", "o1", 0.5, 1)
        + inv("B2", "o1", "o2", 2, 4) + inv("B3", "o2", "o3", 8, 16)
-       + inv("B4a", "o3", "ck", 8, 16) + inv("B4b", "o3", "ck4", 8, 16) + "C4 ck4 0 50f\n")
+       + inv("B4a", "o3", "ck", 8 * A.s4, 16 * A.s4) + inv("B4b", "o3", "ck4", 8, 16) + "C4 ck4 0 50f\n")
 
 
 def deck(k, i0, mode, name):
     c, v, t = k
-    load = "" if mode == "ring" else BUF + cell() + f"Vctl ctl 0 {v if mode == 'd3' else 0}\nCq q 0 20f\n"
+    if A.newcell:   # p = modin = high: swallow every period (/3); p low: /2
+        cl = cell(nand3=True, modout=True, modlatch=True) + f"Vp p 0 {v if mode == 'd3' else 0}\nVm modin 0 {v}\nCmo modout 0 5f\n"
+    else:
+        cl = cell() + f"Vctl ctl 0 {v if mode == 'd3' else 0}\n"
+    load = "" if mode == "ring" else BUF + cl + "Cq q 0 20f\n"
     sv = "v(n1) v(vg)" + ("" if mode == "ring" else " v(g1) v(ck) v(q)")
     return f"""* clock buffer bench {c} {i0*1e6:.0f} uA {mode}
 .lib cornerMOSlv.lib mos_{c}
@@ -136,7 +142,8 @@ if not ANALYSE_ONLY:
 R = {(k, i0, mode): measure(k, n, mode) for k, i0, mode, n in jobs}
 
 print("Clock buffer (Matt's sizing): ring n1 -> 9 fF -> self-biased S1 0.5/1 (rhigh 0.5 x 24 um) -> S2 2/4 -> S3 8/16")
-print("-> S4a 8/16 into the TSPC /2/3 cell, S4b 8/16 into 50 fF (TX /4 placeholder). Ideal feed current, ideal supply.\n")
+print(f"cell: {'2026-12-24 (3-input H1, mod_out latch)' if A.newcell else '2026-12-22'}; S4a scale {A.s4:.2f}")
+print("-> S4a 8/16 (x scale) into the TSPC /2/3 cell, S4b 8/16 into 50 fF (TX /4 placeholder). Ideal feed current, ideal supply.\n")
 print(f"{'corner_V_T':>14} {'I uA':>5} {'f ring':>7} {'f /2':>7} {'f /3':>7} {'vg ring':>8} {'vg /2':>7} {'vg /3':>7}   (GHz, V)")
 for k, i0, mode, n in jobs:
     if mode != "ring":
