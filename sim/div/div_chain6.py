@@ -20,9 +20,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bias"))
 from biaslib import build_dir, run, pvt, pvt_name   # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tspclib import cell   # noqa: E402
+from chain6lib import STD, TSPC, STDC, chain, ic, cross   # noqa: E402,F401  (netlist pieces shared with div_chain6_cosim.py)
 
-STD = "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice"
 NS = "64,65,66,68,69,70,72,73,80,85,96,106,127"   # every p bit alone, 69 / 70 (the operating point), alternating, all ones
 
 ap = argparse.ArgumentParser()
@@ -39,18 +38,6 @@ A = ap.parse_args()
 b = build_dir("div_chain6")
 f = A.f * 1e9
 T = 1 / f
-
-TSPC = ".subckt tspc23 ck q p modin modout vdd\n" + cell(nand3=True, modout=True, modlatch=True) + ".ends tspc23\n"
-STDC = """.subckt std23 ck q p modin modout vdd
-XQ q qn ck d vdd vdd 0 sg13g2_dfrbp_1
-XN d q hold vdd 0 sg13g2_nor2_1
-XA hd q p modin vdd 0 sg13g2_and3_1
-XH hold holdn ck hd vdd vdd 0 sg13g2_dfrbp_1
-XM moa d modin vdd 0 sg13g2_and2_1
-XL modout moa ck vdd vdd 0 sg13g2_dllrq_1
-.ends std23
-"""
-
 
 def deck(c, v, t, N, name, seed=None, tog=None):
     p = [((N - 64) >> k) & 1 for k in range(6)]
@@ -69,9 +56,7 @@ Adac [{drv}] [{outs}] dacb
 .model dff1 d_dff(clk_delay={max(tog, 1) * 1e-12:.4g} set_delay=1e-12 reset_delay=1e-12 rise_delay=1e-12 fall_delay=1e-12 ic=0)
 .model dacb dac_bridge(out_low=0 out_high={v} out_undef={v/2} t_rise=50p t_fall=50p)
 """
-    clk = ["ck", "q1", "q2", "q3", "q4", "q5"]
-    mi = ["mo2", "mo3", "mo4", "mo5", "mo6", "vdd"]
-    xs = "".join(f"X{k + 1} {clk[k]} q{k + 1} p{k} {mi[k]} mo{k + 1} vdd {'tspc23' if k < 2 else 'std23'}\n" for k in range(6))
+    xs = chain()
     return f"""* 6-cell multi-modulus divider, N = {N}
 .lib cornerMOSlv.lib mos_{c}
 .include {STD}
@@ -90,15 +75,6 @@ wrdata {name}.txt v(ck) v(q6) v(q1) v(q2) v(q3) v(mo1) v(p{dif[0] if tog is not 
 """
 
 
-def ic(v, seed):
-    """Starting state. Default: cells 1-2 cleared, as before. With a seed: q and hold of every cell random."""
-    if seed is None:
-        return ".ic v(q1)=0 v(X1.hold)=0 v(q2)=0 v(X2.hold)=0"
-    rng = np.random.default_rng(seed)
-    b = rng.integers(0, 2, 12)
-    return ".ic " + " ".join(f"v(q{k + 1})={v * b[k]} v(X{k + 1}.hold)={v * b[6 + k]}" for k in range(6))
-
-
 keys, decks = [], []
 for c, v, t in pvt(A.corners):
     for d in ([int(x) for x in A.toggle.split(",")] if A.toggle else []):   # 69,70 toggles p0 / p1; 69,101 toggles p5 (cell 6)
@@ -112,11 +88,6 @@ for c, v, t in pvt(A.corners):
             decks.append((n, deck(c, v, t, N, n, sd)))
 if not A.analyse_only:
     run(b, decks)
-
-
-def cross(t, y, v):
-    s = y > v / 2
-    return t[1:][s[1:] & ~s[:-1]]
 
 
 print(__doc__.split("\n\n")[0] + "\n")

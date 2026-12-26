@@ -1,0 +1,86 @@
+Sigma-delta RTL driving the transistor-level 6-cell divider, end to end (ngspice d_cosim + Verilator).
+Bench by Claude (2026-12-25); the divider chain is div_chain6.py's (chain6lib.py), the RTL verilog/rtl/sd_top.v.
+
+corner tt 1.20 V 27 C, ring 1.74 GHz; nint 69, frac 27997 (model), 27997 (RTL); 2 reset divisions, 60 after
+log: 'singular' none, 'timestep too small' none, 'Transient op started' no (this ngspice prints 'Initial Transient Solution' instead: yes)
+simulated 2668.0 ns, wall 10350 s (3450 s per corner run)
+mod6 rise -> p net mid-supply: median 0.93 ns over 56 edges (adc 0.1 + d_cosim 0.8 + dac ramp 0.05 ns)
+
+div = division index (mod1 rise j to j+1); k = the mod6 rise whose p it uses (the last one before mod1 rise j);
+lead = mod1 rise j - mod6 rise k; want = 64 + p registered at k (model); p net = 64 + p on the nets at mod1 rise j;
+meas = division length in ring cycles.
+ div   mod1 ns    k     edge    lead  want p net  meas
+   0     36.74    0    reset    7.83    69    69    69  ok
+   1     76.40    1    reset    7.83    69    69    69  ok
+   2    116.05    2   step 1    7.83    69    69    69  ok
+   3    155.71    3   step 2    7.83    70    70    70  ok
+   4    195.94    4   step 3    7.83    70    70    70  ok
+   5    236.16    5   step 4    7.83    68    68    68  ok
+   6    275.25    6   step 5    7.83    70    70    70  ok
+   7    315.48    7   step 6    7.83    70    70    70  ok
+   8    355.71    8   step 7    7.83    69    69    69  ok
+   9    395.36    9   step 8    7.83    70    70    70  ok
+  10    435.59   10   step 9    7.83    68    68    68  ok
+  11    474.67   11  step 10    7.83    70    70    70  ok
+  12    514.90   12  step 11    7.83    71    71    71  ok
+  13    555.71   13  step 12    7.83    67    67    67  ok
+  14    594.21   14  step 13    7.83    71    71    71  ok
+  15    635.02   15  step 14    7.83    69    69    69  ok
+  16    674.67   16  step 15    7.83    69    69    69  ok
+  17    714.33   17  step 16    7.83    70    70    70  ok
+  18    754.56   18  step 17    7.83    69    69    69  ok
+  19    794.21   19  step 18    7.83    71    71    71  ok
+  20    835.02   20  step 19    7.83    67    67    67  ok
+  21    873.52   21  step 20    7.83    70    70    70  ok
+  22    913.75   22  step 21    7.83    71    71    71  ok
+  23    954.56   23  step 22    7.83    68    68    68  ok
+  24    993.64   24  step 23    7.83    70    70    70  ok
+  25   1033.87   25  step 24    7.83    69    69    69  ok
+  26   1073.52   26  step 25    7.83    70    70    70  ok
+  27   1113.75   27  step 26    7.83    69    69    69  ok
+  28   1153.41   28  step 27    7.83    69    69    69  ok
+  29   1193.06   29  step 28    7.83    71    71    71  ok
+  30   1233.87   30  step 29    7.83    68    68    68  ok
+  31   1272.95   31  step 30    7.83    69    69    69  ok
+  32   1312.60   32  step 31    7.83    71    71    71  ok
+  33   1353.41   33  step 32    7.83    69    69    69  ok
+  34   1393.06   34  step 33    7.83    69    69    69  ok
+  35   1432.72   35  step 34    7.83    69    69    69  ok
+  36   1472.37   36  step 35    7.83    70    70    70  ok
+  37   1512.60   37  step 36    7.83    69    69    69  ok
+  38   1552.26   38  step 37    7.83    71    71    71  ok
+  39   1593.07   39  step 38    7.83    67    67    67  ok
+  40   1631.57   40  step 39    7.83    71    71    71  ok
+  41   1672.37   41  step 40    7.83    70    70    70  ok
+  42   1712.60   42  step 41    7.83    68    68    68  ok
+  43   1751.68   43  step 42    7.83    69    69    69  ok
+  44   1791.34   44  step 43    7.83    71    71    71  ok
+  45   1832.14   45  step 44    7.83    69    69    69  ok
+  46   1871.80   46  step 45    7.83    70    70    70  ok
+  47   1912.03   47  step 46    7.83    67    67    67  ok
+  48   1950.53   48  step 47    7.83    72    72    72  ok
+  49   1991.91   49  step 48    7.83    69    69    69  ok
+  50   2031.57   50  step 49    7.83    68    68    68  ok
+  51   2070.65   51  step 50    7.83    71    71    71  ok
+  52   2111.45   52  step 51    7.83    68    68    68  ok
+  53   2150.53   53  step 52    7.83    71    71    71  ok
+  54   2191.34   54  step 53    7.83    68    68    68  ok
+  55   2230.42   55  step 54    7.83    70    70    70  ok
+  56   2270.65   56  step 55    7.83    70    70    70  ok
+  57   2310.88   57  step 56    7.83    69    69    69  ok
+  58   2350.53   58  step 57    7.83    69    69    69  ok
+  59   2390.19   59  step 58    7.83    70    70    70  ok
+  60   2430.42   60  step 59    7.83    69    69    69  ok
+  61   2470.07   61  step 60    7.83    70    70    70  ok
+  62   2510.30   62  step 61    7.83    69    69    69  ok
+  63   2549.96   63  step 62    7.83    69    69    69  ok
+  64   2589.61   64  step 63    7.83    71    71    71  ok
+
+q6 periods (ring cycles): 64 69 69 69 70 70 68 70 70 69 70 68 70 71 67 71 69 69 70 69 71 67 70 71 68 70 69 70 69 69 71 68 69 71 69 69 69 70 69 71 67 71 70 68 69 71 69 70 67 72 69 68 71 68 71 68 70 70 69 69 70 69 70 69 69 71
+mod1 divisions           : 69 69 69 70 70 68 70 70 69 70 68 70 71 67 71 69 69 70 69 71 67 70 71 68 70 69 70 69 69 71 68 69 71 69 69 69 70 69 71 67 71 70 68 69 71 69 70 67 72 69 68 71 68 71 68 70 70 69 69 70 69 70 69 69 71
+q6 rises 1.45 ns after the mod1 rise before it (median); q6 period i+1 = division i (the same sequence): q6 period = division, shifted by its rise offset
+alignment scan (division j vs the RTL value at mod6 edge k+L, post-reset): L=-2: 19/63, L=-1: 10/63, L=+0: 63/63, L=+1: 9/63, L=+2: 18/63
+post-reset divisions compared: 63; N min 67, max 72; average 69.4444 (target 69.4272, 1735.68 / 25 = 69.4272); running error +1.086 cycles
+running average: 69.000 69.500 69.667 69.250 69.400 69.500 69.429 69.500 69.333 69.400 69.545 69.333 69.462 69.429 69.400 69.438 69.412 69.500 69.368 69.400 69.476 69.409 69.435 69.417 69.440 69.423 69.407 69.464 69.414 69.400 69.452 69.438 69.424 69.412 69.429 69.417 69.459 69.395 69.436 69.450 69.415 69.405 69.442 69.432 69.444 69.391 69.447 69.438 69.408 69.440 69.412 69.442 69.415 69.426 69.436 69.429 69.421 69.431 69.424 69.433 69.426 69.419 69.444
+
+RESULT PASS: 63/63 post-reset divisions match the model one for one

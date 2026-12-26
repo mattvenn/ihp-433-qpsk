@@ -79,6 +79,15 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 4. A different supply arrangement, after checking what Tiny Tapeout on IHP provides and the device ratings.
 
 ## Next steps
+0y. **Night 2 (2026-12-26), all clean (no singular, no timestep too small, no transient op):** the sigma-delta on
+   mod6 rising passes at ss / tt / ff (N 64 / 127 at 0-5 ns after mod6, 66 / 73 and 69 / 70 at 1 and 3 ns); the
+   mixed-signal run (Verilator sigma-delta + transistor 6-cell chain, 60 divisions) matches the model 63 / 63 at all
+   three corners. The old mod1 window is gone at ss (fails from 0.1 ns), which backs the mod6 choice. Rows in
+   `docs/verification.md`.
+0z. **Tomorrow (2026-12-26): check ngspice `option klu` on SG13** (PSP103 through OSDI): one 6-cell chain deck and one
+   extracted-style deck, Sparse against KLU, same results and the speed-up. From the GF180 radio (another session's
+   benchmark, mixed-signal skill): Xyce was not faster; KLU gave 3-5× on RC extraction, about 1× on model-bound jobs
+   (divider chain, d_cosim). If it holds here, use it for the extracted sign-off (not with `.noise`).
 0. **System model started** (`model/pll_model.py`, `model/README.md`): with the assumed numbers the PLL adds
    0.16° rms (0.3 % EVM) over the QPSK signal band and 4.25° over 1 kHz-12.5 MHz. The noise budget therefore has
    to come from out-of-channel specs not chosen yet (emissions, reciprocal mixing, spurs, settling). The reference

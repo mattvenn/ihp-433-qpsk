@@ -1,0 +1,57 @@
+Sigma-delta RTL driving the transistor-level 6-cell divider, end to end (ngspice d_cosim + Verilator).
+Bench by Claude (2026-12-25); the divider chain is div_chain6.py's (chain6lib.py), the RTL verilog/rtl/sd_top.v.
+
+corner tt 1.20 V 27 C, ring 1.74 GHz; nint 69, frac 27997 (model), 27997 (RTL); 2 reset divisions, 8 after
+log: 'singular' none, 'timestep too small' none, 'Transient op started' no (this ngspice prints 'Initial Transient Solution' instead: yes)
+simulated 486.7 ns
+mod6 rise -> p net mid-supply: median 0.93 ns over 8 edges (adc 0.1 + d_cosim 0.8 + dac ramp 0.05 ns)
+
+div = division index (mod1 rise j to j+1); k = the mod6 rise whose p it uses (the last one before mod1 rise j);
+lead = mod1 rise j - mod6 rise k; want = 64 + p registered at k (model); p net = 64 + p on the nets at mod1 rise j;
+meas = division length in ring cycles.
+ div   mod1 ns    k     edge    lead  want p net  meas
+   0     36.74    0    reset    7.83    69    69    69  ok
+   1     76.40    1    reset    7.83    69    69    69  ok
+   2    116.05    2   step 1    7.83    69    69    69  ok
+   3    155.71    3   step 2    7.83    70    70    70  ok
+   4    195.94    4   step 3    7.83    70    70    70  ok
+   5    236.16    5   step 4    7.83    68    68    68  ok
+   6    275.25    6   step 5    7.83    70    70    70  ok
+   7    315.48    7   step 6    7.83    70    70    70  ok
+   8    355.71    8   step 7    7.83    69    69    69  ok
+   9    395.36    9   step 8    7.83    70    70    70  ok
+  10    435.59   10   step 9    7.83    68    68    68  ok
+
+q6 periods (ring cycles): 64 69 69 69 70 70 68 70 70 69 70 68
+mod1 divisions           : 69 69 69 70 70 68 70 70 69 70 68
+q6 rises 1.45 ns after the mod1 rise before it (median); q6 period i+1 = division i (the same sequence): q6 period = division, shifted by its rise offset
+alignment scan (division j vs the RTL value at mod6 edge k+L, post-reset): L=-2: 3/9, L=-1: 3/9, L=+0: 9/9, L=+1: 2/9, L=+2: 3/8
+post-reset divisions compared: 9; N min 68, max 70; average 69.3333 (target 69.4272, 1735.68 / 25 = 69.4272); running error -0.845 cycles
+running average: 69.000 69.500 69.667 69.250 69.400 69.500 69.429 69.500 69.333
+
+RESULT PASS: 9/9 post-reset divisions match the model one for one
+
+Run: MAXPAR=1 tools/osic-mac python3 sim/div/div_chain6_cosim.py --corners tt@1.2@27 --divs 8 --out sim/div/results/div_chain6_cosim_smoke.txt
+Wall time 690 s for 486.7 ns simulated (11 divisions incl. the start-up one and 2 reset), with a second ngspice running
+alongside: about 1.4 s per simulated ns, about 57 s per division at tt (2 ps maximum step).
+
+Alignment: the p registered at mod6 rise k sets the division that starts at the next mod1 rise, 7.83 ns later
+(lead column; L = 0 in the scan, 9/9, every other offset 3/9 or fewer). The q6 period is the same sequence: q6
+rises 1.45 ns after mod1, so q6 period i+1 = division i. Clock-to-p (mod6 rise to p net mid-supply) 0.93 ns.
+
+Mutation tests (must FAIL):
+  --mutant NTF (RTL built with -DMUTANT_NTF, c3d not doubled), transistor chain, tt, --divs 6:
+       5    236.17    5   step 4    7.83    68    69    69  MISMATCH
+       8    356.28    8   step 7    7.83    69    70    70  MISMATCH
+    alignment scan (division j vs the RTL value at mod6 edge k+L, post-reset): L=-2: 3/7, L=-1: 4/7, L=+0: 5/7, L=+1: 3/7, L=+2: 2/6
+    RESULT FAIL: 5/7 post-reset divisions match the model one for one
+  MAXPAR=1 tools/osic-mac python3 sim/div/div_chain6_cosim.py --corners tt@1.2@27 --divs 6 --mutant NTF  (wall 571 s)
+  digital-only (ideal 25 MHz mod6, no chain; seconds), --divs 12:
+    [correct RTL]      RESULT PASS (digital only)
+    [--mutant NTF]     RESULT FAIL (digital only)
+    [--rtl-frac 16384] RESULT FAIL (digital only)
+
+Estimate for --divs 60 (tstop 2.67 us, about 66 divisions with the reset and start-up ones): about 1 h per corner at
+1.4 s per simulated ns (ss / ff assumed like tt: the 2 ps maximum step sets the step count, as in div_chain6.py's runs);
+ss, tt and ff with MAXPAR=2: about 2-2.5 h. Waveform file about 135 MB per corner (build/bias/div_chain6_cosim/).
+  MAXPAR=2 tools/longrun cosim60 tools/osic-mac python3 sim/div/div_chain6_cosim.py --corners ss@1.16@40,tt@1.2@27,ff@1.23@20 --divs 60 --out 'sim/div/results/div_chain6_cosim_{corner}.txt'
