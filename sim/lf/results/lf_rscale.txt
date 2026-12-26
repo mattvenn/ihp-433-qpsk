@@ -1,0 +1,6 @@
+Loop bandwidth and phase margin against the loop-filter R's spread (sim/lf/lf_res.py: rhigh -35 / +38 %,
+rhigh low  (-35 %)   R  41.9 kOhm  zero    408 kHz  pole  5.68 MHz  bandwidth 0.742 MHz  phase margin  53.7 deg
+rppd low   (-15 %)   R  54.4 kOhm  zero    315 kHz  pole  4.38 MHz  bandwidth 0.885 MHz  phase margin  59.0 deg
+typical              R  64.0 kOhm  zero    267 kHz  pole  3.72 MHz  bandwidth 1.001 MHz  phase margin  60.0 deg
+rppd high  (+17 %)   R  74.9 kOhm  zero    229 kHz  pole  3.18 MHz  bandwidth 1.126 MHz  phase margin  59.0 deg
+rhigh high (+38 %)   R  88.3 kOhm  zero    194 kHz  pole  2.70 MHz  bandwidth 1.265 MHz  phase margin  56.2 deg

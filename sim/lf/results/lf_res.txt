@@ -1,0 +1,13 @@
+Loop-filter resistor (Matt, 2026-12-26: rhigh, for area). The value of a 0.5 um wide rhigh and rppd against length
+at res_typ / res_bcs / res_wcs and 20 / 40 C, with the 1.2 V-ish bias of the filter (both ends near Vctrl 0.6 V, body
+at ground). Bench by Claude: finds the rhigh length for 64 kOhm and the spread the loop has to tolerate.
+
+  type  L um    res_typ_20    res_typ_40    res_bcs_20    res_bcs_40    res_wcs_20    res_wcs_40
+ rhigh    10      33.23 kΩ      31.73 kΩ      22.86 kΩ      21.83 kΩ      45.79 kΩ      43.73 kΩ
+ rhigh    20      66.14 kΩ      63.16 kΩ      45.39 kΩ      43.35 kΩ      91.25 kΩ      87.14 kΩ
+ rhigh    40     131.95 kΩ     126.01 kΩ      90.46 kΩ      86.39 kΩ     182.17 kΩ     173.97 kΩ
+  rppd    60      30.57 kΩ      30.68 kΩ      26.01 kΩ      26.10 kΩ      35.70 kΩ      35.82 kΩ
+  rppd   123      62.53 kΩ      62.74 kΩ      53.18 kΩ      53.36 kΩ      73.04 kΩ      73.29 kΩ
+  rppd   240     121.87 kΩ     122.29 kΩ     103.64 kΩ     103.99 kΩ     142.38 kΩ     142.87 kΩ
+rhigh: 20 um -> 43.3-91.2 kΩ (-34.5 / +38.0 % about typ 20 C)
+rppd: 123 um -> 53.2-73.3 kΩ (-14.9 / +17.2 % about typ 20 C)

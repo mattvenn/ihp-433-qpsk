@@ -96,6 +96,21 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
 0v. **Floorplanning, a new approach (Matt, 2026-12-26):** estimate each block's area first, then lay the tile out
    with Matt's floorplan tool, resizing blocks freely while keeping each one's area the same. Use that floorplan to put
    the IO pins in the right places before the first real layout.
+   **First estimate (2026-12-26, `model/area_estimate.py`, from the xschem netlists, before matching):** analog
+   33-47k µm² (coarse DAC 16-23k, charge pump 9-13k), digital 33-39k (23.4k of cells at 60-70 %): 67-86k, **52-68 % of
+   2×2 with VAPWR** (126,801 µm²). Not yet in it: top-level routing and power trunks, decap, matching (dummies,
+   common centroid), the calibration and lock-detector logic, the phase interpolator and TX driver.
+0s. **Full PLL at transistor level (2026-12-26, `sim/pll/lock.py`, xschem netlist + sigma-delta RTL in d_cosim):**
+   about 3.0 s of wall time per simulated ns (tt, one ngspice). Open loop (`sim/pll/open_loop.py`): about 12 MHz a
+   code; 1.7357 GHz at code 5 (tt), 10 (ss 1.16 V 40 °C), 2 (ff 1.23 V 20 °C), not 16 as `bias_dac_ring.py` gave
+   (likely the fine leg's current, not in that bench: to confirm); fine leg 63 MHz/V at tt (designed 41-48). Code 16
+   put the ring 144 MHz fast and Vctrl on the rail. With the PFD latches cleared at t = 0 and a small start offset the
+   loop starts its first swing (Vctrl 0.64 → 0.49 → 0.60 V in 200 ns). **Night 3 (started 22:51, `sim/rerun/jobs_night3.py`):**
+   lock (3 µs) and acquisition (half a cycle, Vctrl 0.45 V; 5 µs) at ss / tt / ff; results `sim/pll/results/{lock,acq}_*.txt`.
+0t. **Loop-filter R (Matt, 2026-12-26): rppd 0.5 × 123 µm (62.5 kΩ typical)**, chosen for its flat temperature
+   coefficient (+0.3 % over 20-40 °C against rhigh's −4.5 %) and because it tracks bias B's rppd: with Icp copied from
+   B, Icp × R stays within about ±4 % over the resistor corners (`sim/lf/lf_res.py`, `lf_rscale.py`; rhigh with a
+   fixed Icp: −35 / +38 % in R, bandwidth 0.74-1.27 MHz, phase margin 53.7-60°). **Icp from B: yes (Matt).** Parked (Matt): which of the charge pump's five ideal sources (I_nref 178 µA sets Icp; the amplifiers' 40 / 50 / 2 / 200 µA on VAPWR) come from B, and the copy ratio (B gives about 20.5 µA).
 0w. **Loop-filter capacitors (Matt, 2026-12-26):** NMOS, gate on Vctrl, source / drain / body to the charge pump's
    ground (a cap to 3.3 V would need hv devices and put VAPWR ripple on Vctrl); fingers 2 × 5 µm; calibrate with
    Vctrl held mid-range, so in use Vctrl stays within about 0.54-0.74 V (half a 10 MHz coarse step at 50 MHz/V,

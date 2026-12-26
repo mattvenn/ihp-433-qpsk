@@ -1,0 +1,19 @@
+First area estimate for the PLL (Claude, 2026-12-26), from the xschem netlists (build/xschem/*.spice, written by
+xschem/gen/check.py). Before any layout or matching decision: a range, not a number.
+
+       block fingers  MOS um2   R um2 Ccap um2  std um2  est. low est. high
+    ring_vco      53      130      12        0        0       284       426
+    fine_leg      14       47       7        0        0       108       162
+  bias_ref_b      91     1060     136        0        0      2391      3587
+  coarse_dac     479     6296     246     2453        0     16028     23306
+         pfd      60      132       0        0      365       629       761
+ charge_pump     814     3377       0     2087        0      9258     13262
+ loop_filter      87        0       0     1467        0      1760      2200
+     divider     236      522       0        0      933      1976      2498
+     ref_buf       0        0       0        0       23        23        23
+   quad_div4       0        0       0        0      632       632       632
+      analog                                                33091     46857
+     digital                                                33429     39000
+       total                                                66520     85857
+
+2x2 tiles with VAPWR: 404.16 x 313.74 = 126801 um2: 52-68 %

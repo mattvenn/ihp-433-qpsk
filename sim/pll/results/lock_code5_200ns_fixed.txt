@@ -1,0 +1,10 @@
+simulated 200 ns in 609 s wall: 3.04 s per ns
+log: no singular | no timestep error | no transient op
+ Reference value :  1.99699e-07
+ Reference value :  1.99785e-07
+ Reference value :  1.99871e-07
+ Reference value :  1.99957e-07
+No. of Data Rows : 100075
+Note: Simulation executed from .control section 
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
