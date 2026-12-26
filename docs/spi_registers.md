@@ -5,6 +5,9 @@ Draft by Claude, from Matt's decisions of 2026-12-25. Everything marked **to con
 ## Interface
 - Caio Alonso's silicon-proven SPI peripheral (from `calonso88/tt07_alu_74181`; on the Tiny Tapeout silicon-proven
   list through TT07 and TTGF0P2), running on the project clock with SCK, CS_n and MOSI synchronised.
+  **Built (2026-12-26, Claude):** his `spi_reg.sv` and helpers copied unchanged into `verilog/rtl/spi/`, mode 0 fixed;
+  our own register bank `verilog/rtl/pll_regs.v` in place of his `spi_wrapper.sv`, which resets every register to 0
+  and lands writes to 0x8-0xF on 0x0-0x7 (a write to `STATUS` would overwrite `FRAC_H`). Top: `verilog/rtl/pll_digital.v`.
 - Pins: the Tiny Tapeout standard, uio[0..3] = CS_n, MOSI, MISO, SCK. The RP2350 drives them from PIO or software SPI.
 - Frames: 16 bits, MSB first. Bit 15 = 1 for a write, 0 for a read; bits 11-8 the address; bits 7-0 the data.
   8-bit registers, 16 addresses.
@@ -28,12 +31,12 @@ Draft by Claude, from Matt's decisions of 2026-12-25. Everything marked **to con
 | 0x1 | `FRAC_H` | R/W | frac[15:8] | 0x6D | holding register (0x6D5D = 27997: N = 69.4272, 433.92 MHz from 25 MHz) |
 | 0x2 | `NINT` | R/W | [6:0] nint | 69 | holding register; **a write copies {nint, frac} into the sigma-delta** |
 | 0x3 | `FRAC_L_GO` | W | frac[7:0] | - | writes `FRAC_L` and copies, for fast fine steps (one frame) |
-| 0x4 | `CTRL` | R/W | [0] `sd_en`, [2:1] `sd_order`, [3] `div_rst`, [4] `cp_off`, [7:5] spare | 0x07 | `sd_en` = 0: integer-N (p = nint − 64, no dither). `sd_order` 1-3: MASH order (**to confirm**: 2 was 5.5 dB quieter at 10 MHz). `div_rst`: holds the sigma-delta in reset. `cp_off`: charge pump off (open loop) |
-| 0x5 | `COARSE` | R/W | [5:0] code, [6] `cal_man`, [7] `cal_go` | **to confirm** | coarse DAC code (6 bits, about 11 MHz each). `cal_man` = 1: use the written code; `cal_go`: start the automatic calibration |
+| 0x4 | `CTRL` | R/W | [0] `sd_en`, [2:1] `sd_order`, [3] `div_rst`, [4] `cp_off`, [7:5] spare | 0x07 | `sd_en` = 0: integer-N (p = nint − 64, no dither). `sd_order` 1-3: MASH order (**to confirm**: 2 was 5.5 dB quieter at 10 MHz). `div_rst`: holds the sigma-delta in reset. `cp_off`: charge pump off (open loop). **Built so far:** `div_rst` (holds only the accumulators; a new word can still be loaded) and the stored bits; `sd_en` / `sd_order` are not wired: frac = 0 already gives integer-N exactly (proved, `verilog/formal/sd_mash111.sby`), and other orders need another modulator (**to confirm**: drop them?) |
+| 0x5 | `COARSE` | R/W | [5:0] code, [6] `cal_man`, [7] `cal_go` | 32 (mid-range; **to confirm**) | coarse DAC code (6 bits, about 11 MHz each). `cal_man` = 1: use the written code; `cal_go`: start the automatic calibration |
 | 0x6 | `DBG_SEL` | R/W | [3:0] analog debug mux, [7:4] digital debug out | 0x00 | see "Debug" below; one analog source at a time |
 | 0x7 | `CNT_CTRL` | R/W | [2:0] gate length, [3] start, [4] source | 0x00 | frequency counter: counts the divider output (mod1) or the ring ÷ 64 over 2^(gate + 8) reference cycles |
-| 0x8 | `ID` | R | | constant | design ID and version, to prove the SPI link before anything else |
-| 0x9 | `STATUS` | R | [0] lock, [1] lock lost (sticky), [2] cal busy, [3] cal done, [4] `pending`, [5] N out of range (sticky), [7:6] spare | | the sticky bits clear on read (**to confirm**) |
+| 0x8 | `ID` | R | | 0xA1 | design ID and version, to prove the SPI link before anything else |
+| 0x9 | `STATUS` | R | [0] lock, [1] lock lost (sticky), [2] cal busy, [3] cal done, [4] `pending`, [5] N out of range (sticky), [7:6] spare | | the sticky bits clear by **writing 1** to them (Caio's `spi_reg` gives no read strobe, and a read lost on the wire would also lose the event); **to confirm** |
 | 0xA | `CNT_L` | R | count[7:0] | | frequency counter result |
 | 0xB | `CNT_H` | R | count[15:8] | | |
 | 0xC | `CAL_CODE` | R | [5:0] | | the coarse code the calibration chose |

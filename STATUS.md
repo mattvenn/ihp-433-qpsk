@@ -84,6 +84,16 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    mixed-signal run (Verilator sigma-delta + transistor 6-cell chain, 60 divisions) matches the model 63 / 63 at all
    three corners. The old mod1 window is gone at ss (fails from 0.1 ns), which backs the mod6 choice. Rows in
    `docs/verification.md`.
+0x. **Digital part started (2026-12-26, Claude):** Caio Alonso's `spi_reg` (unchanged, `verilog/rtl/spi/`) + our
+   register bank (`pll_regs.v`) + the handshake into the mod6 domain (`sd_xfer.v`) + the sigma-delta, top
+   `verilog/rtl/pll_digital.v`. cocotb 7 / 7 (4 mutants fail), handshake proved by sby for any clock ratio. Synthesised:
+   888 cells, 227 flip-flops, about 18,300 µm² of cells (before placement) against 127,000 µm² for 2×2 tiles. Still to
+   write: calibration, lock detector, frequency counter, N min / max, debug outputs, the tile top (pins), STA of the
+   crossing. Open for Matt: the 'to confirm' items in `docs/spi_registers.md`.
+   **Area options (2026-12-26, Claude; Matt: leave for now):** (1) drop the transfer register x, refuse holding
+   writes while pending (−1,550 µm²); (2) trim unused register bits (−600-1,100); (3) W 14 / 12 (−1,080 / −2,150,
+   needs a spur sweep: worst line −69 / −59 dBc against −67 at W = 16 over 4 fracs, `model/sd_width_spurs.py`);
+   (4) narrower MASH stages 2-3 (−1,250); (5) latch registers (−1,500, not recommended).
 0z. **Tomorrow (2026-12-26): check ngspice `option klu` on SG13** (PSP103 through OSDI): one 6-cell chain deck and one
    extracted-style deck, Sparse against KLU, same results and the speed-up. From the GF180 radio (another session's
    benchmark, mixed-signal skill): Xyce was not faster; KLU gave 3-5× on RC extraction, about 1× on model-bound jobs

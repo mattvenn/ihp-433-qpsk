@@ -1,0 +1,59 @@
+// Digital part of Matt's PLL: SPI (Caio Alonso's spi_reg, unchanged), register bank, the crossing into the mod6
+// domain and the sigma-delta. Written by Claude (2026-12-26). Map: docs/spi_registers.md.
+//
+// SPI: mode 0 fixed (CPOL 0, CPHA 0), Tiny Tapeout standard pins uio[0..3] = CS_n, MOSI, MISO, SCK (wired in the
+// tile top, still to write). CS_n, SCK and MOSI pass through 2 flip-flops on the project clock, as in Caio's design;
+// SCK must be at most about the project clock / 20, the rate the peripheral was tested at.
+// Not yet here: calibration, lock detector, frequency counter, N min / max (their status inputs are tied off).
+`default_nettype none
+
+module pll_digital (
+    input  wire        clk,            // project clock
+    input  wire        rst_n,          // asynchronous, active low
+    input  wire        spi_cs_n,
+    input  wire        spi_sck,
+    input  wire        spi_mosi,
+    output wire        spi_miso,
+    input  wire        mod6,           // divider cell 6 mod_out
+    output wire [5:0]  p,              // to the divider: N = 64 + p
+    output wire [7:0]  ctrl,
+    output wire [7:0]  coarse,
+    output wire [7:0]  dbg_sel,
+    output wire [7:0]  cnt_ctrl
+);
+    wire cs_s, sck_s, mosi_s;
+    synchronizer #(.STAGES(2), .WIDTH(1)) u_sync_cs   (.rstb(rst_n), .clk(clk), .ena(1'b1), .data_in(spi_cs_n), .data_out(cs_s));
+    synchronizer #(.STAGES(2), .WIDTH(1)) u_sync_sck  (.rstb(rst_n), .clk(clk), .ena(1'b1), .data_in(spi_sck),  .data_out(sck_s));
+    synchronizer #(.STAGES(2), .WIDTH(1)) u_sync_mosi (.rstb(rst_n), .clk(clk), .ena(1'b1), .data_in(spi_mosi), .data_out(mosi_s));
+
+    wire [3:0] addr;
+    wire [7:0] wdata, rdata;
+    wire       wr;
+    spi_reg #(.ADDR_W(4), .REG_W(8)) u_spi (
+        .clk(clk), .rstb(rst_n), .ena(1'b1), .mode(2'b00),
+        .spi_mosi(mosi_s), .spi_miso(spi_miso), .spi_clk(sck_s), .spi_cs_n(cs_s),
+        .reg_addr(addr), .reg_data_i(rdata), .reg_data_o(wdata), .reg_data_o_dv(wr), .status(8'h00));
+
+    wire [15:0] frac;
+    wire [6:0]  nint;
+    wire        go, pending;
+    pll_regs u_regs (
+        .clk(clk), .rst_n(rst_n), .wr(wr), .addr(addr), .wdata(wdata), .rdata(rdata),
+        .frac(frac), .nint(nint), .go(go), .pending(pending),
+        .ctrl(ctrl), .coarse(coarse), .dbg_sel(dbg_sel), .cnt_ctrl(cnt_ctrl),
+        .lock(1'b0), .lock_lost_evt(1'b0), .cal_busy(1'b0), .cal_done(1'b0), .n_range_evt(1'b0),
+        .cnt(16'h0000), .cal_code(6'd0), .n_min(7'd0), .n_max(7'd0));
+
+    wire        sd_clk;
+    sd_clkgen u_clkgen (.mod6(mod6), .sd_clk(sd_clk));
+
+    wire [15:0] frac_m;
+    wire [6:0]  nint_m;
+    wire        sd_rst_n;
+    sd_xfer u_xfer (
+        .clk(clk), .rst_n(rst_n), .frac(frac), .nint(nint), .go(go), .pending(pending), .div_rst(ctrl[3]),
+        .sd_clk(sd_clk), .frac_m(frac_m), .nint_m(nint_m), .sd_rst_n(sd_rst_n));
+
+    sd_mash111 #(.W(16)) u_sd (.clk(sd_clk), .rst_n(sd_rst_n), .nint(nint_m), .frac(frac_m), .p(p));
+endmodule
+`default_nettype wire

@@ -23,3 +23,8 @@ verilog/test/results.xml
 verilog/test/make.log
 verilog/formal/sd_mash111_*/
 verilog/formal/sd_mash111/
+verilog/test_spi/sim_build/
+verilog/test_spi/results.xml
+verilog/test_spi/make.log
+verilog/formal/sd_xfer_*/
+verilog/formal/sd_xfer/

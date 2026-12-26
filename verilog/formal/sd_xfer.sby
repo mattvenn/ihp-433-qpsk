@@ -1,0 +1,29 @@
+# Formal check of the handshake into the mod6 domain (verilog/rtl/sd_xfer.v), any clock ratio and phase.
+#   tools/osic-mac bash -c 'cd verilog/formal && sby -f sd_xfer.sby'
+# Tasks: prove (k-induction); direct and nowait are mutants and must FAIL.
+[tasks]
+prove
+direct
+nowait
+
+[options]
+multiclock on
+prove: mode prove
+prove: depth 24
+direct: mode bmc
+direct: depth 24
+nowait: mode bmc
+nowait: depth 24
+
+[engines]
+smtbmc yices
+
+[script]
+prove: read -formal -DFORMAL sd_xfer.v
+direct: read -formal -DFORMAL -DMUTANT_DIRECT sd_xfer.v
+nowait: read -formal -DFORMAL -DMUTANT_NOWAIT sd_xfer.v
+prep -top sd_xfer
+clk2fflogic
+
+[files]
+../rtl/sd_xfer.v
