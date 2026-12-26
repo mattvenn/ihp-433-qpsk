@@ -1,0 +1,5 @@
+# xschem start-up file for this repo's schematics: the IHP SG13G2 PDK's own xschemrc, then this directory
+# (block symbols) on the library path. Run xschem from xschem/ so it reads this file.
+source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+set netlist_dir [file dirname [file normalize [info script]]]/../build/xschem

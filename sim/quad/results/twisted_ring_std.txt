@@ -1,0 +1,22 @@
+÷4 quadrature: 2-stage twisted ring (Johnson counter) from two sg13g2_dfrbp_1 standard-cell flip-flops (Q and Q_N),
+A.D = B.Q_N, B.D = A.Q (Matt, 2026-12-26: buffer all four taps, dummy loads to even them). Each tap drives one
+sg13g2_inv_1 (the tap buffer); A.Q and B.Q_N also drive a flip-flop D input, so A.Q_N and B.Q get a dummy D input
+(a third dfrbp_1 with its clock held low). Ideal clock (40 ps edges) from 1.2 to 3.2 GHz, ss / tt / ff. Bench by Claude.
+Measures: does it divide by 4, and each tap's rising-edge phase against A (ideal 0 / 90 / 180 / 270 degrees).
+
+corner  f GHz  divides        B      A_N      B_N   (rising-edge phase against A, degrees; ideal 90 / 180 / 270)
+    ss   1.20    ÷4 ok    90.02   172.86   262.84
+    ss   1.74    ÷4 ok    90.04   169.78   259.76
+    ss   2.20    ÷4 ok    91.75   167.11   256.93
+    ss   2.70     FAIL   178.80   365.87   585.36
+    ss   3.20     FAIL   208.84   544.94   904.36
+    tt   1.20    ÷4 ok    90.01   174.89   264.88
+    tt   1.74    ÷4 ok    90.02   172.63   262.61
+    tt   2.20    ÷4 ok    90.03   170.76   260.74
+    tt   2.70    ÷4 ok    90.34   168.49   258.47
+    tt   3.20     FAIL    97.04   255.43   347.10
+    ff   1.20    ÷4 ok    90.01   176.54   266.54
+    ff   1.74    ÷4 ok    90.01   174.99   264.98
+    ff   2.20    ÷4 ok    90.02   173.68   263.67
+    ff   2.70    ÷4 ok    90.02   172.27   262.26
+    ff   3.20    ÷4 ok    90.08   170.74   260.73

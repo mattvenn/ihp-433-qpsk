@@ -1,0 +1,79 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=primitive
+format="@name @pinlist pll_digital"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -130 -270 130 -270 {}
+L 4 -130 270 130 270 {}
+L 4 -130 -270 -130 270 {}
+L 4 130 -270 130 270 {}
+L 7 -150 -240 -130 -240 {}
+B 5 -152.5 -242.5 -147.5 -237.5 {name=clk dir=inout sim_pinnumber=1}
+T {clk} -125 -246 0 0 0.2 0.2 {}
+L 7 -150 -200 -130 -200 {}
+B 5 -152.5 -202.5 -147.5 -197.5 {name=rst_n dir=inout sim_pinnumber=2}
+T {rst_n} -125 -206 0 0 0.2 0.2 {}
+L 7 -150 -160 -130 -160 {}
+B 5 -152.5 -162.5 -147.5 -157.5 {name=spi_cs_n dir=inout sim_pinnumber=3}
+T {spi_cs_n} -125 -166 0 0 0.2 0.2 {}
+L 7 -150 -120 -130 -120 {}
+B 5 -152.5 -122.5 -147.5 -117.5 {name=spi_sck dir=inout sim_pinnumber=4}
+T {spi_sck} -125 -126 0 0 0.2 0.2 {}
+L 7 -150 -80 -130 -80 {}
+B 5 -152.5 -82.5 -147.5 -77.5 {name=spi_mosi dir=inout sim_pinnumber=5}
+T {spi_mosi} -125 -86 0 0 0.2 0.2 {}
+L 7 -150 -40 -130 -40 {}
+B 5 -152.5 -42.5 -147.5 -37.5 {name=mod1 dir=inout sim_pinnumber=6}
+T {mod1} -125 -46 0 0 0.2 0.2 {}
+L 7 -150 0 -130 0 {}
+B 5 -152.5 -2.5 -147.5 2.5 {name=mod6 dir=inout sim_pinnumber=7}
+T {mod6} -125 -6 0 0 0.2 0.2 {}
+L 7 -150 40 -130 40 {}
+B 5 -152.5 37.5 -147.5 42.5 {name=cnt_in_b dir=inout sim_pinnumber=8}
+T {cnt_in_b} -125 34 0 0 0.2 0.2 {}
+L 7 130 -240 150 -240 {}
+B 5 147.5 -242.5 152.5 -237.5 {name=spi_miso dir=inout sim_pinnumber=9}
+T {spi_miso} 125 -246 0 1 0.2 0.2 {}
+L 7 130 -200 150 -200 {}
+B 5 147.5 -202.5 152.5 -197.5 {name=p0 dir=inout sim_pinnumber=10}
+T {p0} 125 -206 0 1 0.2 0.2 {}
+L 7 130 -160 150 -160 {}
+B 5 147.5 -162.5 152.5 -157.5 {name=p1 dir=inout sim_pinnumber=11}
+T {p1} 125 -166 0 1 0.2 0.2 {}
+L 7 130 -120 150 -120 {}
+B 5 147.5 -122.5 152.5 -117.5 {name=p2 dir=inout sim_pinnumber=12}
+T {p2} 125 -126 0 1 0.2 0.2 {}
+L 7 130 -80 150 -80 {}
+B 5 147.5 -82.5 152.5 -77.5 {name=p3 dir=inout sim_pinnumber=13}
+T {p3} 125 -86 0 1 0.2 0.2 {}
+L 7 130 -40 150 -40 {}
+B 5 147.5 -42.5 152.5 -37.5 {name=p4 dir=inout sim_pinnumber=14}
+T {p4} 125 -46 0 1 0.2 0.2 {}
+L 7 130 0 150 0 {}
+B 5 147.5 -2.5 152.5 2.5 {name=p5 dir=inout sim_pinnumber=15}
+T {p5} 125 -6 0 1 0.2 0.2 {}
+L 7 130 40 150 40 {}
+B 5 147.5 37.5 152.5 42.5 {name=coarse0 dir=inout sim_pinnumber=16}
+T {coarse0} 125 34 0 1 0.2 0.2 {}
+L 7 130 80 150 80 {}
+B 5 147.5 77.5 152.5 82.5 {name=coarse1 dir=inout sim_pinnumber=17}
+T {coarse1} 125 74 0 1 0.2 0.2 {}
+L 7 130 120 150 120 {}
+B 5 147.5 117.5 152.5 122.5 {name=coarse2 dir=inout sim_pinnumber=18}
+T {coarse2} 125 114 0 1 0.2 0.2 {}
+L 7 130 160 150 160 {}
+B 5 147.5 157.5 152.5 162.5 {name=coarse3 dir=inout sim_pinnumber=19}
+T {coarse3} 125 154 0 1 0.2 0.2 {}
+L 7 130 200 150 200 {}
+B 5 147.5 197.5 152.5 202.5 {name=coarse4 dir=inout sim_pinnumber=20}
+T {coarse4} 125 194 0 1 0.2 0.2 {}
+L 7 130 240 150 240 {}
+B 5 147.5 237.5 152.5 242.5 {name=coarse5 dir=inout sim_pinnumber=21}
+T {coarse5} 125 234 0 1 0.2 0.2 {}
+T {@symname} -40 -6 0 0 0.3 0.3 {}
+T {@name} 100 -290 0 0 0.2 0.2 {}

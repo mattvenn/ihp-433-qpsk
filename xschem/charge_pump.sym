@@ -1,0 +1,40 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -90 -90 90 -90 {}
+L 4 -90 90 90 90 {}
+L 4 -90 -90 -90 90 {}
+L 4 90 -90 90 90 {}
+L 7 -110 -60 -90 -60 {}
+B 5 -112.5 -62.5 -107.5 -57.5 {name=up dir=inout sim_pinnumber=1}
+T {up} -85 -66 0 0 0.2 0.2 {}
+L 7 -110 -20 -90 -20 {}
+B 5 -112.5 -22.5 -107.5 -17.5 {name=upb dir=inout sim_pinnumber=2}
+T {upb} -85 -26 0 0 0.2 0.2 {}
+L 7 -110 20 -90 20 {}
+B 5 -112.5 17.5 -107.5 22.5 {name=dn dir=inout sim_pinnumber=3}
+T {dn} -85 14 0 0 0.2 0.2 {}
+L 7 -110 60 -90 60 {}
+B 5 -112.5 57.5 -107.5 62.5 {name=dnb dir=inout sim_pinnumber=4}
+T {dnb} -85 54 0 0 0.2 0.2 {}
+L 7 90 -60 110 -60 {}
+B 5 107.5 -62.5 112.5 -57.5 {name=vctrl dir=inout sim_pinnumber=5}
+T {vctrl} 85 -66 0 1 0.2 0.2 {}
+L 7 -60 -110 -60 -90 {}
+B 5 -62.5 -112.5 -57.5 -107.5 {name=vdd dir=inout sim_pinnumber=6}
+T {vdd} -66 -85 0 0 0.2 0.2 {}
+L 7 -20 -110 -20 -90 {}
+B 5 -22.5 -112.5 -17.5 -107.5 {name=vapwr dir=inout sim_pinnumber=7}
+T {vapwr} -26 -85 0 0 0.2 0.2 {}
+L 7 -60 90 -60 110 {}
+B 5 -62.5 107.5 -57.5 112.5 {name=vss dir=inout sim_pinnumber=8}
+T {vss} -66 70 0 0 0.2 0.2 {}
+T {@symname} -40 -6 0 0 0.3 0.3 {}
+T {@name} 60 -110 0 0 0.2 0.2 {}

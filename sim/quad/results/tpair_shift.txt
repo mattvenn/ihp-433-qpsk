@@ -1,0 +1,22 @@
+÷4 quadrature (Matt, 2026-12-26): the twisted pair A, B (sg13g2_dfrbp_1, A.D = B.Q_N, B.D = A.Q; starts by itself)
+plus two plain copies C (D = B.Q) and D (D = C.Q), all clocked by the ring. Taps A, B, C, D are all Q outputs of
+identical cells: 0 / 90 / 180 / 270 degrees. Loads matched: each Q drives one D input and one sg13g2_inv_1 tap buffer
+(D.Q gets a dummy D input); B.Q_N drives A's D, so the other Q_N outputs get a dummy D input each. Dummy D input = a
+dfrbp_1 with its clock held low. Ideal clock (40 ps edges) 1.2-3.2 GHz, ss / tt / ff. Bench by Claude.
+
+corner  f GHz  divides        B        C        D   A duty   (phase against A, deg; ideal 90 / 180 / 270)
+    ss   1.20    ÷4 ok    89.99   180.00   270.02   49.08%
+    ss   1.74    ÷4 ok    90.01   180.02   270.04   48.71%
+    ss   2.20    ÷4 ok    92.01   182.83   273.33   48.35%
+    ss   2.70     FAIL   177.28   357.03   536.95   95.37%
+    ss   3.20     FAIL   262.38   531.33   800.65  147.04%
+    tt   1.20    ÷4 ok    89.99   180.00   270.01   49.37%
+    tt   1.74    ÷4 ok    89.99   180.00   270.02   49.10%
+    tt   2.20    ÷4 ok    89.99   180.01   270.03   48.89%
+    tt   2.70    ÷4 ok    90.39   180.44   270.47   48.60%
+    tt   3.20     FAIL    99.78   269.22     7.50   49.24%
+    ff   1.20    ÷4 ok    89.99   180.00   270.01   49.66%
+    ff   1.74    ÷4 ok    89.99   180.00   270.01   49.50%
+    ff   2.20    ÷4 ok    89.99   180.00   270.02   49.38%
+    ff   2.70    ÷4 ok    89.99   180.00   270.02   49.24%
+    ff   3.20    ÷4 ok    90.06   180.07   270.09   49.08%

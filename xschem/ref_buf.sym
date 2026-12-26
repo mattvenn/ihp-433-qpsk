@@ -1,0 +1,28 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -80 -30 80 -30 {}
+L 4 -80 30 80 30 {}
+L 4 -80 -30 -80 30 {}
+L 4 80 -30 80 30 {}
+L 7 -100 0 -80 0 {}
+B 5 -102.5 -2.5 -97.5 2.5 {name=in dir=inout sim_pinnumber=1}
+T {in} -75 -6 0 0 0.2 0.2 {}
+L 7 80 0 100 0 {}
+B 5 97.5 -2.5 102.5 2.5 {name=out dir=inout sim_pinnumber=2}
+T {out} 75 -6 0 1 0.2 0.2 {}
+L 7 -50 -50 -50 -30 {}
+B 5 -52.5 -52.5 -47.5 -47.5 {name=vdd dir=inout sim_pinnumber=3}
+T {vdd} -56 -25 0 0 0.2 0.2 {}
+L 7 -50 30 -50 50 {}
+B 5 -52.5 47.5 -47.5 52.5 {name=vss dir=inout sim_pinnumber=4}
+T {vss} -56 10 0 0 0.2 0.2 {}
+T {@symname} -40 -6 0 0 0.3 0.3 {}
+T {@name} 50 -50 0 0 0.2 0.2 {}

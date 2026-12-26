@@ -1,0 +1,22 @@
+÷4 quadrature, option A (Matt, 2026-12-26): a ring of 4 identical sg13g2_sdfbbp_1 set/reset flip-flops, D(k) = Q(k-1),
+D(1) = Q(4), no inversion; loaded with 0011 at reset (flip-flops 1-2 reset, 3-4 set; scan input off). All four taps
+are Q outputs, each driving one D input and one sg13g2_inv_1 tap buffer, so the loads match with no dummies.
+Ideal clock (40 ps edges) 1.2-3.2 GHz, ss / tt / ff; reset released in the clock's low phase after 3 cycles. Bench by Claude.
+Measures: divides by 4, each tap's rising-edge phase against Q1 (ideal 90 / 180 / 270) and Q1's duty cycle.
+
+corner  f GHz  divides       Q2       Q3       Q4  Q1 duty   (phase against Q1, deg; ideal 90 / 180 / 270)
+    ss   1.20    ÷4 ok    90.00   180.00   270.00   48.07%
+    ss   1.74     FAIL    98.79   270.00   368.82   46.82%
+    ss   2.20     FAIL   180.00   360.00   540.00   98.50%
+    ss   2.70     FAIL      nan      nan      nan     nan%
+    ss   3.20     FAIL   244.03      nan      nan     nan%
+    tt   1.20    ÷4 ok    90.00   180.00   270.00   48.61%
+    tt   1.74    ÷4 ok    90.00   180.00   270.00   47.99%
+    tt   2.20     FAIL    90.78   181.73   273.96   44.71%
+    tt   2.70     FAIL   180.00   360.00   540.00   97.60%
+    tt   3.20     FAIL   180.00   360.00   540.00  126.69%
+    ff   1.20    ÷4 ok    90.00   180.00   270.00   49.00%
+    ff   1.74    ÷4 ok    90.00   180.00   270.00   48.56%
+    ff   2.20    ÷4 ok    90.00   180.00   270.00   48.18%
+    ff   2.70    ÷4 ok    90.00   180.00   270.00   47.80%
+    ff   3.20     FAIL      nan      nan      nan     nan%

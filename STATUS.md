@@ -84,6 +84,15 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    mixed-signal run (Verilator sigma-delta + transistor 6-cell chain, 60 divisions) matches the model 63 / 63 at all
    three corners. The old mod1 window is gone at ss (fails from 0.1 ns), which backs the mod6 choice. Rows in
    `docs/verification.md`.
+0u. **÷4 quadrature divider (Matt, 2026-12-26):** twisted pair A, B (`sg13g2_dfrbp_1`, A.D = B̄, B.D = A; starts
+   by itself from any state) plus two plain copies C (D = B) and D (D = C), all on the ring clock. **All four taps are
+   Q outputs of identical cells**; loads matched with dummy D inputs; each tap into an `inv_1` buffer. ss to 2.2 GHz
+   (fails 2.7, ≥ 1.26× margin), tt 2.7, ff 3.2; phases at 1.74 GHz within 0.04° of 90 / 180 / 270, duty 48.7-49.5 %
+   (`sim/quad/tpair_shift.py`). Rejected: twisted-pair Q̄ taps 5-10° early (`twisted_ring_std.py`); 4-flop ring of
+   `sdfbbp_1` loaded at reset, exact phases but fails 1.74 GHz at ss (`ring4_std.py`). 8 flip-flops (4 dummies).
+   Still to do: the real ring clock edge and its skew to the 4 cells, the tap buffers' real load (phase interpolator).
+   **Layout (Matt): symmetric clock to the 4 cells** (one driver, equal branches, cells packed close); skew budget
+   6.4 ps per degree at 434 MHz, aim < 6 ps; check on the extraction. Pattern details: Matt at layout time.
 0v. **Floorplanning, a new approach (Matt, 2026-12-26):** estimate each block's area first, then lay the tile out
    with Matt's floorplan tool, resizing blocks freely while keeping each one's area the same. Use that floorplan to put
    the IO pins in the right places before the first real layout.
