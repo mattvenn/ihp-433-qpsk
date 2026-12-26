@@ -28,3 +28,5 @@ verilog/test_spi/results.xml
 verilog/test_spi/make.log
 verilog/formal/sd_xfer_*/
 verilog/formal/sd_xfer/
+verilog/formal/freq_cnt_*/
+verilog/formal/freq_cnt/

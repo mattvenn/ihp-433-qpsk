@@ -1,0 +1,29 @@
+Reference buffer, PFD branch (Matt, 2026-12-26): two tapered inverters, sg13g2_inv_1 then sg13g2_inv_4, on their
+own supply and ground (the dedicated VDPWR trunk), driving 10 fF (the PFD's edge-to-pulse input plus wire). Compared
+with one sg13g2_buf_1. Bench by Claude.
+
+corner buffer input edge    delay out 20-80%  VDD ps/mV  GND ps/mV
+    ss   inv2     0.1 ns  102.8 ps    29.3 ps      -0.02       0.17
+    ss   inv2     0.5 ns  200.8 ps    37.3 ps      -0.01       0.43
+    ss   inv2     1.0 ns  280.1 ps    52.0 ps       0.02       0.82
+    ss   inv2     2.0 ns  383.6 ps    77.1 ps       0.11       1.56
+    ss   buf1     0.1 ns  110.5 ps    64.3 ps      -0.09       0.19
+    ss   buf1     0.5 ns  189.9 ps    67.0 ps      -0.06       0.48
+    ss   buf1     1.0 ns  250.2 ps    72.7 ps      -0.01       0.85
+    ss   buf1     2.0 ns  328.8 ps    87.5 ps       0.13       1.54
+    tt   inv2     0.1 ns   86.8 ps    24.0 ps      -0.01       0.13
+    tt   inv2     0.5 ns  171.9 ps    34.9 ps       0.02       0.40
+    tt   inv2     1.0 ns  234.9 ps    48.7 ps       0.10       0.73
+    tt   inv2     2.0 ns  317.8 ps    69.4 ps       0.34       1.33
+    tt   buf1     0.1 ns   90.4 ps    49.0 ps      -0.05       0.14
+    tt   buf1     0.5 ns  156.2 ps    53.2 ps       0.00       0.41
+    tt   buf1     1.0 ns  204.5 ps    60.4 ps       0.11       0.72
+    tt   buf1     2.0 ns  269.9 ps    75.8 ps       0.39       1.28
+    ff   inv2     0.1 ns   74.8 ps    20.1 ps      -0.01       0.11
+    ff   inv2     0.5 ns  147.4 ps    31.8 ps       0.06       0.35
+    ff   inv2     1.0 ns  200.8 ps    43.5 ps       0.19       0.64
+    ff   inv2     2.0 ns  275.9 ps    61.3 ps       0.50       1.16
+    ff   buf1     0.1 ns   75.0 ps    37.4 ps      -0.03       0.11
+    ff   buf1     0.5 ns  130.3 ps    42.9 ps       0.06       0.35
+    ff   buf1     1.0 ns  172.8 ps    51.1 ps       0.21       0.62
+    ff   buf1     2.0 ns  233.9 ps    66.3 ps       0.54       1.13

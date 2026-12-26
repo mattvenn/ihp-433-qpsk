@@ -1,0 +1,3 @@
+tt design (9.3 pF)         C1  9.30 pF  bandwidth 1.001 MHz  phase margin  60.0 deg
+ss 0.54 V (11.0 / 11.5)    C1  8.90 pF  bandwidth 1.006 MHz  phase margin  60.0 deg
+ff 0.74 V (12.7 / 11.5)    C1 10.27 pF  bandwidth 0.989 MHz  phase margin  59.9 deg

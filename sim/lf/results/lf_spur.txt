@@ -1,0 +1,21 @@
+Leakage reference spur for the sized loop filter (Claude, 2026-12-26). Same equation as model/cp_spurs.py: the
+gate leakage is a current the charge pump replaces once per reference cycle, a train of packets whose 25 MHz
+fundamental (2 x I_leak) ripples Vctrl through the filter's impedance and frequency-modulates the ring.
+Leakage = gate area (C1 810 + C2 63 um^2) x pA/um^2 from sim/lf/results/lf_moscap.txt.
+filter: C1 9.28 pF, C2 0.718 pF, R 64.0 kOhm, I_cp 178 uA; gate area 873 um^2
+
+    case  Vctrl    I_leak    ripple  spur at carrier  static offset
+ ss 40 C   0.54     1.5 nA  27.09 uV       -105.0 dBc       0.3 ps
+ ss 40 C   0.64     3.5 nA  61.48 uV        -97.9 dBc       0.8 ps
+ ss 40 C   0.74     7.3 nA 128.12 uV        -91.5 dBc       1.6 ps
+ ss 40 C   0.93    25.1 nA 440.09 uV        -80.8 dBc       5.6 ps
+ tt 40 C   0.54     6.5 nA 113.68 uV        -92.6 dBc       1.5 ps
+ tt 40 C   0.64    14.4 nA 252.51 uV        -85.7 dBc       3.2 ps
+ tt 40 C   0.74    29.5 nA 517.06 uV        -79.4 dBc       6.6 ps
+ tt 40 C   0.93    98.1 nA 1721.33 uV        -69.0 dBc      22.1 ps
+ ff 40 C   0.54    26.6 nA 466.36 uV        -80.3 dBc       6.0 ps
+ ff 40 C   0.64    57.8 nA 1013.18 uV        -73.6 dBc      13.0 ps
+ ff 40 C   0.74   116.2 nA 2037.80 uV        -67.5 dBc      26.1 ps
+ ff 40 C   0.93   375.0 nA 6577.53 uV        -57.3 dBc      84.4 ps
+
+old estimate (model/cp_spurs.py, ff 40 C, 0.93 V, 39.3 nA per 0.91 pF x 10 pF = 432 nA): -56.1 dBc

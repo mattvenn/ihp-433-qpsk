@@ -236,6 +236,7 @@ body.fbmode main, body.fbmode main *{cursor:crosshair !important}
 .stp{display:inline-flex; align-items:center; gap:.35rem; border:1px solid currentColor; border-radius:999px; padding:0 .55rem; font-size:.78rem; font-family:var(--mono); white-space:nowrap; vertical-align:middle; line-height:1.5}
 .stp i{display:inline-block; width:.62rem; height:.62rem; border-radius:50%; border:1.5px solid currentColor; box-sizing:border-box}
 .st-sim{color:#5cc8da} .st-sim i{background:currentColor}
+.st-rtl{color:#8fb8ff} .st-rtl i{background:linear-gradient(0deg, currentColor 50%, transparent 50%)}
 .st-mod{color:#f0954a} .st-mod i{background:linear-gradient(90deg, currentColor 50%, transparent 50%)}
 .st-plan{color:#b4a9cf} .st-plan i{border-style:dotted}
 .st-fut{color:#7d7196} .st-fut i{border-style:dotted; opacity:.7}
@@ -525,10 +526,10 @@ const B = {
   pfd: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_pfd.py', plot: () => figPfd()},
   cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cplib.py', plot: () => figCp()},
   rep: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_dc_pb.py', plot: () => figRep()},
-  lf: {lvl: 'loop', st: 'mod', doc: 'model/README.md', code: 'model/cp_spurs.py', plot: () => figLf()},
-  div: {lvl: 'loop', st: 'plan', doc: 'model/README.md', code: 'model/pll_model.py', plot: () => figDiv()},
-  mmd: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmd()},
-  mmdsd: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmdSd()},
+  lf: {lvl: 'loop', st: 'mod', doc: 'STATUS.md', code: 'sim/lf/lf_moscap.py', plot: () => figLf()},
+  div: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'sim/div/div_chain6.py', plot: () => figDiv()},
+  mmd: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmd()},
+  mmdsd: {lvl: 'loop', st: 'sim', doc: 'docs/verification.md', code: 'sim/div/div_chain6_cosim.py', plot: () => figMmdSd()},
   bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/bias_dac_ring.py', plot: () => figBias()},
   cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/coarse_dac.py', plot: () => figCdac()},
   fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/fine/fine_leg_full.py', plot: () => figFine()},
@@ -539,7 +540,7 @@ const B = {
   drv: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/pn_mask.py', plot: () => figDrv()},
   board: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/etsi_mask.py', plot: () => figBoard()},
   rx: {lvl: 'tx', st: 'fut', doc: 'README.md', plot: () => ''},
-  ctl: {lvl: 'dig', st: 'plan', doc: 'STATUS.md', plot: () => figCtl()},
+  ctl: {lvl: 'dig', st: 'rtl', doc: 'docs/spi_registers.md', code: 'verilog/rtl/pll_digital.v', plot: () => figCtl()},
   supply: {lvl: 'dig', doc: 'CLAUDE.md', plot: () => figSupply()},
   more: {lvl: 'story', more: false, plot: () => figMore()},
 };
@@ -547,12 +548,13 @@ const HALF = {loop: 'Reference and loop', vco: 'VCO and tuning', tx: 'Transmitte
 /* status: [short tag in the diagram, name, what it means] */
 const STL = {
   sim: ['sim', 'simulated', 'transistor level, schematic simulations'],
+  rtl: ['RTL', 'RTL tested', 'digital: Verilog written and tested in simulation and with formal proofs; not placed or laid out yet'],
   mod: ['model', 'sized / modelled', 'values chosen and checked with a model or ideal parts; no transistor-level design yet'],
   plan: ['planned', 'planned', 'decided, not designed yet'],
   fut: ['later', 'later', 'a later stage of the project'],
   off: ['', 'off chip', 'on the demo board'],
 };
-const STC = {sim: '#5cc8da', mod: '#f0954a', plan: '#b4a9cf', fut: '#7d7196', off: '#81749e'};   // blue, orange, grey: no red or green
+const STC = {sim: '#5cc8da', rtl: '#8fb8ff', mod: '#f0954a', plan: '#b4a9cf', fut: '#7d7196', off: '#81749e'};   // blue, orange, grey: no red or green
 const stPill = st => st && STL[st] ? `<span class="stp st-${st}" style="color:${STC[st]}" title="${STL[st][2]}"><i></i>${STL[st][1]}</span>` : '';   // inline colour: .blk span would grey it
 
 // ------------------------------------------------------------------ figures
@@ -573,7 +575,7 @@ const logspace = (a, b, n) => Array.from({length: n}, (_, i) => Math.pow(10, Mat
 /* the status of every block page, for the opening page's list */
 function stList() {
   const ids = Object.keys(B).filter(id => B[id].st && B[id].st !== 'off');
-  return ['sim', 'mod', 'plan', 'fut'].map(s => {
+  return ['sim', 'rtl', 'mod', 'plan', 'fut'].map(s => {
     const l = ids.filter(id => B[id].st === s);
     return l.length ? `<div class="strow">${stPill(s)}<span>${l.map(id => `<button type="button" class="xref" data-block="${id}">${T(id, 'short') || nm(id)}</button>`).join(', ')}</span></div>` : '';
   }).join('');
@@ -638,11 +640,21 @@ function figLf() {
   let i = 0; while (i < f.length - 1 && mag[i + 1] > 0) i++;
   const u = mag[i] / (mag[i] - mag[i + 1]), fc = f[i] * Math.pow(f[i + 1] / f[i], u), z = lfG(fc), pm = 180 + Math.atan2(z[1], z[0]) * 180 / Math.PI;
   const fz = 1 / (2 * Math.PI * LF.r * LF.c1), fp = (LF.c1 + LF.c2) / (2 * Math.PI * LF.r * LF.c1 * LF.c2), x = f.map(v => v / 1e6);
-  return `<div class="readouts">${ro('C1', '9.28 pF')}${ro('R', '64 kΩ')}${ro('C2', '0.72 pF')}${ro('zero', (fz / 1e3).toFixed(0) + ' kHz')}${ro('third pole', (fp / 1e6).toFixed(2) + ' MHz')}${ro('crossover, computed here', (fc / 1e6).toFixed(2) + ' MHz')}${ro('phase margin, computed here', pm.toFixed(1) + '°')}${ro('MOS capacitor area', '1,100 µm²', '', 'about; model/README.md Table VI')}</div>` +
+  return `<div class="readouts">${ro('C1', '9.28 pF')}${ro('R', '64 kΩ')}${ro('C2', '0.72 pF')}${ro('zero', (fz / 1e3).toFixed(0) + ' kHz')}${ro('third pole', (fp / 1e6).toFixed(2) + ' MHz')}${ro('crossover, computed here', (fc / 1e6).toFixed(2) + ' MHz')}${ro('phase margin, computed here', pm.toFixed(1) + '°')}</div>` +
     fig('open-loop gain: charge pump 178 µA, this filter, Kvco 41.3 MHz/V, ÷ 69.43', plot({series: [{d: {x, y: mag}, color: 'var(--sig)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'gain (dB)', h: 180, ylim: [-60, 80],
       hl: [{y: 0, color: '#b4a9cf', label: '0 dB', left: true}], vl: [{x: fc / 1e6, color: 'var(--tx)', label: `${(fc / 1e6).toFixed(2)} MHz`}]}), 'computed in the page from the values') +
     fig('open-loop phase', plot({series: [{d: {x, y: ph}, color: 'var(--tx)', w: 2}], xlog: true, xl: 'frequency (MHz)', yl: 'phase (°)', h: 150, ylim: [-185, -85],
-      hl: [{y: -180, color: '#b4a9cf', label: '−180°', left: true}], vl: [{x: fc / 1e6, color: 'var(--sig)', label: `${pm.toFixed(0)}° margin`}]}), 'the same');
+      hl: [{y: -180, color: '#b4a9cf', label: '−180°', left: true}], vl: [{x: fc / 1e6, color: 'var(--sig)', label: `${pm.toFixed(0)}° margin`}]}), 'the same') +
+    figLfCap();
+}
+/* the loop filter's NMOS capacitors (Matt, 2026-12-26): C against Vctrl from sim/lf/results/lf_moscap.txt */
+function figLfCap() {
+  const ro2 = `<div class="readouts">${ro('C1 area, 81 fingers', '810 µm²', '', 'NMOS, 2 × 5 µm fingers, sized at 11.5 fF/µm² (Matt); STATUS.md 0w')}${ro('C2 area, 6 fingers', '63 µm²')}${ro('C at Vctrl 0.54-0.74 V, fF/µm²', '11.0-12.7', '', 'ss / tt / ff, 20 / 40 °C; 91-97 % of the value at 1 V')}${ro('bandwidth over that spread, MHz', '0.989-1.006', '', 'C1 and C2 scaled together, sim/lf/results/lf_cscale.txt')}${ro('phase margin over that spread', '59.9-60.0°')}${ro('worst leakage spur in the band', '−67.5 dBc', '', 'ff, 40 °C, Vctrl 0.74 V, 116 nA; sim/lf/results/lf_spur.txt')}</div>`;
+  const L = D.lf; if (!L) return ro2 + NODATA('loop-filter capacitor');
+  const col = {ss: 'var(--sig)', tt: '#f1edf8', ff: 'var(--tx)'}, dash = {ss: '6 4', tt: '', ff: '2 3'};
+  const series = ['ss', 'tt', 'ff'].map(c => ({d: {x: L.vc, y: L.c[c + '_40']}, color: col[c], label: `${c}, 40 °C`, w: 2.2, dash: dash[c]}));
+  return ro2 + fig('NMOS capacitor, gate on Vctrl: capacitance per µm² against Vctrl (shaded: the band in use after calibration, 0.54-0.74 V)', plot({series, xl: 'Vctrl (V)', yl: 'C (fF/µm²)', h: 190, xlim: [0.3, 1.0], ylim: [7, 13.5],
+    bands: [{x0: 0.54, x1: 0.74, color: '#ffffff10'}]}), 'sim/lf/results/lf_moscap.txt, transistor level (sg13_lv_nmos), 1 MHz AC');
 }
 /*MMD-BEGIN: the AI's ideal behavioural model of the divider chain; docs/explainer/test_divider.mjs runs this exact text */
 /* Vaucher's modular multi-modulus divider (JSSC 2000): n ÷2/3 cells in a row, N = 2^n + sum p_k 2^k.
@@ -697,7 +709,7 @@ function sdMod(order, nInt, frac, B = 24) {
 const sdExact = (frac, B = 24) => Math.round(frac * 2 ** B) / 2 ** B;   // the fraction the accumulator really adds
 /*MMD-END*/
 function figDiv() {
-  return `<div class="readouts">${ro('N on average', '69.4272')}${ro('ΣΔ modulator', 'MASH-1-1-1')}${ro('phase error at the carrier, 1 kHz - 12.5 MHz', '4.03° rms', '', 'model, 1 MHz bandwidth; VCO 54 %, ΣΔ 44 %')}${ro('with a 10-phase divider (option)', '2.04° rms', '', 'model, about 2.26 MHz bandwidth; not decided')}</div>` +
+  return `<div class="readouts">${ro('N on average', '69.4272')}${ro('ΣΔ modulator, 16 bits', 'MASH-1-1-1', '', 'verilog/rtl/sd_mash111.v')}${ro('transistor chain + RTL ΣΔ = model', '63 / 63', '', 'divisions after reset, at each of ss / tt / ff, N 67-72; sim/div/results/div_chain6_cosim_*.txt')}${ro('phase error at the carrier, 1 kHz - 12.5 MHz', '4.03° rms', '', 'model, 1 MHz bandwidth; VCO 54 %, ΣΔ 44 %')}${ro('with a 10-phase divider', '2.04° rms', '', 'model, about 2.26 MHz bandwidth; not for this tapeout (Matt, 2026-12-25)')}</div>` +
     figImg('model_pn_ring', 'Fig. 2 of the model: phase noise at the carrier per source, and against loop bandwidth', 'docs/img/model_phase_noise_ring.png, model/pll_model.py');
 }
 /* the divider chain pages (mmd: a fixed N; mmdsd: N from a sigma-delta modulator), both on the model above */
@@ -821,7 +833,7 @@ function sdData(order) {
 }
 function figMmdSd() {
   const ord = S.sdOrd || 3, D_ = sdData(ord), j = S.sdCyc || 0, seq = D_.seq.slice(0, SD_SHOW);
-  const ctl = `<div class="segrow"><span>sigma-delta order (illustration, not decided)</span><div class="seg small" role="group" aria-label="sigma-delta order">${SD_ORD.map(([v, t]) => `<button type="button" data-sdord="${v}" aria-pressed="${v === ord}">${t}</button>`).join('')}</div>
+  const ctl = `<div class="segrow"><span>sigma-delta order (illustration; the RTL is MASH 1-1-1)</span><div class="seg small" role="group" aria-label="sigma-delta order">${SD_ORD.map(([v, t]) => `<button type="button" data-sdord="${v}" aria-pressed="${v === ord}">${t}</button>`).join('')}</div>
     <span>reference cycle</span><button type="button" class="playbtn" data-sdstep="-1" aria-label="previous reference cycle">◀</button><b id="sdCv" class="num" style="min-width:3ch; text-align:center">${j}</b><button type="button" class="playbtn" data-sdstep="1" aria-label="next reference cycle">▶</button></div>`;
   const mean = D_.mean, ros = `<div class="readouts">${ro('N range', `${D_.lo}-${D_.hi}`)}${ro(`average over ${D_.n.toLocaleString('en-GB')} cycles`, mean.toFixed(4))}${ro('average output frequency', (RINGF / mean).toFixed(4) + ' MHz')}${ro(`cycle ${j}: N, p5…p0`, `${seq[j]}, ${mmdBits(seq[j], 6).reverse().join('')}`)}${ro('its period in the model, ring cycles', D_.per[j])}</div>`;
   const x = seq.map((_, i) => i);
@@ -1055,9 +1067,19 @@ function figBoard() {
   return `<div class="readouts">${ro('3rd harmonic without a filter', 'about −11.7 dBc', '', 'model/README.md, square-wave output into 50 Ω')}${ro('limit above 1 GHz', '−30 dBm')}${ro('filter needed', 'about 20-30 dB at the 3rd')}${ro('GF180 board filter, simulated', '−55 to −60 dBc', 'mid', 'a paper design, not built or measured')}</div>`;
 }
 function figCtl() {
-  return fig('what the control logic will do', tbl([['part', 'job', 'status'], ['coarse-code search', 'count the ring against the 25 MHz reference, pick the coarse DAC code nearest 1735.68 MHz', stPill('plan')],
-    ['lock detector', 'check that f_div stays in step with the reference', stPill('plan')], ['ΣΔ modulator', 'third-order MASH: set the divider\'s N each cycle so it averages 69.4272', stPill('plan')],
-    ['SPI registers', 'the RP2350 writes the codes and settings and reads the status', stPill('plan')], ['symbols to tap weights', 'how the data reaches the interpolator: not decided', stPill('plan')]]), 'Verilog, STATUS.md roadmap');
+  const R_ = [['0x0', 'FRAC_L', 'R/W', 'frac[7:0] (holding)'], ['0x1', 'FRAC_H', 'R/W', 'frac[15:8] (holding); reset 0x6D5D = 27997: N 69.4272'], ['0x2', 'NINT', 'R/W', 'nint; a write copies {nint, frac} into the ΣΔ'],
+    ['0x3', 'FRAC_L_GO', 'W', 'writes FRAC_L and copies, one frame'], ['0x4', 'CTRL', 'R/W', 'sd_en, sd_order, div_rst, cp_off'], ['0x5', 'COARSE', 'R/W', 'coarse code (6 bits), cal_man, cal_go'],
+    ['0x6', 'DBG_SEL', 'R/W', 'analog and digital debug outputs (register only so far)'], ['0x7', 'CNT_CTRL', 'R/W', 'frequency counter: gate, start, source'], ['0x8', 'ID', 'R', '0xA1: proves the SPI link'],
+    ['0x9', 'STATUS', 'R', 'lock, lock lost, cal busy / done, pending, N out of range, counter busy / done'], ['0xA', 'CNT_L', 'R', 'count[7:0]'], ['0xB', 'CNT_H', 'R', 'count[15:8]'],
+    ['0xC', 'CAL_CODE', 'R', 'the code the calibration chose (not wired yet)'], ['0xD', 'N_MIN', 'R', 'smallest N since the last read (not wired yet)'], ['0xE', 'N_MAX', 'R', 'largest N since the last read (not wired yet)'], ['0xF', 'SCRATCH', 'R/W', 'read-back test']];
+  return `<div class="readouts">${ro('cocotb tests (Verilator)', '13 / 13 pass', '', '9 mutants fail 1-6 tests each; a 10th (no synchroniser on the counter) is caught only by the formal proof; verilog/test_spi/make.log')}${ro('formal proofs (sby): handshake, counter', 'both prove', '', 'any clock ratio and phase; verilog/formal')}${ro('cells before placement, µm²', '≈ 23,400', '', '1,159 cells, 292 flip-flops (yosys, sg13g2 typical); 2 × 2 tiles are about 127,000 µm²')}${ro('SPI pins', 'uio[0..3]', '', 'CS, MOSI, MISO, SCK: the Tiny Tapeout standard')}</div>` +
+    fig('what the control logic does', tbl([['part', 'job', 'status'], ['SPI registers', 'Caio Alonso\'s silicon-proven SPI peripheral, unchanged, and our register bank: the RP2350 writes the codes and settings and reads the status', stPill('rtl')],
+    ['handshake into mod6', 'copies a new {nint, frac} word into the ΣΔ\'s clock domain in one go, so a channel change can\'t tear', stPill('rtl')],
+    ['ΣΔ modulator', 'MASH 1-1-1, 16 bits, clocked by mod6: sets the divider\'s N each division so it averages 69.4272', stPill('rtl')],
+    ['frequency counter', 'counts mod1 (or a second clock) over 256-32768 project-clock cycles: the ring at each coarse code with the loop open', stPill('rtl')],
+    ['coarse-code search', 'count the ring against the 25 MHz reference, pick the coarse DAC code nearest 1735.68 MHz', stPill('plan')],
+    ['lock detector', 'check that f_div stays in step with the reference', stPill('plan')], ['symbols to tap weights', 'how the data reaches the interpolator: not decided', stPill('plan')]]), 'verilog/rtl/, STATUS.md') +
+    fig('the 16 SPI registers (8 bits each; a draft, several fields still to confirm)', tbl([['addr', 'name', 'R/W', 'what it holds']].concat(R_)), 'docs/spi_registers.md');
 }
 function figSupply() {
   return fig('the two supplies', tbl([['rail', 'voltage', 'what it powers'], ['VDPWR', '1.2 V; corners 1.16 / 1.2 / 1.23 V',  'the core: ring, bias, DACs, fine leg, the charge pump\'s sources and output stages, the logic (and Tiny Tapeout\'s own multiplexer)'],
@@ -1082,7 +1104,7 @@ function chipBlocks(f) {
   return Object.keys(B).filter(id => B[id].lvl === f).sort((a, b) => ti(a) - ti(b))
     .map(id => `<button type="button" class="blk ${f}" data-block="${id}"><b>${nm(id)}</b><span>${stPill(B[id].st)} ${T(id, 'sub')}</span></button>`).join('');
 }
-const stLegend = () => `<div class="stlegend">${['sim', 'mod', 'plan', 'fut'].map(s => `<span>${stPill(s)} ${STL[s][2]}</span>`).join('')}<span><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="none" stroke="#81749e" stroke-dasharray="5 3"/></svg> off chip (the demo board)</span></div>`;
+const stLegend = () => `<div class="stlegend">${['sim', 'rtl', 'mod', 'plan', 'fut'].map(s => `<span>${stPill(s)} ${STL[s][2]}</span>`).join('')}<span><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="none" stroke="#81749e" stroke-dasharray="5 3"/></svg> off chip (the demo board)</span></div>`;
 function chipPage() {
   const f = S.focus, nar = !fits();
   return `<div class="chippage">
@@ -1103,7 +1125,7 @@ const DG = {
     ['xpfd', 'PFD', 'latch, 292-435 ps', 310, 30, 110, 56, 'loop', 'loop', 'sim'],
     ['xcp', 'charge pump', '178 µA', 460, 20, 130, 76, 'loop', 'loop', 'sim'],
     ['xlf', 'loop filter', '9.28p · 64k · 0.72p', 630, 20, 150, 76, 'loop', 'loop', 'mod'],
-    ['xdiv', 'divider ÷ N', 'N ≈ 69.43', 440, 122, 160, 54, 'loop', 'loop', 'plan'],
+    ['xdiv', 'divider ÷ N', 'N 64-127, ≈ 69.43', 440, 122, 160, 54, 'loop', 'loop', 'sim'],
     ['xbias', 'bias B', 'PTAT + CTAT', 20, 232, 120, 56, 'bias', 'vco', 'sim'],
     ['xfilt', 'RC filters', 'vbf, vbbf', 170, 232, 140, 56, 'bias', 'vco', 'sim'],
     ['xcdac', 'coarse DAC', '6 bit + base', 340, 232, 130, 56, 'vco', 'vco', 'sim'],
@@ -1116,13 +1138,14 @@ const DG = {
     ['pad:tx', 'pads', '', 55, 525, 60, 22, 'pad', 'tx', ''],
     ['board', 'board', 'low-pass, antenna', 20, 560, 130, 40, 'board', 'tx', 'plan'],
     ['xrx', 'receiver', 'mixers, baseband', 700, 450, 150, 56, 'fut', 'tx', 'fut'],
-    ['macro', 'control logic', 'Verilog', 880, 22, 160, 568, 'dig', 'dig', 'plan'],
+    ['macro', 'control logic', 'Verilog', 880, 22, 160, 568, 'dig', 'dig', 'rtl'],
     ['pad:spi', 'SPI', 'RP2350', 1056, 45, 56, 22, 'pad', 'dig', ''], ['pad:data', 'data', 'RP2350', 1056, 509, 56, 22, 'pad', 'dig', ''],
     ['sup:vd', 'VDPWR 1.2 V', 'core', 20, 614, 500, 26, 'sup', 'dig', ''], ['sup:va', 'VAPWR 3.3 V', 'amplifiers, TX', 540, 614, 500, 26, 'sup', 'dig', ''],
   ],
   // the control logic's parts, drawn inside it so each one can be picked: [id, name, x, y, w, h]
-  sub: [['macro:spi', 'SPI registers', 892, 36, 136, 40], ['macro:lock', 'lock detector', 892, 86, 136, 40], ['macro:sd', 'ΣΔ modulator', 892, 136, 136, 40],
-    ['macro:cal', 'coarse-code search', 892, 370, 136, 40], ['macro:sym', 'symbols → weights', 892, 500, 136, 40]],
+  // [id, name, x, y, w, h, status]
+  sub: [['macro:spi', 'SPI registers', 892, 36, 136, 40, 'rtl'], ['macro:lock', 'lock detector', 892, 86, 136, 40, 'plan'], ['macro:sd', 'ΣΔ modulator', 892, 136, 136, 40, 'rtl'],
+    ['macro:cnt', 'frequency counter', 892, 320, 136, 40, 'rtl'], ['macro:cal', 'coarse-code search', 892, 370, 136, 40, 'plan'], ['macro:sym', 'symbols → weights', 892, 500, 136, 40, 'plan']],
   // [net, class, from, to, points, label options]
   wires: [
     ['', 'loop', 'rp', 'xrefb', [[130, 58], [160, 58]]],
@@ -1154,8 +1177,8 @@ const TIP = {
   xrefb: 'Reference input buffer: squares up the 25 MHz clock from the pin for the PFD. Planned.',
   xpfd: 'Phase-frequency detector (PFD): compares the reference with the divided ring and turns the difference into UP and DN pulses. A reset delay of 292-435 ps (Matt\'s latch PFD, simulated at schematic level) means there is no dead zone.',
   xcp: 'Charge pump: pushes about 180-210 µA (178 µA design value) into the loop filter for as long as UP is on, and pulls it out for DN. A replica-bias loop matches UP to DN. Simulated at transistor level.',
-  xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth; MOS capacitors, as CMOS5L has no MIM.',
-  xdiv: 'Feedback divider: divides the 1.74 GHz ring by N, 69.4272 on average, so it can be compared with the 25 MHz reference. Planned.',
+  xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth. CMOS5L has no MIM, so C1 and C2 are NMOS capacitors (810 and 63 µm², gate on Vctrl), characterised at transistor level; R not designed yet.',
+  xdiv: 'Feedback divider: divides the 1.74 GHz ring by N, 69.4272 on average, so it can be compared with the 25 MHz reference: six ÷2/3 cells, N 64-127. Simulated at transistor level with the ΣΔ changing N every division, at ss / tt / ff.',
   xbias: 'Bias reference B: adds a current that rises with temperature (PTAT) to one that falls (CTAT), so the ring hardly moves with temperature or the process corner.',
   xfilt: 'RC filters on the DAC\'s two bias lines: about 100 kHz on the bits\' line vbf, 1.5 MΩ and 10 pF on the base\'s line vbbf. They keep the reference\'s noise off the ring.',
   xcdac: 'Coarse DAC (digital-to-analog converter): a base current of about 146 µA plus 6 binary bits of about 1.7 µA, drawn from the ring\'s bottom rail vg. Set once by calibration.',
@@ -1168,13 +1191,14 @@ const TIP = {
   'pad:tx': 'The analog pins: Tiny Tapeout\'s analog switch (12.6 Ω, simulated) and the pad.',
   board: 'On the demo board: a low-pass filter for the harmonics, then the antenna. Planned.',
   xrx: 'The receiver comes later; the same I and Q clocks will drive its mixers.',
-  macro: 'Control logic, in Verilog: calibration, lock detection, the ΣΔ modulator and the SPI registers. Planned.',
-  'macro:spi': 'SPI (Serial Peripheral Interface) registers: the RP2350 sets the codes and reads the status here.',
+  macro: 'Control logic, in Verilog: the SPI registers, the ΣΔ modulator and a frequency counter are written and tested; the calibration and the lock detector are planned.',
+  'macro:spi': 'SPI (Serial Peripheral Interface) registers: Caio Alonso\'s silicon-proven SPI peripheral and 16 registers of 8 bits; the RP2350 sets the codes and reads the status here. RTL tested.',
   'macro:lock': 'Lock detector: checks that the divided ring stays in step with the reference.',
-  'macro:sd': 'ΣΔ (sigma-delta) modulator, third-order MASH: picks the divider\'s whole-number N each cycle so it averages 69.4272.',
+  'macro:sd': 'ΣΔ (sigma-delta) modulator, third-order MASH, 16 bits: picks the divider\'s whole-number N each division so it averages 69.4272. Clocked by the divider\'s mod6. RTL tested, and run with the transistor-level divider.',
+  'macro:cnt': 'Frequency counter: counts the divider output (or a second clock) over 256-32768 project-clock cycles, read through SPI. For debug and, later, the coarse calibration. RTL tested.',
   'macro:cal': 'Coarse-code search: counts the ring against the reference and picks the coarse DAC code nearest 1.74 GHz.',
   'macro:sym': 'Symbols to tap weights: how the data reaches the interpolator is not decided yet.',
-  'pad:spi': 'SPI pins from the RP2350. Which pins: not decided.',
+  'pad:spi': 'SPI pins from the RP2350: the Tiny Tapeout standard, uio[0..3] = CS, MOSI, MISO, SCK.',
   'pad:data': 'The data to send, from the RP2350. Which pins: not decided.',
   'sup:vd': 'VDPWR, 1.2 V: the core supply (also Tiny Tapeout\'s own multiplexer and controller).',
   'sup:va': 'VAPWR, 3.3 V: a separate supply on the 2-tile-high templates, only for our project and the analog multiplexers.',
@@ -1182,11 +1206,11 @@ const TIP = {
 const tipAttr = t => t ? ` data-tip="${esc(t).replace(/"/g, '&quot;')}"` : '';
 // explainer page <-> diagram boxes
 const B2DG = {ref: ['rp', 'xrefb'], pfd: ['xpfd'], cp: ['xcp'], lf: ['xlf'], div: ['xdiv', 'macro:sd'], bias: ['xbias', 'xfilt'], cdac: ['xcdac'], fine: ['xfine'], ring: ['xring'],
-  quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cal', 'pad:spi', 'pad:data'],
+  quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cnt', 'macro:cal', 'pad:spi', 'pad:data'],
   supply: ['sup:vd', 'sup:va'], rep: [], mmd: [], mmdsd: [], intro: [], more: []};
 const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
 const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
-const DGDASH = {sim: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
+const DGDASH = {sim: '', rtl: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
 /* the status tag, straddling a block's top edge at its right end */
 const dgTag = (st, x, y) => st && STL[st] && STL[st][0] ? `<g pointer-events="none"><rect x="${x - 50}" y="${y - 7}" width="46" height="13" rx="6.5" fill="#0c0818" stroke="${STC[st]}"/><text x="${x - 27}" y="${y + 3}" font-size="8.5" text-anchor="middle" fill="${STC[st]}" font-family="var(--mono)">${STL[st][0]}</text></g>` : '';
 /* opts: hl (diagram ids to light; everything else dims), small (no net labels), cls, vb (viewBox) */
@@ -1220,13 +1244,13 @@ function dgSVG(opts = {}) {
       o.push(`<text x="${x + 8}" y="${y + 20}" font-size="13" font-weight="600" fill="#f1edf8">${name}</text>`);
       if (sub && h > 26) o.push(`<text x="${x + 8}" y="${y + 34}" font-size="10" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
     }
-    o.push(id === 'macro' ? '' : dgTag(st, x + w - 2, y), '</g>');   // the logic's parts are all planned: no tag on the box under the section label
+    o.push(id === 'macro' ? '' : dgTag(st, x + w - 2, y), '</g>');   // the logic's parts carry their own tags: none on the box under the section label
   }
-  for (const [id, name, x, y, w, h] of DG.sub) {
-    const lit = on(id), sel = hl && lit;
+  for (const [id, name, x, y, w, h, st] of DG.sub) {
+    const lit = on(id), sel = hl && lit, dash = DGDASH[st] ? ` stroke-dasharray="${DGDASH[st]}"` : '';
     o.push(`<g opacity="${lit ? 1 : DIM}"${tipAttr(TIP[id])} class="hit dgb" role="button" tabindex="0" data-block="${DG2B[id]}" aria-label="${nm(DG2B[id])}">
-      <rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${DGC.dig}" fill-opacity="${sel ? .35 : .15}" stroke="${DGC.dig}" stroke-width="${sel ? 3 : 1}" stroke-dasharray="2 3"/>
-      <text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="11" text-anchor="middle" fill="#f1edf8">${name}</text></g>`);
+      <rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${DGC.dig}" fill-opacity="${sel ? .35 : .15}" stroke="${DGC.dig}" stroke-width="${sel ? 3 : 1}"${dash}/>
+      <text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="11" text-anchor="middle" fill="#f1edf8">${name}</text>${dgTag(st, x + w - 2, y)}</g>`);
   }
   // the ring's five inverters, inside its box
   const ringOn = on('xring') ? 1 : DIM;

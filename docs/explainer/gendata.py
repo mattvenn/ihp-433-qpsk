@@ -12,6 +12,7 @@ Sources (see README.md):
   sim/bias/results/bias_tc_sweep.json                     bias B branch currents and the ring, 10-50 C, ss / tt / ff
   sim/dac/results/coarse_dac.txt                          coarse DAC currents and Monte Carlo
   sim/fine/results/fine_leg_full.txt                      fine leg Kvco and range
+  sim/lf/results/lf_moscap.txt                            loop-filter MOS capacitor C and gate leakage against Vctrl
   docs/img/*.png                                          existing figures, embedded as they are
 A missing file is reported and its view shows a "no data" note; the page still builds.
 
@@ -168,6 +169,31 @@ def fine():
                             'kv': [float(m.group(7)), float(m.group(8))], 'kmid': float(m.group(9)), 'range': float(m.group(10))})
 
 
+def lf():
+    """The loop filter's NMOS capacitor: C (fF/um^2) and gate leakage (pA/um^2) against Vctrl, per corner and
+    temperature (columns ss_20 ... ff_40), from the two tables of lf_moscap.txt."""
+    p = path('sim/lf/results/lf_moscap.txt')
+    if not p:
+        return None
+    s = open(p).read()
+    cpart, _, lpart = s.partition('\ngate leakage (pA')
+    head = re.search(r'^Vctrl\s+(.*)$', cpart, re.M).group(1).split()
+    out = {'cols': head, 'vc': [], 'c': {h: [] for h in head}, 'leak': {h: [] for h in head}}
+    for m in re.finditer(r'^\s*(\d\.\d+)((?:\s+[\d.]+\s+\(\s*\d+ %\)){' + str(len(head)) + r'})\s*$', cpart, re.M):
+        out['vc'].append(float(m.group(1)))
+        for h, v in zip(head, re.findall(r'([\d.]+)\s+\(', m.group(2))):
+            out['c'][h].append(float(v))
+    lv = []
+    for m in re.finditer(r'^\s*(\d\.\d+)((?:\s+[\d.]+){' + str(len(head)) + r'})\s*$', lpart, re.M):
+        lv.append(float(m.group(1)))
+        for h, v in zip(head, m.group(2).split()):
+            out['leak'][h].append(float(v))
+    if not out['vc'] or lv != out['vc']:
+        raise SystemExit('lf_moscap.txt: could not read the C and leakage tables')
+    report.append(f'sim     sim/lf/results/lf_moscap.txt ({len(lv)} Vctrl points, {len(head)} cases)')
+    return out
+
+
 # ------------------------------------------------------------------ pictures
 IMAGES = {
     'pfd_timing': 'docs/img/pfd_timing.png',
@@ -213,7 +239,7 @@ def words():
 
 def main():
     sys.path.insert(0, HERE)
-    payload = {'cp': cp(), 'pn': pn(), 'bias': bias(), 'biasT': bias_t(), 'cdac': cdac(), 'fine': fine(),
+    payload = {'cp': cp(), 'pn': pn(), 'bias': bias(), 'biasT': bias_t(), 'cdac': cdac(), 'fine': fine(), 'lf': lf(),
                'img': {k: picture(v) for k, v in IMAGES.items()}, 'text': words()}
     blob = base64.b64encode(gzip.compress(json.dumps(payload, separators=(',', ':'), allow_nan=False).encode(), 9)).decode()
     brand = base64.b64encode(open(os.path.join(HERE, 'brand_header.jpg'), 'rb').read()).decode()   # Zero to ASIC Course header art

@@ -1,0 +1,47 @@
+# Formal check of the frequency counter's clock crossing (verilog/rtl/freq_cnt.v), any clock ratio and phase, with a
+# model of a metastable gate sample (each flip-flop that samples a changing gate may resolve either way).
+# Written by Claude (2026-12-26).
+#   tools/osic-mac bash -c 'cd verilog/formal && sby -f freq_cnt.sby'
+# Short gate and timeout for most tasks (GATE_BASE 0: gate 1-128 cycles, ARM 3, TIMEOUT 4); prove_full uses the real
+# parameters (gate 256-32768 cycles, ARM 16, TIMEOUT 64).
+# Tasks: prove (k-induction), cover (a capture of a count >= 3 is reachable); nowait, nosync, srclive are mutants
+# and must FAIL.
+[tasks]
+prove
+prove_full
+cover
+nowait
+nosync
+srclive
+
+[options]
+multiclock on
+prove: mode prove
+prove: depth 24
+prove_full: mode prove
+prove_full: depth 24
+cover: mode cover
+cover: depth 40
+nowait: mode bmc
+nowait: depth 30
+nosync: mode bmc
+nosync: depth 30
+srclive: mode bmc
+srclive: depth 30
+
+[engines]
+smtbmc yices
+
+[script]
+prove: read -formal -DFORMAL freq_cnt.v
+prove_full: read -formal -DFORMAL freq_cnt.v
+cover: read -formal -DFORMAL freq_cnt.v
+nowait: read -formal -DFORMAL -DNO_HELPERS -DMUTANT_CNT_NOWAIT freq_cnt.v
+nosync: read -formal -DFORMAL -DNO_HELPERS -DMUTANT_CNT_NOSYNC freq_cnt.v
+srclive: read -formal -DFORMAL -DNO_HELPERS -DMUTANT_CNT_SRCLIVE freq_cnt.v
+~prove_full: chparam -set GATE_BASE 0 -set ARM 3 -set TIMEOUT 4 freq_cnt
+prep -top freq_cnt
+clk2fflogic
+
+[files]
+../rtl/freq_cnt.v

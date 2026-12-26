@@ -4,7 +4,8 @@
 // SPI: mode 0 fixed (CPOL 0, CPHA 0), Tiny Tapeout standard pins uio[0..3] = CS_n, MOSI, MISO, SCK (wired in the
 // tile top, still to write). CS_n, SCK and MOSI pass through 2 flip-flops on the project clock, as in Caio's design;
 // SCK must be at most about the project clock / 20, the rate the peripheral was tested at.
-// Not yet here: calibration, lock detector, frequency counter, N min / max (their status inputs are tied off).
+// Frequency counter (freq_cnt.v, added 2026-12-26 by Claude): counts mod1 or cnt_in_b over a gate of the project clock.
+// Not yet here: calibration, lock detector, N min / max (their status inputs are tied off).
 `default_nettype none
 
 module pll_digital (
@@ -15,6 +16,8 @@ module pll_digital (
     input  wire        spi_mosi,
     output wire        spi_miso,
     input  wire        mod6,           // divider cell 6 mod_out
+    input  wire        mod1,           // divider output (cell 1 mod_out, the PFD's input): counter source 0
+    input  wire        cnt_in_b,       // counter source 1: a ring-derived clock, to be decided (Matt); up to about 27 MHz
     output wire [5:0]  p,              // to the divider: N = 64 + p
     output wire [7:0]  ctrl,
     output wire [7:0]  coarse,
@@ -37,12 +40,14 @@ module pll_digital (
     wire [15:0] frac;
     wire [6:0]  nint;
     wire        go, pending;
+    wire        cnt_start_spi, cnt_busy, cnt_done;
+    wire [15:0] cnt_result;
     pll_regs u_regs (
         .clk(clk), .rst_n(rst_n), .wr(wr), .addr(addr), .wdata(wdata), .rdata(rdata),
         .frac(frac), .nint(nint), .go(go), .pending(pending),
-        .ctrl(ctrl), .coarse(coarse), .dbg_sel(dbg_sel), .cnt_ctrl(cnt_ctrl),
+        .ctrl(ctrl), .coarse(coarse), .dbg_sel(dbg_sel), .cnt_ctrl(cnt_ctrl), .cnt_start(cnt_start_spi),
         .lock(1'b0), .lock_lost_evt(1'b0), .cal_busy(1'b0), .cal_done(1'b0), .n_range_evt(1'b0),
-        .cnt(16'h0000), .cal_code(6'd0), .n_min(7'd0), .n_max(7'd0));
+        .cnt_busy(cnt_busy), .cnt_done(cnt_done), .cnt(cnt_result), .cal_code(6'd0), .n_min(7'd0), .n_max(7'd0));
 
     wire        sd_clk;
     sd_clkgen u_clkgen (.mod6(mod6), .sd_clk(sd_clk));
@@ -53,6 +58,16 @@ module pll_digital (
     sd_xfer u_xfer (
         .clk(clk), .rst_n(rst_n), .frac(frac), .nint(nint), .go(go), .pending(pending), .div_rst(ctrl[3]),
         .sd_clk(sd_clk), .frac_m(frac_m), .nint_m(nint_m), .sd_rst_n(sd_rst_n));
+
+    // Frequency counter. The calibration (still to write) will drive it through cal_cnt_start / cal_cnt_gate /
+    // cal_cnt_src and read cnt_busy, cnt_done, cnt_result; until then they are tied to the SPI settings.
+    wire        cal_cnt_start = 1'b0;
+    wire        cnt_src_q, cnt_clk;
+    freq_cnt u_cnt (
+        .clk(clk), .rst_n(rst_n), .start(cnt_start_spi | cal_cnt_start), .gate_sel(cnt_ctrl[2:0]),
+        .src_sel(cnt_ctrl[4]), .src_q(cnt_src_q), .busy(cnt_busy), .done(cnt_done), .result(cnt_result),
+        .cnt_clk(cnt_clk));
+    cnt_clkmux u_cntmux (.a0(mod1), .a1(cnt_in_b), .s(cnt_src_q), .x(cnt_clk));
 
     sd_mash111 #(.W(16)) u_sd (.clk(sd_clk), .rst_n(sd_rst_n), .nint(nint_m), .frac(frac_m), .p(p));
 endmodule

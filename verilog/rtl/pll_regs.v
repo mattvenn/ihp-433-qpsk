@@ -2,7 +2,7 @@
 // Sits behind Caio Alonso's spi_reg (verilog/rtl/spi/, unchanged): a write is a one-cycle wr pulse with addr and
 // wdata; a read takes rdata combinationally from addr. Everything here runs on the project clock.
 //
-// 0x0-0x7 read / write (0x3 write-only alias), 0x8-0xE read-only (writes ignored, except STATUS: write 1 to clear
+// 0x0-0x7 read / write (0x3 write-only alias; CNT_CTRL bit 3 = start, a self-clearing strobe), 0x8-0xE read-only (writes ignored, except STATUS: write 1 to clear
 // a sticky bit), 0xF SCRATCH read / write.
 // A write to NINT (0x2) or FRAC_L_GO (0x3) raises go for one cycle: sd_xfer.v then copies {nint, frac} into the
 // sigma-delta's clock domain in one go, so a change that crosses a whole number can't tear.
@@ -27,13 +27,16 @@ module pll_regs #(
     output wire [7:0]  ctrl,            // [3] div_rst, [4] cp_off; [2:0] reserved for sd_en / sd_order (to confirm)
     output wire [7:0]  coarse,          // [5:0] code, [6] cal_man, [7] cal_go
     output wire [7:0]  dbg_sel,
-    output wire [7:0]  cnt_ctrl,
+    output wire [7:0]  cnt_ctrl,        // [2:0] gate, [4] source; [3] (start) always reads 0
+    output reg         cnt_start,       // one-cycle pulse: a write to CNT_CTRL with bit 3 = 1
     // status inputs (from blocks still to be written: tie off until then)
     input  wire        lock,
     input  wire        lock_lost_evt,   // one-cycle pulse: lock dropped
     input  wire        cal_busy,
     input  wire        cal_done,
     input  wire        n_range_evt,     // one-cycle pulse: N left 64-127
+    input  wire        cnt_busy,        // frequency counter (freq_cnt.v)
+    input  wire        cnt_done,
     input  wire [15:0] cnt,
     input  wire [5:0]  cal_code,
     input  wire [6:0]  n_min,
@@ -49,7 +52,7 @@ module pll_regs #(
     assign dbg_sel  = r_dbg;
     assign cnt_ctrl = r_cnt;
 
-    wire [7:0] status = {2'b00, n_range, pending, cal_done, cal_busy, lock_lost, lock};
+    wire [7:0] status = {cnt_done, cnt_busy, n_range, pending, cal_done, cal_busy, lock_lost, lock};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -64,8 +67,10 @@ module pll_regs #(
             lock_lost <= 1'b0;
             n_range   <= 1'b0;
             go        <= 1'b0;
+            cnt_start <= 1'b0;
         end else begin
             go <= 1'b0;
+            cnt_start <= 1'b0;
             if (wr) begin
 `ifdef MUTANT_ALIAS
                 case ({1'b0, addr[2:0]})          // deliberate bug: writes to 0x8-0xF land on 0x0-0x7 (spi_wrapper)
@@ -79,7 +84,7 @@ module pll_regs #(
                     4'h4: r_ctrl   <= wdata;
                     4'h5: r_coarse <= wdata;
                     4'h6: r_dbg    <= wdata;
-                    4'h7: r_cnt    <= wdata;
+                    4'h7: begin r_cnt <= wdata & 8'hF7; cnt_start <= wdata[3]; end   // start self-clears
                     4'hF: r_scratch <= wdata;
                     default: ;                    // 0x8-0xE read-only (STATUS clears below)
                 endcase

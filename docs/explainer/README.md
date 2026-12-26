@@ -34,8 +34,9 @@ The tour has 27 steps:
   blocks' pages;
 - the More page.
 
-Every block page shows its status: **simulated** (transistor level, schematic), **sized / modelled** (values chosen
-and checked with a model or ideal parts), **planned**, or **later**. The diagram shows the same with the outline
+Every block page shows its status: **simulated** (transistor level, schematic), **RTL tested** (digital: Verilog
+tested in simulation and with formal proofs, not placed), **sized / modelled** (values chosen and checked with a model
+or ideal parts), **planned**, or **later**. The diagram shows the same with the outline
 (solid, dashed, dotted) and a tag on each block.
 
 The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.md`, `CLAUDE.md`,
@@ -46,7 +47,7 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 |---|---|
 | Top bar: Zero to ASIC Course brand | `brand_header.jpg`, the same header art as the FSK and OOK explainers. The logo is inline SVG; the colours and the Avenir Next font come from the same brand kit |
 | Opening page: headline numbers | 433.92 MHz, 4 × 433.92 = 1735.68 MHz, 1735.68 / 25 = 69.4272, 1 MHz and 60°: `CLAUDE.md` decisions and `model/README.md` |
-| Opening page: status list, and every diagram tag | the `st` field of each page in `B` (`template.html`), set by hand from `STATUS.md` |
+| Opening page: status list, and every diagram tag | the `st` field of each page in `B` and of each box in `DG.blocks` / `DG.sub` (`template.html`), set by hand from `STATUS.md`. 2026-12-26: divider, ÷2/3 chain and ΣΔ chain raised to simulated (`div_chain6_reload_m6_*.txt`, `div_chain6_cosim_*.txt`); control logic RTL tested (SPI, ΣΔ, counter; the calibration and lock detector boxes stay planned); loop filter stays sized / modelled (R not designed, lock runs use ideal parts) |
 | Reference | `CLAUDE.md` (harmonics at 425 / 450 MHz); the multiplication by N computed as 20 log10(69.43) and 20 log10(17.36) |
 | PFD | `docs/img/pfd_timing.png` (an illustration); Matt's latch PFD from `docs/cp_results.md` Result 6 and `sim/cp/results/cp_pfd_nov_pvt.txt` (Bounding conditions) |
 | Charge pump: UP / DN against Vctrl, with corner and supply buttons | `sim/cp/results/cp_dc_pb.json` (`sim/cp/cp_dc_pb.py`: plain mirrors and the replica loop with both amplifiers real, VDD 1.16 / 1.2 / 1.23 V, 27 °C); the mismatch readouts are computed in the page over Vctrl 0.34-0.93 V |
@@ -54,9 +55,9 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 | Charge pump: spur, Monte Carlo and settling readouts | `docs/cp_results.md` Table III (−72.7 dBc), `sim/cp/results/cp_mc_*.txt` (σ, typed in), `sim/cp/results/lock_pvt/*.txt` (settling ranges, parsed by `gendata.py`) |
 | Replica biasing: Vctrl slider, corner buttons, UP / DN bars and pb | `sim/cp/results/cp_dc_pb.json` (tt / ss / ff / sf / fs at 1.2 V); the text's numbers from `cp_dc_pb.txt`, `cp_mc_*.txt`, `rep_cc_sweep.txt` and `docs/cp_results.md` |
 | Loop filter: open-loop gain and phase | computed in the page from C1 9.28 pF, C2 0.718 pF, R 64 kΩ, I_cp 178 µA, Kvco 41.3 MHz/V, N 69.4272, with `model/pll_model.py`'s `transfer()`; it gives 1.00 MHz and 60.0° |
-| Loop filter: area | `model/README.md` Table VI |
-| Divider | `model/README.md` Table III and the multi-phase section; `docs/img/model_phase_noise_ring.png` |
-| Divider chain, a fixed N (`mmd`) and with ΣΔ (`mmdsd`) | the AI's ideal behavioural model in the page (`mmdRun`, `sdMod` between `/*MMD-BEGIN` and `/*MMD-END*/` in `template.html`): Vaucher's modular multi-modulus divider (C. S. Vaucher et al., IEEE JSSC vol. 35, no. 7, July 2000), cycle-accurate at the ring's edges, no gate delays; not a circuit simulation. Chain facts (6 cells, N 64-127, input from the ring) from `STATUS.md` and `CLAUDE.md`; the TSPC cell's pins from `sim/div/tspclib.py`. The ΣΔ orders are an illustration (24-bit accumulators, no dither): the order is not decided. Checked by `test_divider.mjs` (below) |
+| Loop filter: NMOS capacitors, C against Vctrl (ss / tt / ff at 40 °C, the 0.54-0.74 V band shaded) | `sim/lf/results/lf_moscap.txt` (`MAXPAR=2 tools/osic-mac python3 sim/lf/lf_moscap.py`), both tables embedded by `gendata.py` (`lf()`); areas and fingers (810 / 63 µm², 81 / 6) from `STATUS.md` 0w; bandwidth and phase margin over the spread from `sim/lf/results/lf_cscale.txt`; the leakage spur (−67.5 dBc) from `sim/lf/results/lf_spur.txt`, typed in |
+| Divider | `model/README.md` Table III and the multi-phase section; `docs/img/model_phase_noise_ring.png`; the transistor-level chain from `STATUS.md` and `docs/verification.md` (`sim/div/results/div_chain6_ss.txt`, `div_chain6_ttff.txt`, `div_chain6_sffs.txt`, `div_chain6_powerup.txt`, `clkbuf_new_s4.txt`); the ΣΔ on mod6 from `div_chain6_reload_m6_*.txt`, the mixed-signal run from `div_chain6_cosim_{ss,tt,ff}.txt`, the old mod1 window from `div_chain6_reload_fine_{ss,ff}_*.txt` |
+| Divider chain, a fixed N (`mmd`) and with ΣΔ (`mmdsd`) | the AI's ideal behavioural model in the page (`mmdRun`, `sdMod` between `/*MMD-BEGIN` and `/*MMD-END*/` in `template.html`): Vaucher's modular multi-modulus divider (C. S. Vaucher et al., IEEE JSSC vol. 35, no. 7, July 2000), cycle-accurate at the ring's edges, no gate delays; not a circuit simulation. Chain facts (6 cells, N 64-127, input from the ring) from `STATUS.md` and `CLAUDE.md`; the TSPC cell's pins from `sim/div/tspclib.py`. The ΣΔ orders are an illustration (24-bit accumulators, no dither); the RTL is MASH 1-1-1, 16 bits (`verilog/rtl/sd_mash111.v`). The model reloads the bits on mod1 rising; the chip clocks the ΣΔ on mod6 rising, which this zero-delay model can't show (the text says so; tried 2026-12-26: reloading on mod6 in the model breaks the checks). Checked by `test_divider.mjs` (below) |
 | Bias B: drift against temperature, with finger buttons | `sim/dac/results/bias_dac_ring_code16.txt` (bias B + DAC at code 16 + ring, transistor level) |
 | Bias B: temperature slider, corner buttons, the animated transistor-level schematic | the drawing (`biasSchematic` in `template.html`) by hand from `circuit()` in `sim/dac/bias_dac_ring.py`, start-up devices MS1-MS6 left out; the currents from `sim/bias/results/bias_tc_sweep.json` (`MAXPAR=2 tools/osic-mac python3 sim/bias/bias_tc_sweep.py`, about 1 minute: the same circuit with an ammeter on each branch, MN1, MA and the start-up devices included, 10-50 °C in 5 °C steps, ss / tt / ff, 1.2 V); the page interpolates between steps. If the circuit's sizes change, update the drawing's labels by hand |
 | Coarse DAC: current against code | `sim/dac/results/coarse_dac.txt`, vg 0.15 V: base + code × LSB from each corner's measured base and LSB; Monte Carlo readouts from the same file; the text's PVT Monte Carlo from `coarse_dac_mc_pvt.txt` and the window from `bias_dac_ring_pvt.txt`; `docs/img/vbf_settling.png` |
@@ -67,7 +68,8 @@ The functional diagram (`DG` in `template.html`) is drawn by hand from `STATUS.m
 | Interpolator | `model/README.md` Tables IV-VII; `docs/img/tx_spectrum.png`, `docs/img/etsi_mask.png` |
 | TX driver | `CLAUDE.md` (VAPWR decision, 12 mA, 34 MHz), `model/results/pn_mask.txt` (5.5 / 13.5 dB), `model/README.md` Table III (the switch, simulated) |
 | Board filter | `model/README.md` (the ETSI section) |
-| Control logic, supplies | `STATUS.md` roadmap, `CLAUDE.md` decisions |
+| Control logic: parts table, readouts and the 16-register table | `verilog/rtl/` (Caio Alonso's `spi_reg`, `pll_regs.v`, `sd_xfer.v`, `freq_cnt.v`, `pll_digital.v`), `docs/spi_registers.md` (the map, condensed), `docs/verification.md` rows of 2026-12-26 (cocotb 13 / 13 and mutants, `verilog/test_spi/make.log`; sby proofs; yosys 1,159 cells, 23,393 µm²), `STATUS.md` 0x (127,000 µm² for 2 × 2 tiles, what is still to write) |
+| Supplies | `STATUS.md` roadmap, `CLAUDE.md` decisions |
 
 ## Divider chain test
 ```
@@ -115,8 +117,12 @@ Not published yet. When it is, add the social-preview tags (`canonical`, `og:url
   DAC window. Each says so; replace them as the reruns at 1.16 / 1.23 V arrive.
 - **Temperature and corner sliders on other blocks** (Matt, 2026-12-20): done on the bias B page (2026-12-23); next,
   any block with corner and temperature data.
-- **Divider chain pages** (`mmd`, `mmdsd`): an ideal behavioural model. When the chain is designed, replace or check
-  it against the transistor-level cell (gate delays, the decision and reload timing), and set the ΣΔ order and
-  accumulator width on the page once chosen.
+- **Divider chain pages** (`mmd`, `mmdsd`): an ideal behavioural model. The transistor-level chain and the RTL ΣΔ
+  are now simulated (2026-12-26); the model still reloads on mod1 and uses 24-bit accumulators. A view of the real
+  timing (each cell's read time after mod1, the mod6 edge in the quiet window, from `model/div_reload_model.py`)
+  would show what the chip does.
+- **Spur numbers on the PFD, charge pump and replica pages** still compare with the old −56 dBc leakage floor; the
+  sized loop filter gives −67.5 dBc in the Vctrl band (`sim/lf/results/lf_spur.txt`), so the UP / DN mismatch spur
+  (about −61 dBc) is now the larger. Matt to reword those pages.
 - **Replica page, an animated loop:** the page shows the DC result; a drawing of the loop settling (pb against time
   at start-up, from `sim/cp/results/cp_lock_tt_1.2.json`) would show the loop itself.

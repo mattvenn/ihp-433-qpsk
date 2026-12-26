@@ -12,7 +12,7 @@ This is the start of my third radio chip. It will send quadrature phase-shift ke
 
 The PLL makes a clean, exact carrier from a 25 MHz clock that the RP2350 on the demo board provides. A ring of five inverters runs at 1735.68 MHz, 4 × the carrier. The loop divides it by 69.4272 on average, compares it with the 25 MHz reference and nudges the ring until they agree. A divide-by-4 then gives four copies of the carrier exactly 90° apart, which the transmitter blends to set the phase of each symbol.
 
-**The chip is not made yet**, and most blocks are not designed yet. Each block on the diagram is marked: simulated at transistor level, sized or modelled, or planned. Every number on these pages comes from a simulation or a model, at the time of writing.
+**The chip is not made yet**, and most blocks are not designed yet. Each block on the diagram is marked: simulated at transistor level, written in Verilog and tested (the digital parts), sized or modelled, or planned. Every number on these pages comes from a simulation or a model, at the time of writing.
 
 This is a learning project, and I'm designing it myself: I choose the topologies, bias points and sizes, and predict the results by hand before simulating. An AI coaches me, writes and runs the simulations and reviews my reasoning. Where the AI designed part of a block, that block's page says so. The AI also built this explainer and drafted its words from the repo's notes.
 
@@ -108,8 +108,8 @@ cap: A small always-on copy of the charge pump, an amplifier that makes the copy
 ## lf
 name: Loop filter
 short: loop filter
-sub: third-order passive, 1 MHz bandwidth, 60°
-cap: Three parts turn the charge pump's current into the control voltage. With this filter the loop crosses 0 dB at 1 MHz with 60° of phase margin.
+sub: third-order passive, 1 MHz bandwidth, 60°; NMOS capacitors
+cap: Three parts turn the charge pump's current into the control voltage. With this filter the loop crosses 0 dB at 1 MHz with 60° of phase margin; the NMOS capacitors keep that within about 1 % over their spread.
 
 The loop filter turns the charge pump's current pulses into the control voltage Vctrl. It is third order and passive: C1 9.28 pF in series with R 64 kΩ, C2 0.72 pF across them.
 
@@ -117,7 +117,16 @@ The values come from the loop model, for a 1 MHz bandwidth and 60° of phase mar
 
 I chose the smallest capacitance that stays well above the parasitics, 10 pF in all. At a fixed bandwidth the charge-pump current scales with the capacitance, so the leakage and mismatch spurs don't depend on it; 10 pF needs 178 µA.
 
-CMOS5L has no MIM (metal-insulator-metal) capacitors, so these will be MOS capacitors, about 1,100 µm². Their gate leakage sets the spur floor: −56 dBc at the ff corner, 40 °C and Vctrl 0.93 V. The plots are computed in the page from the values.
+CMOS5L has no MIM (metal-insulator-metal) capacitors, so C1 and C2 are MOS capacitors. The gain and phase plots are computed in the page from the values.
+
+- The capacitors (Matt, 2026-12-26): NMOS, gate on Vctrl, source, drain and body to the charge pump's ground; fingers 2 × 5 µm. A capacitor to 3.3 V would need high-voltage (hv) devices and put VAPWR ripple on Vctrl.
+- A MOS capacitor's value changes with its voltage. The coarse calibration is done with Vctrl held mid-range, so in use Vctrl stays within about 0.54-0.74 V (half a 10 MHz coarse step at 50 MHz/V, ±0.1 V).
+- In that band, 11.0-12.7 fF/µm² over ss / tt / ff and 20 / 40 °C, 91-97 % of the value at 1 V (Matt predicted 90 % at 0.54 V: 91-93 %). At ss and 0.34 V it falls to 72 % (`sim/lf/results/lf_moscap.txt`, transistor level).
+- Sized at 11.5 fF/µm² (Matt): C1 810 µm² (81 fingers), C2 63 µm² (6 fingers), 873 µm² in all.
+- C1 and C2 are the same device, so they move together: over the spread the bandwidth stays 0.989-1.006 MHz and the phase margin 59.9-60.0° (`sim/lf/results/lf_cscale.txt`).
+- Gate leakage at ff, 40 °C: 133 pA/µm² at 0.74 V against 430 at 0.93 V, the value behind the earlier −56 dBc spur floor.
+- The leakage spur redone by the AI with the real gate area: worst in the band −67.5 dBc (ff, 40 °C, 0.74 V, 116 nA), 11.4 dB better than before; −57.3 dBc only if Vctrl reached 0.93 V (`sim/lf/results/lf_spur.txt`). The UP / DN mismatch spur, about −61 dBc, is now the larger one.
+- Not done yet: the resistor R, and a lock run with the MOS capacitors (the lock runs use ideal parts), so the page stays at sized / modelled.
 
 ## div
 name: Feedback divider and ΣΔ
@@ -129,13 +138,20 @@ The divider brings the 1735.68 MHz ring down to 25 MHz so the PFD (phase-frequen
 
 - Input straight from the 1.74 GHz ring (Matt, 2026-12-22): from the ÷4 output each step would be 4 × longer, ΣΔ noise +12 dB, 11.1° against 4.0° rms (`model/pll_model.py --sd-step 4`).
 - A multi-modulus chain of six ÷2/3 cells, N 64-127 (`STATUS.md`): how it works on the next two pages, [[mmd|with a fixed N]] and [[mmdsd|driven by the ΣΔ]].
+- Cells 1 and 2: Matt's TSPC cell (below); cells 3-6: the same logic in IHP standard cells (`sim/div/div_chain6.py`). With the bits fixed, 13 values of N from 64 to 127 come out exact at ss (1.16 V, 40 °C), tt and ff (1.23 V, 20 °C); sf / fs exact after the first period; from 8 random power-up states (N 69, tt and ff) it settles within one period.
 - The first cell at 1.74 GHz must be custom: a standard-cell ÷2/3 fails at 1.80 GHz at ss in ÷3, no margin for layout (`sim/div/div23_std.py`).
 - Matt's TSPC (true single-phase clock) ÷2/3 cell, 30 transistors: ÷2 and ÷3 work at tt and ff from 1.2 to 3.2 GHz; at ss (1.14 V, 40 °C, the earlier ±5 % low corner) to 2.7 GHz in ÷2 and 2.9 GHz in ÷3, about 1.55 × margin before the clock buffer and layout (`sim/div/results/div23_tspc_corners.txt`).
-- Still to do: the clock buffer from the ring, the rest of the chain, and the ΣΔ in Verilog.
+- The clock buffer from the ring: Matt's option B, the last inverter 15 % wider (`sim/div/results/clkbuf_new_s4.txt`).
+- The ΣΔ is in Verilog: MASH-1-1-1, 16-bit accumulators (95 Hz steps at the carrier), checked against a bit-exact Python model (`verilog/rtl/sd_mash111.v`, `model/sd_model.py`).
+- It is clocked by mod6 rising (Matt, 2026-12-25): one edge per division at every N, in the divider's quiet window, when no cell is reading its bit.
+- Overnight (2026-12-26), the transistor-level chain with the bits changed just after mod6 passed at ss, tt and ff: N 64 / 127, 66 / 73 and 69 / 70 (`sim/div/results/div_chain6_reload_m6_*.txt`).
+- Mixed-signal run: the Verilog ΣΔ (Verilator, inside ngspice through d_cosim) driving the transistor-level chain for 60 divisions. At ss, tt and ff all 63 divisions after reset equal the bit-exact model, N 67-72 (`sim/div/results/div_chain6_cosim_{ss,tt,ff}.txt`).
+- The earlier choice, reloading the bits on mod1, passes at 0 ns but fails at ss from 0.1 ns after mod1 (`sim/div/results/div_chain6_reload_fine_ss_*.txt`): no margin, which backs the mod6 choice.
+- Still to do: a buffer so the PFD's wire doesn't load cell 1, a check that the PFD's front end works with mod1's 0.6 ns pulse at ss, then the layout and extraction.
 
 The ΣΔ, in the model a third-order MASH (multi-stage noise shaping), in Verilog, pushes its quantisation noise up in frequency, where the loop filter removes most of it. In the model, at 1 MHz bandwidth, the phase error at the carrier is 4.03° rms over 1 kHz - 12.5 MHz: 54 % from the ring, 44 % from the ΣΔ.
 
-An option, not decided: use the ring's ten phases and divide in tenths of a cycle. That makes the ΣΔ noise 20 dB lower, lets the bandwidth roughly double, and halves the phase error to 2.04° in the model. The cost is glitch-free phase switching at 1.74 GHz.
+An option, not for this tapeout (Matt, 2026-12-25): use the ring's ten phases and divide in tenths of a cycle. That makes the ΣΔ noise 20 dB lower, lets the bandwidth roughly double, and halves the phase error to 2.04° in the model. The cost is glitch-free phase switching at 1.74 GHz.
 
 ## mmd
 name: Divider chain: a fixed N
@@ -150,8 +166,8 @@ cap: Six ÷2/3 cells in a row. A cell with its program bit set divides by 3 once
 - Input frequencies, cell 1 to 6: about 1.74 GHz, 870, 435, 220, 110 and 55 MHz; the output about 25 MHz. Only cell 1 runs at the ring's speed.
 - The plot is the AI's ideal behavioural model: logic levels at each ring edge, no gate delays. It is not a simulation of the transistor circuit. Pick N or click the bits; drag the cursor across the diagram. The 2-cell chain (N 4-7) is the same thing, small.
 - The AI's test, `docs/explainer/test_divider.mjs`, runs this model for every N from 64 to 127: each output period is exactly N ring cycles, and each cell swallows at most once (exactly p_k times) per period.
-- Matt's TSPC (true single-phase clock) ÷2/3 cell (`sim/div/tspclib.py`) has one static ctl pin (ctl = 1: ÷3 every period) and no mod_out. In the chain, ctl must become p AND mod_in, and a mod_out must be added: not designed yet.
-- Which cells use the TSPC cell and which standard cells: not decided.
+- Matt's TSPC (true single-phase clock) ÷2/3 cell (`sim/div/tspclib.py`), as it is now (2026-12-24): the swallow gate is NAND(q, p, mod_in), and mod_out = AND(d, mod_in) passes through a latch that changes on the clock's falling edge, so mod_out's edges land clear of the faster cell's decision.
+- Cells 1 and 2 are TSPC cells, cells 3-6 the same logic in IHP standard cells (Matt). The transistor-level chain gives the same N as this model at ss, tt and ff ([[div|divider page]]).
 
 ## mmdsd
 name: Divider chain with ΣΔ
@@ -160,10 +176,13 @@ sub: a new N every reference cycle, 69.4272 on average
 cap: The sigma-delta modulator picks a whole N every reference cycle; the program bits change each cycle and the average comes out at 69.4272, so the output averages 25 MHz.
 
 - 1735.68 / 25 = 69.4272 isn't a whole number. A ΣΔ (sigma-delta) modulator gives a whole N every reference cycle; the bits p5…p0 are N − 64, as on the [[mmd|previous page]].
-- Its order is not decided (`STATUS.md`); the buttons are an illustration. First order (one accumulator): N 69-70. MASH (multi-stage noise shaping) 1-1, second order: N 68-71. MASH 1-1-1, third order, as in the loop model: N 66-73.
+- The buttons are an illustration of the orders; the Verilog is third order (MASH 1-1-1, below). First order (one accumulator): N 69-70. MASH (multi-stage noise shaping) 1-1, second order: N 68-71. MASH 1-1-1, third order, as in the loop model: N 66-73.
 - All three average 69.4272; the higher the order, the wider N swings and the further up in frequency its quantisation noise goes, where the loop filter removes it (`model/pll_model.py`).
 - The numbers here are the AI's model: 24-bit accumulators, no dither, starting at zero.
 - When the bits may change, in the model: the cells decide one after another through each chain period, the slowest first, the first cell last. The bits are reloaded when the first cell's mod_out rises, after the period's last decision; they set the next period (one period of latency). Reloading at the output edge instead gives wrong periods.
+- In the chip it is different: the transistor-level cells read their bits at their own times, cell 1 first, about 0.5 ns after mod1, and cell 6 last, about 22.4 ns after (tt). Nothing reads from then until just after the next mod1, so the ΣΔ is clocked by mod6 rising, inside that quiet window (Matt, 2026-12-25). This ideal model has no gate delays and can't show that.
+- Reloading on mod1, as here, has no margin in the real chain: at ss it passes at 0 ns but fails from 0.1 ns after mod1 (`sim/div/results/div_chain6_reload_fine_ss_*.txt`). On mod6 it passes at ss, tt and ff (`div_chain6_reload_m6_*.txt`).
+- The RTL ΣΔ is MASH 1-1-1 with 16-bit accumulators; run with the transistor-level chain (mixed signal, 60 divisions) it matched its bit-exact model 63 / 63 at ss, tt and ff. Whether to keep the other orders (`CTRL.sd_order`) is still for Matt to confirm.
 - The AI's test, `docs/explainer/test_divider.mjs`, runs the modulator's sequence through the chain: every period equals the N loaded for it, and the average is 69.4272 to 4 decimals (2^20 cycles of the modulator).
 - The timing diagram is the AI's ideal behavioural model, not a simulation of the transistor circuit.
 
@@ -314,17 +333,26 @@ name: Digital and supplies
 sub: control logic, and the two supply rails
 cap: The control logic calibrates, watches the lock and sets the divider each cycle. Two supplies: 1.2 V for the core, 3.3 V for the amplifiers and the driver.
 
-The [[ctl|control logic]], planned in Verilog, calibrates the ring, watches the lock and sets the divider's count every cycle. The chip has [[supply|two supplies]]: 1.2 V for the core, 3.3 V for the analog amplifiers and the TX driver.
+The [[ctl|control logic]], in Verilog and partly written, calibrates the ring, watches the lock and sets the divider's count every cycle. The chip has [[supply|two supplies]]: 1.2 V for the core, 3.3 V for the analog amplifiers and the TX driver.
 
 ## ctl
 name: Calibration and control logic
 short: control logic
-sub: Verilog, planned
-cap: The logic finds the coarse code once, checks the lock and talks to the RP2350 over SPI.
+sub: Verilog: SPI, ΣΔ and a frequency counter tested; calibration and lock detector planned
+cap: The logic will find the coarse code once and check the lock; it already talks to the RP2350 over SPI and drives the divider's ΣΔ, in simulation.
 
-The control logic is planned in Verilog. At power-up the coarse-code search counts the ring against the 25 MHz reference and picks the coarse DAC (digital-to-analog converter) code nearest 1735.68 MHz; then the loop takes over. A lock detector checks that the divided ring stays in step. The RP2350 sets the codes and reads the status through SPI (Serial Peripheral Interface) registers.
+The control logic is in Verilog. At power-up the coarse-code search (planned) counts the ring against the 25 MHz reference and picks the coarse DAC (digital-to-analog converter) code nearest 1735.68 MHz; then the loop takes over. A lock detector (planned) checks that the divided ring stays in step. The RP2350 sets the codes and reads the status through SPI (Serial Peripheral Interface) registers.
 
 The sigma-delta modulator for the divider sits here too. How the data symbols reach the interpolator's weights isn't decided yet.
+
+- Built so far (2026-12-26), written by the AI from Matt's decisions (`verilog/rtl/`): Caio Alonso's silicon-proven SPI peripheral `spi_reg` (from `calonso88/tt07_alu_74181`, on Tiny Tapeout's silicon-proven list), copied unchanged, our own register bank, a handshake into the ΣΔ's clock domain, the ΣΔ and a frequency counter.
+- Pins: the Tiny Tapeout standard, uio[0..3] = CS, MOSI, MISO, SCK (Matt). 16-bit frames: 16 registers of 8 bits (table below; draft, `docs/spi_registers.md`).
+- A new channel {nint, frac} is written into holding registers, then copied into the ΣΔ in one go, so a change across a whole number can't tear. The copy crosses into the mod6 clock by a handshake: a toggle bit through 2 flip-flops, then the copy (Matt).
+- The frequency counter: counts mod1 (or a second clock, still to be chosen) over 256-32768 project-clock cycles. With the loop open and a manual coarse code it measures the ring at every code; later the calibration will use it.
+- Debug (Matt's rule: enough to find out what's wrong if the chip doesn't work): the ID and scratch registers and the counter are built; frac = 0 gives integer-N exactly (proved); N min / max and the digital and analog debug outputs have registers in the map but are not wired yet.
+- Tests: cocotb (a Python testbench) on Verilator, 13 / 13 pass; 9 deliberately broken versions (mutants) each fail 1-6 tests; one more is caught only by the formal proof. Formal proofs (sby): the handshake and the counter's clock crossing, for any clock ratio and phase.
+- Size: about 23,400 µm² of standard cells before placement (1,159 cells, 292 flip-flops), against about 127,000 µm² for 2 × 2 tiles. Not optimised yet (Matt: too early).
+- Not done yet: the coarse calibration, the lock detector, N min / max, the debug outputs, the tile's top level and pins, placement.
 
 ## supply
 name: Supplies
