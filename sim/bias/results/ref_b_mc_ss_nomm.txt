@@ -1,0 +1,10 @@
+Bias B + coarse DAC Monte Carlo, 1 chips, ss (mismatch OFF), VDD 1.2 V, code 29, vg held at 0.1646 V; 20 / 30 / 40 C
+bad logs 0, duplicate chips 0
+I(30 C) into vg:   mean 227.345 uA, sigma 0.000 uA (0.00 %), range 227.345 .. 227.345
+dI = I(40) - I(20): mean -1.6490 uA, sigma 0.0000 uA, range -1.6490 .. -1.6490
+  (the nominal chip's dI is what the ring's own tempco cancels at the null; the sigma is what mismatch adds)
+  as ring frequency (x 6.6 MHz/uA): mean -10.883 MHz, sigma 0.000 MHz, 4 sigma 0.000 MHz over 20 C
+  per C: mean -363 ppm/C, sigma 0 ppm/C
+
+  chip   I20 uA   I30 uA   I40 uA   dI uA   vb30 V  vbb30 V
+     0  228.137  227.345  226.488 -1.6490   0.3120   0.3505
