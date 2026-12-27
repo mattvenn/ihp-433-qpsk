@@ -1,0 +1,91 @@
+Full PLL lock, transistor level (Claude, 2026-12-26): every analog block from the xschem netlist
+(build/xschem/pll_top.spice, written by xschem/gen/check.py) with the sigma-delta RTL in ngspice (d_cosim, as
+sim/div/div_chain6_cosim.py). Coarse code fixed by --code (calibration not written); Vctrl starts at --vctrl0 (Matt's
+calibration hold point 0.64 V); loop-filter R = rppd 0.5 x 123 um (Matt). Ideal: the charge-pump bias sources, the DAC's
+complementary bit levels, the supplies (1.2 V, 3.3 V VAPWR), the 25 MHz reference (0.5 ns edges). mo1 -> 2 x inv_1 -> PFD
+(the pending mo1 buffer). N = 69.4272. PFD latches cleared at t = 0 (as sim/cp/cp_pfd.py); the reference's
+first edge is placed near the divider's first edge (--tref0); the sigma-delta leaves reset after --reset-divs divisions.
+vg starts at --vg0 (its running value, from sim/pll/open_loop.py) and the DAC's filtered gates at their operating point
+(sim/pll/dacstart.py): without this, vg's first-nanosecond step kicks the DAC base's 13 us filter and the ring drifts
+(night 3, 2026-12-27). The drift of xdac.vbbf over the run is printed as a guard.
+
+run lock_ss: ss 1.16 V 40 C, code 29, Vctrl start 0.64 V, vg start 0.165 V, reference first edge 37.0 ns, N 69 + 27997/65536
+simulated 3000 ns in 9501 s wall: 3.17 s per ns
+log: no singular | no timestep error | no transient op
+guard: xdac.vbbf 0.34448 V at the start, 0.34448 V at the end, drift +0.00 mV (limit 0.5 mV)
+
+ref edge ns div - ref ns  ring MHz  Vctrl V   (ring: mean over the reference cycle that starts here; target 1735.7)
+      37.45        0.605   1739.78    0.721
+      77.45        0.265   1740.05    0.724
+     117.45       -0.077   1738.92    0.685
+     157.45        0.181   1739.31    0.700
+     197.45        0.429   1740.15    0.736
+     237.45       -0.496   1737.79    0.647
+     277.45       -0.215   1737.47    0.635
+     317.45        0.074   1738.41    0.669
+     357.45       -0.230   1737.75    0.644
+     397.45        0.054   1738.33    0.670
+     437.45       -0.828   1735.61    0.569
+     477.45       -0.501   1735.33    0.558
+     517.45        0.413   1738.25    0.670
+     557.45       -1.043   1735.01    0.541
+     597.45       -0.123   1736.01    0.586
+     637.45       -0.377   1735.69    0.575
+     677.45       -0.624   1734.85    0.537
+     717.45       -0.276   1735.35    0.560
+     757.45       -0.514   1734.86    0.538
+     797.45        0.411   1737.53    0.645
+     837.45       -1.028   1734.23    0.515
+     877.45       -0.671   1733.73    0.490
+     917.45        0.282   1736.33    0.600
+     957.45       -0.554   1734.98    0.541
+     997.45       -0.210   1735.25    0.555
+    1037.45       -0.444   1734.69    0.531
+    1077.45       -0.092   1735.43    0.563
+    1117.45       -0.333   1734.90    0.545
+    1157.45       -0.563   1734.10    0.506
+    1197.45        0.381   1736.40    0.607
+    1237.45       -0.462   1734.94    0.545
+    1277.45       -0.694   1733.70    0.487
+    1317.45        0.259   1735.89    0.578
+    1357.45        0.011   1736.31    0.592
+    1397.45       -0.247   1735.42    0.561
+    1437.45       -0.485   1734.34    0.516
+    1477.45       -0.125   1734.84    0.540
+    1517.45       -0.352   1734.43    0.521
+    1557.45        0.583   1737.00    0.629
+    1597.45       -0.848   1734.09    0.502
+    1637.45        0.097   1735.34    0.557
+    1677.45        0.437   1737.05    0.630
+    1717.45       -0.421   1735.12    0.552
+    1757.45       -0.657   1733.70    0.488
+    1797.45        0.295   1735.83    0.576
+    1837.45        0.050   1736.25    0.590
+    1877.45        0.368   1737.32    0.636
+    1917.45       -1.066   1733.57    0.480
+    1957.45        0.462   1735.91    0.585
+    1997.45        0.212   1736.84    0.617
+    2037.45       -0.638   1734.43    0.518
+    2077.45        0.298   1736.15    0.593
+    2117.45       -0.536   1734.45    0.520
+    2157.45        0.400   1736.39    0.606
+    2197.45       -0.441   1734.89    0.538
+    2237.45       -0.092   1735.23    0.551
+    2277.45        0.249   1736.59    0.603
+    2317.45       -0.015   1736.39    0.594
+    2357.45       -0.273   1735.35    0.554
+    2397.45        0.065   1736.03    0.582
+    2437.45       -0.184   1735.52    0.561
+    2477.45        0.150   1736.43    0.597
+    2517.45       -0.110   1735.87    0.579
+    2557.45       -0.360   1734.83    0.537
+    2597.45        0.566   1737.28    0.636
+    2637.45       -0.868   1734.09    0.504
+    2677.45        0.648   1736.89    0.626
+    2717.45       -0.780   1734.26    0.510
+    2757.45        0.159   1735.72    0.571
+    2797.45       -0.084   1735.75    0.571
+    2837.45        0.245   1736.89    0.614
+    2877.45       -0.025   1736.42    0.600
+    2917.45       -0.288   1735.21    0.557
+    2957.45       -0.527   1734.13    0.508

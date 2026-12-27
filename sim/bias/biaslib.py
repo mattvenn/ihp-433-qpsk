@@ -26,6 +26,8 @@ RESULTS = os.path.join(REPO, "sim", "bias", "results")
 IMG = os.path.join(REPO, "docs", "img")
 MAXPAR = int(os.environ.get("MAXPAR", 2))
 NGSPICE = "/foss/tools/bin/ngspice"
+NG_LIVE = os.environ.get("NG_LIVE", "")   # e.g. NG_LIVE=10e-12: run through tools/ng_live.py with this live-file grid (s)
+NG_LIVE_PY = os.path.join(REPO, "tools", "ng_live.py")
 
 
 def build_dir(name):
@@ -43,6 +45,10 @@ def run(bdir, decks):
         open(os.path.join(bdir, name + ".spice"), "w").write(text)
 
     def one(name):
+        if NG_LIVE:   # live progress (tools/ng_live.py): <name>.live.raw grows as the run goes; read it with tools/rawlive.py
+            subprocess.run(["python3", NG_LIVE_PY, name + ".spice", "--live", name + ".live.raw", "--log", name + ".log",
+                            "--dt", NG_LIVE], cwd=bdir, capture_output=True, text=True)
+            return name, open(os.path.join(bdir, name + ".log")).read()
         p = subprocess.run([NGSPICE, "-b", name + ".spice"], cwd=bdir, capture_output=True, text=True)
         log = p.stdout + p.stderr
         open(os.path.join(bdir, name + ".log"), "w").write(log)
