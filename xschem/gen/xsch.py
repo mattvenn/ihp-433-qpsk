@@ -29,6 +29,7 @@ LIB_PINS = {
     'devices/opin.sym': {'p': (0, 0)},
     'devices/iopin.sym': {'p': (0, 0)},
     'devices/noconn.sym': {'p': (0, 0)},
+    'devices/lab_wire.sym': {'p': (0, 0)},
     'devices/code.sym': {},
     'devices/code_shown.sym': {},
     'devices/title.sym': {},
@@ -122,9 +123,72 @@ class Sch:
     def wire(self, a, b, lab=''):
         self.wires.append((a, b, lab))
 
+    def name(self, pt, net):
+        """lab_wire on a drawn wire: names an internal net (the bench's node name) without being a connection."""
+        self.items.append(Inst('devices/lab_wire.sym', pt[0], pt[1], 0, 0,
+                               {'name': self._name('w'), 'sig_type': 'std_logic', 'lab': net}))
+
+    def net(self, net, *pts, vfirst=False):
+        """route() with the net name recorded on the wires (written as lab=, used by name_nets())."""
+        self.route(*pts, vfirst=vfirst, lab=net)
+
+    def groups(self):
+        """Connected wire groups (an end of one wire on another wire joins them): list of wire-index lists."""
+        def on(p, w):
+            (x1, y1), (x2, y2) = w[0], w[1]
+            return (min(x1, x2) <= p[0] <= max(x1, x2) and min(y1, y2) <= p[1] <= max(y1, y2)
+                    and (x2 - x1) * (p[1] - y1) == (y2 - y1) * (p[0] - x1))
+        n = len(self.wires)
+        par = list(range(n))
+
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]
+                i = par[i]
+            return i
+        for i in range(n):
+            for j in range(i + 1, n):
+                a, b = self.wires[i], self.wires[j]
+                if on(a[0], b) or on(a[1], b) or on(b[0], a) or on(b[1], a):
+                    par[find(i)] = find(j)
+        g = {}
+        for i in range(n):
+            g.setdefault(find(i), []).append(i)
+        return list(g.values()), on
+
+    def name_nets(self):
+        """Every drawn net (wire group) without a label / port on it gets a lab_wire on its longest wire, named from
+        the wires' recorded net (so the netlist keeps the bench's node names). A group whose wires record two
+        different nets is a drawing error (a short)."""
+        groups, on = self.groups()
+        labs = [i for i in self.items if i.sym in ('devices/lab_pin.sym', 'devices/lab_wire.sym', 'devices/iopin.sym')]
+        for g in groups:
+            ws = [self.wires[i] for i in g]
+            nets = {w[2] for w in ws if w[2]}
+            assert len(nets) <= 1, f'wires of different nets touch: {sorted(nets)} near {ws[0][0]}'
+            here = {l.props['lab'] for l in labs if any(on((l.x, l.y), w) for w in ws)}
+            assert len(here) <= 1, f'labels of different nets on one wire group: {sorted(here)} near {ws[0][0]}'
+            if nets and here:
+                assert nets == here, f'wire net {nets} labelled {here} near {ws[0][0]}'
+            if nets and not here:
+                # on the longest wire, at a point that touches no other net's wire (crossings stay unconnected)
+                others = [w for k, w in enumerate(self.wires) if k not in g]
+                done = False
+                for a, b, net in sorted(ws, key=lambda w: (-(abs(w[0][0] - w[1][0]) + abs(w[0][1] - w[1][1])),
+                                                           w[0][1] != w[1][1])):
+                    for f in (0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75):
+                        pt = (round(a[0] + f * (b[0] - a[0])), round(a[1] + f * (b[1] - a[1])))
+                        if pt not in (a, b) and not any(on(pt, w) for w in others):
+                            self.name(pt, net)
+                            done = True
+                            break
+                    if done:
+                        break
+                assert done, f'no free point to name net {nets}'
+
     # --- drawn wiring (classical schematics). Every wire end sits on a pin or
     # on another wire's end: T junctions are split so xschem dots them.
-    def route(self, *pts, vfirst=False):
+    def route(self, *pts, vfirst=False, lab=''):
         """Orthogonal wire through pts. A diagonal step gets one corner:
         horizontal first, or vertical first with vfirst=True."""
         out = [pts[0]]
@@ -135,26 +199,26 @@ class Sch:
             out.append(p)
         for a, b in zip(out, out[1:]):
             if a != b:
-                self.wire(a, b)
+                self.wire(a, b, lab)
 
-    def bus(self, a, b, taps=()):
+    def bus(self, a, b, taps=(), net=''):
         """Straight wire a -> b split at the tap points on it (T junctions)."""
         pts = sorted({a, b, *taps})
         for p, q in zip(pts, pts[1:]):
-            self.wire(p, q)
+            self.wire(p, q, net)
 
-    def rail(self, y, x1, x2, taps=(), net=None, port=False):
+    def rail(self, y, x1, x2, taps=(), net=None, port=False, right=False):
         """Horizontal supply rail at y from x1 to x2; taps = pins below/above it
         (each gets a vertical drop to the rail). The rail is labelled net at x1,
         with an iopin there when port=True."""
         xs = []
         for t in taps:
             if t[1] != y:
-                self.wire(t, (t[0], y))
+                self.wire(t, (t[0], y), net or '')
             xs.append((t[0], y))
-        self.bus((x1, y), (x2, y), xs)
+        self.bus((x1, y), (x2, y), xs, net or '')
         if net:
-            (self.port if port else self.label)((x1, y), net)
+            (self.port if port else self.label)((x2, y) if right else (x1, y), net, right=right)
 
     def port(self, pt, net, right=False):
         """iopin at a wire end; text outward (left, or right with right=True)."""
@@ -194,6 +258,7 @@ class Sch:
         lines += self.boxes + self.texts
         for (x1, y1), (x2, y2), lab in self.wires:
             lines.append(f'N {fmt(x1)} {fmt(y1)} {fmt(x2)} {fmt(y2)} {{' + (f'\nlab={lab}' if lab else '') + '}')
+        self.name_nets()
         items = self.items
         if self.pin_order:
             # ports first, in pin_order: keeps the netlist's *.PININFO order
@@ -211,12 +276,51 @@ def um(v):
     return f'{v:g}u'
 
 
-def mos(sch, kind, x, y, w, l, m=1, ng=1, name=None, rot=0, flip=0, hv=False):
+def mos(sch, kind, x, y, w, l, m=1, ng=1, name=None, rot=0, flip=0, hv=False, body=None):
     """IHP sg13_lv_nmos / sg13_lv_pmos (hv=True: sg13_hv_*). w = finger width in um, m = number of fingers
-    (may be fractional where a bench used a fractional m), as the benches write them (biaslib.nm / pm)."""
+    (may be fractional where a bench used a fractional m), as the benches write them (biaslib.nm / pm).
+    body=<net>: the 3-terminal copy of the PDK symbol (xschem/<model>3.sym, written by write_mos3()), with the body
+    as a property; its netlist line is the same as the PDK symbol's with B on that net."""
     model = f"sg13_{'hv' if hv else 'lv'}_{kind}mos"
-    return sch.place(f'sg13g2_pr/{model}.sym', x, y, rot=rot, flip=flip, name=name or sch._name('M'),
-                     l=um(l), w=um(w), ng=str(ng), m=f'{m:g}', model=model, spiceprefix='X')
+    sym = f'sg13g2_pr/{model}.sym' if body is None else f'{model}3.sym'
+    extra = {} if body is None else {'body': body}
+    return sch.place(sym, x, y, rot=rot, flip=flip, name=name or sch._name('M'),
+                     l=um(l), w=um(w), ng=str(ng), m=f'{m:g}', model=model, spiceprefix='X', **extra)
+
+
+def write_mos3():
+    """xschem/sg13_{lv,hv}_{n,p}mos3.sym: the PDK MOS symbols without the B pin; the body net is the instance
+    property 'body', placed in the netlist line where the B pin was (D G S body), so the line is unchanged."""
+    for v in ('lv', 'hv'):
+        for k in 'np':
+            model = f'sg13_{v}_{k}mos'
+            src = open(os.path.join(PDK_XSCHEM, 'sg13g2_pr', model + '.sym')).read()
+            out = []
+            for line in src.splitlines():
+                if line.startswith('B 5') and 'name=B ' in line:
+                    continue
+                if line.startswith('T {B}'):
+                    continue
+                line = line.replace('@pinlist @model', '@pinlist @body @model').replace('( @pinlist )', '( @pinlist @body )')
+                if line.startswith('model='):
+                    line += '\nbody=vss' if k == 'n' else '\nbody=vdd'
+                out.append(line)
+            # comment the origin under the licence header
+            out.insert(1, f'* 3-terminal copy of the IHP PDK {model}.sym (body = the "body" property), by xschem/gen/xsch.py')
+            with open(os.path.join(XSCHEM_DIR, model + '3.sym'), 'w') as fh:
+                fh.write('\n'.join(out) + '\n')
+
+
+def inv(sch, x, y, pkw, nkw, h=75, gnet='', dnet=''):
+    """CMOS inverter drawn as a textbook stack: PMOS (mos() kwargs pkw) over NMOS (nkw), drain column at x, gates
+    joined at x - 40. pkw / nkw: w, l, m, name, body, hv. Returns (p, n, gate junction, drain junction); the
+    sources (p.pin('S') at the top, n.pin('S') at the bottom) are left for the caller's rails."""
+    p = mos(sch, 'p', x - 20, y - h, **pkw)
+    n = mos(sch, 'n', x - 20, y + h, **nkw)
+    g, d = (x - 40, y), (x, y)
+    sch.bus(p.pin('G'), n.pin('G'), [g], net=gnet)
+    sch.bus(p.pin('D'), n.pin('D'), [d], net=dnet)
+    return p, n, g, d
 
 
 def poly_res(sch, x, y, kind, w, l, body='vss', name=None, rot=0, flip=0):

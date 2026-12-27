@@ -5,219 +5,261 @@ K {}
 V {}
 S {}
 E {}
-B 4 -20 -113 1710 192 {dash=4 fill=false}
-B 4 -20 277 1710 582 {dash=4 fill=false}
-B 4 -20 667 1230 972 {dash=4 fill=false}
-T {quad_div4: divide-by-4 quadrature generator} 0 -260 0 0 0.8 0.8 {}
-T {/4 quadrature divider (Matt, STATUS item 0u). Source: sim/quad/tpair_shift.py. All taps are Q outputs of identical cells.} 0 -190 0 0 0.32 0.32 {}
-T {PENDING: the real ring clock and its skew to the 4 cells; the tap buffers' real load (the phase interpolator, not designed).} 0 -164 0 0 0.32 0.32 {}
-T {pins} -200 -98 0 0 0.35 0.35 {}
-T {Twisted pair A, B (A.D = B.Q_N, B.D = A.Q) + copies C (D = B.Q), D (D = C.Q), all on the ring clock} 0 -98 0 0 0.45 0.45 {}
-T {Dummy D-input loads (clock held low): match every Q / Q_N load} 0 292 0 0 0.45 0.45 {}
-T {Tap buffers: 0 / 90 / 180 / 270 degrees} 0 682 0 0 0.45 0.45 {}
-C {devices/iopin.sym} -120 -58 0 1 {name=p1
-lab=vdd}
-C {devices/iopin.sym} -120 -28 0 1 {name=p2
-lab=vss}
-C {devices/iopin.sym} -120 2 0 1 {name=p3
-lab=ck}
-C {devices/iopin.sym} -120 32 0 1 {name=p4
+T {ring clock (labelled at CLK) and supplies (cell properties, RESET_B tied high)} 30 980 0 0 0.25 0.25 {}
+T {Twisted pair A, B (A.D = B.Q_N, B.D = A.Q) + copies C (D = B.Q), D (D = C.Q), all on the ring clock} 100 -220 0 0 0.35 0.35 {}
+T {Tap buffers: 0 / 90 / 180 / 270 degrees} 100 330 0 0 0.35 0.35 {}
+T {Dummy D-input loads (clock held low): match every Q / Q_N load} 450 680 0 0 0.35 0.35 {}
+T {quad_div4: divide-by-4 quadrature generator} -60 -438 0 0 0.7 0.7 {}
+T {/4 quadrature divider (Matt, STATUS item 0u). Source: sim/quad/tpair_shift.py. All taps are Q outputs of identical cells.} -60 -358 0 0 0.3 0.3 {}
+T {PENDING: the real ring clock and its skew to the 4 cells; the tap buffers' real load (the phase interpolator, not designed).} -60 -332 0 0 0.3 0.3 {}
+T {Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn).} -60 -306 0 0 0.3 0.3 {}
+N 390 -20 500 -20 {
+lab=qa}
+N 500 -20 500 0 {
+lab=qa}
+N 500 0 610 0 {
+lab=qa}
+N 790 -20 900 -20 {
+lab=qb}
+N 900 -20 900 0 {
+lab=qb}
+N 900 0 1010 0 {
+lab=qb}
+N 1190 -20 1300 -20 {
+lab=qc}
+N 1300 -20 1300 0 {
+lab=qc}
+N 1300 0 1410 0 {
+lab=qc}
+N 790 0 830 0 {
+lab=qbn}
+N 830 0 830 -120 {
+lab=qbn}
+N 830 -120 140 -120 {
+lab=qbn}
+N 140 -120 140 0 {
+lab=qbn}
+N 140 0 210 0 {
+lab=qbn}
+N 450 -20 450 250 {
+lab=qa}
+N 450 250 500 250 {
+lab=qa}
+N 870 -20 870 250 {
+lab=qb}
+N 870 250 920 250 {
+lab=qb}
+N 1250 -20 1250 250 {
+lab=qc}
+N 1250 250 1300 250 {
+lab=qc}
+N 1590 -20 1700 -20 {
+lab=qd}
+N 1700 -20 1700 250 {
+lab=qd}
+N 1700 250 1700 550 {
+lab=qd}
+N 1700 250 1760 250 {
+lab=qd}
+N 580 250 620 250 {
 lab=ta}
-C {devices/iopin.sym} -120 62 0 1 {name=p5
+N 1000 250 1040 250 {
 lab=tb}
-C {devices/iopin.sym} -120 92 0 1 {name=p6
+N 1380 250 1420 250 {
 lab=tc}
-C {devices/iopin.sym} -120 122 0 1 {name=p7
+N 1840 250 1880 250 {
 lab=td}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 170 32 0 0 {name=XA
+N 1980 530 2090 530 {
+lab=dq1}
+N 1980 550 2090 550 {
+lab=dqn1}
+N 690 530 800 530 {
+lab=dq2}
+N 690 550 800 550 {
+lab=dqn2}
+N 1490 530 1600 530 {
+lab=dq3}
+N 1490 550 1600 550 {
+lab=dqn3}
+N 1980 830 2090 830 {
+lab=dq4}
+N 1980 850 2090 850 {
+lab=dqn4}
+N 1700 550 1800 550 {
+lab=qd}
+N 390 0 420 0 {
+lab=qan}
+N 420 0 420 550 {
+lab=qan}
+N 420 550 510 550 {
+lab=qan}
+N 1190 0 1220 0 {
+lab=qcn}
+N 1220 0 1220 550 {
+lab=qcn}
+N 1220 550 1310 550 {
+lab=qcn}
+N 1590 0 1640 0 {
+lab=qdn}
+N 1640 0 1640 850 {
+lab=qdn}
+N 1640 850 1800 850 {
+lab=qdn}
+C {devices/iopin.sym} 0 1040 0 1 {name=p22
+lab=vdd}
+C {devices/iopin.sym} 0 1080 0 1 {name=p23
+lab=vss}
+C {devices/iopin.sym} 0 1000 0 1 {name=p21
+lab=ck}
+C {devices/iopin.sym} 620 250 0 0 {name=p9
+lab=ta}
+C {devices/iopin.sym} 1040 250 0 0 {name=p10
+lab=tb}
+C {devices/iopin.sym} 1420 250 0 0 {name=p11
+lab=tc}
+C {devices/iopin.sym} 1880 250 0 0 {name=p12
+lab=td}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 300 0 0 0 {name=XA
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {devices/lab_pin.sym} 260 12 0 1 {name=p8
+C {devices/lab_pin.sym} 210 -20 0 0 {name=p1
+sig_type=std_logic
+lab=ck}
+C {devices/lab_pin.sym} 210 20 0 0 {name=p2
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 700 0 0 0 {name=XB
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 610 -20 0 0 {name=p3
+sig_type=std_logic
+lab=ck}
+C {devices/lab_pin.sym} 610 20 0 0 {name=p4
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1100 0 0 0 {name=XC
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 1010 -20 0 0 {name=p5
+sig_type=std_logic
+lab=ck}
+C {devices/lab_pin.sym} 1010 20 0 0 {name=p6
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1500 0 0 0 {name=XDD
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 1410 -20 0 0 {name=p7
+sig_type=std_logic
+lab=ck}
+C {devices/lab_pin.sym} 1410 20 0 0 {name=p8
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 540 250 0 0 {name=XIa
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 960 250 0 0 {name=XIb
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1340 250 0 0 {name=XIc
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1800 250 0 0 {name=XId
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1890 550 0 0 {name=XD1
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 1800 530 0 0 {name=p13
+sig_type=std_logic
+lab=vss}
+C {devices/lab_pin.sym} 1800 570 0 0 {name=p14
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 600 550 0 0 {name=XD2
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 510 530 0 0 {name=p15
+sig_type=std_logic
+lab=vss}
+C {devices/lab_pin.sym} 510 570 0 0 {name=p16
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1400 550 0 0 {name=XD3
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 1310 530 0 0 {name=p17
+sig_type=std_logic
+lab=vss}
+C {devices/lab_pin.sym} 1310 570 0 0 {name=p18
+sig_type=std_logic
+lab=vdd}
+C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1890 850 0 0 {name=XD4
+VDD=vdd
+VSS=vss
+prefix=sg13g2_}
+C {devices/lab_pin.sym} 1800 830 0 0 {name=p19
+sig_type=std_logic
+lab=vss}
+C {devices/lab_pin.sym} 1800 870 0 0 {name=p20
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_wire.sym} 450 115 0 0 {name=w1
 sig_type=std_logic
 lab=qa}
-C {devices/lab_pin.sym} 260 32 0 1 {name=p9
-sig_type=std_logic
-lab=qan}
-C {devices/lab_pin.sym} 80 12 0 0 {name=p10
-sig_type=std_logic
-lab=ck}
-C {devices/lab_pin.sym} 80 32 0 0 {name=p11
-sig_type=std_logic
-lab=qbn}
-C {devices/lab_pin.sym} 80 52 0 0 {name=p12
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 590 32 0 0 {name=XB
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 680 12 0 1 {name=p13
+C {devices/lab_wire.sym} 870 115 0 0 {name=w2
 sig_type=std_logic
 lab=qb}
-C {devices/lab_pin.sym} 680 32 0 1 {name=p14
-sig_type=std_logic
-lab=qbn}
-C {devices/lab_pin.sym} 500 12 0 0 {name=p15
-sig_type=std_logic
-lab=ck}
-C {devices/lab_pin.sym} 500 32 0 0 {name=p16
-sig_type=std_logic
-lab=qa}
-C {devices/lab_pin.sym} 500 52 0 0 {name=p17
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1010 32 0 0 {name=XC
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 1100 12 0 1 {name=p18
+C {devices/lab_wire.sym} 1250 115 0 0 {name=w3
 sig_type=std_logic
 lab=qc}
-C {devices/lab_pin.sym} 1100 32 0 1 {name=p19
+C {devices/lab_wire.sym} 485 -120 0 0 {name=w4
 sig_type=std_logic
-lab=qcn}
-C {devices/lab_pin.sym} 920 12 0 0 {name=p20
-sig_type=std_logic
-lab=ck}
-C {devices/lab_pin.sym} 920 32 0 0 {name=p21
-sig_type=std_logic
-lab=qb}
-C {devices/lab_pin.sym} 920 52 0 0 {name=p22
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1430 32 0 0 {name=XDD
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 1520 12 0 1 {name=p23
+lab=qbn}
+C {devices/lab_wire.sym} 1700 400 0 0 {name=w5
 sig_type=std_logic
 lab=qd}
-C {devices/lab_pin.sym} 1520 32 0 1 {name=p24
-sig_type=std_logic
-lab=qdn}
-C {devices/lab_pin.sym} 1340 12 0 0 {name=p25
-sig_type=std_logic
-lab=ck}
-C {devices/lab_pin.sym} 1340 32 0 0 {name=p26
-sig_type=std_logic
-lab=qc}
-C {devices/lab_pin.sym} 1340 52 0 0 {name=p27
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 170 422 0 0 {name=XD1
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 260 402 0 1 {name=p28
+C {devices/lab_wire.sym} 2035 530 0 0 {name=w6
 sig_type=std_logic
 lab=dq1}
-C {devices/lab_pin.sym} 260 422 0 1 {name=p29
+C {devices/lab_wire.sym} 2035 550 0 0 {name=w7
 sig_type=std_logic
 lab=dqn1}
-C {devices/lab_pin.sym} 80 402 0 0 {name=p30
-sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 80 422 0 0 {name=p31
-sig_type=std_logic
-lab=qd}
-C {devices/lab_pin.sym} 80 442 0 0 {name=p32
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 590 422 0 0 {name=XD2
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 680 402 0 1 {name=p33
+C {devices/lab_wire.sym} 745 530 0 0 {name=w8
 sig_type=std_logic
 lab=dq2}
-C {devices/lab_pin.sym} 680 422 0 1 {name=p34
+C {devices/lab_wire.sym} 745 550 0 0 {name=w9
 sig_type=std_logic
 lab=dqn2}
-C {devices/lab_pin.sym} 500 402 0 0 {name=p35
-sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 500 422 0 0 {name=p36
-sig_type=std_logic
-lab=qan}
-C {devices/lab_pin.sym} 500 442 0 0 {name=p37
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1010 422 0 0 {name=XD3
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 1100 402 0 1 {name=p38
+C {devices/lab_wire.sym} 1545 530 0 0 {name=w10
 sig_type=std_logic
 lab=dq3}
-C {devices/lab_pin.sym} 1100 422 0 1 {name=p39
+C {devices/lab_wire.sym} 1545 550 0 0 {name=w11
 sig_type=std_logic
 lab=dqn3}
-C {devices/lab_pin.sym} 920 402 0 0 {name=p40
-sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 920 422 0 0 {name=p41
-sig_type=std_logic
-lab=qcn}
-C {devices/lab_pin.sym} 920 442 0 0 {name=p42
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} 1430 422 0 0 {name=XD4
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 1520 402 0 1 {name=p43
+C {devices/lab_wire.sym} 2035 830 0 0 {name=w12
 sig_type=std_logic
 lab=dq4}
-C {devices/lab_pin.sym} 1520 422 0 1 {name=p44
+C {devices/lab_wire.sym} 2035 850 0 0 {name=w13
 sig_type=std_logic
 lab=dqn4}
-C {devices/lab_pin.sym} 1340 402 0 0 {name=p45
+C {devices/lab_wire.sym} 420 275 0 0 {name=w14
 sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 1340 422 0 0 {name=p46
+lab=qan}
+C {devices/lab_wire.sym} 1220 275 0 0 {name=w15
+sig_type=std_logic
+lab=qcn}
+C {devices/lab_wire.sym} 1640 425 0 0 {name=w16
 sig_type=std_logic
 lab=qdn}
-C {devices/lab_pin.sym} 1340 442 0 0 {name=p47
-sig_type=std_logic
-lab=vdd}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 170 812 0 0 {name=XIa
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 130 812 0 0 {name=p48
-sig_type=std_logic
-lab=qa}
-C {devices/lab_pin.sym} 210 812 0 1 {name=p49
-sig_type=std_logic
-lab=ta}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 470 812 0 0 {name=XIb
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 430 812 0 0 {name=p50
-sig_type=std_logic
-lab=qb}
-C {devices/lab_pin.sym} 510 812 0 1 {name=p51
-sig_type=std_logic
-lab=tb}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 770 812 0 0 {name=XIc
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 730 812 0 0 {name=p52
-sig_type=std_logic
-lab=qc}
-C {devices/lab_pin.sym} 810 812 0 1 {name=p53
-sig_type=std_logic
-lab=tc}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1070 812 0 0 {name=XId
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {devices/lab_pin.sym} 1030 812 0 0 {name=p54
-sig_type=std_logic
-lab=qd}
-C {devices/lab_pin.sym} 1110 812 0 1 {name=p55
-sig_type=std_logic
-lab=td}

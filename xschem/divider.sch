@@ -5,179 +5,166 @@ K {}
 V {}
 S {}
 E {}
-B 4 -20 -61 2630 394 {dash=4 fill=false}
-T {divider: 6-cell multi-modulus divider (64-127)} 0 -260 0 0 0.8 0.8 {}
-T {Multi-modulus feedback divider, Matt's architecture (STATUS roadmap 8). Source: sim/div/chain6lib.py chain() (sim/div/div_chain6.py).} 0 -190 0 0 0.32 0.32 {}
-T {mo1 goes to the PFD (Matt, 2026-12-25); mo6 clocks the sigma-delta through a kept sg13g2_buf_8 (verilog/rtl/sd_clkgen.v, in the} 0 -164 0 0 0.32 0.32 {}
-T {digital block). The sigma-delta is Verilog (verilog/rtl/sd_mash111.v): shown only as a block in pll_top.sch.} 0 -138 0 0 0.32 0.32 {}
-T {PENDING: a buffer between mo1 and the PFD wire (so it does not load cell 1's mod latch), STATUS roadmap 8.} 0 -112 0 0 0.32 0.32 {}
-T {pins} -200 -46 0 0 0.35 0.35 {}
-T {Six /2/3 cells: N = 64 + p (64-127); cell k clocked by q(k-1), modin = mod_out(k+1), cell 6 modin high} 0 -46 0 0 0.45 0.45 {}
-N 138 94 138 74 {}
-N 138 274 138 294 {}
-N 558 94 558 74 {}
-N 558 274 558 294 {}
-N 978 94 978 74 {}
-N 978 274 978 294 {}
-N 1398 94 1398 74 {}
-N 1398 274 1398 294 {}
-N 1818 94 1818 74 {}
-N 1818 274 1818 294 {}
-N 2238 94 2238 74 {}
-N 2238 274 2238 294 {}
-C {devices/iopin.sym} -120 -6 0 1 {name=p1
-lab=vdd}
-C {devices/iopin.sym} -120 24 0 1 {name=p2
-lab=vss}
-C {devices/iopin.sym} -120 54 0 1 {name=p3
-lab=ck}
-C {devices/iopin.sym} -120 84 0 1 {name=p4
-lab=p0}
-C {devices/iopin.sym} -120 114 0 1 {name=p5
-lab=p1}
-C {devices/iopin.sym} -120 144 0 1 {name=p6
-lab=p2}
-C {devices/iopin.sym} -120 174 0 1 {name=p7
-lab=p3}
-C {devices/iopin.sym} -120 204 0 1 {name=p8
-lab=p4}
-C {devices/iopin.sym} -120 234 0 1 {name=p9
-lab=p5}
-C {devices/iopin.sym} -120 264 0 1 {name=p10
-lab=mo1}
-C {devices/iopin.sym} -120 294 0 1 {name=p11
+T {supplies (labelled at the cells)} 30 480 0 0 0.25 0.25 {}
+T {divider: 6-cell multi-modulus divider (64-127)} -60 -360 0 0 0.7 0.7 {}
+T {Multi-modulus feedback divider, Matt's architecture (STATUS roadmap 8). Source: sim/div/chain6lib.py chain() (sim/div/div_chain6.py).} -60 -280 0 0 0.3 0.3 {}
+T {Six /2/3 cells: N = 64 + p (64-127); cell k clocked by q(k-1), modin = mod_out(k+1) (drawn under the cells), cell 6 modin high.} -60 -254 0 0 0.3 0.3 {}
+T {mo1 goes to the PFD (Matt, 2026-12-25); mo6 clocks the sigma-delta through a kept sg13g2_buf_8 (verilog/rtl/sd_clkgen.v, in the} -60 -228 0 0 0.3 0.3 {}
+T {digital block). The sigma-delta is Verilog (verilog/rtl/sd_mash111.v): shown only as a block in pll_top.sch.} -60 -202 0 0 0.3 0.3 {}
+T {PENDING: a buffer between mo1 and the PFD wire (so it does not load cell 1's mod latch), STATUS roadmap 8.} -60 -176 0 0 0.3 0.3 {}
+N 422 -40 598 -40 {
+lab=q1}
+N 842 -40 1018 -40 {
+lab=q2}
+N 1262 -40 1438 -40 {
+lab=q3}
+N 1682 -40 1858 -40 {
+lab=q4}
+N 2102 -40 2278 -40 {
+lab=q5}
+N 842 0 862 0 {
+lab=mo2}
+N 862 0 862 330 {
+lab=mo2}
+N 862 330 158 330 {
+lab=mo2}
+N 158 330 158 40 {
+lab=mo2}
+N 158 40 178 40 {
+lab=mo2}
+N 1262 0 1282 0 {
+lab=mo3}
+N 1282 0 1282 290 {
+lab=mo3}
+N 1282 290 578 290 {
+lab=mo3}
+N 578 290 578 40 {
+lab=mo3}
+N 578 40 598 40 {
+lab=mo3}
+N 1682 0 1702 0 {
+lab=mo4}
+N 1702 0 1702 250 {
+lab=mo4}
+N 1702 250 998 250 {
+lab=mo4}
+N 998 250 998 40 {
+lab=mo4}
+N 998 40 1018 40 {
+lab=mo4}
+N 2102 0 2122 0 {
+lab=mo5}
+N 2122 0 2122 210 {
+lab=mo5}
+N 2122 210 1418 210 {
+lab=mo5}
+N 1418 210 1418 40 {
+lab=mo5}
+N 1418 40 1438 40 {
+lab=mo5}
+N 2522 0 2542 0 {
 lab=mo6}
-C {devices/iopin.sym} -120 324 0 1 {name=p12
-lab=q6}
-C {tspc23.sym} 210 184 0 0 {name=x1}
-C {devices/lab_pin.sym} 88 144 0 0 {name=p13
-sig_type=std_logic
+N 2542 0 2542 170 {
+lab=mo6}
+N 2542 170 1838 170 {
+lab=mo6}
+N 1838 170 1838 40 {
+lab=mo6}
+N 1838 40 1858 40 {
+lab=mo6}
+C {devices/iopin.sym} 0 500 0 1 {name=p24
+lab=vdd}
+C {devices/iopin.sym} 0 540 0 1 {name=p25
+lab=vss}
+C {devices/iopin.sym} 178 -40 0 1 {name=p19
 lab=ck}
-C {devices/lab_pin.sym} 332 144 0 1 {name=p14
+C {devices/iopin.sym} 178 0 0 1 {name=p3
+lab=p0}
+C {devices/iopin.sym} 598 0 0 1 {name=p6
+lab=p1}
+C {devices/iopin.sym} 1018 0 0 1 {name=p9
+lab=p2}
+C {devices/iopin.sym} 1438 0 0 1 {name=p12
+lab=p3}
+C {devices/iopin.sym} 1858 0 0 1 {name=p15
+lab=p4}
+C {devices/iopin.sym} 2278 0 0 1 {name=p18
+lab=p5}
+C {devices/iopin.sym} 422 0 0 0 {name=p21
+lab=mo1}
+C {devices/iopin.sym} 2522 0 0 0 {name=p22
+lab=mo6}
+C {devices/iopin.sym} 2522 -40 0 0 {name=p23
+lab=q6}
+C {tspc23.sym} 300 0 0 0 {name=x1}
+C {devices/lab_pin.sym} 228 -90 0 0 {name=p1
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 228 90 0 0 {name=p2
+sig_type=std_logic
+lab=vss}
+C {tspc23.sym} 720 0 0 0 {name=x2}
+C {devices/lab_pin.sym} 648 -90 0 0 {name=p4
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 648 90 0 0 {name=p5
+sig_type=std_logic
+lab=vss}
+C {std23.sym} 1140 0 0 0 {name=x3}
+C {devices/lab_pin.sym} 1068 -90 0 0 {name=p7
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 1068 90 0 0 {name=p8
+sig_type=std_logic
+lab=vss}
+C {std23.sym} 1560 0 0 0 {name=x4}
+C {devices/lab_pin.sym} 1488 -90 0 0 {name=p10
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 1488 90 0 0 {name=p11
+sig_type=std_logic
+lab=vss}
+C {std23.sym} 1980 0 0 0 {name=x5}
+C {devices/lab_pin.sym} 1908 -90 0 0 {name=p13
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 1908 90 0 0 {name=p14
+sig_type=std_logic
+lab=vss}
+C {std23.sym} 2400 0 0 0 {name=x6}
+C {devices/lab_pin.sym} 2328 -90 0 0 {name=p16
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_pin.sym} 2328 90 0 0 {name=p17
+sig_type=std_logic
+lab=vss}
+C {devices/lab_pin.sym} 2278 40 0 0 {name=p20
+sig_type=std_logic
+lab=vdd}
+C {devices/lab_wire.sym} 510 -40 0 0 {name=w1
 sig_type=std_logic
 lab=q1}
-C {devices/lab_pin.sym} 88 184 0 0 {name=p15
-sig_type=std_logic
-lab=p0}
-C {devices/lab_pin.sym} 88 224 0 0 {name=p16
-sig_type=std_logic
-lab=mo2}
-C {devices/lab_pin.sym} 332 184 0 1 {name=p17
-sig_type=std_logic
-lab=mo1}
-C {devices/lab_pin.sym} 138 74 0 1 {name=p18
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 138 294 0 1 {name=p19
-sig_type=std_logic
-lab=vss}
-C {tspc23.sym} 630 184 0 0 {name=x2}
-C {devices/lab_pin.sym} 508 144 0 0 {name=p20
-sig_type=std_logic
-lab=q1}
-C {devices/lab_pin.sym} 752 144 0 1 {name=p21
+C {devices/lab_wire.sym} 930 -40 0 0 {name=w2
 sig_type=std_logic
 lab=q2}
-C {devices/lab_pin.sym} 508 184 0 0 {name=p22
+C {devices/lab_wire.sym} 1350 -40 0 0 {name=w3
 sig_type=std_logic
-lab=p1}
-C {devices/lab_pin.sym} 508 224 0 0 {name=p23
+lab=q3}
+C {devices/lab_wire.sym} 1770 -40 0 0 {name=w4
 sig_type=std_logic
-lab=mo3}
-C {devices/lab_pin.sym} 752 184 0 1 {name=p24
+lab=q4}
+C {devices/lab_wire.sym} 2190 -40 0 0 {name=w5
+sig_type=std_logic
+lab=q5}
+C {devices/lab_wire.sym} 510 330 0 0 {name=w6
 sig_type=std_logic
 lab=mo2}
-C {devices/lab_pin.sym} 558 74 0 1 {name=p25
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 558 294 0 1 {name=p26
-sig_type=std_logic
-lab=vss}
-C {std23.sym} 1050 184 0 0 {name=x3}
-C {devices/lab_pin.sym} 928 144 0 0 {name=p27
-sig_type=std_logic
-lab=q2}
-C {devices/lab_pin.sym} 1172 144 0 1 {name=p28
-sig_type=std_logic
-lab=q3}
-C {devices/lab_pin.sym} 928 184 0 0 {name=p29
-sig_type=std_logic
-lab=p2}
-C {devices/lab_pin.sym} 928 224 0 0 {name=p30
-sig_type=std_logic
-lab=mo4}
-C {devices/lab_pin.sym} 1172 184 0 1 {name=p31
+C {devices/lab_wire.sym} 930 290 0 0 {name=w7
 sig_type=std_logic
 lab=mo3}
-C {devices/lab_pin.sym} 978 74 0 1 {name=p32
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 978 294 0 1 {name=p33
-sig_type=std_logic
-lab=vss}
-C {std23.sym} 1470 184 0 0 {name=x4}
-C {devices/lab_pin.sym} 1348 144 0 0 {name=p34
-sig_type=std_logic
-lab=q3}
-C {devices/lab_pin.sym} 1592 144 0 1 {name=p35
-sig_type=std_logic
-lab=q4}
-C {devices/lab_pin.sym} 1348 184 0 0 {name=p36
-sig_type=std_logic
-lab=p3}
-C {devices/lab_pin.sym} 1348 224 0 0 {name=p37
-sig_type=std_logic
-lab=mo5}
-C {devices/lab_pin.sym} 1592 184 0 1 {name=p38
+C {devices/lab_wire.sym} 1350 250 0 0 {name=w8
 sig_type=std_logic
 lab=mo4}
-C {devices/lab_pin.sym} 1398 74 0 1 {name=p39
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 1398 294 0 1 {name=p40
-sig_type=std_logic
-lab=vss}
-C {std23.sym} 1890 184 0 0 {name=x5}
-C {devices/lab_pin.sym} 1768 144 0 0 {name=p41
-sig_type=std_logic
-lab=q4}
-C {devices/lab_pin.sym} 2012 144 0 1 {name=p42
-sig_type=std_logic
-lab=q5}
-C {devices/lab_pin.sym} 1768 184 0 0 {name=p43
-sig_type=std_logic
-lab=p4}
-C {devices/lab_pin.sym} 1768 224 0 0 {name=p44
-sig_type=std_logic
-lab=mo6}
-C {devices/lab_pin.sym} 2012 184 0 1 {name=p45
+C {devices/lab_wire.sym} 1770 210 0 0 {name=w9
 sig_type=std_logic
 lab=mo5}
-C {devices/lab_pin.sym} 1818 74 0 1 {name=p46
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 1818 294 0 1 {name=p47
-sig_type=std_logic
-lab=vss}
-C {std23.sym} 2310 184 0 0 {name=x6}
-C {devices/lab_pin.sym} 2188 144 0 0 {name=p48
-sig_type=std_logic
-lab=q5}
-C {devices/lab_pin.sym} 2432 144 0 1 {name=p49
-sig_type=std_logic
-lab=q6}
-C {devices/lab_pin.sym} 2188 184 0 0 {name=p50
-sig_type=std_logic
-lab=p5}
-C {devices/lab_pin.sym} 2188 224 0 0 {name=p51
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 2432 184 0 1 {name=p52
-sig_type=std_logic
-lab=mo6}
-C {devices/lab_pin.sym} 2238 74 0 1 {name=p53
-sig_type=std_logic
-lab=vdd}
-C {devices/lab_pin.sym} 2238 294 0 1 {name=p54
-sig_type=std_logic
-lab=vss}

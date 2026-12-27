@@ -5,151 +5,272 @@ K {}
 V {}
 S {}
 E {}
-B 4 -20 -35 1515 510 {dash=4 fill=false}
-B 4 -20 595 1530 1380 {dash=4 fill=false}
-T {coarse_dac: 6-bit coarse current DAC, base leg and bias filters} 0 -260 0 0 0.8 0.8 {}
-T {Coarse current DAC, Matt's sizing (STATUS roadmap 1b; filters 2026-12-19). Sources: sim/pn/isf.py feed() with --rbl 462 --cbbm 10} 0 -190 0 0 0.32 0.32 {}
-T {(diodes, filters, bits, base) and sim/dac/vbf_settling.py (the gate switches SW / SN, NMOS 1/0.13 um).} 0 -164 0 0 0.32 0.32 {}
-T {PENDING: base 120 fingers as simulated; Matt chose 108 pending the ring + tap + DAC layout (STATUS roadmap 2).} 0 -138 0 0 0.32 0.32 {}
-T {Interface: b0..b5 and their complements bn0..bn5 from the digital block (the complement source is not designed yet).} 0 -112 0 0 0.32 0.32 {}
-T {MOS capacitors CF / CBB: NMOS 10/10 um, gate on the filtered node, source / drain / body to ground.} 0 -86 0 0 0.32 0.32 {}
-T {pins} -200 -20 0 0 0.35 0.35 {}
-T {Diodes and filters: MD 14 units, R_f 100 kOhm + C_f 10 pF; MDB, base filter 1.5 MOhm + 10 pF; base 120 fingers} 0 -20 0 0 0.45 0.45 {}
-T {6-bit binary DAC: unit 4 x 2/5 um (1.7 uA); gate switched to vbf (b high) or ground (bn high)} 0 610 0 0 0.45 0.45 {}
-N 90 80 90 60 {}
-N 90 140 90 160 {}
-N 90 110 90 140 {}
-N 320 80 320 60 {}
-N 320 140 320 160 {}
-N 590 80 590 60 {}
-N 590 140 590 160 {}
-N 590 110 590 140 {}
-N 840 80 840 60 {}
-N 840 140 840 160 {}
-N 840 110 840 140 {}
-N 70 320 70 300 {}
-N 70 380 70 400 {}
-N 340 320 340 300 {}
-N 340 380 340 400 {}
-N 340 350 340 380 {}
-N 590 320 590 300 {}
-N 590 380 590 400 {}
-N 590 350 590 380 {}
-N 90 710 90 690 {}
-N 90 770 90 790 {}
-N 90 740 96 740 {}
-N 96 740 96 815 {}
-N 96 815 110 815 {}
-N 340 710 340 690 {}
-N 340 770 340 790 {}
-N 340 740 340 770 {}
-N 590 710 590 690 {}
-N 590 770 590 790 {}
-N 590 740 590 770 {}
-N 840 710 840 690 {}
-N 840 770 840 790 {}
-N 840 740 846 740 {}
-N 846 740 846 815 {}
-N 846 815 860 815 {}
-N 1090 710 1090 690 {}
-N 1090 770 1090 790 {}
-N 1090 740 1090 770 {}
-N 1340 710 1340 690 {}
-N 1340 770 1340 790 {}
-N 1340 740 1340 770 {}
-N 90 950 90 930 {}
-N 90 1010 90 1030 {}
-N 90 980 96 980 {}
-N 96 980 96 1055 {}
-N 96 1055 110 1055 {}
-N 340 950 340 930 {}
-N 340 1010 340 1030 {}
-N 340 980 340 1010 {}
-N 590 950 590 930 {}
-N 590 1010 590 1030 {}
-N 590 980 590 1010 {}
-N 840 950 840 930 {}
-N 840 1010 840 1030 {}
-N 840 980 846 980 {}
-N 846 980 846 1055 {}
-N 846 1055 860 1055 {}
-N 1090 950 1090 930 {}
-N 1090 1010 1090 1030 {}
-N 1090 980 1090 1010 {}
-N 1340 950 1340 930 {}
-N 1340 1010 1340 1030 {}
-N 1340 980 1340 1010 {}
-N 90 1190 90 1170 {}
-N 90 1250 90 1270 {}
-N 90 1220 96 1220 {}
-N 96 1220 96 1295 {}
-N 96 1295 110 1295 {}
-N 340 1190 340 1170 {}
-N 340 1250 340 1270 {}
-N 340 1220 340 1250 {}
-N 590 1190 590 1170 {}
-N 590 1250 590 1270 {}
-N 590 1220 590 1250 {}
-N 840 1190 840 1170 {}
-N 840 1250 840 1270 {}
-N 840 1220 846 1220 {}
-N 846 1220 846 1295 {}
-N 846 1295 860 1295 {}
-N 1090 1190 1090 1170 {}
-N 1090 1250 1090 1270 {}
-N 1090 1220 1090 1250 {}
-N 1340 1190 1340 1170 {}
-N 1340 1250 1340 1270 {}
-N 1340 1220 1340 1250 {}
-C {devices/iopin.sym} -120 20 0 1 {name=p1
-lab=vss}
-C {devices/iopin.sym} -120 50 0 1 {name=p2
+T {Diodes and filters: MD 14 units, R_f 100 kOhm + C_f 10 pF; MDB, base filter 1.5 MOhm + 10 pF; base 120 fingers} -60 290 0 0 0.35 0.35 {}
+T {6-bit binary DAC: unit 4 x 2/5 um (1.7 uA); bit j: MBIT 4 x 2^j fingers, gate g_j switched to vbf (b_j high, SW) or ground (bn_j high, SN)} 1300 325 0 0 0.35 0.35 {}
+T {coarse_dac: 6-bit coarse current DAC, base leg and bias filters} -120 -466 0 0 0.7 0.7 {}
+T {Coarse current DAC, Matt's sizing (STATUS roadmap 1b; filters 2026-12-19). Sources: sim/pn/isf.py feed() with --rbl 462 --cbbm 10} -120 -386 0 0 0.3 0.3 {}
+T {(diodes, filters, bits, base) and sim/dac/vbf_settling.py (the gate switches SW / SN, NMOS 1/0.13 um).} -120 -360 0 0 0.3 0.3 {}
+T {PENDING: base 120 fingers as simulated; Matt chose 108 pending the ring + tap + DAC layout (STATUS roadmap 2).} -120 -334 0 0 0.3 0.3 {}
+T {Interface: b0..b5 and their complements bn0..bn5 from the digital block (the complement source is not designed yet).} -120 -308 0 0 0.3 0.3 {}
+T {MOS capacitors CF / CBB: NMOS 10/10 um, gate on the filtered node, source / drain / body to ground. vbf (the filtered} -120 -282 0 0 0.3 0.3 {}
+T {unit-gate bias) reaches the six SW sources as a labelled bias line. Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -120 -256 0 0 0.3 0.3 {}
+N 100 -150 100 -100 {
 lab=vb}
-C {devices/iopin.sym} -120 80 0 1 {name=p3
+N 100 -100 100 -60 {
+lab=vb}
+N 100 -60 100 -30 {
+lab=vb}
+N 100 -60 40 -60 {
+lab=vb}
+N 40 -60 40 0 {
+lab=vb}
+N 40 0 60 0 {
+lab=vb}
+N 100 -100 170 -100 {
+lab=vb}
+N 360 -30 360 -50 {
+lab=vss}
+N 360 -50 490 -50 {
+lab=vss}
+N 490 -50 490 260 {
+lab=vss}
+N 360 30 360 260 {
+lab=vss}
+N 230 -100 320 -100 {
+lab=vbf}
+N 320 -100 320 0 {
+lab=vbf}
+N 320 -100 320 -150 {
+lab=vbf}
+N 650 -150 650 -100 {
 lab=vbb}
-C {devices/iopin.sym} -120 110 0 1 {name=p4
+N 650 -100 650 -60 {
+lab=vbb}
+N 650 -60 650 -30 {
+lab=vbb}
+N 650 -60 590 -60 {
+lab=vbb}
+N 590 -60 590 0 {
+lab=vbb}
+N 590 0 610 0 {
+lab=vbb}
+N 650 -100 720 -100 {
+lab=vbb}
+N 910 -30 910 -50 {
+lab=vss}
+N 910 -50 1040 -50 {
+lab=vss}
+N 1040 -50 1040 260 {
+lab=vss}
+N 910 30 910 260 {
+lab=vss}
+N 780 -100 870 -100 {
+lab=vbbf}
+N 870 -100 870 0 {
+lab=vbbf}
+N 870 -100 1110 -100 {
+lab=vbbf}
+N 1110 -100 1110 0 {
+lab=vbbf}
+N 1150 -30 1150 -170 {
 lab=vg}
-C {devices/iopin.sym} -120 140 0 1 {name=p5
+N 1360 -20 1580 -20 {
+lab=g0}
+N 1580 -20 1720 -20 {
+lab=g0}
+N 1360 30 1360 -20 {
+lab=g0}
+N 1580 30 1580 -20 {
+lab=g0}
+N 1360 90 1360 130 {
+lab=vbf}
+N 1760 -50 1760 -170 {
+lab=vg}
+N 1960 -20 2180 -20 {
+lab=g1}
+N 2180 -20 2320 -20 {
+lab=g1}
+N 1960 30 1960 -20 {
+lab=g1}
+N 2180 30 2180 -20 {
+lab=g1}
+N 1960 90 1960 130 {
+lab=vbf}
+N 2360 -50 2360 -170 {
+lab=vg}
+N 2560 -20 2780 -20 {
+lab=g2}
+N 2780 -20 2920 -20 {
+lab=g2}
+N 2560 30 2560 -20 {
+lab=g2}
+N 2780 30 2780 -20 {
+lab=g2}
+N 2560 90 2560 130 {
+lab=vbf}
+N 2960 -50 2960 -170 {
+lab=vg}
+N 3160 -20 3380 -20 {
+lab=g3}
+N 3380 -20 3520 -20 {
+lab=g3}
+N 3160 30 3160 -20 {
+lab=g3}
+N 3380 30 3380 -20 {
+lab=g3}
+N 3160 90 3160 130 {
+lab=vbf}
+N 3560 -50 3560 -170 {
+lab=vg}
+N 3760 -20 3980 -20 {
+lab=g4}
+N 3980 -20 4120 -20 {
+lab=g4}
+N 3760 30 3760 -20 {
+lab=g4}
+N 3980 30 3980 -20 {
+lab=g4}
+N 3760 90 3760 130 {
+lab=vbf}
+N 4160 -50 4160 -170 {
+lab=vg}
+N 4360 -20 4580 -20 {
+lab=g5}
+N 4580 -20 4720 -20 {
+lab=g5}
+N 4360 30 4360 -20 {
+lab=g5}
+N 4580 30 4580 -20 {
+lab=g5}
+N 4360 90 4360 130 {
+lab=vbf}
+N 4760 -50 4760 -170 {
+lab=vg}
+N 1150 -170 1760 -170 {
+lab=vg}
+N 1760 -170 2360 -170 {
+lab=vg}
+N 2360 -170 2960 -170 {
+lab=vg}
+N 2960 -170 3560 -170 {
+lab=vg}
+N 3560 -170 4160 -170 {
+lab=vg}
+N 4160 -170 4760 -170 {
+lab=vg}
+N 4760 -170 4900 -170 {
+lab=vg}
+N 100 30 100 260 {
+lab=vss}
+N 650 30 650 260 {
+lab=vss}
+N 1150 30 1150 260 {
+lab=vss}
+N 1580 90 1580 260 {
+lab=vss}
+N 1760 10 1760 260 {
+lab=vss}
+N 2180 90 2180 260 {
+lab=vss}
+N 2360 10 2360 260 {
+lab=vss}
+N 2780 90 2780 260 {
+lab=vss}
+N 2960 10 2960 260 {
+lab=vss}
+N 3380 90 3380 260 {
+lab=vss}
+N 3560 10 3560 260 {
+lab=vss}
+N 3980 90 3980 260 {
+lab=vss}
+N 4160 10 4160 260 {
+lab=vss}
+N 4580 90 4580 260 {
+lab=vss}
+N 4760 10 4760 260 {
+lab=vss}
+N -60 260 100 260 {
+lab=vss}
+N 100 260 360 260 {
+lab=vss}
+N 360 260 490 260 {
+lab=vss}
+N 490 260 650 260 {
+lab=vss}
+N 650 260 910 260 {
+lab=vss}
+N 910 260 1040 260 {
+lab=vss}
+N 1040 260 1150 260 {
+lab=vss}
+N 1150 260 1580 260 {
+lab=vss}
+N 1580 260 1760 260 {
+lab=vss}
+N 1760 260 2180 260 {
+lab=vss}
+N 2180 260 2360 260 {
+lab=vss}
+N 2360 260 2780 260 {
+lab=vss}
+N 2780 260 2960 260 {
+lab=vss}
+N 2960 260 3380 260 {
+lab=vss}
+N 3380 260 3560 260 {
+lab=vss}
+N 3560 260 3980 260 {
+lab=vss}
+N 3980 260 4160 260 {
+lab=vss}
+N 4160 260 4580 260 {
+lab=vss}
+N 4580 260 4760 260 {
+lab=vss}
+N 4760 260 4900 260 {
+lab=vss}
+C {devices/iopin.sym} -60 260 0 1 {name=p23
+lab=vss}
+C {devices/iopin.sym} 100 -150 0 1 {name=p1
+lab=vb}
+C {devices/iopin.sym} 650 -150 0 1 {name=p3
+lab=vbb}
+C {devices/iopin.sym} 4900 -170 0 0 {name=p22
+lab=vg}
+C {devices/iopin.sym} 1320 60 0 1 {name=p4
 lab=b0}
-C {devices/iopin.sym} -120 170 0 1 {name=p6
+C {devices/iopin.sym} 1920 60 0 1 {name=p7
 lab=b1}
-C {devices/iopin.sym} -120 200 0 1 {name=p7
+C {devices/iopin.sym} 2520 60 0 1 {name=p10
 lab=b2}
-C {devices/iopin.sym} -120 230 0 1 {name=p8
+C {devices/iopin.sym} 3120 60 0 1 {name=p13
 lab=b3}
-C {devices/iopin.sym} -120 260 0 1 {name=p9
+C {devices/iopin.sym} 3720 60 0 1 {name=p16
 lab=b4}
-C {devices/iopin.sym} -120 290 0 1 {name=p10
+C {devices/iopin.sym} 4320 60 0 1 {name=p19
 lab=b5}
-C {devices/iopin.sym} -120 320 0 1 {name=p11
+C {devices/iopin.sym} 1540 60 0 1 {name=p5
 lab=bn0}
-C {devices/iopin.sym} -120 350 0 1 {name=p12
+C {devices/iopin.sym} 2140 60 0 1 {name=p8
 lab=bn1}
-C {devices/iopin.sym} -120 380 0 1 {name=p13
+C {devices/iopin.sym} 2740 60 0 1 {name=p11
 lab=bn2}
-C {devices/iopin.sym} -120 410 0 1 {name=p14
+C {devices/iopin.sym} 3340 60 0 1 {name=p14
 lab=bn3}
-C {devices/iopin.sym} -120 440 0 1 {name=p15
+C {devices/iopin.sym} 3940 60 0 1 {name=p17
 lab=bn4}
-C {devices/iopin.sym} -120 470 0 1 {name=p16
+C {devices/iopin.sym} 4540 60 0 1 {name=p20
 lab=bn5}
-C {sg13g2_pr/sg13_lv_nmos.sym} 70 110 0 0 {name=MD
+C {sg13_lv_nmos3.sym} 80 0 0 0 {name=MD
 l=5u
 w=2u
 ng=1
 m=56
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 50 110 0 0 {name=p17
-sig_type=std_logic
-lab=vb}
-C {devices/lab_pin.sym} 90 60 0 1 {name=p18
-sig_type=std_logic
-lab=vb}
-C {devices/lab_pin.sym} 90 160 0 0 {name=p19
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/rhigh.sym} 320 110 0 0 {name=RF
+spiceprefix=X
+body=vss}
+C {sg13g2_pr/rhigh.sym} 200 -100 3 0 {name=RF
 w=0.5e-6
 l=31e-6
 model=rhigh
@@ -157,45 +278,26 @@ body=vss
 spiceprefix=X
 b=0
 m=1}
-C {devices/lab_pin.sym} 320 60 0 1 {name=p20
-sig_type=std_logic
-lab=vb}
-C {devices/lab_pin.sym} 320 160 0 1 {name=p21
-sig_type=std_logic
-lab=vbf}
-C {sg13g2_pr/sg13_lv_nmos.sym} 570 110 0 0 {name=CF
+C {sg13_lv_nmos3.sym} 340 0 0 0 {name=CF
 l=10u
 w=10u
 ng=1
 m=11
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 550 110 0 0 {name=p22
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 320 -150 0 1 {name=p2
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 590 60 0 1 {name=p23
-sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 590 160 0 0 {name=p24
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 820 110 0 0 {name=MDB
+C {sg13_lv_nmos3.sym} 630 0 0 0 {name=MDB
 l=2u
 w=2u
 ng=1
 m=18
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 800 110 0 0 {name=p25
-sig_type=std_logic
-lab=vbb}
-C {devices/lab_pin.sym} 840 60 0 1 {name=p26
-sig_type=std_logic
-lab=vbb}
-C {devices/lab_pin.sym} 840 160 0 0 {name=p27
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/rhigh.sym} 70 350 0 0 {name=RB
+spiceprefix=X
+body=vss}
+C {sg13g2_pr/rhigh.sym} 750 -100 3 0 {name=RB
 w=0.5e-6
 l=462e-6
 model=rhigh
@@ -203,347 +305,202 @@ body=vss
 spiceprefix=X
 b=0
 m=1}
-C {devices/lab_pin.sym} 70 300 0 1 {name=p28
-sig_type=std_logic
-lab=vbb}
-C {devices/lab_pin.sym} 70 400 0 1 {name=p29
-sig_type=std_logic
-lab=vbbf}
-C {sg13g2_pr/sg13_lv_nmos.sym} 320 350 0 0 {name=CBB
+C {sg13_lv_nmos3.sym} 890 0 0 0 {name=CBB
 l=10u
 w=10u
 ng=1
 m=10
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 300 350 0 0 {name=p30
-sig_type=std_logic
-lab=vbbf}
-C {devices/lab_pin.sym} 340 300 0 1 {name=p31
-sig_type=std_logic
-lab=vss}
-C {devices/lab_pin.sym} 340 400 0 0 {name=p32
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 570 350 0 0 {name=MBASE
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 1130 0 0 0 {name=MBASE
 l=2u
 w=2u
 ng=1
 m=120
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 550 350 0 0 {name=p33
-sig_type=std_logic
-lab=vbbf}
-C {devices/lab_pin.sym} 590 300 0 1 {name=p34
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 590 400 0 0 {name=p35
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 70 740 0 0 {name=SW0
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 1340 60 0 0 {name=SW0
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 50 740 0 0 {name=p36
-sig_type=std_logic
-lab=b0}
-C {devices/lab_pin.sym} 90 690 0 1 {name=p37
-sig_type=std_logic
-lab=g0}
-C {devices/lab_pin.sym} 90 790 0 0 {name=p38
-sig_type=std_logic
-lab=vbf}
-C {devices/lab_pin.sym} 110 815 0 1 {name=p39
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 320 740 0 0 {name=SN0
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 1560 60 0 0 {name=SN0
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 300 740 0 0 {name=p40
-sig_type=std_logic
-lab=bn0}
-C {devices/lab_pin.sym} 340 690 0 1 {name=p41
-sig_type=std_logic
-lab=g0}
-C {devices/lab_pin.sym} 340 790 0 0 {name=p42
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 570 740 0 0 {name=MBIT0
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 1740 -20 0 0 {name=MBIT0
 l=5u
 w=2u
 ng=1
 m=4
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 550 740 0 0 {name=p43
-sig_type=std_logic
-lab=g0}
-C {devices/lab_pin.sym} 590 690 0 1 {name=p44
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 590 790 0 0 {name=p45
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 820 740 0 0 {name=SW1
-l=0.13u
-w=1u
-ng=1
-m=1
-model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 800 740 0 0 {name=p46
-sig_type=std_logic
-lab=b1}
-C {devices/lab_pin.sym} 840 690 0 1 {name=p47
-sig_type=std_logic
-lab=g1}
-C {devices/lab_pin.sym} 840 790 0 0 {name=p48
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 1360 130 0 1 {name=p6
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 860 815 0 1 {name=p49
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1070 740 0 0 {name=SN1
+C {sg13_lv_nmos3.sym} 1940 60 0 0 {name=SW1
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1050 740 0 0 {name=p50
-sig_type=std_logic
-lab=bn1}
-C {devices/lab_pin.sym} 1090 690 0 1 {name=p51
-sig_type=std_logic
-lab=g1}
-C {devices/lab_pin.sym} 1090 790 0 0 {name=p52
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1320 740 0 0 {name=MBIT1
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 2160 60 0 0 {name=SN1
+l=0.13u
+w=1u
+ng=1
+m=1
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 2340 -20 0 0 {name=MBIT1
 l=5u
 w=2u
 ng=1
 m=8
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1300 740 0 0 {name=p53
-sig_type=std_logic
-lab=g1}
-C {devices/lab_pin.sym} 1340 690 0 1 {name=p54
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 1340 790 0 0 {name=p55
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 70 980 0 0 {name=SW2
-l=0.13u
-w=1u
-ng=1
-m=1
-model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 50 980 0 0 {name=p56
-sig_type=std_logic
-lab=b2}
-C {devices/lab_pin.sym} 90 930 0 1 {name=p57
-sig_type=std_logic
-lab=g2}
-C {devices/lab_pin.sym} 90 1030 0 0 {name=p58
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 1960 130 0 1 {name=p9
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 110 1055 0 1 {name=p59
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 320 980 0 0 {name=SN2
+C {sg13_lv_nmos3.sym} 2540 60 0 0 {name=SW2
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 300 980 0 0 {name=p60
-sig_type=std_logic
-lab=bn2}
-C {devices/lab_pin.sym} 340 930 0 1 {name=p61
-sig_type=std_logic
-lab=g2}
-C {devices/lab_pin.sym} 340 1030 0 0 {name=p62
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 570 980 0 0 {name=MBIT2
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 2760 60 0 0 {name=SN2
+l=0.13u
+w=1u
+ng=1
+m=1
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 2940 -20 0 0 {name=MBIT2
 l=5u
 w=2u
 ng=1
 m=16
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 550 980 0 0 {name=p63
-sig_type=std_logic
-lab=g2}
-C {devices/lab_pin.sym} 590 930 0 1 {name=p64
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 590 1030 0 0 {name=p65
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 820 980 0 0 {name=SW3
-l=0.13u
-w=1u
-ng=1
-m=1
-model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 800 980 0 0 {name=p66
-sig_type=std_logic
-lab=b3}
-C {devices/lab_pin.sym} 840 930 0 1 {name=p67
-sig_type=std_logic
-lab=g3}
-C {devices/lab_pin.sym} 840 1030 0 0 {name=p68
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 2560 130 0 1 {name=p12
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 860 1055 0 1 {name=p69
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1070 980 0 0 {name=SN3
+C {sg13_lv_nmos3.sym} 3140 60 0 0 {name=SW3
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1050 980 0 0 {name=p70
-sig_type=std_logic
-lab=bn3}
-C {devices/lab_pin.sym} 1090 930 0 1 {name=p71
-sig_type=std_logic
-lab=g3}
-C {devices/lab_pin.sym} 1090 1030 0 0 {name=p72
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1320 980 0 0 {name=MBIT3
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 3360 60 0 0 {name=SN3
+l=0.13u
+w=1u
+ng=1
+m=1
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 3540 -20 0 0 {name=MBIT3
 l=5u
 w=2u
 ng=1
 m=32
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1300 980 0 0 {name=p73
-sig_type=std_logic
-lab=g3}
-C {devices/lab_pin.sym} 1340 930 0 1 {name=p74
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 1340 1030 0 0 {name=p75
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 70 1220 0 0 {name=SW4
-l=0.13u
-w=1u
-ng=1
-m=1
-model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 50 1220 0 0 {name=p76
-sig_type=std_logic
-lab=b4}
-C {devices/lab_pin.sym} 90 1170 0 1 {name=p77
-sig_type=std_logic
-lab=g4}
-C {devices/lab_pin.sym} 90 1270 0 0 {name=p78
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 3160 130 0 1 {name=p15
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 110 1295 0 1 {name=p79
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 320 1220 0 0 {name=SN4
+C {sg13_lv_nmos3.sym} 3740 60 0 0 {name=SW4
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 300 1220 0 0 {name=p80
-sig_type=std_logic
-lab=bn4}
-C {devices/lab_pin.sym} 340 1170 0 1 {name=p81
-sig_type=std_logic
-lab=g4}
-C {devices/lab_pin.sym} 340 1270 0 0 {name=p82
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 570 1220 0 0 {name=MBIT4
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 3960 60 0 0 {name=SN4
+l=0.13u
+w=1u
+ng=1
+m=1
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 4140 -20 0 0 {name=MBIT4
 l=5u
 w=2u
 ng=1
 m=64
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 550 1220 0 0 {name=p83
-sig_type=std_logic
-lab=g4}
-C {devices/lab_pin.sym} 590 1170 0 1 {name=p84
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 590 1270 0 0 {name=p85
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 820 1220 0 0 {name=SW5
-l=0.13u
-w=1u
-ng=1
-m=1
-model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 800 1220 0 0 {name=p86
-sig_type=std_logic
-lab=b5}
-C {devices/lab_pin.sym} 840 1170 0 1 {name=p87
-sig_type=std_logic
-lab=g5}
-C {devices/lab_pin.sym} 840 1270 0 0 {name=p88
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 3760 130 0 1 {name=p18
 sig_type=std_logic
 lab=vbf}
-C {devices/lab_pin.sym} 860 1295 0 1 {name=p89
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1070 1220 0 0 {name=SN5
+C {sg13_lv_nmos3.sym} 4340 60 0 0 {name=SW5
 l=0.13u
 w=1u
 ng=1
 m=1
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1050 1220 0 0 {name=p90
-sig_type=std_logic
-lab=bn5}
-C {devices/lab_pin.sym} 1090 1170 0 1 {name=p91
-sig_type=std_logic
-lab=g5}
-C {devices/lab_pin.sym} 1090 1270 0 0 {name=p92
-sig_type=std_logic
-lab=vss}
-C {sg13g2_pr/sg13_lv_nmos.sym} 1320 1220 0 0 {name=MBIT5
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 4560 60 0 0 {name=SN5
+l=0.13u
+w=1u
+ng=1
+m=1
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
+C {sg13_lv_nmos3.sym} 4740 -20 0 0 {name=MBIT5
 l=5u
 w=2u
 ng=1
 m=128
 model=sg13_lv_nmos
-spiceprefix=X}
-C {devices/lab_pin.sym} 1300 1220 0 0 {name=p93
+spiceprefix=X
+body=vss}
+C {devices/lab_pin.sym} 4360 130 0 1 {name=p21
+sig_type=std_logic
+lab=vbf}
+C {devices/lab_wire.sym} 990 -100 0 0 {name=w1
+sig_type=std_logic
+lab=vbbf}
+C {devices/lab_wire.sym} 1470 -20 0 0 {name=w2
+sig_type=std_logic
+lab=g0}
+C {devices/lab_wire.sym} 2070 -20 0 0 {name=w3
+sig_type=std_logic
+lab=g1}
+C {devices/lab_wire.sym} 2670 -20 0 0 {name=w4
+sig_type=std_logic
+lab=g2}
+C {devices/lab_wire.sym} 3270 -20 0 0 {name=w5
+sig_type=std_logic
+lab=g3}
+C {devices/lab_wire.sym} 3870 -20 0 0 {name=w6
+sig_type=std_logic
+lab=g4}
+C {devices/lab_wire.sym} 4470 -20 0 0 {name=w7
 sig_type=std_logic
 lab=g5}
-C {devices/lab_pin.sym} 1340 1170 0 1 {name=p94
-sig_type=std_logic
-lab=vg}
-C {devices/lab_pin.sym} 1340 1270 0 0 {name=p95
-sig_type=std_logic
-lab=vss}

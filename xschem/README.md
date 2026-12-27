@@ -10,8 +10,12 @@ hand-drawn.
 - Every device is a real IHP SG13G2 / CMOS5L primitive (`sg13_lv_nmos`, `sg13_hv_pmos`, `rppd`, `rhigh`, `sg13g2_*`
   standard cells), with the same W, L, ng and m as the bench. A device wider than 2 µm is drawn as m fingers of 2 µm,
   as the benches simulate it.
-- Each pin connects to a net label with the bench's net name, so a sheet reads as a netlist with pictures. At the time
-  of writing there are no drawn wires between devices: Matt redraws or tidies the sheets he wants to keep.
+- Drawing style (redrawn by Claude, 2026-12-27): drawn like a textbook circuit diagram, with the VDD rail at the top,
+  VSS at the bottom and the signal left to right. Mirrors have the gate bar and the diode wire drawn, inverters are
+  PMOS over NMOS, and stacks are drawn as stacks. Net labels are used only for supplies, bias lines (pb, nb, vbf, n2,
+  zc), clocks (ck, mo1, mo6) and sheet pins. Internal nets keep the bench's node name as a name written on the wire.
+  Where the body is the obvious rail, the MOS symbol is a 3-terminal copy of the PDK symbol (`sg13_*_*mos3.sym`, the
+  body as a property), and its netlist line is the same as the PDK symbol's.
 - Every sheet has a symbol (`.sym`). `pll_top.sch` connects the blocks.
 
 ## Blocks
@@ -31,7 +35,7 @@ hand-drawn.
 | Reference buffer | [`ref_buf.sch`](ref_buf.sch) | `inv_1` + `inv_4`, 25 MHz reference into the PFD | `sim/ref/ref_buf.py` | matches |
 | ÷4 quadrature | [`quad_div4.sch`](quad_div4.sch) | twisted pair + 2 copies, dummy loads, tap buffers: 0 / 90 / 180 / 270° | `sim/quad/tpair_shift.py` | matches |
 | Digital block | [`pll_digital.sym`](pll_digital.sym) | symbol only: the Verilog serial peripheral interface (SPI), registers, sigma-delta modulator and counter (`verilog/rtl/`) | - | symbol only |
-| PLL top level | [`pll_top.sch`](pll_top.sch) | all the blocks connected by net labels | block interfaces from the benches and STATUS.md | netlists; undefined interfaces are left unconnected (below) |
+| PLL top level | [`pll_top.sch`](pll_top.sch) | all the blocks connected: the loop drawn with wires | block interfaces from the benches and STATUS.md | netlists; undefined interfaces are left unconnected (below) |
 
 ## Regenerate, netlist, check
 
@@ -61,7 +65,7 @@ tools/osic-mac python3 xschem/gen/sim_check.py       # the xschem netlists simul
   stimulus and the analysis stay the same. It then compares one key number per block. It runs at most 2 ngspice at
   once, about 10 min on the Mac.
 
-**Table I.** Results, 2026-12-26.
+**Table I.** Results, 2026-12-27 (after the redraw; the netlists are the same as before apart from comments and line order).
 
 | Check | Bench | xschem |
 |---|---|---|
@@ -70,9 +74,9 @@ tools/osic-mac python3 xschem/gen/sim_check.py       # the xschem netlists simul
 | Mutation test, 3 copies | - | all 3 fail, as they should |
 | Coarse DAC sink current, code 16, vg 0.29 V, tt (with bias B + fine leg) | 197.894 µA | 197.891 µA |
 | CP up / down current, Vctrl 0.6 V, tt | 204.082 / 204.027 µA | 204.082 / 204.027 µA |
-| Ring frequency, 200 µA, tt, with clock tap + TSPC cell | 1662.07 MHz | 1662.07 MHz (waveforms within 1 µV) |
+| Ring frequency, 200 µA, tt, with clock tap + TSPC cell | 1662.07 MHz | 1662.07 MHz (waveforms within 3 µV) |
 | ÷4 quadrature phases, 1.74 GHz, tt | 89.99 / 180.00 / 270.02° | identical |
-| Divider, N = 69, tt: output periods in ring cycles | 69 69 69 | 69 69 69 (waveforms identical) |
+| Divider, N = 69, tt: output periods in ring cycles | 69 69 69 | 69 69 69 (waveforms within 1 µV) |
 
 The DAC current differs by 3 nA. Most likely this is the op deck's code-16 gate tie being swapped for the real
 switches: the on-switch drops a little.
@@ -101,7 +105,7 @@ switches: the on-switch drops a little.
 
 ## Figures
 
-**Fig. 1.** PLL top level: the blocks connected by net labels. Unconnected pins are marked NC.
+**Fig. 1.** PLL top level: the loop drawn with wires. Supplies, the coarse code bus and the divided clocks into the digital block are labels. Unconnected pins are marked NC.
 ![PLL top level](../docs/img/xschem/pll_top.png)
 
 **Fig. 2.** Bias reference B: 20 devices, matching the bench.
@@ -142,8 +146,11 @@ switches: the on-switch drops a little.
 
 ## Files
 
-- `gen/xsch.py`: the schematic writer, adapted to IHP from the mixed-signal ASIC skill's script.
-- `gen/blocks.py`: one function per block. The device lists are transcribed from the bench netlists.
+- `gen/xsch.py`: the schematic writer, adapted to IHP from the mixed-signal ASIC skill's script. It also writes the
+  3-terminal MOS symbols and names each internal net on its wire.
+- `gen/blocks.py`: runs the generators. `gen/analog.py`, `gen/logic.py` and `gen/top.py` draw the sheets, one
+  function per block, with the device values transcribed from the bench netlists. `gen/sheet.py` holds the common
+  drawing helpers.
 - `gen/check.py`, `gen/sim_check.py`: the checks above.
 - `gen/render.py`, `gen/render.sh`, `gen/export.tcl`: the SVG and PNG export.
 - `xschemrc`: the PDK setup plus this directory.
