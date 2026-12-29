@@ -16,6 +16,9 @@ This is before the first reference edge (37 ns), on an ordinary falling edge of 
 mo1 dips to about -20 mV there. tt and ff with the same deck run (an earlier tt run, before the changes below,
 stopped the same way at 512.2 ns, ff at 511.6 ns: so it is not ss-only, ss just hits it first).
 
+**Update 2026-12-29 23:00:** the fully extracted tt run (code 30, with rshunt) stalled the same way at 591.7 ns
+("vref#branch"), after locking. So every corner hits it eventually; the night's runs use `--pex-keep divider`.
+
 ## Reproduce (about 6-10 min, one ngspice)
 ```
 MAXPAR=1 NG_LIVE=10e-12 tools/osic-mac python3 sim/pll/lock.py --pex --corner ss --vdd 1.16 --temp 40 \
