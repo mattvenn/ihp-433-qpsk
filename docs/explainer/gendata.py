@@ -205,6 +205,7 @@ IMAGES = {
     'etsi_mask': 'docs/img/etsi_mask.png',
     'pll_lock_tt_ss': 'docs/img/pll_lock_tt_ss.png',
     'sch_quad_div4': 'docs/img/xschem/quad_div4.png',
+    'sch_quad_ff': 'docs/img/xschem/quad_ff.png',
     'sch_pll_top': 'docs/img/xschem/pll_top.png',
     'sch_ref_buf': 'docs/img/xschem/ref_buf.png',
 }

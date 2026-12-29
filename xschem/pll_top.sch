@@ -53,9 +53,9 @@ N 100 -20 150 -20 {
 lab=ref_in}
 N 150 -20 200 -20 {
 lab=ref_in}
-N 150 -20 150 760 {
+N 150 -20 150 740 {
 lab=ref_in}
-N 150 760 250 760 {
+N 150 740 250 740 {
 lab=ref_in}
 N 400 -20 600 -20 {
 lab=ref}
@@ -107,39 +107,39 @@ N 560 20 600 20 {
 lab=mo1}
 N 1200 920 1260 920 {
 lab=mo6}
-N 550 800 820 800 {
+N 550 780 820 780 {
 lab=p0}
-N 820 800 820 920 {
+N 820 780 820 920 {
 lab=p0}
 N 820 920 1000 920 {
 lab=p0}
-N 550 840 800 840 {
+N 550 820 800 820 {
 lab=p1}
-N 800 840 800 960 {
+N 800 820 800 960 {
 lab=p1}
 N 800 960 1000 960 {
 lab=p1}
-N 550 880 780 880 {
+N 550 860 780 860 {
 lab=p2}
-N 780 880 780 1000 {
+N 780 860 780 1000 {
 lab=p2}
 N 780 1000 1000 1000 {
 lab=p2}
-N 550 920 760 920 {
+N 550 900 760 900 {
 lab=p3}
-N 760 920 760 1040 {
+N 760 900 760 1040 {
 lab=p3}
 N 760 1040 1000 1040 {
 lab=p3}
-N 550 960 740 960 {
+N 550 940 740 940 {
 lab=p4}
-N 740 960 740 1080 {
+N 740 940 740 1080 {
 lab=p4}
 N 740 1080 1000 1080 {
 lab=p4}
-N 550 1000 720 1000 {
+N 550 980 720 980 {
 lab=p5}
-N 720 1000 720 1120 {
+N 720 980 720 1120 {
 lab=p5}
 N 720 1120 1000 1120 {
 lab=p5}
@@ -151,15 +151,15 @@ C {devices/iopin.sym} 2500 980 0 1 {name=p47
 lab=vss}
 C {devices/iopin.sym} 100 -20 0 1 {name=p20
 lab=ref_in}
-C {devices/iopin.sym} 250 800 0 1 {name=p38
+C {devices/iopin.sym} 250 780 0 1 {name=p38
 lab=rst_n}
-C {devices/iopin.sym} 250 840 0 1 {name=p39
+C {devices/iopin.sym} 250 820 0 1 {name=p39
 lab=spi_cs_n}
-C {devices/iopin.sym} 250 880 0 1 {name=p40
+C {devices/iopin.sym} 250 860 0 1 {name=p40
 lab=spi_sck}
-C {devices/iopin.sym} 250 920 0 1 {name=p41
+C {devices/iopin.sym} 250 900 0 1 {name=p41
 lab=spi_mosi}
-C {devices/iopin.sym} 550 760 0 0 {name=p42
+C {devices/iopin.sym} 550 740 0 0 {name=p42
 lab=spi_miso}
 C {devices/iopin.sym} 2700 20 0 0 {name=p33
 lab=i_p}
@@ -236,60 +236,60 @@ lab=vdd}
 C {devices/lab_pin.sym} 1050 1220 0 1 {name=p19
 sig_type=std_logic
 lab=vss}
-C {pll_digital.sym} 400 1000 0 0 {name=xdig}
+C {pll_digital.sym} 400 980 0 0 {name=xdig}
 C {devices/lab_pin.sym} 1700 220 0 0 {name=p21
 sig_type=std_logic
 lab=coarse0}
 C {devices/noconn.sym} 1700 460 0 0 {name=n1}
-C {devices/lab_pin.sym} 550 1040 0 1 {name=p22
+C {devices/lab_pin.sym} 550 1020 0 1 {name=p22
 sig_type=std_logic
 lab=coarse0}
 C {devices/lab_pin.sym} 1700 260 0 0 {name=p23
 sig_type=std_logic
 lab=coarse1}
 C {devices/noconn.sym} 1700 500 0 0 {name=n2}
-C {devices/lab_pin.sym} 550 1080 0 1 {name=p24
+C {devices/lab_pin.sym} 550 1060 0 1 {name=p24
 sig_type=std_logic
 lab=coarse1}
 C {devices/lab_pin.sym} 1700 300 0 0 {name=p25
 sig_type=std_logic
 lab=coarse2}
 C {devices/noconn.sym} 1700 540 0 0 {name=n3}
-C {devices/lab_pin.sym} 550 1120 0 1 {name=p26
+C {devices/lab_pin.sym} 550 1100 0 1 {name=p26
 sig_type=std_logic
 lab=coarse2}
 C {devices/lab_pin.sym} 1700 340 0 0 {name=p27
 sig_type=std_logic
 lab=coarse3}
 C {devices/noconn.sym} 1700 580 0 0 {name=n4}
-C {devices/lab_pin.sym} 550 1160 0 1 {name=p28
+C {devices/lab_pin.sym} 550 1140 0 1 {name=p28
 sig_type=std_logic
 lab=coarse3}
 C {devices/lab_pin.sym} 1700 380 0 0 {name=p29
 sig_type=std_logic
 lab=coarse4}
 C {devices/noconn.sym} 1700 620 0 0 {name=n5}
-C {devices/lab_pin.sym} 550 1200 0 1 {name=p30
+C {devices/lab_pin.sym} 550 1180 0 1 {name=p30
 sig_type=std_logic
 lab=coarse4}
 C {devices/lab_pin.sym} 1700 420 0 0 {name=p31
 sig_type=std_logic
 lab=coarse5}
 C {devices/noconn.sym} 1700 660 0 0 {name=n6}
-C {devices/lab_pin.sym} 550 1240 0 1 {name=p32
+C {devices/lab_pin.sym} 550 1220 0 1 {name=p32
 sig_type=std_logic
 lab=coarse5}
 C {devices/noconn.sym} 1200 960 0 0 {name=n7}
 C {devices/lab_pin.sym} 1260 920 0 1 {name=p37
 sig_type=std_logic
 lab=mo6}
-C {devices/lab_pin.sym} 250 960 0 0 {name=p43
+C {devices/lab_pin.sym} 250 940 0 0 {name=p43
 sig_type=std_logic
 lab=mo1}
-C {devices/lab_pin.sym} 250 1000 0 0 {name=p44
+C {devices/lab_pin.sym} 250 980 0 0 {name=p44
 sig_type=std_logic
 lab=mo6}
-C {devices/noconn.sym} 250 1040 0 0 {name=n8}
+C {devices/noconn.sym} 250 1020 0 0 {name=n8}
 C {devices/lab_wire.sym} 500 -20 0 0 {name=w1
 sig_type=std_logic
 lab=ref}
@@ -326,13 +326,13 @@ lab=ck}
 C {devices/lab_wire.sym} 930 700 0 0 {name=w12
 sig_type=std_logic
 lab=mo1}
-C {devices/lab_wire.sym} 685 800 0 0 {name=w13
+C {devices/lab_wire.sym} 685 780 0 0 {name=w13
 sig_type=std_logic
 lab=p0}
-C {devices/lab_wire.sym} 675 840 0 0 {name=w14
+C {devices/lab_wire.sym} 675 820 0 0 {name=w14
 sig_type=std_logic
 lab=p1}
-C {devices/lab_wire.sym} 665 880 0 0 {name=w15
+C {devices/lab_wire.sym} 665 860 0 0 {name=w15
 sig_type=std_logic
 lab=p2}
 C {devices/lab_wire.sym} 880 1040 0 0 {name=w16

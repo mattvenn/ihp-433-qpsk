@@ -15,9 +15,10 @@ def ref_buf():
     s.net('out', b.pin('Y'), (400, 0))
     s.port((-200, 0), 'in')
     s.port((400, 0), 'out', right=True)
-    s.port((-200, 120), 'vdd')
-    s.port((-200, 160), 'vss')
-    s.text(-160, 108, 'standard-cell supplies', 0.25)
+    # supply rails: the cells take VDD / VSS from these nets (instance properties; the symbols have no supply pins)
+    s.rail(-140, -200, 400, [], 'vdd', port=True)
+    s.rail(140, -200, 400, [], 'vss', port=True)
+    s.text(-160, 160, 'cell supplies VDD = vdd (top rail), VSS = vss (bottom rail), as instance properties', 0.25)
     finish(s, 'ref_buf', 'ref_buf: 25 MHz reference buffer, PFD branch',
            ['Reference buffer, PFD branch (Matt, STATUS item 10). Source: sim/ref/ref_buf.py. Supplied from the dedicated',
             'PFD / CP / reference trunk. inv_1 then inv_4 into about 10 fF (the PFD input).',
@@ -32,109 +33,116 @@ def _tinv(s, xd, y, pn, nn, mp, mn, gnet, dnet):
                gnet=gnet, dnet=dnet)
 
 
-def _pfd_side(s, side, clk, y, below):
+XL = 1440      # PFD latch column
+
+
+def _pfd_side(s, side, clk, y, yt):
     """Edge-to-pulse (clk NAND clk through 5 inv_1) into a NAND SR latch, outputs q / qb, dummy AND on qb.
-    below: the latch's reset NAND (xlt) under the set NAND (UP side) or above it (DN side). Returns the q point
-    and the xlt A pin (rstb)."""
+    y: the chain row (set NAND xlb on it); yt: the reset NAND xlt's row, toward the middle of the sheet (y + 160 on
+    the UP side, y - 160 on the DN side). Returns the q output point (on row yt) and the xlt A pin (rstb)."""
+    up = yt > y
     s.port((40, y), clk)
-    s.bus((40, y), (160, y), [(100, y)], net=clk)
-    prev = clk
+    prev = None
     for k in range(5):
-        c = X(s, f'xp{side}{k}', 'inv_1', 200 + 140 * k, y)
-        if k:
-            s.net(prev, (200 + 140 * (k - 1) + 40, y), c.pin('A'))
+        c = X(s, f'xp{side}{k}', 'inv_1', 200 + 180 * k, y)
+        if k == 0:
+            s.bus((40, y), c.pin('A'), [(100, y)], net=clk)
+        else:
+            s.net(prev, (200 + 180 * (k - 1) + 40, y), c.pin('A'))
         prev = f'p{side}{k}'
-    ps = X(s, f'xps{side}', 'nand2_1', 960, y)
-    s.net(clk, (100, y), (100, y - 80), (870, y - 80), (870, y - 20), ps.pin('A'))
-    s.net(prev, (800, y), (850, y), (850, y + 20), ps.pin('B'))
-    lb = X(s, f'xlb{side}', 'nand2_1', 1200, y)
-    yt = y + 160 if below else y - 160
-    lt = X(s, f'xlt{side}', 'nand2_1', 1200, yt)
-    s.net(f'sb{side}', ps.pin('Y'), (1080, y), (1080, y - 20), lb.pin('A'))
+    ps = X(s, f'xps{side}', 'nand2_1', 1160, y)
+    s.net(clk, (100, y), (100, y - 80), (1070, y - 80), (1070, y - 20), ps.pin('A'))
+    s.net(prev, (960, y), (1050, y), (1050, y + 20), ps.pin('B'))
+    lb = X(s, f'xlb{side}', 'nand2_1', XL, y)
+    lt = X(s, f'xlt{side}', 'nand2_1', XL, yt)
+    s.net(f'sb{side}', ps.pin('Y'), (1300, y), (1300, y - 20), lb.pin('A'))
     lq, lqb = f'lq{side}', f'lqb{side}'
-    if below:
-        s.net(lq, lb.pin('Y'), (1290, y), (1290, y + 70), (1100, y + 70), (1100, yt + 20), lt.pin('B'))
-        s.net(lqb, lt.pin('Y'), (1310, yt), (1310, y + 100), (1120, y + 100), (1120, y + 20), lb.pin('B'))
-        tq, tqb = (1310, yt), (1290, y)
-    else:
-        s.net(lq, lb.pin('Y'), (1290, y), (1290, y - 70), (1100, y - 70), (1100, yt + 20), lt.pin('B'))
-        s.net(lqb, lt.pin('Y'), (1320, yt), (1320, y + 60), (1120, y + 60), (1120, y + 20), lb.pin('B'))
-        tq, tqb = (1320, yt), (1290, y)
-    oq = X(s, f'xoq{side}', 'inv_1', 1450, yt)
-    oqb = X(s, f'xoqb{side}', 'inv_1', 1450, y)
-    s.net(lqb, tq, oq.pin('A'))
-    s.net(lq, tqb, oqb.pin('A'))
-    dm = X(s, f'xdum{side}', 'and2_1', 1650, y)
-    s.net(f'q{side}b', oqb.pin('Y'), (1560, y), (1560, y - 20), dm.pin('A'))
+    d = 1 if up else -1          # toward the middle
+    # cross-coupled NAND latch: lq (xlb out) into xlt B, lqb (xlt out) into xlb B
+    s.bus(lb.pin('Y'), (XL + 210, y), [(XL + 90, y)], net=lq)
+    s.net(lq, (XL + 90, y), (XL + 90, y + 80 * d), (XL - 100, y + 80 * d), (XL - 100, yt + 20), lt.pin('B'))
+    s.bus(lt.pin('Y'), (XL + 210, yt), [(XL + 110, yt)], net=lqb)
+    s.net(lqb, (XL + 110, yt), (XL + 110, y + 60 * d), (XL - 80, y + 60 * d), (XL - 80, y + 20), lb.pin('B'))
+    oq = X(s, f'xoq{side}', 'inv_1', XL + 250, yt)
+    oqb = X(s, f'xoqb{side}', 'inv_1', XL + 250, y)
+    dm = X(s, f'xdum{side}', 'and2_1', XL + 470, y)
+    s.net(f'q{side}b', oqb.pin('Y'), (XL + 350, y), (XL + 350, y - 20), dm.pin('A'))
     s.label(dm.pin('B'), 'vdd')
-    s.net(f'dum{side}', dm.pin('X'), (1760, y))
+    s.net(f'dum{side}', dm.pin('X'), (XL + 580, y))
     return oq.pin('Y'), lt.pin('A')
 
 
-def _drv_path(s, y, x1, inp, inn, out, gate, pre):
-    """Make-before-break driver path: inn -> 2 inv_1 -> gate(inn, delayed) -> T1 (2/4 um) -> L (7/15 um) -> out."""
-    d0 = X(s, f'xdl{out}0', 'inv_1', x1 + 60, y)
-    d1 = X(s, f'xdl{out}1', 'inv_1', x1 + 240, y)
-    g = X(s, f'xg{out}', gate, x1 + 460, y)
-    s.net(inn, inp, d0.pin('A'))
+def _drv_path(s, y, x1, inp, inn, out, gate):
+    """Make-before-break driver path, left to right: inn -> 2 inv_1 -> gate(inn, delayed) -> T1 (2/4 um) ->
+    L (7/15 um) -> out; inn also goes straight to the gate's A over the top."""
+    d0 = X(s, f'xdl{out}0', 'inv_1', x1 + 80, y)
+    d1 = X(s, f'xdl{out}1', 'inv_1', x1 + 260, y)
+    g = X(s, f'xg{out}', gate, x1 + 500, y)
+    s.bus(inp, d0.pin('A'), [(x1, y)], net=inn)
     s.net(f'{out}_d0', d0.pin('Y'), d1.pin('A'))
-    s.net(inn, (x1 - 40, y), (x1 - 40, y - 70), (x1 + 370, y - 70), (x1 + 370, y - 20), g.pin('A'))
-    s.net(f'{out}_d1', d1.pin('Y'), (x1 + 340, y), (x1 + 340, y + 20), g.pin('B'))
-    p1, n1, g1, d1_ = _tinv(s, x1 + 680, y, f'T1{out}p', f'T1{out}n', 2, 1, f'{out}_g', f'{out}_t1')
-    p2, n2, g2, d2 = _tinv(s, x1 + 900, y, f'L{out}p', f'L{out}n', 7.5, 3.5, f'{out}_t1', out)
+    s.net(inn, (x1, y), (x1, y - 70), (x1 + 400, y - 70), (x1 + 400, y - 20), g.pin('A'))
+    s.net(f'{out}_d1', d1.pin('Y'), (x1 + 380, y), (x1 + 380, y + 20), g.pin('B'))
+    p1, n1, g1, d1_ = _tinv(s, x1 + 700, y, f'T1{out}p', f'T1{out}n', 2, 1, f'{out}_g', f'{out}_t1')
+    p2, n2, g2, d2 = _tinv(s, x1 + 940, y, f'L{out}p', f'L{out}n', 7.5, 3.5, f'{out}_t1', out)
     s.net(f'{out}_g', g.pin('X'), g1)
     s.net(f'{out}_t1', d1_, g2)
-    s.net(out, d2, (x1 + 1020, y))
-    s.port((x1 + 1020, y), out, right=True)
-    s.rail(y - 160, x1 + 580, x1 + 960, [p1.pin('S'), p2.pin('S')], 'vdd')
-    s.rail(y + 160, x1 + 580, x1 + 960, [n1.pin('S'), n2.pin('S')], 'vss')
+    s.net(out, d2, (x1 + 1100, y))
+    s.port((x1 + 1100, y), out, right=True)
+    s.rail(y - 160, x1 + 600, x1 + 1060, [p1.pin('S'), p2.pin('S')], 'vdd')
+    s.rail(y + 160, x1 + 600, x1 + 1060, [n1.pin('S'), n2.pin('S')], 'vss')
 
 
 def pfd():
+    """UP half above, DN half mirrored below (as the layout), reset in the middle; signal left to right:
+    ref / div -> edge-to-pulse -> NAND SR latch -> q -> transmission gate / inverter -> two driver paths -> pins."""
+    import xsch
     ports = ['vdd', 'vss', 'ref', 'div', 'up', 'upb', 'dn', 'dnb']
     s = new(ports)
-    qu, rau = _pfd_side(s, 'u', 'ref', 0, True)
-    qd, rad = _pfd_side(s, 'd', 'div', 800, False)
-    # reset: rst = AND(qu, qd); R bar = NAND(rst, rst through 2 inv_1)
-    an = X(s, 'xand', 'and2_1', 1700, 400)
-    r0 = X(s, 'xrdl0', 'inv_1', 1900, 400)
-    r1 = X(s, 'xrdl1', 'inv_1', 2040, 400)
-    rn = X(s, 'xrn', 'nand2_1', 2240, 400)
-    s.net('qu', qu, (1600, 160), (1600, 380), an.pin('A'))
-    s.net('qd', qd, (1620, 640), (1620, 420), an.pin('B'))
-    s.bus(an.pin('X'), r0.pin('A'), [(1780, 400)], net='rst')
-    s.net('rst', (1780, 400), (1780, 330), (2140, 330), (2140, 380), rn.pin('A'))
+    YC, YQ, YA = 560, 400, 760        # chain row, latch-q row (= the inverter path), transmission-gate path
+    qu, rau = _pfd_side(s, 'u', 'ref', -YC, -YQ)
+    qd, rad = _pfd_side(s, 'd', 'div', YC, YQ)
+    # reset in the middle: rst = AND(qu, qd); rstb = NAND(rst, rst through 2 inv_1), back to both latches
+    XT = XL + 360                     # tap of qu / qd into the reset AND
+    an = X(s, 'xand', 'and2_1', XT + 120, 0)
+    r0 = X(s, 'xrdl0', 'inv_1', XT + 320, 0)
+    r1 = X(s, 'xrdl1', 'inv_1', XT + 500, 0)
+    rn = X(s, 'xrn', 'nand2_1', XT + 720, 0)
+    s.net('qu', (XT, -YQ), (XT, -20), an.pin('A'))
+    s.net('qd', (XT, YQ), (XT, 20), an.pin('B'))
+    s.bus(an.pin('X'), r0.pin('A'), [(XT + 200, 0)], net='rst')
+    s.net('rst', (XT + 200, 0), (XT + 200, -70), (XT + 620, -70), (XT + 620, -20), rn.pin('A'))
     s.net('rdl0', r0.pin('Y'), r1.pin('A'))
-    s.net('rdl1', r1.pin('Y'), (2120, 400), (2120, 420), rn.pin('B'))
-    s.net('rstb', rn.pin('Y'), (2340, 400), (2340, 480), (1060, 480))
-    s.bus((1060, rau[1]), (1060, rad[1]), [(1060, 480)], net='rstb')
-    s.net('rstb', (1060, rau[1]), rau)
-    s.net('rstb', (1060, rad[1]), rad)
-    # switch drivers: q -> transmission gate (in-phase) and inverter (anti-phase), then the two paths
-    import xsch
-    for q, pre, a, bb, gate, yq, ya, yb in (('qu', 'u', 'up', 'upb', 'and2_1', 160, -200, 200),
-                                            ('qd', 'd', 'dn', 'dnb', 'or2_1', 640, 640, 1040)):
-        s.net(q, (1600 if pre == 'u' else 1620, yq), (2300, yq))
-        s.bus((2300, ya), (2300, yb), [(2300, yq)], net=q)
-        tn = xsch.mos(s, 'n', 2380, ya - 80, 0.74, 0.13, name=f'TGn{pre}', body='vss')     # TG: NMOS over PMOS
-        tp = xsch.mos(s, 'p', 2380, ya + 80, 1.12, 0.13, name=f'TGp{pre}', body='vdd')
+    s.net('rdl1', r1.pin('Y'), (XT + 600, 0), (XT + 600, 20), rn.pin('B'))
+    xb = XL - 140
+    s.net('rstb', rn.pin('Y'), (XT + 820, 0), (XT + 820, 100), (xb, 100))
+    s.bus((xb, rau[1]), (xb, rad[1]), [(xb, 100)], net='rstb')
+    s.net('rstb', (xb, rau[1]), rau)
+    s.net('rstb', (xb, rad[1]), rad)
+    # switch drivers: q -> transmission gate (in-phase path, outer row) and inverter (anti-phase path, q's row)
+    XQ = XT + 980
+    for q, pre, a, bb, gate, ya, yb, qpt in (('qu', 'u', 'up', 'upb', 'and2_1', -YA, -YQ, qu),
+                                             ('qd', 'd', 'dn', 'dnb', 'or2_1', YA, YQ, qd)):
+        s.bus(qpt, (XQ, yb), [(XT, yb)], net=q)
+        s.net(q, (XQ, yb), (XQ, ya), (XQ + 90, ya))
+        xg = XQ + 120
+        tn = xsch.mos(s, 'n', xg, ya - 120, 0.74, 0.13, name=f'TGn{pre}', body='vss', rot=1)   # NMOS over PMOS
+        tp = xsch.mos(s, 'p', xg, ya + 120, 1.12, 0.13, name=f'TGp{pre}', body='vdd', rot=3)
         s.label(tn.pin('G'), 'vdd')
         s.label(tp.pin('G'), 'vss')
-        s.bus(tn.pin('S'), tp.pin('S'), [(2400, ya)], net=q)
-        s.net(q, (2300, ya), (2400, ya))
-        s.net(f'{pre}_tg', tn.pin('D'), (2400, ya - 130), (2500, ya - 130), (2500, ya + 130), (2400, ya + 130), tp.pin('D'))
-        xi = X(s, f'xi{pre}', 'inv_1', 2420, yb)
-        s.net(q, (2300, yb), xi.pin('A'))
-        _drv_path(s, ya, 2600, (2500, ya), f'{pre}_tg', a, gate, pre)
-        _drv_path(s, yb, 2600, xi.pin('Y'), f'{pre}_inv', bb, gate, pre)
-    s.port((40, 300), 'vdd')
-    s.port((40, 340), 'vss')
-    s.text(60, 290, 'standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss', 0.25)
-    s.text(40, -170, 'REF side: edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND', 0.35)
-    s.text(40, 970, 'DIV side: the same; qdb drives a dummy AND', 0.35)
-    s.text(1650, 530, 'Reset: R bar = NAND(rst, rst through 2 inv_1)', 0.35)
-    s.text(2300, -420, 'UP (PMOS switch gates): AND delays the turn-off edge; taper 2/4 then 7/15 um; qu -> transmission gate / inverter', 0.35)
-    s.text(2300, 1240, 'DN (NMOS switch gates): OR delays the turn-off edge; taper 2/4 then 7/15 um; qd -> transmission gate / inverter', 0.35)
+        s.bus(tn.pin('S'), tp.pin('S'), [(xg - 30, ya)], net=q)
+        s.bus(tn.pin('D'), tp.pin('D'), [(xg + 30, ya)], net=f'{pre}_tg')
+        xi = X(s, f'xi{pre}', 'inv_1', xg, yb)
+        s.net(q, (XQ, yb), xi.pin('A'))
+        _drv_path(s, ya, XQ + 260, (xg + 30, ya), f'{pre}_tg', a, gate)
+        _drv_path(s, yb, XQ + 260, xi.pin('Y'), f'{pre}_inv', bb, gate)
+    s.port((40, -40), 'vdd')
+    s.port((40, 0), 'vss')
+    s.text(60, -50, 'standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss', 0.25)
+    s.text(40, -YC - 200, 'UP side: ref edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND', 0.35)
+    s.text(40, YC + 120, 'DN side (mirrored): the same from div; qdb drives a dummy AND', 0.35)
+    s.text(XT + 80, 150, 'Reset: rstb = NAND(rst, rst through 2 inv_1), back to both latches', 0.35)
+    s.text(XQ, -YA - 260, 'UP drivers (PMOS switch gates): qu -> transmission gate / inverter; AND delays the turn-off edge; taper 2/4 then 7/15 um', 0.35)
+    s.text(XQ, YA + 220, 'DN drivers (NMOS switch gates): qd -> transmission gate / inverter; OR delays the turn-off edge; taper 2/4 then 7/15 um', 0.35)
     finish(s, 'pfd', 'pfd: latch PFD + make-before-break switch drivers',
            ['Phase-frequency detector (PFD), Matt\'s latch PFD and non-overlap driver (docs/cp_results.md Result 6).',
             'Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench\'s two input inv_1 per clock are test conditioning, not drawn;',
@@ -405,22 +413,25 @@ def quad_ff():
     o = nstage('S3', xs[2], 'bb', 'x'); s.net('x', o, (xs[3] - 100, o[1]))
     oq = nstage('S4', xs[3], 'x', 'q', 8, 4)
     # side inverter and tap inverter on q
-    xi, xt = xs[3] + 300, xs[3] + 520
+    xi, xt = xs[3] + 300, xs[3] + 560
     ip, inn, gi, di = _tinv_w(s, xi, 0, 'Ip', 'In', 2, 2, 2, 1, 'q', 'qn')
     tp, tn, gt, dt = _tinv_w(s, xt, 0, 'Tp', 'Tn', 1.12, 1, 0.74, 1, 'q', 't')
-    s.net('q', oq, (xs[3] + 80, -105), (xs[3] + 80, 0), gi)
-    s.net('q', (xi - 40, 0), (xi - 40, 220), (xt - 40, 220), gt)
-    s.net('q', (xs[3] + 80, 0), (xs[3] + 80, 300), (xt + 200, 300))
-    s.port((xt + 200, 300), 'q', right=True)
-    s.net('qn', di, (xi + 60, 0), (xi + 60, 380), (xt + 200, 380))
-    s.port((xt + 200, 380), 'qn', right=True)
+    # q: down from S4's output to one bus under the inverters, up into both gates, out to the q pin
+    yq = 300
+    s.net('q', oq, (xs[3] + 80, -105), (xs[3] + 80, yq))
+    s.bus((xs[3] + 80, yq), (xt + 200, yq), [(xi - 40, yq), (xt - 40, yq)], net='q')
+    s.net('q', inn.pin('G'), (xi - 40, yq))
+    s.net('q', tn.pin('G'), (xt - 40, yq))
+    s.port((xt + 200, yq), 'q', right=True)
+    s.net('qn', di, (xi + 150, 0), (xi + 150, -200), (xt + 200, -200))
+    s.port((xt + 200, -200), 'qn', right=True)
     s.net('t', dt, (xt + 200, 0))
     s.port((xt + 200, 0), 't', right=True)
     vdd += [ip.pin('S'), tp.pin('S')]; vss += [inn.pin('S'), tn.pin('S')]
     s.rail(-260, -60, xt + 120, vdd, 'vdd', port=True)
     s.rail(460, -60, xt + 120, vss, 'vss', port=True)
-    s.port((0, 120), 'ck')
-    s.text(30, 110, 'clock (labelled at the clocked gates)', 0.25)
+    s.port((0, 540), 'ck')
+    s.text(30, 530, 'clock (labelled at the clocked gates)', 0.25)
     finish(s, 'quad_ff', 'quad_ff: TSPC D flip-flop + side and tap inverters',
            ['One flip-flop of the /4 quadrature divider (Matt, 2026-12-29; sim/quad/tspcq.py quad_ff): Matt\'s TSPC flip-flop from',
             'tspc23 (S1, S2 PMOS-clocked, S3, S4 NMOS-clocked; NMOS 2 / PMOS 4 um, stacks doubled, S4 doubled again) as a plain D',
@@ -438,20 +449,54 @@ def _tinv_w(s, xd, y, pn, nn, wp, mp, wn, mn, gnet, dnet):
 
 def quad_div4():
     """Matt, 2026-12-29: the sg13g2_dfrbp_1 version failed at ss on the extraction (layout/quad_div4_notes.md);
-    now 5 x quad_ff (Matt's TSPC flip-flop), sim/quad/tspcq.py quad_top."""
+    now 5 x quad_ff (Matt's TSPC flip-flop), sim/quad/tspcq.py quad_top. Drawn as a Johnson counter: the flip-flops
+    in a row, q -> next d straight across, the twisted feedback B.qn -> A.d as a wire over the top, the ring clock as
+    a bus underneath, the taps on lanes to the right-hand pins; supplies labelled at the blocks (as divider)."""
     ports = ['vdd', 'vss', 'ck', 'ta', 'tb', 'tc', 'td']
     s = new(ports)
     conn = [('XA', 'qbn', 'ck', 'qa', 'qan', 'ta'), ('XB', 'qa', 'ck', 'qb', 'qbn', 'tb'),
             ('XC', 'qb', 'ck', 'qc', 'qcn', 'tc'), ('XDD', 'qc', 'ck', 'qd', 'qdn', 'td'),
             ('XD1', 'qd', 'vss', 'dq1', 'dqn1', 'dt1')]
-    for k, (nm_, d, ck, q, qn, t) in enumerate(conn):
-        b = s.place('quad_ff.sym', 300 + 450 * k, 0, name=nm_)
-        s.connect(b, d=d, ck=ck, q=q, qn=qn, t=t, vdd='vdd', vss='vss')
-    for k, p in enumerate(['ck', 'ta', 'tb', 'tc', 'td', 'vdd', 'vss']):
-        s.port((0, 300 + 40 * k), p)
-        s.wire((0, 300 + 40 * k), (60, 300 + 40 * k))
-        s.label((60, 300 + 40 * k), p, right=True)
-    s.text(300, -200, 'Twisted pair A, B (A.D = B.qn, B.D = A.q) + copies C (D = B.q), D (D = C.q), all on the ring clock; D1: dummy next D for qd (clock low)', 0.35)
+    xs = [300 + 450 * k for k in range(5)]
+    ff = []
+    for (nm_, *_), x in zip(conn, xs):
+        b = s.place('quad_ff.sym', x, 0, name=nm_)
+        s.label(b.pin('vdd'), 'vdd')
+        s.label(b.pin('vss'), 'vss')
+        ff.append(b)
+    A, B, Cc, D, D1 = ff
+    # q -> next d, straight across (qa, qb, qc; qd into the dummy D1)
+    for k, q in enumerate(['qa', 'qb', 'qc', 'qd']):
+        s.net(q, ff[k].pin('q'), ff[k + 1].pin('d'))
+    # twisted feedback: B.qn over the top back to A.d
+    yt = -200
+    s.net('qbn', B.pin('qn'), (xs[1] + 130, 0), (xs[1] + 130, yt), (xs[0] - 170, yt), (xs[0] - 170, -40), A.pin('d'))
+    s.text(xs[0] + 60, yt - 40, 'qbn: the twist (A.d = not B.q)', 0.3)
+    # unused q / qn outputs: short named stubs (load copies, as in the layout)
+    for b, net in ((A, 'qan'), (Cc, 'qcn'), (D, 'qdn'), (D1, 'dqn1')):
+        s.net(net, b.pin('qn'), (b.pin('qn')[0] + 60, 0))
+    s.net('dq1', D1.pin('q'), (xs[4] + 160, -40))
+    s.net('dt1', D1.pin('t'), (xs[4] + 160, 40))
+    # ring clock bus under the row; D1's clock tied low
+    yc = 200
+    drops = [(x - 140, yc) for x in xs[:4]]
+    s.bus((0, yc), drops[-1], drops[:-1], net='ck')
+    for x, b in zip(xs[:4], ff[:4]):
+        s.net('ck', (x - 140, yc), (x - 140, 0), b.pin('ck'))
+    s.port((0, yc), 'ck')
+    s.label(D1.pin('ck'), 'vss')
+    # taps on lanes to the right-hand pins
+    xr = xs[4] + 260
+    for k, (b, t) in enumerate(zip(ff[:4], ['ta', 'tb', 'tc', 'td'])):
+        x0 = b.pin('t')[0] + 50
+        y = 300 + 40 * k
+        s.net(t, b.pin('t'), (x0, 40), (x0, y), (xr, y))
+        s.port((xr, y), t, right=True)
+    s.port((0, 500), 'vdd')
+    s.port((0, 540), 'vss')
+    s.text(30, 480, 'supplies (labelled at the blocks)', 0.25)
+    s.text(xs[4] - 10, 110, 'D1: dummy next d for qd (clock low)', 0.3)
+    s.text(xs[1] + 100, 440, '0 / 90 / 180 / 270 degree taps (tap inverter inside each quad_ff)', 0.3)
     finish(s, 'quad_div4', 'quad_div4: divide-by-4 quadrature generator (TSPC)',
            ['/4 quadrature divider (STATUS item 0u). Matt, 2026-12-29: sg13g2_dfrbp_1 replaced by his TSPC flip-flop (quad_ff), because the',
             'extracted dfrbp_1 version failed at ss 1.16 V 40 C at 1.74 GHz. Source: sim/quad/tspcq.py, bench sim/quad/tspc_quad.py.',

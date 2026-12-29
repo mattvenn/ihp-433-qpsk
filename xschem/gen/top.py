@@ -31,7 +31,7 @@ def pll_top():
     xvco = blk('xvco', 'ring_vco.sym', 2200, 0, {'vdd': 'vdd', 'vss': 'vss'})
     xquad = blk('xquad', 'quad_div4.sym', 2600, 80, {'vdd': 'vdd', 'vss': 'vss'})
     xdiv = blk('xdiv', 'divider.sym', 1100, 1000, {'vdd': 'vdd', 'vss': 'vss'})
-    xdig = s.place('pll_digital.sym', 400, 1000, name='xdig')
+    xdig = s.place('pll_digital.sym', 400, 980, name='xdig')   # 20 off the divider's pin rows: no collinear p wires
     # reference path
     s.port((100, -20), 'ref_in')
     s.bus((100, -20), xref.pin('in'), [(150, -20)], net='ref_in')

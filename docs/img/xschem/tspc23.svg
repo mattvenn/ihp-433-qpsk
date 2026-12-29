@@ -1578,7 +1578,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="15.8592" transform="translate(3366.77, 1008.01)" >mod_out latch: 2 PMOS-clocked stages</text>
 <text fill="#222222"  xml:space="preserve" font-size="15.8592" transform="translate(2007.41, 964.438)" >Hold flip-flop: H2 PMOS-clocked, H3, H4 NMOS-clocked</text>
 <text fill="#222222"  xml:space="preserve" font-size="31.7184" transform="translate(72.9346, 100.483)" >tspc23: TSPC divide-by-2/3 cell</text>
-<text fill="#222222"  xml:space="preserve" font-size="13.5936" transform="translate(72.9346, 153.737)" >Matt's TSPC /2/3 cell (true single-phase clock), used as divider cells 1 and 2. Source: sim/div/tspclib.py</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.5936" transform="translate(72.9346, 153.737)" >Matt's TSPC /2/3 cell (true single-phase clock), used as divider cells 1 to 3. Source: sim/div/tspclib.py</text>
 <text fill="#222222"  xml:space="preserve" font-size="13.5936" transform="translate(72.9346, 176.393)" >cell(nand3=True, modout=True, modlatch=True), as in sim/div/chain6lib.py TSPC. All L = 0.13 um, 2 um fingers.</text>
 <text fill="#222222"  xml:space="preserve" font-size="13.5936" transform="translate(72.9346, 199.049)" >Feedback: q and d over the top, hold under the bottom (crossing the rails without a junction). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).</text>
 </svg>

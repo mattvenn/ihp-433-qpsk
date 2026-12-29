@@ -356,7 +356,7 @@ text {font-family: Sans-Serif;}
 <circle class="l1" cx="903.628" cy="605.983" r="4.4961"/>
 <text fill="#222222"  xml:space="preserve" font-size="15.7971" transform="translate(138.075, 1252.21)" >clock (labelled at CLK / GATE_N) and supplies (cell properties, RESET_B tied high)</text>
 <text fill="#222222"  xml:space="preserve" font-size="44.232" transform="translate(28.71, 77.4493)" >std23: standard-cell divide-by-2/3 cell</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.9566" transform="translate(28.71, 151.712)" >The /2/3 cell in IHP standard cells (divider cells 3-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.9566" transform="translate(28.71, 151.712)" >The /2/3 cell in IHP standard cells (divider cells 4-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.</text>
 <text fill="#222222"  xml:space="preserve" font-size="18.9566" transform="translate(28.71, 183.307)" >q = DFF(NOR(q, hold)); hold = DFF(AND3(q, p, modin)); mod_out = AND(d, modin) through a latch open while ck is low.</text>
 <text fill="#222222"  xml:space="preserve" font-size="18.9566" transform="translate(28.71, 214.901)" >Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn).</text>
 </svg>

@@ -1,211 +1,213 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1006" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1240" version="1.1">
 <style type="text/css">
 .l0{
   fill: #ffffff;
   stroke: #ffffff;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l1{
   fill: #0099cc;
   stroke: #0099cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l2{
   fill: #aaaaaa; fill-opacity: 0.2;
   stroke: #aaaaaa;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l3{
   fill: #222222; fill-opacity: 0.5;
   stroke: #222222;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l4{
   fill: #229900;
   stroke: #229900;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l5{
   fill: #bb2200;
   stroke: #bb2200;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l6{
   fill: #0066cc; fill-opacity: 0.5;
   stroke: #0066cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l7{
   fill: #ff0000; fill-opacity: 0.5;
   stroke: #ff0000;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l8{
   fill: #888800; fill-opacity: 0.5;
   stroke: #888800;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l9{
   fill: #00aaaa; fill-opacity: 0.5;
   stroke: #00aaaa;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l10{
   fill: #880088;
   stroke: #880088;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l11{
   fill: #00ff00; fill-opacity: 0.5;
   stroke: #00ff00;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l12{
   fill: #0000cc; fill-opacity: 0.5;
   stroke: #0000cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l13{
   fill: #666600; fill-opacity: 0.5;
   stroke: #666600;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l14{
   fill: #557755; fill-opacity: 0.2;
   stroke: #557755;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l15{
   fill: #aa2222; fill-opacity: 0.5;
   stroke: #aa2222;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l16{
   fill: #7ccc40; fill-opacity: 0.5;
   stroke: #7ccc40;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l17{
   fill: #00ffcc; fill-opacity: 0.2;
   stroke: #00ffcc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l18{
   fill: #ce0097; fill-opacity: 0.5;
   stroke: #ce0097;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l19{
   fill: #d2d46b; fill-opacity: 0.2;
   stroke: #d2d46b;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l20{
   fill: #ef6158; fill-opacity: 0.2;
   stroke: #ef6158;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 .l21{
   fill: #fdb200; fill-opacity: 0.2;
   stroke: #fdb200;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 2.44963;
+  stroke-width: 2.41474;
 }
 text {font-family: Sans-Serif;}
 </style>
-<rect class="l0" x="0" y="0" width="1600" height="1006"/>
-<path class="l4" d="M459.49 528.489L459.49 601.07"/>
-<path class="l4" d="M459.49 528.489L532.072 564.779"/>
-<path class="l4" d="M459.49 601.07L532.072 564.779"/>
-<path class="l4" d="M550.217 564.779L568.362 564.779"/>
-<path class="l4" d="M423.199 564.779L459.49 564.779"/>
-<circle class="l4" cx="541.144" cy="564.779" r="9.07271" style="fill:none;" />
-<path class="l4" d="M822.398 528.489L822.398 601.07"/>
-<path class="l4" d="M822.398 528.489L894.98 564.779"/>
-<path class="l4" d="M822.398 601.07L894.98 564.779"/>
-<path class="l4" d="M913.125 564.779L931.271 564.779"/>
-<path class="l4" d="M786.107 564.779L822.398 564.779"/>
-<circle class="l4" cx="904.053" cy="564.779" r="9.07271" style="fill:none;" />
-<path class="l5" d="M127.202 782.524L132.872 782.524"/>
-<path class="l5" d="M107.923 791.597L101.118 782.524L107.923 773.452L120.398 773.452L127.202 782.524L120.398 791.597L107.923 791.597"/>
-<path class="l5" d="M130.604 780.256L135.141 780.256L135.141 784.793L130.604 784.793L130.604 780.256z"/>
-<path class="l5" d="M127.202 855.106L132.872 855.106"/>
-<path class="l5" d="M107.923 864.179L101.118 855.106L107.923 846.033L120.398 846.033L127.202 855.106L120.398 864.179L107.923 864.179"/>
-<path class="l5" d="M130.604 852.838L135.141 852.838L135.141 857.374L130.604 857.374L130.604 852.838z"/>
-<path class="l5" d="M127.202 564.779L132.872 564.779"/>
-<path class="l5" d="M107.923 573.852L101.118 564.779L107.923 555.707L120.398 555.707L127.202 564.779L120.398 573.852L107.923 573.852"/>
-<path class="l5" d="M130.604 562.511L135.141 562.511L135.141 567.048L130.604 567.048L130.604 562.511z"/>
-<path class="l5" d="M1221.6 564.779L1227.27 564.779"/>
-<path class="l5" d="M1246.55 573.852L1253.35 564.779L1246.55 555.707L1234.07 555.707L1227.27 564.779L1234.07 573.852L1246.55 573.852"/>
-<path class="l5" d="M1219.33 562.511L1223.87 562.511L1223.87 567.048L1219.33 567.048L1219.33 562.511z"/>
-<path class="l5" d="M418.663 560.243L427.735 560.243L427.735 569.316L418.663 569.316L418.663 560.243z"/>
-<path class="l5" d="M563.826 560.243L572.899 560.243L572.899 569.316L563.826 569.316L563.826 560.243z"/>
-<path class="l5" d="M781.571 560.243L790.644 560.243L790.644 569.316L781.571 569.316L781.571 560.243z"/>
-<path class="l5" d="M926.734 560.243L935.807 560.243L935.807 569.316L926.734 569.316L926.734 560.243z"/>
-<path class="l5" d="M674.967 562.511L679.503 562.511L679.503 567.048L674.967 567.048L674.967 562.511z"/>
-<text fill="#0099cc"  xml:space="preserve" font-size="31.1375" transform="translate(38.8651, 793.786)" >vdd</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="31.1375" transform="translate(46.8651, 866.368)" >vss</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="31.1375" transform="translate(67.8651, 576.041)" >in</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="31.1375" transform="translate(1257.6, 576.041)" >out</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(432.272, 556.511)" >A</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(548.558, 556.511)" >Y</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(500.317, 609.133)" >x1</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(482.172, 536.551)" >sg13g2_inv_1</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(795.18, 556.511)" >A</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(909.198, 556.511)" >Y</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(863.225, 609.133)" >x2</text>
-<text fill="#222222"  xml:space="preserve" font-size="18.8712" transform="translate(845.08, 536.551)" >sg13g2_inv_4</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="25.4762" transform="translate(656.699, 556.422)" >n</text>
-<path class="l1" d="M132.872 564.779L423.199 564.779"/>
-<path class="l1" d="M568.362 564.779L786.107 564.779"/>
-<path class="l1" d="M931.271 564.779L1221.6 564.779"/>
-<text fill="#222222"  xml:space="preserve" font-size="23.589" transform="translate(205.454, 782.169)" >standard-cell supplies</text>
-<text fill="#222222"  xml:space="preserve" font-size="66.0493" transform="translate(24, 182.004)" >ref_buf: 25 MHz reference buffer, PFD branch</text>
-<text fill="#222222"  xml:space="preserve" font-size="28.3068" transform="translate(24, 292.897)" >Reference buffer, PFD branch (Matt, STATUS item 10). Source: sim/ref/ref_buf.py. Supplied from the dedicated</text>
-<text fill="#222222"  xml:space="preserve" font-size="28.3068" transform="translate(24, 340.075)" >PFD / CP / reference trunk. inv_1 then inv_4 into about 10 fF (the PFD input).</text>
-<text fill="#222222"  xml:space="preserve" font-size="28.3068" transform="translate(24, 387.253)" >PENDING: the real input edge from the Tiny Tapeout clk pad and multiplexer.</text>
-<text fill="#222222"  xml:space="preserve" font-size="28.3068" transform="translate(24, 434.432)" >Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn).</text>
+<rect class="l0" x="0" y="0" width="1600" height="1240"/>
+<path class="l4" d="M453.287 771.193L453.287 842.741"/>
+<path class="l4" d="M453.287 771.193L524.834 806.967"/>
+<path class="l4" d="M453.287 842.741L524.834 806.967"/>
+<path class="l4" d="M542.721 806.967L560.608 806.967"/>
+<path class="l4" d="M417.513 806.967L453.287 806.967"/>
+<circle class="l4" cx="533.778" cy="806.967" r="8.94347" style="fill:none;" />
+<path class="l4" d="M811.025 771.193L811.025 842.741"/>
+<path class="l4" d="M811.025 771.193L882.573 806.967"/>
+<path class="l4" d="M811.025 842.741L882.573 806.967"/>
+<path class="l4" d="M900.46 806.967L918.347 806.967"/>
+<path class="l4" d="M775.251 806.967L811.025 806.967"/>
+<circle class="l4" cx="891.517" cy="806.967" r="8.94347" style="fill:none;" />
+<path class="l5" d="M125.732 556.55L131.322 556.55"/>
+<path class="l5" d="M106.727 565.494L100.019 556.55L106.727 547.607L119.024 547.607L125.732 556.55L119.024 565.494L106.727 565.494"/>
+<path class="l5" d="M129.086 554.314L133.558 554.314L133.558 558.786L129.086 558.786L129.086 554.314z"/>
+<path class="l5" d="M125.732 1057.38L131.322 1057.38"/>
+<path class="l5" d="M106.727 1066.33L100.019 1057.38L106.727 1048.44L119.024 1048.44L125.732 1057.38L119.024 1066.33L106.727 1066.33"/>
+<path class="l5" d="M129.086 1055.15L133.558 1055.15L133.558 1059.62L129.086 1059.62L129.086 1055.15z"/>
+<path class="l5" d="M125.732 806.967L131.322 806.967"/>
+<path class="l5" d="M106.727 815.911L100.019 806.967L106.727 798.024L119.024 798.024L125.732 806.967L119.024 815.911L106.727 815.911"/>
+<path class="l5" d="M129.086 804.731L133.558 804.731L133.558 809.203L129.086 809.203L129.086 804.731z"/>
+<path class="l5" d="M1204.54 806.967L1210.13 806.967"/>
+<path class="l5" d="M1229.13 815.911L1235.84 806.967L1229.13 798.024L1216.84 798.024L1210.13 806.967L1216.84 815.911L1229.13 815.911"/>
+<path class="l5" d="M1202.3 804.731L1206.77 804.731L1206.77 809.203L1202.3 809.203L1202.3 804.731z"/>
+<path class="l5" d="M413.041 802.495L421.984 802.495L421.984 811.439L413.041 811.439L413.041 802.495z"/>
+<path class="l5" d="M556.136 802.495L565.08 802.495L565.08 811.439L556.136 811.439L556.136 802.495z"/>
+<path class="l5" d="M770.78 802.495L779.723 802.495L779.723 811.439L770.78 811.439L770.78 802.495z"/>
+<path class="l5" d="M913.875 802.495L922.819 802.495L922.819 811.439L913.875 811.439L913.875 802.495z"/>
+<path class="l5" d="M665.694 804.731L670.166 804.731L670.166 809.203L665.694 809.203L665.694 804.731z"/>
+<text fill="#0099cc"  xml:space="preserve" font-size="30.694" transform="translate(39.8272, 567.651)" >vdd</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="30.694" transform="translate(45.8272, 1068.49)" >vss</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="30.694" transform="translate(67.8272, 818.068)" >in</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="30.694" transform="translate(1240.03, 818.068)" >out</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(426.456, 798.816)" >A</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(540.901, 798.816)" >Y</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(493.532, 850.689)" >x1</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(475.645, 779.141)" >sg13g2_inv_1</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(784.195, 798.816)" >A</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(896.403, 798.816)" >Y</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(851.271, 850.689)" >x2</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.6024" transform="translate(833.384, 779.141)" >sg13g2_inv_4</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="25.1133" transform="translate(647.458, 798.729)" >n</text>
+<path class="l1" d="M131.322 806.967L417.513 806.967"/>
+<path class="l1" d="M560.608 806.967L775.251 806.967"/>
+<path class="l1" d="M918.347 806.967L1204.54 806.967"/>
+<path class="l1" d="M131.322 556.55L1204.54 556.55"/>
+<path class="l1" d="M131.322 1057.38L1204.54 1057.38"/>
+<text fill="#222222"  xml:space="preserve" font-size="23.253" transform="translate(202.869, 1114.27)" >cell supplies VDD = vdd (top rail), VSS = vss (bottom rail), as instance properties</text>
+<text fill="#222222"  xml:space="preserve" font-size="65.1085" transform="translate(24, 179.227)" >ref_buf: 25 MHz reference buffer, PFD branch</text>
+<text fill="#222222"  xml:space="preserve" font-size="27.9036" transform="translate(24, 288.541)" >Reference buffer, PFD branch (Matt, STATUS item 10). Source: sim/ref/ref_buf.py. Supplied from the dedicated</text>
+<text fill="#222222"  xml:space="preserve" font-size="27.9036" transform="translate(24, 335.047)" >PFD / CP / reference trunk. inv_1 then inv_4 into about 10 fF (the PFD input).</text>
+<text fill="#222222"  xml:space="preserve" font-size="27.9036" transform="translate(24, 381.553)" >PENDING: the real input edge from the Tiny Tapeout clk pad and multiplexer.</text>
+<text fill="#222222"  xml:space="preserve" font-size="27.9036" transform="translate(24, 428.059)" >Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn).</text>
 </svg>

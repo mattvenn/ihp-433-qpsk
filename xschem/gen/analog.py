@@ -73,34 +73,35 @@ def bias_layout_devices(s, YS):
     R1 = 6 and RC = 11 series rppd 0.5 x 16 um unit segments (96 and 176 um; RC was 175), 2 dummy segments on vss;
     2 dummy NMOS 2/4 beside MN1 / MN2 (all terminals vss); PMOS 2/4 row-end dummies: 6 with every terminal on vdd,
     2 whose drain shares a diffusion with the 13th MCPA (vb) / MCPB (vbb) finger (gate, source on vdd: off)."""
-    y0 = YS + 160
-    for k, (name, n, a, b) in enumerate((('R1', 6, 'nr', 'vss'), ('RC', 11, 'xc', 'vss'), ('RD', 2, None, None))):
-        y = y0 + k * 110
-        prev = None
+    # R1 (from nr, MN2's source, x 500) and RC (from xc, MB's source, x 800) hang under the vss rail as rows of
+    # segments, left to right from P (the bench's first node) to M; the wires from the sources cross the rail
+    # without a junction. RC's row sits above R1's, so neither drop crosses the other row.
+    for name, n, a, xa, y in (('R1', 6, 'nr', 500, YS + 300), ('RC', 11, 'xc', 800, YS + 150)):
+        prev = (xa, y)
         for i in range(n):
-            # drawn right to left: pin P (on the right when horizontal) towards a, M towards b, as the bench
-            r = R(s, f'{name}_{i + 1}' if name != 'RD' else f'RD{i + 1}', 1700 - i * 170, y, 'rppd', 0.5, RSEG, rot=1)
-            p1, p2 = r.pin('P'), r.pin('M')
-            if name == 'RD':
-                s.label(p1, 'vss', right=True)
-                s.label(p2, 'vss')
-                continue
-            if prev is None:
-                s.label(p1, a, right=True)
-            else:
-                s.net(f'{name.lower()}_{i}', prev, p1)
-            prev = p2
-        if a:
-            s.label(prev, b)
-    yd = y0 + 3 * 110 + 60
+            r = R(s, f'{name}_{i + 1}', xa + 90 + i * 170, y, 'rppd', 0.5, RSEG, rot=3)
+            s.net(a if i == 0 else f'{name.lower()}_{i}', prev, r.pin('P'))
+            prev = r.pin('M')
+        s.net('vss', prev, (prev[0] + 40, y))
+        s.label((prev[0] + 40, y), 'vss', right=True)
+    y0 = YS + 420
+    for i in range(2):
+        r = R(s, f'RD{i + 1}', 1900 + i * 300, y0, 'rppd', 0.5, RSEG, rot=3)
+        s.label(r.pin('P'), 'vss')
+        s.label(r.pin('M'), 'vss', right=True)
+    s.text(1800, y0 + 50, 'RD1, RD2: dummy segments (every terminal on vss)', 0.3)
+    yd = y0 + 220
     for k, (name, kind, m, d, rail) in enumerate((('MND', 'n', 2, 'vss', 'vss'), ('MPD', 'p', 6, 'vdd', 'vdd'),
                                                   ('MPDA', 'p', 1, 'vb', 'vdd'), ('MPDB', 'p', 1, 'vbb', 'vdd'))):
         cx = -100 + k * 380
         dv = (N if kind == 'n' else P)(s, name, cx, yd, 2, 4, m)
         s.label(dv.pin('G'), rail)
-        s.label(dv.pin('S'), rail)
-        s.label(dv.pin('D'), d)
-    s.text(-260, yd + 70, 'Layout additions (layout/gen/bias_b.py): R1 / RC as 6 / 11 unit segments rppd 0.5 x 16 um (RC 176 um, '
+        for pin, net in (('S', rail), ('D', d)):      # short stubs so the labels clear the device name
+            pt = dv.pin(pin)
+            end = (pt[0], pt[1] + (40 if pt[1] > yd else -40))
+            s.net(net, pt, end)
+            s.label(end, net, right=True)
+    s.text(-260, yd + 130, 'Layout additions (layout/gen/bias_b.py): R1 / RC as 6 / 11 unit segments rppd 0.5 x 16 um (RC 176 um, '
            'was 175), interleaved common centroid with 2 dummy segments; dummy MOS (MND beside MN1 / MN2, PMOS row-end dummies).', 0.3)
 
 
@@ -121,8 +122,7 @@ def bias_ref_b():
     s.bus(mp1.pin('D'), mn1.pin('D'), [(200, 30), (200, -20)], net='n1')
     s.net('n1', (200, 30), (270, 30), (270, 100))                  # MN1 diode
     # R1 and RC are drawn as their layout unit segments (below the vss rail, bias_layout_devices()); here only their nets
-    s.net('nr', mn2.pin('S'), (500, 200))
-    s.label((500, 200), 'nr')
+    s.net('nr', mn2.pin('S'), (500, YS + 300))          # down to R1 (bias_layout_devices), across the vss rail
     ms3 = N(s, 'MS3', 350, -100, 0.5, 0.13)
     s.net('n2', ms3.pin('D'), (350, -300))
     s.net('n1', ms3.pin('S'), (350, 100))
@@ -142,8 +142,7 @@ def bias_ref_b():
     mb = N(s, 'MB', 800, 0, 2, 0.5, 10, flip=1)
     s.bus(mpb.pin('D'), mb.pin('D'), [(800, -230), (800, -200)], net='zc')
     s.net('zc', (800, -230), (870, -230), (870, -300))             # MPB diode
-    s.bus(mb.pin('S'), (800, 200), [(800, 100)], net='xc')
-    s.label((800, 200), 'xc')
+    s.bus(mb.pin('S'), (800, YS + 150), [(800, 100)], net='xc')   # down to RC, across the vss rail
     ma = N(s, 'MA', 1100, 100, 2, 1, 10)
     s.net('xc', (800, 100), ma.pin('G'))
     s.bus(mpa.pin('D'), ma.pin('D'), [(1100, 0), (1100, 50)], net='yc')
@@ -181,8 +180,8 @@ def bias_ref_b():
                    (1250, 'CTAT start-up'), (1700, 'Summing copies: 13 PTAT + 12 CTAT fingers (2/4 um) per output;'),
                    (1700, None)):
         if txt:
-            s.text(x, YS + 30, txt, 0.35)
-    s.text(1700, YS + 65, 'vb -> coarse DAC MD, vbb -> MDB', 0.35)
+            s.text(x, YV - 110, txt, 0.35)
+    s.text(1700, YV - 75, 'vb -> coarse DAC MD, vbb -> MDB', 0.35)
     bias_layout_devices(s, YS)
     finish(s, 'bias_ref_b', 'bias_ref_b: bias reference B',
            ['Bias reference B (PTAT + CTAT sum), Matt\'s sizing. Source: sim/pn/isf.py feed() = sim/dac/bias_dac_ring.py circuit(12, code)',

@@ -65,10 +65,10 @@ svg text{font-family:var(--sans)}
 .hit:hover .hl, .hit:focus-visible .hl{stroke:var(--sig); stroke-width:3}
 .hit:focus{outline:none}
 .hit:focus-visible .hl{stroke-width:4}
-.readouts{display:grid; grid-template-columns:repeat(auto-fit, minmax(10rem,1fr)); gap:.75rem}
+.readouts{display:grid; grid-template-columns:repeat(auto-fit, minmax(10rem,1fr)); gap:.6rem} .readouts.tight{grid-template-columns:repeat(auto-fit, minmax(7rem,1fr))} #mmdCells{grid-template-columns:repeat(6, minmax(0,1fr))} #mmdCells .ro b{font-size:1rem}
 .ro{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem}
-.ro small{display:block; color:var(--muted); font-size:.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.ro b{display:block; font-family:var(--mono); font-size:1.25rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ro small{display:block; color:var(--muted); font-size:.78rem; line-height:1.3}   /* labels and values wrap rather than end in … */
+.ro b{display:block; font-family:var(--mono); font-size:1.15rem; font-weight:500; line-height:1.3; text-wrap:balance} .ro small{text-wrap:balance}
 .ro b.good{color:var(--ok)} .ro b.mid{color:var(--sig2)} .ro b.bad{color:var(--bad)}
 .striphit{border:1px solid transparent; border-radius:10px; padding:.4rem .5rem; margin:-.4rem -.5rem}
 .striphit:hover, .striphit:focus-visible{border-color:var(--sig)} .striphit[aria-pressed=true]{border-color:var(--sig); border-width:1px}
@@ -99,15 +99,30 @@ code{font-family:var(--mono); font-size:.85em; color:var(--muted)}
 .focus .side ul.facts{margin:0 0 .2rem; padding-left:1.1rem} .focus .side ul.facts li{margin:.15rem 0}
 .focus .side .stat{color:var(--faint); font-family:var(--mono); font-size:.8rem; margin:.35rem 0 0}
 .focus .side p{margin:0}
-.fplots{display:flex; flex-direction:column; gap:.9rem; min-width:0}
+.sbody{display:flex; flex-direction:column; gap:.9rem} .sbody ul.facts{margin:0; padding-left:1.1rem} .sbody ul.facts li{margin:.15rem 0}
+/* a block page's text that runs on to a next page: in columns across the page */
+.cont{display:flex; flex-direction:column; gap:.9rem; min-height:0}
+.cont .top h2{margin:0; font-family:var(--mono); font-weight:500; font-size:1.45rem} .cont .sub{color:var(--muted); margin:.15rem 0 0}
+.contcols{column-width:24rem; column-gap:2.25rem; column-fill:auto; min-height:0}
+.contcols > p, .contcols li, .contcols .laybox{break-inside:avoid} .contcols > p{margin:0 0 .75rem} .contcols ul.facts{margin:0 0 .75rem; padding-left:1.1rem} .contcols li{margin:0 0 .3rem}
+.contcols .laybox{margin-top:.4rem} .contcols .laythumb img{max-height:30vh}
+.pgnav{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center} .pgfoot{display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between}
+.pgbtn{align-self:flex-start; min-height:40px; padding:0 .9rem; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text); font-weight:600; font-size:.9rem; cursor:pointer}
+.pgbtn:hover{border-color:var(--sig)} .pgbtn.next{border-color:var(--sig); color:var(--sig)}
+@media (min-width:1001px) and (min-height:621px){
+  .stage > .inner:has(.cont){height:100%} .cont{height:100%} .contcols{flex:1; overflow:hidden}
+}
+.fplots{display:flex; flex-direction:column; gap:.9rem; min-width:0} .fplots > *{flex-shrink:0}   /* a figure keeps its height, so render() sees when the column is too full */
 @media (min-width:1001px) and (min-height:621px){   /* block pages fill the screen; the links sit at the foot of the text column */
   .stage > .inner{min-height:100%} .stage > .inner > .focus{flex:1; align-items:stretch} .focus .side .links{margin-top:auto; padding-top:.5rem} .focus .side .links.cta{margin-top:0; padding-top:0}
 }
 svg.dg{display:block; width:100%; height:auto}
 .chippage{display:flex; flex-direction:column; gap:1rem}
-@media (min-width:1001px) and (min-height:621px){   /* the diagram takes all the height that is left */
-  .stage > .inner:has(.chippage){height:100%} .chippage{flex:1; min-height:0}
-  .dgwrap{flex:1; min-height:0} .dgwrap svg.dg.big{width:100%; height:100%}
+.chipside{display:contents} .chippage > .dgwrap{order:1} .chipside .stlegend{order:2} .chippage > .chipblks{order:3}   /* narrow screens: words, switch, diagram, legend */
+@media (min-width:1001px) and (min-height:621px){   /* the diagram takes all the height; the words, the switch and the legend in a column on its right */
+  .stage > .inner:has(.chippage){height:100%} .chippage{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(15rem, 21vw, 22rem); grid-template-rows:minmax(0,1fr); gap:1.5rem}
+  .chipside{display:flex; flex-direction:column; gap:1rem; order:2; min-height:0} .chipside .stlegend{flex-direction:column; flex-wrap:nowrap; gap:.55rem; margin-top:auto} .chipside .segrow{align-items:flex-start}
+  .dgwrap{min-height:0; order:1} .dgwrap svg.dg.big{width:100%; height:100%}
 }
 .dgb{cursor:pointer} .dgb:hover .hl, .dgb:focus-visible .hl{stroke:var(--sig); stroke-width:3}
 .lyb:focus{outline:none} .lyb:focus-visible .hl{stroke:var(--sig); stroke-width:4}
@@ -143,14 +158,14 @@ svg.dg [data-dgid]{transform-box:view-box; transform-origin:0 0} svg.lyanim .lyi
 .video .play{position:absolute; left:50%; top:50%; width:44px; height:31px; margin:-15px 0 0 -22px; border-radius:8px; background:rgba(0,0,0,.7)}
 .video .play::after{content:''; position:absolute; left:17px; top:9px; border-style:solid; border-width:6.5px 0 6.5px 12px; border-color:transparent transparent transparent #fff}
 .video:hover .play{background:#f00} .video:hover .vt{text-decoration:underline}
-.fig{display:flex; flex-direction:column; gap:.3rem}
+.fig{display:flex; flex-direction:column; gap:.3rem} .fig > *{flex-shrink:0}
 .xref{display:inline; background:none; border:0; padding:0; font:inherit; color:var(--sig); cursor:pointer; text-decoration:underline; text-decoration-color:#5cc8da66; text-underline-offset:3px}
 .xref:hover{text-decoration-color:var(--sig)}
 .num{display:inline-block; white-space:nowrap; font-variant-numeric:tabular-nums}
 .fig .ft{font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem}
 /* plot titles stay on one line, so a number changing width can't rewrap them: no padding needed in titles */
 .fig .ft > span:first-child{min-width:0}   /* a long title wraps rather than ending in … under the source label */ .fig .ft .num{min-width:0 !important}
-.fig .src{flex:none}
+.fig .src{flex:0 1 auto; min-width:0; max-width:55%; text-align:right; overflow-wrap:anywhere}   /* a long source wraps under itself rather than squeezing the title */
 .fig .src{font-size:.72rem; color:var(--faint); font-family:var(--mono)}
 .legend{display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.8rem; color:var(--muted)}
 .legend i{display:inline-block; width:.9rem; height:.2rem; border-radius:2px; vertical-align:middle; margin-right:.35rem}
@@ -525,23 +540,24 @@ const ed = (id, f, tag, attrs, html) => {
 /* lvl: story (the opening and closing pages) or the diagram section the block is in (loop, vco, tx, dig).
    st: the block's status, as the diagram draws it (STL). doc: the write-up behind it; gds: its layout cell(s) in layout/,
    a name or [[link label, name], ...]: each opens in the 3D viewer, and the first with a render (D.lay) is the page's thumbnail;
-   code: the script or model the numbers come from; sch: its xschem sheet(s) in xschem/, a name or [[link label, name], ...] */
+   code: the script or model the numbers come from; sch: its xschem sheet(s) in xschem/, a name or [[link label, name], ...];
+   side: the text column's width (30rem if not given); sticky: the buttons at the top of the plots are repeated on each later page of the block (PG); figsplit: false keeps all its figures on the first page */
 const B = {
-  intro: {lvl: 'story', more: false, plot: () => figIntro()},
+  intro: {lvl: 'story', more: false, side: '40rem', plot: () => figIntro()},
   ref: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'ref_buf', code: 'sim/ref/ref_buf.py', sch: 'ref_buf', plot: () => figRef()},
   pfd: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Layout 3D', 'pfd'], ['PFD + charge pump 3D', 'pfd_cp']], code: 'sim/cp/cp_pfd.py', sch: 'pfd', plot: () => figPfd()},
   cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Layout 3D', 'charge_pump'], ['PFD + charge pump 3D', 'pfd_cp']], code: 'sim/cp/cplib.py', sch: 'charge_pump', plot: () => figCp()},
-  rep: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Charge pump layout 3D', 'charge_pump']], code: 'sim/cp/cp_dc_pb.py', sch: 'charge_pump', plot: () => figRep()},
+  rep: {lvl: 'loop', sticky: true, st: 'sim', doc: 'docs/cp_results.md', gds: [['Charge pump layout 3D', 'charge_pump']], code: 'sim/cp/cp_dc_pb.py', sch: 'charge_pump', plot: () => figRep()},
   lf: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'loop_filter', code: 'sim/lf/lf_moscap.py', sch: 'loop_filter', plot: () => figLf()},
   div: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'divider', code: 'sim/div/div_chain6.py', sch: 'divider', plot: () => figDiv()},
-  mmd: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: [['TSPC cell 3D', 'tspc23'], ['Standard-cell cell 3D', 'std23'], ['Whole divider 3D', 'divider']], code: 'docs/explainer/test_divider.mjs', sch: [['TSPC cell (1-2)', 'tspc23'], ['Standard-cell cell (3-6)', 'std23']], plot: () => figMmd()},
-  mmdsd: {lvl: 'loop', st: 'sim', doc: 'docs/verification.md', gds: 'divider', code: 'sim/div/div_chain6_cosim.py', sch: 'divider', plot: () => figMmdSd()},
+  mmd: {lvl: 'loop', figsplit: false, st: 'sim', doc: 'STATUS.md', gds: [['TSPC cell 3D', 'tspc23'], ['Standard-cell cell 3D', 'std23'], ['Whole divider 3D', 'divider']], code: 'docs/explainer/test_divider.mjs', sch: [['TSPC cell (1-2)', 'tspc23'], ['Standard-cell cell (3-6)', 'std23']], plot: () => figMmd()},
+  mmdsd: {lvl: 'loop', sticky: true, st: 'sim', doc: 'docs/verification.md', gds: 'divider', code: 'sim/div/div_chain6_cosim.py', sch: 'divider', plot: () => figMmdSd()},
   lock: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'sim/pll/lock.py', sch: 'pll_top', plot: () => figLock()},
-  bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: 'bias_b', code: 'sim/dac/bias_dac_ring.py', sch: 'bias_ref_b', plot: () => figBias()},
+  bias: {lvl: 'vco', sticky: true, st: 'sim', doc: 'STATUS.md', gds: 'bias_b', code: 'sim/dac/bias_dac_ring.py', sch: 'bias_ref_b', plot: () => figBias()},
   cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: [['Layout 3D', 'coarse_dac'], ['Ring + coarse DAC 3D', 'ring_dac']], code: 'sim/dac/coarse_dac.py', sch: 'coarse_dac', plot: () => figCdac()},
   fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: 'fine_leg', code: 'sim/fine/fine_leg_full.py', sch: 'fine_leg', plot: () => figFine()},
   ring: {lvl: 'vco', st: 'sim', doc: 'docs/vco_results.md', gds: [['Layout 3D', 'ring_vco'], ['Ring + coarse DAC 3D', 'ring_dac'], ['Ring core 3D', 'ring5']], code: 'sim/pn/isf.py', sch: 'ring_vco', plot: () => figRing()},
-  quad: {lvl: 'tx', st: 'sim', doc: 'STATUS.md', gds: 'quad_div4', code: 'sim/quad/tpair_shift.py', sch: 'quad_div4', plot: () => figQuad()},
+  quad: {lvl: 'tx', st: 'sim', doc: 'STATUS.md', gds: 'quad_div4', code: 'sim/quad/tspc_quad.py', sch: 'quad_div4', plot: () => figQuad()},
   pi: {lvl: 'tx', st: 'mod', doc: 'model/README.md', code: 'model/tx_spectrum.py', plot: () => figPi()},
   ls: {lvl: 'tx', st: 'plan', doc: 'STATUS.md', plot: () => figLs()},
   drv: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/pn_mask.py', plot: () => figDrv()},
@@ -571,9 +587,9 @@ const NA = '<span style="color:var(--faint)">–</span>';
 function figImg(key, title, src, maxh) {
   const im = D.img && D.img[key];
   if (!im) return NODATA(key);
-  return fig(title, `<a href="${REPO}docs/img/${IMGFILE[key] || key + '.png'}" target="_blank" rel="noopener" title="Open the full-size figure"><img class="figimg" src="data:${im.m};base64,${im.b}" alt="${String(title).replace(/<[^>]*>/g, '').replace(/"/g, '')}" style="aspect-ratio:${im.w}/${im.h}${maxh ? '; max-height:' + maxh : ''}"></a>`, src);
+  return fig(title, `<a href="${REPO}docs/img/${IMGFILE[key] || key + '.png'}" target="_blank" rel="noopener" title="Open the full-size figure"><img class="figimg" src="data:${im.m};base64,${im.b}" alt="${String(title).replace(/<[^>]*>/g, '').replace(/"/g, '')}" style="aspect-ratio:${im.w}/${im.h}; width:min(100%, calc(${maxh || '42vh'} * ${(GEO.ph * im.w / im.h).toFixed(4)})); max-height:none"></a>`, src);   // a definite width, so the page can be measured before the picture decodes; shorter with the plots (GEO.ph)
 }
-const IMGFILE = {model_pn_ring: 'model_phase_noise_ring.png', sch_quad_div4: 'xschem/quad_div4.png', sch_pll_top: 'xschem/pll_top.png', sch_ref_buf: 'xschem/ref_buf.png'};
+const IMGFILE = {model_pn_ring: 'model_phase_noise_ring.png', sch_quad_div4: 'xschem/quad_div4.png', sch_quad_ff: 'xschem/quad_ff.png', sch_pll_top: 'xschem/pll_top.png', sch_ref_buf: 'xschem/ref_buf.png'};
 /* a small table: rows of cells, the first row the header */
 const tbl = rows => `<table class="regs"><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 /* log-spaced points */
@@ -589,8 +605,7 @@ function stList() {
 }
 function figIntro() {
   return `<div class="readouts">${ro('carrier', '433.92 MHz')}${ro('ring VCO, 4 × the carrier', '1735.68 MHz')}${ro('reference, from the RP2350', '25 MHz')}${ro('divider N = 1735.68 / 25', '69.4272')}${ro('loop bandwidth, phase margin', '1 MHz, 60°')}</div>` +
-    fig('where each block is (click one to open its page)', `<div class="stlist">${stList()}</div>`, 'at the time of writing') +
-    fig('the whole chip', `<div class="dgwrap">${dgSVG({cls: 'mini'})}</div>`, 'functional diagram');
+    fig('where each block is (click one to open its page)', `<div class="stlist">${stList()}</div>`, 'at the time of writing');   // the whole-chip diagram that was here (dgSVG mini) is the next step's, full size (2026-12-29: it didn't fit beside the text)
 }
 function figRef() {
   return `<div class="readouts">${ro('reference', '25 MHz')}${ro('its harmonics nearest the carrier', '425 / 450 MHz')}${ro('closest to 433.92 MHz', '8.92 MHz away')}${ro('its phase noise', 'not measured', 'mid')}${ro('buffer to the PFD, output edge tt / ss', '24 / 29 ps', '', '20-80 %, inv_1 then inv_4 into about 10 fF, 100 ps input edge; sim/ref/results/ref_buf.txt')}</div>` +
@@ -730,7 +745,7 @@ function mmdSvg(r, n, a, b, cur, nLab, bits, G = GEO, N = null) {   // N: a fixe
   const F = G.f, W = G.w, LB = Math.round(F * 6.4), R = 6, top = F + 10, rh = Math.round((n > 3 ? 24 : 34) * Math.max(.6, G.ph)), mh = Math.round((n > 3 ? 12 : 16) * Math.max(.6, G.ph)), gap = 5;
   const x = t => LB + (t - a) / (b - a) * (W - LB - R), px = (W - LB - R) / (b - a);
   let y = top, g = '';
-  const lab = (t, yy, col, sub) => `<text x="4" y="${yy}" font-size="${F * .86}" fill="${col}" font-family="var(--mono)">${t}</text>` + (sub ? `<text x="${LB - 4}" y="${yy}" font-size="${F * .7}" fill="#81749e" text-anchor="end">${sub}</text>` : '');
+  const lab = (t, yy, col, sub) => `<text x="4" y="${yy}" font-size="${F * .86}" fill="${col}" font-family="var(--mono)">${t}</text>` + (sub ? `<text x="${LB - 4}" y="${yy}" font-size="${F * .8}" fill="#9f94bb" text-anchor="end">${sub}</text>` : '');
   const wave = (arr, y0, h, col, fill) => {   // a logic level per ring cycle
     let d = `M${x(a).toFixed(1)} ${(arr[a] ? y0 : y0 + h)}`, f = '';
     for (let t = a + 1; t <= b; t++) {
@@ -794,7 +809,7 @@ function figMmd() {
     <div class="segrow"><span>view</span><div class="seg small" role="group" aria-label="view">${(n === 6 ? [['all', 'two periods'], ['zoom', 'zoom: 32 ring cycles']] : [['all', 'three periods']]).map(([v, t]) => `<button type="button" data-mmdzoom="${v}" aria-pressed="${(S.mmdZoom && n === 6 ? 'zoom' : 'all') === v}">${t}</button>`).join('')}</div>
     <span>cursor: drag across the diagram</span></div>`;
   const add = p.map((v, k) => v ? 2 ** k : 0).filter(v => v), sum = [lo].concat(add).join('+');
-  const ros = `<div class="readouts">${ro('N − ' + lo + ' in binary, p' + (n - 1) + '…p0', bin)}${ro('N = 2^' + n + ' + the swallows', sum)}${ro('output period, counted in the model', `<span id="mmdPer"></span>`)}${n === 6 ? ro('output frequency, 1735.68 MHz / N', (RINGF / N).toFixed(3) + ' MHz') : ''}${ro('cursor: ring cycle', `<span id="mmdCur"></span>`)}</div>`;
+  const ros = `<div class="readouts tight">${ro('N − ' + lo + ' in binary, p' + (n - 1) + '…p0', bin)}${ro('N = 2^' + n + ' + the swallows', sum)}${ro('output period, counted in the model', `<span id="mmdPer"></span>`)}${n === 6 ? ro('output frequency, 1735.68 MHz / N', (RINGF / N).toFixed(3) + ' MHz') : ''}${ro('cursor: ring cycle', `<span id="mmdCur"></span>`)}</div>`;
   return ctl + ros + fig(`the chain at N = ${N}: orange, the input cycle a cell swallows (it divides by 3 for that output period); blue fill, each cell's mod_out`, `<div id="mmdTd" style="cursor:ew-resize;touch-action:none"></div>`, 'the AI\'s ideal behavioural model, not a circuit simulation') +
     `<div class="readouts" id="mmdCells"></div>`;
 }
@@ -850,7 +865,7 @@ function figMmdSd() {
   // the bits, one column per reference cycle, on the plot's x axis
   const F = GEO.f, W = GEO.w, L = Math.round(F * 4.7), R = 14, cw = (W - L - R) / SD_SHOW, rh = Math.max(11, Math.round(15 * GEO.ph)), H = 6 * rh + 4;
   let bg = '';
-  for (let k = 5; k >= 0; k--) { const yy = (5 - k) * rh + 2; bg += `<text x="${L - 8}" y="${yy + rh * .8}" font-size="${Math.min(F * .72, rh * .85)}" fill="#b4a9cf" text-anchor="end" font-family="var(--mono)">p${k}</text>`;
+  for (let k = 5; k >= 0; k--) { const yy = (5 - k) * rh + 2; bg += `<text x="${L - 8}" y="${yy + rh * .8}" font-size="${Math.min(F * .82, rh * .95)}" fill="#b4a9cf" text-anchor="end" font-family="var(--mono)">p${k}</text>`;
     seq.forEach((v, i) => { const on = mmdBits(v, 6)[k]; bg += `<rect x="${(L + i * cw + .8).toFixed(1)}" y="${yy}" width="${(cw - 1.6).toFixed(1)}" height="${rh - 2}" rx="1.5" fill="${on ? '#f0954a' : '#1e1636'}" stroke="${i === j ? '#f1edf8' : 'none'}" data-sdcyc="${i}" style="cursor:pointer"/>`; }); }
   const bitsSvg = `<svg class="strip" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="program bits per reference cycle">${bg}</svg>`;
   const av = plot({series: [{d: D_.avg, color: 'var(--sig)', w: 2}], xlog: true, xl: 'reference cycles averaged', yl: 'average N', h: 130, ylim: [69.0, 70.0], xlim: [1, D_.n],
@@ -900,16 +915,16 @@ function schMos(x, y, p, g, name, size) {
   const lx = x - g * 12, an = g > 0 ? 'end' : 'start';
   return `<g stroke="${SCH}" stroke-width="1.3" fill="none"><path d="M${x} ${y - 20}V${y - 10}H${c}M${c} ${y + 10}H${x}V${y + 20}"/><line x1="${c}" x2="${c}" y1="${y - 13}" y2="${y + 13}" stroke-width="2"/>
     <line x1="${gp}" x2="${gp}" y1="${y - 10}" y2="${y + 10}" stroke-width="2"/>${lead}<path d="${arr}" fill="${SCH}" stroke="none"/></g>
-    <text x="${lx}" y="${y - 3}" font-size="13.5" font-weight="600" text-anchor="${an}" fill="${SCH}" ${HALO}>${name}</text><text x="${lx}" y="${y + 12}" font-size="12" text-anchor="${an}" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
+    <text x="${lx}" y="${y - 3}" font-size="14.5" font-weight="600" text-anchor="${an}" fill="${SCH}" ${HALO}>${name}</text><text x="${lx}" y="${y + 12}" font-size="13" text-anchor="${an}" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
 }
 const schZig = (x, y0, y1, n = 6) => Array.from({length: n}, (_, i) => `L${x + (i % 2 ? -7 : 7)} ${(y0 + (i + 0.5) * (y1 - y0) / n).toFixed(1)}`).join('') + `L${x} ${y1}`;
 function schRes(x, y0, y1, name, size) {   // the zigzag itself is drawn by the column's wire
-  return `<text x="${x + 12}" y="${(y0 + y1) / 2 - 2}" font-size="13.5" font-weight="600" fill="${SCH}" ${HALO}>${name}</text><text x="${x + 12}" y="${(y0 + y1) / 2 + 11}" font-size="12" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
+  return `<text x="${x + 12}" y="${(y0 + y1) / 2 - 2}" font-size="14.5" font-weight="600" fill="${SCH}" ${HALO}>${name}</text><text x="${x + 12}" y="${(y0 + y1) / 2 + 11}" font-size="13" fill="${SCW}" font-family="var(--mono)" ${HALO}>${size}</text>`;
 }
 /* a column's path from y0 to y1 through its devices: {m: centre y, g: gate side} or {r: [top, bottom]} */
 const schCol = (x, y0, y1, items) => `M${x} ${y0}` + items.map(it => it.r ? `V${it.r[0]}` + schZig(x, it.r[0], it.r[1]) : `V${it.m - 10}H${x + it.g * 8}V${it.m + 10}H${x}`).join('') + `V${y1}`;
 const schDot = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="${SCH}"/>`;
-const schLbl = (x, y, t, col = SCW, an = 'start', fs = 12.5) => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${an}" fill="${col}" font-family="var(--mono)" ${HALO}>${t}</text>`;
+const schLbl = (x, y, t, col = SCW, an = 'start', fs = 13.5) => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${an}" fill="${col}" font-family="var(--mono)" ${HALO}>${t}</text>`;
 const schI = (id, x, y, col) => `<text id="${id}" x="${x}" y="${y}" font-size="14" font-weight="700" fill="${col}" font-family="var(--mono)" ${HALO}></text>`;
 function biasSchematic(B_, cor) {
   const VY = 34, GY = 296, PY = 66, MY = 172, NY = 240, TB = 102, BN = 118, BZ = 132, JY = 150, sizes = {MP: '2/4 ×2', cp: `2/4 ×${B_.ap}`, cc: `2/4 ×${B_.ac}`};
@@ -942,7 +957,7 @@ function biasSchematic(B_, cor) {
     schLbl(6, VY + 4, 'VDD') + schLbl(6, GY + 4, '0 V') +
     `<text x="130" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${P}">PTAT: constant-gm</text><text x="390" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${C}">CTAT: VGS / R</text>
     <text x="755" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="${SCH}">summing copies into the DAC's two diodes</text>` +
-    schLbl(6, 316, 'start-up devices MS1-MS6 not shown; W/L in µm', SCW, 'start', 12) + `<text id="bvT" x="950" y="316" font-size="13" text-anchor="end" fill="${SCW}" font-family="var(--mono)"></text>`;
+    schLbl(6, 316, 'start-up devices MS1-MS6 not shown; W/L in µm', SCW, 'start', 13) + `<text id="bvT" x="950" y="316" font-size="13" text-anchor="end" fill="${SCW}" font-family="var(--mono)"></text>`;
   return `<svg class="live sch" viewBox="0 0 990 322" role="img" aria-label="bias reference B at transistor level: the PTAT and CTAT cores and the copies into the DAC's two diodes, with moving dots for each branch's current">
     <g fill="none" stroke="${SCH}" stroke-width="1.3" stroke-linejoin="round">${wires}</g>${flows}${syms}</svg>`;
 }
@@ -1012,7 +1027,7 @@ function repUpdate() {
   const k = `${S.repCor || 'tt'}_1.2`, pl = c.dc.plain[k], rp = c.dc.rep[k], V = S.repV != null ? S.repV : 0.6;
   const g = (d, f) => lin(d.vc, d[f], V), sc = 260 / 240, mm = (u, d) => { const m = (u - d) / ((u + d) / 2) * 100; return (m >= 0 ? '+' : '') + m.toFixed(Math.abs(m) < 1 ? 2 : 1) + ' %'; };
   [['rp', pl], ['rr', rp]].forEach(([id, d]) => { const u = g(d, 'up'), n = g(d, 'dn');
-    document.getElementById(id + 'U').setAttribute('width', (u * sc).toFixed(1)); document.getElementById(id + 'D').setAttribute('width', (n * sc).toFixed(1));
+    document.getElementById(id + 'U')?.setAttribute('width', (u * sc).toFixed(1)); document.getElementById(id + 'D')?.setAttribute('width', (n * sc).toFixed(1));   // ?.: the bars may be on the block's other page
     setTxt(id + 'Ut', u.toFixed(1) + ' µA'); setTxt(id + 'Dt', n.toFixed(1) + ' µA'); setTxt(id + 'B', g(d, 'pb').toFixed(3) + ' V'); });
   setTxt('repVv', V.toFixed(2) + ' V');
   setTxt('qqP', `${g(pl, 'up').toFixed(1)} / ${g(pl, 'dn').toFixed(1)} µA`); setTxt('qqPm', mm(g(pl, 'up'), g(pl, 'dn')));
@@ -1061,8 +1076,9 @@ const lanes = (rows, gap, w = 1.8) => rows.map(([d, label, color, dash], i) => (
 function figQuad() {
   const P = 1e3 / 1735.68, N = 12, sq = f => { const x = [], y = []; for (let k = 0; k <= N * 2; k++) { x.push(k * P / 2); y.push(f(k)); } return {x, y}; };
   const vco = sq(k => k % 2 ? 0 : 1), I = sq(k => Math.floor(k / 2) % 4 < 2 ? 1 : 0), Q = sq(k => { const m = (Math.floor(k / 2) + 3) % 4; return m < 2 ? 1 : 0; });
-  return `<div class="readouts">${ro('out', '4 × 433.92 MHz')}${ro('phase error at 1.74 GHz', '≤ 0.04°', '', 'against 90 / 180 / 270°, ss / tt / ff, ideal 40 ps clock edges; sim/quad/results/tpair_shift.txt')}${ro('duty cycle', '48.7-49.5 %')}${ro('divides to, ss / tt / ff (GHz)', '2.2 / 2.7 / 3.2', '', 'the highest frequency tried that still divides by 4; ss fails at 2.7 GHz')}</div>` +
-    figImg('sch_quad_div4', 'the schematic: twisted pair A, B, copies C and D, dummy loads and tap buffers', 'xschem/quad_div4.sch, drawn by the AI\'s generator from the bench', '34vh') +
+  return `<div class="readouts">${ro('out', '4 × 433.92 MHz')}${ro('phase error at 1.74 GHz', '≤ 0.04° (rising edges)', '', 'against 90 / 180 / 270°, ss / tt / ff, layout extraction with R and C, ideal 40 ps clock edges; falling edges ≤ 0.29°, fundamental ≤ 0.45°; sim/quad/results/tspc_quad_pex_rc.txt')}${ro('duty cycle', '46.8-48.0 %')}${ro('divides to, ss / tt / ff (GHz)', '2.7 / 3.7 / 4.2', '', 'the highest frequency tried that still divides by 4, on the extraction; ss fails at 3.2 GHz; 4.2 GHz was the highest tried')}</div>` +
+    figImg('sch_quad_div4', 'the schematic: twisted pair A, B, copies C and D and a dummy D1, all the same TSPC flip-flop', 'xschem/quad_div4.sch, drawn by the AI\'s generator from the bench', '24vh') +
+    figImg('sch_quad_ff', 'one flip-flop: Matt\'s TSPC D flip-flop, with the side inverter (qn) and the tap inverter (t)', 'xschem/quad_ff.sch, drawn by the AI\'s generator from sim/quad/tspcq.py', '24vh') +
     fig('ring clock in, I and Q out (ideal flip-flops)', plot({series: lanes([[vco, 'ring, 1735.68 MHz', 'var(--vco)'], [I, 'I, 433.92 MHz', 'var(--sig)'], [Q, 'Q: one ring period, 90°, later', 'var(--tx)']], 1.6),
       xl: 'time (ns)', yl: 'each signal, offset', h: 230, yfmt: () => ''}), 'illustration');
 }
@@ -1122,11 +1138,14 @@ function chipBlocks(f) {
 const stLegend = () => `<div class="stlegend">${['sim', 'rtl', 'mod', 'plan', 'fut'].map(s => `<span>${stPill(s)} ${STL[s][2]}</span>`).join('')}<span><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="none" stroke="#81749e" stroke-dasharray="5 3"/></svg> off chip (the demo board)</span></div>`;
 function chipPage() {
   const f = S.focus, nar = !fits();
+  /* on a desktop screen the words, the switch and the legend sit in a column right of the diagram, so the diagram gets the full height */
   return `<div class="chippage">
+  <div class="chipside">
   ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : `<p class="lede">${xrefs(T('chip', 'body'))}</p>`}
   <div class="segrow"><div class="seg small" role="group" aria-label="Diagram view">${[['fn', 'Functional'], ['ly', 'Layouts']].map(([v, n]) => `<button type="button" data-chipview="${v}" aria-pressed="${(S.chipView || 'fn') === v}">${n}</button>`).join('')}</div>${S.chipView === 'ly' ? `<span>${LYNOTE}</span>` : ''}</div>
-  <div class="dgwrap">${(S.chipView === 'ly' ? lySVG : dgSVG)({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
   ${S.chipView === 'ly' ? '' : stLegend()}
+  </div>
+  <div class="dgwrap">${(S.chipView === 'ly' ? lySVG : dgSVG)({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
   ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
   </div>`;
 }
@@ -1200,7 +1219,7 @@ const TIP = {
   xcdac: 'Coarse DAC (digital-to-analog converter): a base current of about 146 µA plus 6 binary bits of about 1.7 µA, drawn from the ring\'s bottom rail vg. Set once by calibration.',
   xfine: 'Fine tuning leg: turns the loop\'s control voltage into a small extra current from vg, 40-48 MHz per volt at the ring.',
   xring: 'Ring VCO (voltage-controlled oscillator): five inverters in a loop at 1.74 GHz, 4 × the carrier. The current drawn from its bottom rail vg sets its speed. The core is laid out.',
-  xquad: 'Divide by 4: a twisted pair of standard-cell flip-flops and two copies turn the 1.74 GHz ring into four 433.92 MHz square waves, 90° apart to within 0.04° in simulation. Simulated at schematic level.',
+  xquad: 'Divide by 4: a twisted pair of TSPC flip-flops and two copies turn the 1.74 GHz ring into four 433.92 MHz square waves, 90° apart to within 0.04° (rising edges) on the extracted layout. First-cut layout by AI, 2026-12-29.',
   xpi: 'Phase interpolator: a current-steering pair per tap, the tail currents as weights, blends neighbouring taps to set the carrier\'s phase for each offset-QPSK symbol. The weights are smoothed by an RC of about 4 µs. Modelled.',
   xls: 'Level shifter: lifts the 1.2 V signal to 3.3 V for the driver. Planned.',
   xdrv: 'TX (transmit) driver: on the 3.3 V VAPWR supply with high-voltage (hv) devices, about +5 dBm. An estimate, not simulated yet.',
@@ -1228,7 +1247,7 @@ const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
 const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
 const DGDASH = {sim: '', rtl: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
 /* the status tag, straddling a block's top edge at its right end */
-const dgTag = (st, x, y) => st && STL[st] && STL[st][0] ? `<g pointer-events="none"><rect x="${x - 50}" y="${y - 7}" width="46" height="13" rx="6.5" fill="#0c0818" stroke="${STC[st]}"/><text x="${x - 27}" y="${y + 3}" font-size="8.5" text-anchor="middle" fill="${STC[st]}" font-family="var(--mono)">${STL[st][0]}</text></g>` : '';
+const dgTag = (st, x, y) => st && STL[st] && STL[st][0] ? `<g pointer-events="none"><rect x="${x - 54}" y="${y - 7.5}" width="50" height="14" rx="7" fill="#0c0818" stroke="${STC[st]}"/><text x="${x - 29}" y="${y + 3.3}" font-size="9.5" text-anchor="middle" fill="${STC[st]}" font-family="var(--mono)">${STL[st][0]}</text></g>` : '';
 /* opts: hl (diagram ids to light; everything else dims), small (no net labels), cls, vb (viewBox) */
 function dgSVG(opts = {}) {
   const hl = opts.hl ? new Set(opts.hl) : null, on = id => !hl || hl.has(id) || (id === 'macro' && [...hl].some(h => h.startsWith('macro:')));
@@ -1246,7 +1265,7 @@ function dgSVG(opts = {}) {
     let x, y, anchor = 'middle';
     if (opt.pos) [x, y, anchor] = opt.pos;
     else { const a = pts[0], b = pts[1]; if (a[1] === b[1]) { x = (a[0] + b[0]) / 2; y = a[1] - 4; } else { x = a[0] + 4; y = (a[1] + b[1]) / 2; anchor = 'start'; } }
-    o.push(`<text x="${x}" y="${y}" font-size="9" text-anchor="${anchor}" fill="${col}" font-family="var(--mono)" opacity="${lit ? 1 : DIM}">${n}</text>`);
+    o.push(`<text x="${x}" y="${y}" font-size="10" text-anchor="${anchor}" fill="${col}" font-family="var(--mono)" opacity="${lit ? 1 : DIM}">${n}</text>`);
   }
   for (const [id, name, sub, x, y, w, h, g, , st] of DG.blocks) {
     const col = DGC[g], pad = g === 'pad', lit = on(id), sel = hl && lit && !pad && id !== 'macro', bid = DG2B[id];
@@ -1257,7 +1276,7 @@ function dgSVG(opts = {}) {
     else if (id === 'macro') o.push(`<text x="${x + w / 2}" y="${y + 250}" font-size="13" font-weight="600" text-anchor="middle" fill="#f1edf8">${name}</text><text x="${x + w / 2}" y="${y + 266}" font-size="10" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
     else if (g === 'sup') o.push(`<text x="${x + 8}" y="${y + 17}" font-size="12" font-weight="600" fill="#f1edf8">${name}<tspan fill="#b4a9cf" font-weight="400" font-family="var(--mono)" font-size="10">  ${sub}</tspan></text>`);
     else {
-      o.push(`<text x="${x + 8}" y="${y + 20}" font-size="13" font-weight="600" fill="#f1edf8">${name}</text>`);
+      o.push(`<text x="${x + 8}" y="${y + 20}" font-size="14" font-weight="600" fill="#f1edf8">${name}</text>`);
       if (sub && h > 26) o.push(`<text x="${x + 8}" y="${y + 34}" font-size="10" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
     }
     o.push(id === 'macro' ? '' : dgTag(st, x + w - 2, y), '</g>');   // the logic's parts carry their own tags: none on the box under the section label
@@ -1266,7 +1285,7 @@ function dgSVG(opts = {}) {
     const lit = on(id), sel = hl && lit, dash = DGDASH[st] ? ` stroke-dasharray="${DGDASH[st]}"` : '';
     o.push(`<g opacity="${lit ? 1 : DIM}"${tipAttr(TIP[id])} class="hit dgb" role="button" tabindex="0" data-block="${DG2B[id]}" aria-label="${nm(DG2B[id])}">
       <rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${DGC.dig}" fill-opacity="${sel ? .35 : .15}" stroke="${DGC.dig}" stroke-width="${sel ? 3 : 1}"${dash}/>
-      <text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="11" text-anchor="middle" fill="#f1edf8">${name}</text>${dgTag(st, x + w - 2, y)}</g>`);
+      <text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="12" text-anchor="middle" fill="#f1edf8">${name}</text>${dgTag(st, x + w - 2, y)}</g>`);
   }
   // the ring's five inverters, inside its box
   const ringOn = on('xring') ? 1 : DIM;
@@ -1335,9 +1354,9 @@ function lySVG(opts = {}) {
     const ix = x + 4, iy = y + 31, iw = w - 8, ih = h - 35, k = Math.min(iw / im.w, ih / im.h), dw = im.w * k, dh = im.h * k;
     o.push(`<a href="${GDS(cell)}" target="_blank" rel="noopener" class="dgb lyb" data-dgid="${id}" opacity="${lit ? 1 : DIM}"${tipAttr(tip)} aria-label="${esc(name)}: open its layout in 3D">`);
     o.push(`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#090612" stroke="${col}" stroke-width="${sel ? 3 : 1.5}"/>`);
-    o.push(`<text x="${x + 6}" y="${y + 15}" font-size="12" font-weight="600" fill="#f1edf8">${name}</text><text x="${x + 6}" y="${y + 27}" font-size="9" fill="#b4a9cf" font-family="var(--mono)">${L.inside ? L.inside : size}</text>`);
+    o.push(`<text x="${x + 6}" y="${y + 15}" font-size="12" font-weight="600" fill="#f1edf8">${name}</text><text x="${x + 6}" y="${y + 28}" font-size="10" fill="#b4a9cf" font-family="var(--mono)">${L.inside ? L.inside : size}</text>`);
     o.push(`<image class="lyimg" href="data:${im.m};base64,${im.b}" x="${ix + (iw - dw) / 2}" y="${iy + (ih - dh) / 2}" width="${dw}" height="${dh}" preserveAspectRatio="none"${L.inside ? ' opacity=".45"' : ''}/>`);
-    o.push(`<g pointer-events="none"><rect x="${x + w - 26}" y="${y + h - 15}" width="23" height="12" rx="6" fill="#0c0818" stroke="${col}" stroke-width=".8"/><text x="${x + w - 14.5}" y="${y + h - 6}" font-size="7.5" text-anchor="middle" fill="${col}" font-family="var(--mono)">3D</text></g></a>`);
+    o.push(`<g pointer-events="none"><rect x="${x + w - 29}" y="${y + h - 17}" width="26" height="14" rx="7" fill="#0c0818" stroke="${col}" stroke-width=".8"/><text x="${x + w - 16}" y="${y + h - 6.8}" font-size="9" text-anchor="middle" fill="${col}" font-family="var(--mono)">3D</text></g></a>`);
   }
   for (const [id, name, x, y, w, h] of DG.sub) o.push(`<g opacity="${on(id) ? .5 : DIM * .7}"${tipAttr(TIP[id])}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${DGC.dig}" stroke-dasharray="3 3"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="10.5" text-anchor="middle" fill="#b4a9cf">${name}</text></g>`);
   return o.join('') + '</svg>';
@@ -1380,23 +1399,59 @@ const xrefs = t => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, id, w) => B[id] ? `
   .replace(/\[([^\[\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, w, u) => `<a href="${u}" target="_blank" rel="noopener">${w}</a>`)
   .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
 const bodyId = id => id;
+/* a page's text as atoms (each paragraph, each bullet), so a long text can run on to a second page (PG) */
+const proseAtoms = t => t.replace(/\{(\w+)\}/g, (m, k) => FILL[k] ? FILL[k]() : m).split(/\n\s*\n/).flatMap(x => /^- /.test(x.trim())
+  ? x.trim().split('\n').map(l => ({li: true, html: xrefs(l.replace(/^- /, ''))})) : [{li: false, html: xrefs(x)}]);
+function atomsHtml(atoms, from, to) {   // atoms[from, to) with their indices; a run of bullets is one list
+  let h = '', inUl = false;
+  for (let i = from; i < to && i < atoms.length; i++) {
+    const a = atoms[i];
+    if (a.li && !inUl) { h += '<ul class="facts">'; inUl = true; } else if (!a.li && inUl) { h += '</ul>'; inUl = false; }
+    h += a.li ? `<li data-a="${i}">${a.html}</li>` : `<p data-a="${i}">${a.html}</p>`;
+  }
+  return h + (inUl ? '</ul>' : '');
+}
+/* a block page with more text or figures than fit on the screen goes on over more pages, rather than shrinking:
+   page k has the atoms from PG.pages[k].a and the figures (the plot column's children) from PG.pages[k].f, up to the next page's.
+   render() finds the cuts by measuring; Next and Back step through the pages before going to the next block.
+   A later page with figures is laid out as the first; one with text only puts it in columns across the page */
+const PG = {key: '', pages: [{a: 0, f: 0}], more: false, na: 0, nf: 0};
 function focusPage(id) {
   const b = B[id];
-  useGeo('detail');
-  const plots = b.plot();
-  useGeo('stage');
   const links = b.more === false ? [] : [`<a class="primary" href="${REPO + b.doc}" target="_blank" rel="noopener">More details ↗</a>`];
   gdsList(b).forEach(([t, n]) => links.push(`<a class="secondary" href="${GDS(n)}" target="_blank" rel="noopener" title="layout/${n}.gds in the Tiny Tapeout GDS viewer${laySize(n) ? ', ' + laySize(n) : ''}">${t} ↗</a>`));
   if (b.code) links.push(`<a class="secondary" href="${REPO + b.code}" target="_blank" rel="noopener">Script ↗</a>`);
   if (b.sch) (typeof b.sch === 'string' ? [['Schematic', b.sch]] : b.sch).forEach(([t, n]) => links.push(`<a class="secondary" href="${SCHV(n)}" target="_blank" rel="noopener" title="xschem/${n}.sch in xschem-viewer">${t} ↗</a>`));
-  return `<div class="focus">
+  const atoms = S.edit ? [] : proseAtoms(T(bodyId(id), 'body'));
+  useGeo('detail');
+  const tp = document.createElement('template'); tp.innerHTML = b.plot() || '';
+  useGeo('stage');
+  const kids = [...tp.content.children]; kids.forEach((c, i) => c.setAttribute('data-f', i));
+  PG.na = atoms.length; PG.nf = kids.length;
+  const P = PG.pages, k = S.part = Math.min(S.part || 0, P.length - 1);
+  const a0 = P[k].a, a1 = k + 1 < P.length ? P[k + 1].a : atoms.length, f0 = P[k].f, f1 = k + 1 < P.length ? P[k + 1].f : kids.length;
+  PG.more = k + 1 < P.length;
+  const lay = PG.more ? '' : layThumb(b);
+  const nav = P.length > 1 ? `<div class="pgnav">${k ? `<button type="button" class="pgbtn" data-part="${k - 1}">← Page ${k}</button>` : ''}${PG.more ? `<button type="button" class="pgbtn next" data-part="${k + 1}">More on page ${k + 2} →</button>` : ''}</div>` : '';
+  const lk = links.length ? `<div class="links">${links.join('')}</div>` : '';
+  if (k > 0 && f0 >= f1) {   // text only: in columns across the page
+    return `<div class="cont">
+      <div class="top"><div><h2 id="dh">${nm(id)}</h2><p class="sub">${T(id, 'sub') ? T(id, 'sub') + ': ' : ''}page ${k + 1}</p></div></div>
+      <div class="contcols">${atomsHtml(atoms, a0, a1)}${lay ? lay.replace('class="laybox"', `class="laybox" data-a="${atoms.length}"`) : ''}</div>
+      <div class="pgfoot">${nav}${lk}</div>
+    </div>`;
+  }
+  const head = k ? `<div><h2 id="dh">${nm(id)}</h2><p class="sub">${T(id, 'sub') ? T(id, 'sub') + ': ' : ''}page ${k + 1}</p></div>`
+    : `<div>${ed(id, 'name', 'h2', 'id="dh"', nm(id))}${ed(id, 'sub', 'p', 'class="sub"', T(id, 'sub'))}${b.st ? `<p class="status">${stPill(b.st)}<span>${STL[b.st][2]}</span></p>` : ''}${S.edit ? `<p class="sub">breadcrumb: ${ed(id, 'short', 'span', '', '')}</p>` : ''}</div>`;
+  return `<div class="focus"${b.side ? ` style="--sidemax:${b.side}"` : ''}>
     <div class="side">
-      <div>${ed(id, 'name', 'h2', 'id="dh"', nm(id))}${ed(id, 'sub', 'p', 'class="sub"', T(id, 'sub'))}${b.st ? `<p class="status">${stPill(b.st)}<span>${STL[b.st][2]}</span></p>` : ''}${S.edit ? `<p class="sub">breadcrumb: ${ed(id, 'short', 'span', '', '')}</p>` : ''}</div>
-      ${S.edit ? ed(bodyId(id), 'body', 'div', '', '') : prose(T(bodyId(id), 'body'))}
-      ${layThumb(b)}
-      ${links.length ? `<div class="links">${links.join('')}</div>` : ''}
+      ${head}
+      ${S.edit ? ed(bodyId(id), 'body', 'div', '', '') : a1 > a0 ? `<div class="sbody">${atomsHtml(atoms, a0, a1)}</div>` : ''}
+      ${nav}
+      ${lay}
+      ${lk}
     </div>
-    <div class="fplots"${COL.pz < 1 ? ` style="zoom:${COL.pz}"` : ''}>${plots || ''}</div>
+    <div class="fplots"${COL.pz < 1 ? ` style="zoom:${COL.pz}"` : ''}>${k && b.sticky ? kids.slice(0, Math.max(0, kids.findIndex(c => !c.classList.contains('segrow')))).map(c => c.outerHTML.replace(/data-f="\d+"/, 'data-sticky="1"')).join('') : ''}${kids.slice(f0, f1).map(c => c.outerHTML).join('')}</div>
   </div>`;
 }
 // ------------------------------------------------------------------ render
@@ -1408,28 +1463,68 @@ const inner = el => el.firstElementChild;
 /* build, measure, and rebuild until the page fits the screen: first at the real column widths,
    then with shorter plots (down to 45 %), and only then by scaling the whole page down */
 function render() {
-  const key = [S.level, S.focus, S.block, innerWidth, innerHeight].join('|');
-  if (key !== COL.key) { COL.key = key; COL.stage.ph = COL.detail.ph = 1; COL.z = COL.pz = 1; }
+  const key = [S.level, S.focus, S.block, innerWidth, innerHeight, !!S.edit].join('|');
+  const pkey = [S.block, innerWidth, innerHeight, !!S.edit].join('|');
+  if (pkey !== PG.key) { PG.key = pkey; PG.pages = [{a: 0, f: 0}]; S.part = 0; }
+  if (key + '|' + (S.part || 0) !== COL.key) { COL.key = key + '|' + (S.part || 0); COL.stage.ph = COL.detail.ph = 1; COL.z = COL.pz = 1; COL.grown = false; }
+  const P = PG.pages, next = (a, f) => { const k = S.part; if (P.length === k + 1) P.push({a: PG.na, f: PG.nf}); if (a != null) P[k + 1].a = a; if (f != null) P[k + 1].f = f; };
   let built = false;
-  for (let pass = 0; pass < 10; pass++) {
+  for (let pass = 0; pass < 20; pass++) {
     build(); built = true;
     const el = document.querySelector('.stage'), cs = getComputedStyle(el), fp = el.querySelector('.fplots');
+    const cc = el.querySelector('.contcols');
+    if (cc) {   // a page of text in columns: if they run past the right edge, the rest goes on a next page
+      if (P.length > S.part + 1) break;
+      const right = cc.getBoundingClientRect().right - 2, over = [...cc.querySelectorAll('[data-a]')].find(a => a.getBoundingClientRect().left >= right);
+      if (!over || +over.dataset.a <= P[S.part].a) break;
+      next(+over.dataset.a, null); { built = false; continue; }
+    }
     const w = Math.floor(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), wp = fp ? Math.floor(fp.getBoundingClientRect().width / COL.z) : COL.detail.w;
     let again = false;
     if (Math.abs(w - COL.stage.w) > 2) { COL.stage.w = w; again = true; }
     if (Math.abs(wp * COL.z - COL.detail.w) > 2) { COL.detail.w = Math.floor(wp * COL.z); again = true; }
-    if (again) continue;
+    if (again) { built = false; continue; }
     if (!fits()) break;
-    const room = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), h = inner(el).getBoundingClientRect().height;
-    if (h <= room + 1) break;
+    const room = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), bottom = el.getBoundingClientRect().top + parseFloat(cs.paddingTop) + room;
+    // the plot column's own content: its box can be squeezed shorter than what is in it, so add up its children
+    const fh = fp ? [...fp.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + parseFloat(getComputedStyle(fp).rowGap || 0) * COL.z * COL.pz * (fp.children.length - 1) : 0;
+    const h = Math.max(inner(el).getBoundingClientRect().height, fp ? el.querySelector('.focus').getBoundingClientRect().top - inner(el).getBoundingClientRect().top + fh : 0);
     const box = fp || el, over = h - room;
-    const ph = [...box.querySelectorAll('.plot svg, svg.strip')].reduce((a, s) => a + s.getBoundingClientRect().height, 0);
+    const ph = [...box.querySelectorAll('.plot svg, svg.strip, img.figimg')].reduce((a, s) => a + s.getBoundingClientRect().height, 0);
+    if (h <= room + 1) {   // it fits: plots with room to spare under them grow into it, once (up to 2.2 ×)
+      const spare = fp ? room - (el.querySelector('.focus').getBoundingClientRect().top - inner(el).getBoundingClientRect().top + fh) : 0;
+      if (fp && !COL.grown && ph > 0 && spare > 40) { COL.grown = true; COL.detail.ph = Math.min(2.2, COL.detail.ph * (1 + spare / ph * .97)); { built = false; continue; } }
+      break;
+    }
     if (fp) {
-      // a block page: the text column keeps its size on every page; only the plots give way
-      const sd = el.querySelector('.focus .side'), fh = fp.getBoundingClientRect().height;
+      // a block page: the text keeps its size; what doesn't fit goes on to a next page, and the plots give way a little
+      const sd = el.querySelector('.focus .side');
       const side = [...sd.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + parseFloat(getComputedStyle(sd).rowGap || 0) * COL.z * (sd.children.length - 1);
       const above = el.querySelector('.focus').getBoundingClientRect().top - inner(el).getBoundingClientRect().top;
-      if (above + side > room + 1) { COL.z = Math.floor(COL.z * room / (above + side) * 1000) / 1000; continue; }
+      const k = S.part, a0 = P[k].a, f0 = P[k].f;
+      if (above + side > room + 1) {
+        const at = [...sd.querySelectorAll('.sbody [data-a]')];
+        if (!S.edit && at.length > 1) {   // cut the text at the first paragraph or bullet that doesn't fit
+          if (P.length > k + 1 && P[k + 1].a < PG.na) { if (P[k + 1].a > a0 + 1) { P[k + 1].a--; { built = false; continue; } } }   // still over by a little: one fewer
+          else {
+            const lk = sd.querySelector('.links'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            const limit = bottom - (lk ? lk.getBoundingClientRect().height : 0) - (sd.querySelector('.pgnav') ? 0 : 2.75 * rem) - 2 * parseFloat(getComputedStyle(sd).rowGap || 0);
+            const i = at.findIndex(a => a.getBoundingClientRect().bottom > limit);
+            next(+at[Math.max(1, i < 0 ? at.length - 1 : i)].dataset.a, null); { built = false; continue; }
+          }
+        }
+        COL.z = Math.floor(COL.z * room / (above + side) * 1000) / 1000; { built = false; continue; }
+      }
+      const kids = [...fp.children];
+      if (COL.detail.ph > .7 && ph > 0) { COL.detail.ph = Math.max(.7, COL.detail.ph * Math.max(.3, (ph - over) / ph) - .01); { built = false; continue; } }
+      const ns = kids.filter(c => c.dataset.sticky).length;
+      if (kids.length > ns + 1 && B[S.block].figsplit !== false) {   // the figures that don't fit go on to a next page, with any buttons just above them
+        let i = kids.findIndex(c => c.getBoundingClientRect().bottom > bottom + 1);
+        i = Math.max(ns + 1, i < 0 ? kids.length - 1 : i);
+        const isSeg = j => j >= ns && kids[j].classList.contains('segrow');   // buttons, and readouts under them, go with the figure after them
+        while (i > ns + 1 && (isSeg(i - 1) || (kids[i - 1].classList.contains('readouts') && i - 2 > ns && isSeg(i - 2)))) i--;
+        next(null, +kids[i].dataset.f); COL.detail.ph = 1; COL.grown = false; { built = false; continue; }
+      }
       if (COL.detail.ph > .45 && ph > 0) COL.detail.ph = Math.max(.45, COL.detail.ph * Math.max(.3, (ph - over) / ph) - .01);
       else COL.pz = Math.floor(COL.pz * (fh - over) / fh * 1000) / 1000;
     } else if (COL.stage.ph > .45 && ph > 0) COL.stage.ph = Math.max(.45, COL.stage.ph * Math.max(.3, (ph - over) / ph) - .01);
@@ -1467,13 +1562,18 @@ function build() {
   useGeo('stage');
   document.body.style.setProperty('--ctlh', fits() ? '0px' : $('ctl').offsetHeight + 'px');   // the bottom bar (narrow screens) mustn't cover the end of the page
 }
-function go(where, block = null) { const [level, focus] = where.split(':'); S.level = level; S.focus = focus || null; S.block = block; render(); }
-const nextStep = () => setStep((S.step + 1) % TOUR.length);   // the last step wraps to the first
-function prevStep() { setStep(S.step > 0 ? S.step - 1 : TOUR.length - 1); }   // back from the first page: the last
+function go(where, block = null) { const [level, focus] = where.split(':'); S.level = level; S.focus = focus || null; S.block = block; S.part = 0; render(); }
+/* a block page that runs on over more pages (PG): Next and Back go through its pages first */
+function nextStep() { if (S.block && PG.more) { S.part = (S.part || 0) + 1; render(); return; } setStep((S.step + 1) % TOUR.length); }   // the last step wraps to the first
+function prevStep() {   // back from the first page: the last; back into a block that runs over more pages: its last page
+  if (S.block && S.part > 0) { S.part--; render(); return; }
+  setStep(S.step > 0 ? S.step - 1 : TOUR.length - 1);
+  for (let i = 0; i < 8 && S.block && PG.more; i++) { S.part++; render(); }
+}
 function setStep(i) {
   S.step = Math.max(0, Math.min(TOUR.length - 1, i));
   const t = TOUR[S.step];
-  S.level = t.level; S.focus = t.focus || null; S.block = t.block;
+  S.level = t.level; S.focus = t.focus || null; S.block = t.block; S.part = 0;
   history.replaceState(null, '', '#step=' + S.step);
   render();
 }
@@ -1495,6 +1595,8 @@ document.addEventListener('click', e => {
     else if (d.sdstep) { S.sdCyc = Math.max(0, Math.min(SD_SHOW - 3, (S.sdCyc || 0) + +d.sdstep)); render(); }
     else if (d.sdcyc) { S.sdCyc = Math.min(SD_SHOW - 3, +d.sdcyc); render(); }
     return; }
+  const pt = e.target.closest('[data-part]');
+  if (pt) { S.part = Math.max(0, +pt.dataset.part); render(); return; }
   const cv = e.target.closest('[data-chipview]');
   if (cv) { if (cv.dataset.chipview !== (S.chipView || 'fn')) { S.chipView = cv.dataset.chipview; S.lyAnim = performance.now(); render(); interacted('explainer_view', {view: S.chipView}); } return; }
   const bc = e.target.closest('[data-biasc]');
@@ -1506,7 +1608,7 @@ document.addEventListener('click', e => {
   if (t.dataset.go) { go(t.dataset.go); return; }
   const id = t.dataset.block;
   if (!B[id]) return;
-  S.block = id; S.level = B[id].lvl === 'story' ? 'story' : 'chip'; S.focus = null;
+  S.block = id; S.level = B[id].lvl === 'story' ? 'story' : 'chip'; S.focus = null; S.part = 0;
   render();
 });
 const digits = {n: null, t: 0};

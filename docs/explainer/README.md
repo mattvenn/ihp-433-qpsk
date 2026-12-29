@@ -35,6 +35,22 @@ The tour has 28 steps:
   diagram);
 - the More page.
 
+**Fitting the screen** (2026-12-29): on a desktop-sized window (wider than 1000 and taller than 620 CSS px) every page
+fits with no scrolling, at full text size. `render()` measures each block page; text or figures that don't fit go on to
+a next page of the same block ("More on page 2 →"), rather than the page shrinking. Next and Back (and the arrow keys)
+step through a block's pages before going on; the URL keeps only the step.
+- `PG.pages` holds where each page starts: the paragraph or bullet (`proseAtoms`) and the figure (a child of the plot
+  column). A later page with figures is laid out as the first; one with text only puts it in columns across the page.
+  The layout thumbnail goes on the block's last page.
+- Plots shrink to 70 % of their height before figures move on, and grow (up to 2.2 ×) into room left under them.
+- Per block in `B`: `side` (text column width; the opening page uses 40rem), `sticky` (the buttons above the plots are
+  repeated on its later pages: replica, ΣΔ chain, bias B), `figsplit: false` (keeps all figures on the first page: the
+  divider chain, whose cell readouts are drawn from its timing diagram).
+- The cut depends on the window size, so a 1280 × 720 window can have a page more than 1440 × 790. Edit mode (`e`)
+  shows all the text on one page, scaled down, as before.
+- The chip pages put the words, the Functional / Layouts switch and the legend in a column right of the diagram.
+- The opening page no longer has the small whole-chip diagram: step 2 shows it full size.
+
 Every block page shows its status: **simulated** (transistor level, schematic), **RTL tested** (digital: Verilog
 tested in simulation and with formal proofs, not placed), **sized / modelled** (values chosen and checked with a model
 or ideal parts), **planned**, or **later**. The diagram shows the same with the outline

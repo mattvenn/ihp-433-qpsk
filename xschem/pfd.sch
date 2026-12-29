@@ -5,604 +5,598 @@ K {}
 V {}
 S {}
 E {}
-T {standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss} 60 290 0 0 0.25 0.25 {}
-T {REF side: edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND} 40 -170 0 0 0.35 0.35 {}
-T {DIV side: the same; qdb drives a dummy AND} 40 970 0 0 0.35 0.35 {}
-T {Reset: R bar = NAND(rst, rst through 2 inv_1)} 1650 530 0 0 0.35 0.35 {}
-T {UP (PMOS switch gates): AND delays the turn-off edge; taper 2/4 then 7/15 um; qu -> transmission gate / inverter} 2300 -420 0 0 0.35 0.35 {}
-T {DN (NMOS switch gates): OR delays the turn-off edge; taper 2/4 then 7/15 um; qd -> transmission gate / inverter} 2300 1240 0 0 0.35 0.35 {}
-T {pfd: latch PFD + make-before-break switch drivers} -20 -664 0 0 0.7 0.7 {}
-T {Phase-frequency detector (PFD), Matt's latch PFD and non-overlap driver (docs/cp_results.md Result 6).} -20 -584 0 0 0.3 0.3 {}
-T {Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;} -20 -558 0 0 0.3 0.3 {}
-T {the reference reaches ref through ref_buf.sch, the divider through mo1). Taper last stage 7 / 15 um is simulated as m = 3.5 / 7.5 fingers of 2 um.} -20 -532 0 0 0.3 0.3 {}
-T {Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -20 -506 0 0 0.3 0.3 {}
-N 40 0 100 0 {
+T {standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss} 60 -50 0 0 0.25 0.25 {}
+T {UP side: ref edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND} 40 -760 0 0 0.35 0.35 {}
+T {DN side (mirrored): the same from div; qdb drives a dummy AND} 40 680 0 0 0.35 0.35 {}
+T {Reset: rstb = NAND(rst, rst through 2 inv_1), back to both latches} 1880 150 0 0 0.35 0.35 {}
+T {UP drivers (PMOS switch gates): qu -> transmission gate / inverter; AND delays the turn-off edge; taper 2/4 then 7/15 um} 2780 -1020 0 0 0.35 0.35 {}
+T {DN drivers (NMOS switch gates): qd -> transmission gate / inverter; OR delays the turn-off edge; taper 2/4 then 7/15 um} 2780 980 0 0 0.35 0.35 {}
+T {pfd: latch PFD + make-before-break switch drivers} -20 -1264 0 0 0.7 0.7 {}
+T {Phase-frequency detector (PFD), Matt's latch PFD and non-overlap driver (docs/cp_results.md Result 6).} -20 -1184 0 0 0.3 0.3 {}
+T {Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;} -20 -1158 0 0 0.3 0.3 {}
+T {the reference reaches ref through ref_buf.sch, the divider through mo1). Taper last stage 7 / 15 um is simulated as m = 3.5 / 7.5 fingers of 2 um.} -20 -1132 0 0 0.3 0.3 {}
+T {Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -20 -1106 0 0 0.3 0.3 {}
+N 40 -560 100 -560 {
 lab=ref}
-N 100 0 160 0 {
+N 100 -560 160 -560 {
 lab=ref}
-N 240 0 300 0 {
+N 240 -560 340 -560 {
 lab=pu0}
-N 380 0 440 0 {
+N 420 -560 520 -560 {
 lab=pu1}
-N 520 0 580 0 {
+N 600 -560 700 -560 {
 lab=pu2}
-N 660 0 720 0 {
+N 780 -560 880 -560 {
 lab=pu3}
-N 100 0 100 -80 {
+N 100 -560 100 -640 {
 lab=ref}
-N 100 -80 870 -80 {
+N 100 -640 1070 -640 {
 lab=ref}
-N 870 -80 870 -20 {
+N 1070 -640 1070 -580 {
 lab=ref}
-N 870 -20 900 -20 {
+N 1070 -580 1100 -580 {
 lab=ref}
-N 800 0 850 0 {
+N 960 -560 1050 -560 {
 lab=pu4}
-N 850 0 850 20 {
+N 1050 -560 1050 -540 {
 lab=pu4}
-N 850 20 900 20 {
+N 1050 -540 1100 -540 {
 lab=pu4}
-N 1020 0 1080 0 {
+N 1220 -560 1300 -560 {
 lab=sbu}
-N 1080 0 1080 -20 {
+N 1300 -560 1300 -580 {
 lab=sbu}
-N 1080 -20 1140 -20 {
+N 1300 -580 1380 -580 {
 lab=sbu}
-N 1260 0 1290 0 {
+N 1500 -560 1530 -560 {
 lab=lqu}
-N 1290 0 1290 70 {
+N 1530 -560 1650 -560 {
 lab=lqu}
-N 1290 70 1100 70 {
+N 1530 -560 1530 -480 {
 lab=lqu}
-N 1100 70 1100 180 {
+N 1530 -480 1340 -480 {
 lab=lqu}
-N 1100 180 1140 180 {
+N 1340 -480 1340 -380 {
 lab=lqu}
-N 1260 160 1310 160 {
-lab=lqbu}
-N 1310 160 1310 100 {
-lab=lqbu}
-N 1310 100 1120 100 {
-lab=lqbu}
-N 1120 100 1120 20 {
-lab=lqbu}
-N 1120 20 1140 20 {
-lab=lqbu}
-N 1310 160 1410 160 {
-lab=lqbu}
-N 1290 0 1410 0 {
+N 1340 -380 1380 -380 {
 lab=lqu}
-N 1490 0 1560 0 {
+N 1500 -400 1550 -400 {
+lab=lqbu}
+N 1550 -400 1650 -400 {
+lab=lqbu}
+N 1550 -400 1550 -500 {
+lab=lqbu}
+N 1550 -500 1360 -500 {
+lab=lqbu}
+N 1360 -500 1360 -540 {
+lab=lqbu}
+N 1360 -540 1380 -540 {
+lab=lqbu}
+N 1730 -560 1790 -560 {
 lab=qub}
-N 1560 0 1560 -20 {
+N 1790 -560 1790 -580 {
 lab=qub}
-N 1560 -20 1590 -20 {
+N 1790 -580 1850 -580 {
 lab=qub}
-N 1710 0 1760 0 {
+N 1970 -560 2020 -560 {
 lab=dumu}
-N 40 800 100 800 {
+N 40 560 100 560 {
 lab=div}
-N 100 800 160 800 {
+N 100 560 160 560 {
 lab=div}
-N 240 800 300 800 {
+N 240 560 340 560 {
 lab=pd0}
-N 380 800 440 800 {
+N 420 560 520 560 {
 lab=pd1}
-N 520 800 580 800 {
+N 600 560 700 560 {
 lab=pd2}
-N 660 800 720 800 {
+N 780 560 880 560 {
 lab=pd3}
-N 100 800 100 720 {
+N 100 560 100 480 {
 lab=div}
-N 100 720 870 720 {
+N 100 480 1070 480 {
 lab=div}
-N 870 720 870 780 {
+N 1070 480 1070 540 {
 lab=div}
-N 870 780 900 780 {
+N 1070 540 1100 540 {
 lab=div}
-N 800 800 850 800 {
+N 960 560 1050 560 {
 lab=pd4}
-N 850 800 850 820 {
+N 1050 560 1050 580 {
 lab=pd4}
-N 850 820 900 820 {
+N 1050 580 1100 580 {
 lab=pd4}
-N 1020 800 1080 800 {
+N 1220 560 1300 560 {
 lab=sbd}
-N 1080 800 1080 780 {
+N 1300 560 1300 540 {
 lab=sbd}
-N 1080 780 1140 780 {
+N 1300 540 1380 540 {
 lab=sbd}
-N 1260 800 1290 800 {
+N 1500 560 1530 560 {
 lab=lqd}
-N 1290 800 1290 730 {
+N 1530 560 1650 560 {
 lab=lqd}
-N 1290 730 1100 730 {
+N 1530 560 1530 480 {
 lab=lqd}
-N 1100 730 1100 660 {
+N 1530 480 1340 480 {
 lab=lqd}
-N 1100 660 1140 660 {
+N 1340 480 1340 420 {
 lab=lqd}
-N 1260 640 1320 640 {
-lab=lqbd}
-N 1320 640 1320 860 {
-lab=lqbd}
-N 1320 860 1120 860 {
-lab=lqbd}
-N 1120 860 1120 820 {
-lab=lqbd}
-N 1120 820 1140 820 {
-lab=lqbd}
-N 1320 640 1410 640 {
-lab=lqbd}
-N 1290 800 1410 800 {
+N 1340 420 1380 420 {
 lab=lqd}
-N 1490 800 1560 800 {
+N 1500 400 1550 400 {
+lab=lqbd}
+N 1550 400 1650 400 {
+lab=lqbd}
+N 1550 400 1550 500 {
+lab=lqbd}
+N 1550 500 1360 500 {
+lab=lqbd}
+N 1360 500 1360 580 {
+lab=lqbd}
+N 1360 580 1380 580 {
+lab=lqbd}
+N 1730 560 1790 560 {
 lab=qdb}
-N 1560 800 1560 780 {
+N 1790 560 1790 540 {
 lab=qdb}
-N 1560 780 1590 780 {
+N 1790 540 1850 540 {
 lab=qdb}
-N 1710 800 1760 800 {
+N 1970 560 2020 560 {
 lab=dumd}
-N 1490 160 1600 160 {
+N 1800 -400 1800 -20 {
 lab=qu}
-N 1600 160 1600 380 {
+N 1800 -20 1860 -20 {
 lab=qu}
-N 1600 380 1640 380 {
-lab=qu}
-N 1490 640 1620 640 {
+N 1800 400 1800 20 {
 lab=qd}
-N 1620 640 1620 420 {
+N 1800 20 1860 20 {
 lab=qd}
-N 1620 420 1640 420 {
-lab=qd}
-N 1760 400 1780 400 {
+N 1980 0 2000 0 {
 lab=rst}
-N 1780 400 1860 400 {
+N 2000 0 2080 0 {
 lab=rst}
-N 1780 400 1780 330 {
+N 2000 0 2000 -70 {
 lab=rst}
-N 1780 330 2140 330 {
+N 2000 -70 2420 -70 {
 lab=rst}
-N 2140 330 2140 380 {
+N 2420 -70 2420 -20 {
 lab=rst}
-N 2140 380 2180 380 {
+N 2420 -20 2460 -20 {
 lab=rst}
-N 1940 400 2000 400 {
+N 2160 0 2260 0 {
 lab=rdl0}
-N 2080 400 2120 400 {
+N 2340 0 2400 0 {
 lab=rdl1}
-N 2120 400 2120 420 {
+N 2400 0 2400 20 {
 lab=rdl1}
-N 2120 420 2180 420 {
+N 2400 20 2460 20 {
 lab=rdl1}
-N 2300 400 2340 400 {
+N 2580 0 2620 0 {
 lab=rstb}
-N 2340 400 2340 480 {
+N 2620 0 2620 100 {
 lab=rstb}
-N 2340 480 1060 480 {
+N 2620 100 1300 100 {
 lab=rstb}
-N 1060 140 1060 480 {
+N 1300 -420 1300 100 {
 lab=rstb}
-N 1060 480 1060 620 {
+N 1300 100 1300 380 {
 lab=rstb}
-N 1060 140 1140 140 {
+N 1300 -420 1380 -420 {
 lab=rstb}
-N 1060 620 1140 620 {
+N 1300 380 1380 380 {
 lab=rstb}
-N 1600 160 2300 160 {
+N 1730 -400 1800 -400 {
 lab=qu}
-N 2300 -200 2300 160 {
+N 1800 -400 2780 -400 {
 lab=qu}
-N 2300 160 2300 200 {
+N 2780 -400 2780 -760 {
 lab=qu}
-N 2400 -250 2400 -200 {
+N 2780 -760 2870 -760 {
 lab=qu}
-N 2400 -200 2400 -150 {
+N 2870 -860 2870 -760 {
 lab=qu}
-N 2300 -200 2400 -200 {
+N 2870 -760 2870 -660 {
 lab=qu}
-N 2400 -310 2400 -330 {
+N 2930 -860 2930 -760 {
 lab=u_tg}
-N 2400 -330 2500 -330 {
+N 2930 -760 2930 -660 {
 lab=u_tg}
-N 2500 -330 2500 -70 {
-lab=u_tg}
-N 2500 -70 2400 -70 {
-lab=u_tg}
-N 2400 -70 2400 -90 {
-lab=u_tg}
-N 2300 200 2380 200 {
+N 2780 -400 2860 -400 {
 lab=qu}
-N 2500 -200 2620 -200 {
+N 2930 -760 3040 -760 {
 lab=u_tg}
-N 2700 -200 2800 -200 {
+N 3040 -760 3080 -760 {
+lab=u_tg}
+N 3160 -760 3260 -760 {
 lab=up_d0}
-N 2560 -200 2560 -270 {
+N 3040 -760 3040 -830 {
 lab=u_tg}
-N 2560 -270 2970 -270 {
+N 3040 -830 3440 -830 {
 lab=u_tg}
-N 2970 -270 2970 -220 {
+N 3440 -830 3440 -780 {
 lab=u_tg}
-N 2970 -220 3000 -220 {
+N 3440 -780 3480 -780 {
 lab=u_tg}
-N 2880 -200 2940 -200 {
+N 3340 -760 3420 -760 {
 lab=up_d1}
-N 2940 -200 2940 -180 {
+N 3420 -760 3420 -740 {
 lab=up_d1}
-N 2940 -180 3000 -180 {
+N 3420 -740 3480 -740 {
 lab=up_d1}
-N 3240 -275 3240 -200 {
+N 3700 -835 3700 -760 {
 lab=up_g}
-N 3240 -200 3240 -125 {
+N 3700 -760 3700 -685 {
 lab=up_g}
-N 3280 -245 3280 -200 {
+N 3740 -805 3740 -760 {
 lab=up_t1}
-N 3280 -200 3280 -155 {
+N 3740 -760 3740 -715 {
 lab=up_t1}
-N 3460 -275 3460 -200 {
+N 3940 -835 3940 -760 {
 lab=up_t1}
-N 3460 -200 3460 -125 {
+N 3940 -760 3940 -685 {
 lab=up_t1}
-N 3500 -245 3500 -200 {
+N 3980 -805 3980 -760 {
 lab=up}
-N 3500 -200 3500 -155 {
+N 3980 -760 3980 -715 {
 lab=up}
-N 3120 -200 3240 -200 {
+N 3600 -760 3700 -760 {
 lab=up_g}
-N 3280 -200 3460 -200 {
+N 3740 -760 3940 -760 {
 lab=up_t1}
-N 3500 -200 3620 -200 {
+N 3980 -760 4140 -760 {
 lab=up}
-N 3280 -305 3280 -360 {
+N 3740 -865 3740 -920 {
 lab=vdd}
-N 3500 -305 3500 -360 {
+N 3980 -865 3980 -920 {
 lab=vdd}
-N 3180 -360 3280 -360 {
+N 3640 -920 3740 -920 {
 lab=vdd}
-N 3280 -360 3500 -360 {
+N 3740 -920 3980 -920 {
 lab=vdd}
-N 3500 -360 3560 -360 {
+N 3980 -920 4100 -920 {
 lab=vdd}
-N 3280 -95 3280 -40 {
+N 3740 -655 3740 -600 {
 lab=vss}
-N 3500 -95 3500 -40 {
+N 3980 -655 3980 -600 {
 lab=vss}
-N 3180 -40 3280 -40 {
+N 3640 -600 3740 -600 {
 lab=vss}
-N 3280 -40 3500 -40 {
+N 3740 -600 3980 -600 {
 lab=vss}
-N 3500 -40 3560 -40 {
+N 3980 -600 4100 -600 {
 lab=vss}
-N 2460 200 2620 200 {
+N 2940 -400 3040 -400 {
 lab=u_inv}
-N 2700 200 2800 200 {
+N 3040 -400 3080 -400 {
+lab=u_inv}
+N 3160 -400 3260 -400 {
 lab=upb_d0}
-N 2560 200 2560 130 {
+N 3040 -400 3040 -470 {
 lab=u_inv}
-N 2560 130 2970 130 {
+N 3040 -470 3440 -470 {
 lab=u_inv}
-N 2970 130 2970 180 {
+N 3440 -470 3440 -420 {
 lab=u_inv}
-N 2970 180 3000 180 {
+N 3440 -420 3480 -420 {
 lab=u_inv}
-N 2880 200 2940 200 {
+N 3340 -400 3420 -400 {
 lab=upb_d1}
-N 2940 200 2940 220 {
+N 3420 -400 3420 -380 {
 lab=upb_d1}
-N 2940 220 3000 220 {
+N 3420 -380 3480 -380 {
 lab=upb_d1}
-N 3240 125 3240 200 {
+N 3700 -475 3700 -400 {
 lab=upb_g}
-N 3240 200 3240 275 {
+N 3700 -400 3700 -325 {
 lab=upb_g}
-N 3280 155 3280 200 {
+N 3740 -445 3740 -400 {
 lab=upb_t1}
-N 3280 200 3280 245 {
+N 3740 -400 3740 -355 {
 lab=upb_t1}
-N 3460 125 3460 200 {
+N 3940 -475 3940 -400 {
 lab=upb_t1}
-N 3460 200 3460 275 {
+N 3940 -400 3940 -325 {
 lab=upb_t1}
-N 3500 155 3500 200 {
+N 3980 -445 3980 -400 {
 lab=upb}
-N 3500 200 3500 245 {
+N 3980 -400 3980 -355 {
 lab=upb}
-N 3120 200 3240 200 {
+N 3600 -400 3700 -400 {
 lab=upb_g}
-N 3280 200 3460 200 {
+N 3740 -400 3940 -400 {
 lab=upb_t1}
-N 3500 200 3620 200 {
+N 3980 -400 4140 -400 {
 lab=upb}
-N 3280 95 3280 40 {
+N 3740 -505 3740 -560 {
 lab=vdd}
-N 3500 95 3500 40 {
+N 3980 -505 3980 -560 {
 lab=vdd}
-N 3180 40 3280 40 {
+N 3640 -560 3740 -560 {
 lab=vdd}
-N 3280 40 3500 40 {
+N 3740 -560 3980 -560 {
 lab=vdd}
-N 3500 40 3560 40 {
+N 3980 -560 4100 -560 {
 lab=vdd}
-N 3280 305 3280 360 {
+N 3740 -295 3740 -240 {
 lab=vss}
-N 3500 305 3500 360 {
+N 3980 -295 3980 -240 {
 lab=vss}
-N 3180 360 3280 360 {
+N 3640 -240 3740 -240 {
 lab=vss}
-N 3280 360 3500 360 {
+N 3740 -240 3980 -240 {
 lab=vss}
-N 3500 360 3560 360 {
+N 3980 -240 4100 -240 {
 lab=vss}
-N 1620 640 2300 640 {
+N 1730 400 1800 400 {
 lab=qd}
-N 2300 640 2300 1040 {
+N 1800 400 2780 400 {
 lab=qd}
-N 2400 590 2400 640 {
+N 2780 400 2780 760 {
 lab=qd}
-N 2400 640 2400 690 {
+N 2780 760 2870 760 {
 lab=qd}
-N 2300 640 2400 640 {
+N 2870 660 2870 760 {
 lab=qd}
-N 2400 530 2400 510 {
-lab=d_tg}
-N 2400 510 2500 510 {
-lab=d_tg}
-N 2500 510 2500 770 {
-lab=d_tg}
-N 2500 770 2400 770 {
-lab=d_tg}
-N 2400 770 2400 750 {
-lab=d_tg}
-N 2300 1040 2380 1040 {
+N 2870 760 2870 860 {
 lab=qd}
-N 2500 640 2620 640 {
+N 2930 660 2930 760 {
 lab=d_tg}
-N 2700 640 2800 640 {
+N 2930 760 2930 860 {
+lab=d_tg}
+N 2780 400 2860 400 {
+lab=qd}
+N 2930 760 3040 760 {
+lab=d_tg}
+N 3040 760 3080 760 {
+lab=d_tg}
+N 3160 760 3260 760 {
 lab=dn_d0}
-N 2560 640 2560 570 {
+N 3040 760 3040 690 {
 lab=d_tg}
-N 2560 570 2970 570 {
+N 3040 690 3440 690 {
 lab=d_tg}
-N 2970 570 2970 620 {
+N 3440 690 3440 740 {
 lab=d_tg}
-N 2970 620 3000 620 {
+N 3440 740 3480 740 {
 lab=d_tg}
-N 2880 640 2940 640 {
+N 3340 760 3420 760 {
 lab=dn_d1}
-N 2940 640 2940 660 {
+N 3420 760 3420 780 {
 lab=dn_d1}
-N 2940 660 3000 660 {
+N 3420 780 3480 780 {
 lab=dn_d1}
-N 3240 565 3240 640 {
+N 3700 685 3700 760 {
 lab=dn_g}
-N 3240 640 3240 715 {
+N 3700 760 3700 835 {
 lab=dn_g}
-N 3280 595 3280 640 {
+N 3740 715 3740 760 {
 lab=dn_t1}
-N 3280 640 3280 685 {
+N 3740 760 3740 805 {
 lab=dn_t1}
-N 3460 565 3460 640 {
+N 3940 685 3940 760 {
 lab=dn_t1}
-N 3460 640 3460 715 {
+N 3940 760 3940 835 {
 lab=dn_t1}
-N 3500 595 3500 640 {
+N 3980 715 3980 760 {
 lab=dn}
-N 3500 640 3500 685 {
+N 3980 760 3980 805 {
 lab=dn}
-N 3120 640 3240 640 {
+N 3600 760 3700 760 {
 lab=dn_g}
-N 3280 640 3460 640 {
+N 3740 760 3940 760 {
 lab=dn_t1}
-N 3500 640 3620 640 {
+N 3980 760 4140 760 {
 lab=dn}
-N 3280 535 3280 480 {
+N 3740 655 3740 600 {
 lab=vdd}
-N 3500 535 3500 480 {
+N 3980 655 3980 600 {
 lab=vdd}
-N 3180 480 3280 480 {
+N 3640 600 3740 600 {
 lab=vdd}
-N 3280 480 3500 480 {
+N 3740 600 3980 600 {
 lab=vdd}
-N 3500 480 3560 480 {
+N 3980 600 4100 600 {
 lab=vdd}
-N 3280 745 3280 800 {
+N 3740 865 3740 920 {
 lab=vss}
-N 3500 745 3500 800 {
+N 3980 865 3980 920 {
 lab=vss}
-N 3180 800 3280 800 {
+N 3640 920 3740 920 {
 lab=vss}
-N 3280 800 3500 800 {
+N 3740 920 3980 920 {
 lab=vss}
-N 3500 800 3560 800 {
+N 3980 920 4100 920 {
 lab=vss}
-N 2460 1040 2620 1040 {
+N 2940 400 3040 400 {
 lab=d_inv}
-N 2700 1040 2800 1040 {
+N 3040 400 3080 400 {
+lab=d_inv}
+N 3160 400 3260 400 {
 lab=dnb_d0}
-N 2560 1040 2560 970 {
+N 3040 400 3040 330 {
 lab=d_inv}
-N 2560 970 2970 970 {
+N 3040 330 3440 330 {
 lab=d_inv}
-N 2970 970 2970 1020 {
+N 3440 330 3440 380 {
 lab=d_inv}
-N 2970 1020 3000 1020 {
+N 3440 380 3480 380 {
 lab=d_inv}
-N 2880 1040 2940 1040 {
+N 3340 400 3420 400 {
 lab=dnb_d1}
-N 2940 1040 2940 1060 {
+N 3420 400 3420 420 {
 lab=dnb_d1}
-N 2940 1060 3000 1060 {
+N 3420 420 3480 420 {
 lab=dnb_d1}
-N 3240 965 3240 1040 {
+N 3700 325 3700 400 {
 lab=dnb_g}
-N 3240 1040 3240 1115 {
+N 3700 400 3700 475 {
 lab=dnb_g}
-N 3280 995 3280 1040 {
+N 3740 355 3740 400 {
 lab=dnb_t1}
-N 3280 1040 3280 1085 {
+N 3740 400 3740 445 {
 lab=dnb_t1}
-N 3460 965 3460 1040 {
+N 3940 325 3940 400 {
 lab=dnb_t1}
-N 3460 1040 3460 1115 {
+N 3940 400 3940 475 {
 lab=dnb_t1}
-N 3500 995 3500 1040 {
+N 3980 355 3980 400 {
 lab=dnb}
-N 3500 1040 3500 1085 {
+N 3980 400 3980 445 {
 lab=dnb}
-N 3120 1040 3240 1040 {
+N 3600 400 3700 400 {
 lab=dnb_g}
-N 3280 1040 3460 1040 {
+N 3740 400 3940 400 {
 lab=dnb_t1}
-N 3500 1040 3620 1040 {
+N 3980 400 4140 400 {
 lab=dnb}
-N 3280 935 3280 880 {
+N 3740 295 3740 240 {
 lab=vdd}
-N 3500 935 3500 880 {
+N 3980 295 3980 240 {
 lab=vdd}
-N 3180 880 3280 880 {
+N 3640 240 3740 240 {
 lab=vdd}
-N 3280 880 3500 880 {
+N 3740 240 3980 240 {
 lab=vdd}
-N 3500 880 3560 880 {
+N 3980 240 4100 240 {
 lab=vdd}
-N 3280 1145 3280 1200 {
+N 3740 505 3740 560 {
 lab=vss}
-N 3500 1145 3500 1200 {
+N 3980 505 3980 560 {
 lab=vss}
-N 3180 1200 3280 1200 {
+N 3640 560 3740 560 {
 lab=vss}
-N 3280 1200 3500 1200 {
+N 3740 560 3980 560 {
 lab=vss}
-N 3500 1200 3560 1200 {
+N 3980 560 4100 560 {
 lab=vss}
-C {devices/iopin.sym} 40 300 0 1 {name=p21
+C {devices/iopin.sym} 40 -40 0 1 {name=p21
 lab=vdd}
-C {devices/iopin.sym} 40 340 0 1 {name=p22
+C {devices/iopin.sym} 40 0 0 1 {name=p22
 lab=vss}
-C {devices/iopin.sym} 40 0 0 1 {name=p1
+C {devices/iopin.sym} 40 -560 0 1 {name=p1
 lab=ref}
-C {devices/iopin.sym} 40 800 0 1 {name=p3
+C {devices/iopin.sym} 40 560 0 1 {name=p3
 lab=div}
-C {devices/iopin.sym} 3620 -200 0 0 {name=p7
+C {devices/iopin.sym} 4140 -760 0 0 {name=p7
 lab=up}
-C {devices/iopin.sym} 3620 200 0 0 {name=p10
+C {devices/iopin.sym} 4140 -400 0 0 {name=p10
 lab=upb}
-C {devices/iopin.sym} 3620 640 0 0 {name=p15
+C {devices/iopin.sym} 4140 760 0 0 {name=p15
 lab=dn}
-C {devices/iopin.sym} 3620 1040 0 0 {name=p18
+C {devices/iopin.sym} 4140 400 0 0 {name=p18
 lab=dnb}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 200 0 0 0 {name=xpu0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 200 -560 0 0 {name=xpu0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 340 0 0 0 {name=xpu1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 380 -560 0 0 {name=xpu1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 480 0 0 0 {name=xpu2
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 560 -560 0 0 {name=xpu2
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 620 0 0 0 {name=xpu3
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 740 -560 0 0 {name=xpu3
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 760 0 0 0 {name=xpu4
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 920 -560 0 0 {name=xpu4
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 960 0 0 0 {name=xpsu
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1160 -560 0 0 {name=xpsu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1200 0 0 0 {name=xlbu
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1440 -560 0 0 {name=xlbu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1200 160 0 0 {name=xltu
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1440 -400 0 0 {name=xltu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1450 160 0 0 {name=xoqu
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1690 -400 0 0 {name=xoqu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1450 0 0 0 {name=xoqbu
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1690 -560 0 0 {name=xoqbu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_and2_1.sym} 1650 0 0 0 {name=xdumu
+C {sg13g2_stdcells/sg13g2_and2_1.sym} 1910 -560 0 0 {name=xdumu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {devices/lab_pin.sym} 1590 20 0 0 {name=p2
+C {devices/lab_pin.sym} 1850 -540 0 0 {name=p2
 sig_type=std_logic
 lab=vdd}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 200 800 0 0 {name=xpd0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 200 560 0 0 {name=xpd0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 340 800 0 0 {name=xpd1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 380 560 0 0 {name=xpd1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 480 800 0 0 {name=xpd2
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 560 560 0 0 {name=xpd2
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 620 800 0 0 {name=xpd3
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 740 560 0 0 {name=xpd3
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 760 800 0 0 {name=xpd4
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 920 560 0 0 {name=xpd4
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 960 800 0 0 {name=xpsd
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1160 560 0 0 {name=xpsd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1200 800 0 0 {name=xlbd
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1440 560 0 0 {name=xlbd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1200 640 0 0 {name=xltd
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 1440 400 0 0 {name=xltd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1450 640 0 0 {name=xoqd
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1690 400 0 0 {name=xoqd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1450 800 0 0 {name=xoqbd
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 1690 560 0 0 {name=xoqbd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_and2_1.sym} 1650 800 0 0 {name=xdumd
+C {sg13g2_stdcells/sg13g2_and2_1.sym} 1910 560 0 0 {name=xdumd
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {devices/lab_pin.sym} 1590 820 0 0 {name=p4
+C {devices/lab_pin.sym} 1850 580 0 0 {name=p4
 sig_type=std_logic
 lab=vdd}
-C {sg13g2_stdcells/sg13g2_and2_1.sym} 1700 400 0 0 {name=xand
+C {sg13g2_stdcells/sg13g2_and2_1.sym} 1920 0 0 0 {name=xand
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 1900 400 0 0 {name=xrdl0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 2120 0 0 0 {name=xrdl0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2040 400 0 0 {name=xrdl1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 2300 0 0 0 {name=xrdl1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_nand2_1.sym} 2240 400 0 0 {name=xrn
+C {sg13g2_stdcells/sg13g2_nand2_1.sym} 2520 0 0 0 {name=xrn
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13_lv_nmos3.sym} 2380 -280 0 0 {name=TGnu
+C {sg13_lv_nmos3.sym} 2900 -880 1 0 {name=TGnu
 l=0.13u
 w=0.74u
 ng=1
@@ -610,7 +604,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 2380 -120 0 0 {name=TGpu
+C {sg13_lv_pmos3.sym} 2900 -640 3 0 {name=TGpu
 l=0.13u
 w=1.12u
 ng=1
@@ -618,29 +612,29 @@ m=1
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {devices/lab_pin.sym} 2360 -280 0 0 {name=p5
+C {devices/lab_pin.sym} 2900 -900 0 0 {name=p5
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 2360 -120 0 0 {name=p6
+C {devices/lab_pin.sym} 2900 -620 0 0 {name=p6
 sig_type=std_logic
 lab=vss}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2420 200 0 0 {name=xiu
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 2900 -400 0 0 {name=xiu
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2660 -200 0 0 {name=xdlup0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3120 -760 0 0 {name=xdlup0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2840 -200 0 0 {name=xdlup1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3300 -760 0 0 {name=xdlup1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_and2_1.sym} 3060 -200 0 0 {name=xgup
+C {sg13g2_stdcells/sg13g2_and2_1.sym} 3540 -760 0 0 {name=xgup
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13_lv_pmos3.sym} 3260 -275 0 0 {name=T1upp
+C {sg13_lv_pmos3.sym} 3720 -835 0 0 {name=T1upp
 l=0.13u
 w=2u
 ng=1
@@ -648,7 +642,7 @@ m=2
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3260 -125 0 0 {name=T1upn
+C {sg13_lv_nmos3.sym} 3720 -685 0 0 {name=T1upn
 l=0.13u
 w=2u
 ng=1
@@ -656,7 +650,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 3480 -275 0 0 {name=Lupp
+C {sg13_lv_pmos3.sym} 3960 -835 0 0 {name=Lupp
 l=0.13u
 w=2u
 ng=1
@@ -664,7 +658,7 @@ m=7.5
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3480 -125 0 0 {name=Lupn
+C {sg13_lv_nmos3.sym} 3960 -685 0 0 {name=Lupn
 l=0.13u
 w=2u
 ng=1
@@ -672,25 +666,25 @@ m=3.5
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {devices/lab_pin.sym} 3180 -360 0 0 {name=p8
+C {devices/lab_pin.sym} 3640 -920 0 0 {name=p8
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 3180 -40 0 0 {name=p9
+C {devices/lab_pin.sym} 3640 -600 0 0 {name=p9
 sig_type=std_logic
 lab=vss}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2660 200 0 0 {name=xdlupb0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3120 -400 0 0 {name=xdlupb0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2840 200 0 0 {name=xdlupb1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3300 -400 0 0 {name=xdlupb1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_and2_1.sym} 3060 200 0 0 {name=xgupb
+C {sg13g2_stdcells/sg13g2_and2_1.sym} 3540 -400 0 0 {name=xgupb
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13_lv_pmos3.sym} 3260 125 0 0 {name=T1upbp
+C {sg13_lv_pmos3.sym} 3720 -475 0 0 {name=T1upbp
 l=0.13u
 w=2u
 ng=1
@@ -698,7 +692,7 @@ m=2
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3260 275 0 0 {name=T1upbn
+C {sg13_lv_nmos3.sym} 3720 -325 0 0 {name=T1upbn
 l=0.13u
 w=2u
 ng=1
@@ -706,7 +700,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 3480 125 0 0 {name=Lupbp
+C {sg13_lv_pmos3.sym} 3960 -475 0 0 {name=Lupbp
 l=0.13u
 w=2u
 ng=1
@@ -714,7 +708,7 @@ m=7.5
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3480 275 0 0 {name=Lupbn
+C {sg13_lv_nmos3.sym} 3960 -325 0 0 {name=Lupbn
 l=0.13u
 w=2u
 ng=1
@@ -722,13 +716,13 @@ m=3.5
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {devices/lab_pin.sym} 3180 40 0 0 {name=p11
+C {devices/lab_pin.sym} 3640 -560 0 0 {name=p11
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 3180 360 0 0 {name=p12
+C {devices/lab_pin.sym} 3640 -240 0 0 {name=p12
 sig_type=std_logic
 lab=vss}
-C {sg13_lv_nmos3.sym} 2380 560 0 0 {name=TGnd
+C {sg13_lv_nmos3.sym} 2900 640 1 0 {name=TGnd
 l=0.13u
 w=0.74u
 ng=1
@@ -736,7 +730,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 2380 720 0 0 {name=TGpd
+C {sg13_lv_pmos3.sym} 2900 880 3 0 {name=TGpd
 l=0.13u
 w=1.12u
 ng=1
@@ -744,29 +738,29 @@ m=1
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {devices/lab_pin.sym} 2360 560 0 0 {name=p13
+C {devices/lab_pin.sym} 2900 620 0 0 {name=p13
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 2360 720 0 0 {name=p14
+C {devices/lab_pin.sym} 2900 900 0 0 {name=p14
 sig_type=std_logic
 lab=vss}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2420 1040 0 0 {name=xid
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 2900 400 0 0 {name=xid
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2660 640 0 0 {name=xdldn0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3120 760 0 0 {name=xdldn0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2840 640 0 0 {name=xdldn1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3300 760 0 0 {name=xdldn1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_or2_1.sym} 3060 640 0 0 {name=xgdn
+C {sg13g2_stdcells/sg13g2_or2_1.sym} 3540 760 0 0 {name=xgdn
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13_lv_pmos3.sym} 3260 565 0 0 {name=T1dnp
+C {sg13_lv_pmos3.sym} 3720 685 0 0 {name=T1dnp
 l=0.13u
 w=2u
 ng=1
@@ -774,7 +768,7 @@ m=2
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3260 715 0 0 {name=T1dnn
+C {sg13_lv_nmos3.sym} 3720 835 0 0 {name=T1dnn
 l=0.13u
 w=2u
 ng=1
@@ -782,7 +776,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 3480 565 0 0 {name=Ldnp
+C {sg13_lv_pmos3.sym} 3960 685 0 0 {name=Ldnp
 l=0.13u
 w=2u
 ng=1
@@ -790,7 +784,7 @@ m=7.5
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3480 715 0 0 {name=Ldnn
+C {sg13_lv_nmos3.sym} 3960 835 0 0 {name=Ldnn
 l=0.13u
 w=2u
 ng=1
@@ -798,25 +792,25 @@ m=3.5
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {devices/lab_pin.sym} 3180 480 0 0 {name=p16
+C {devices/lab_pin.sym} 3640 600 0 0 {name=p16
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 3180 800 0 0 {name=p17
+C {devices/lab_pin.sym} 3640 920 0 0 {name=p17
 sig_type=std_logic
 lab=vss}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2660 1040 0 0 {name=xdldnb0
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3120 400 0 0 {name=xdldnb0
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2840 1040 0 0 {name=xdldnb1
+C {sg13g2_stdcells/sg13g2_inv_1.sym} 3300 400 0 0 {name=xdldnb1
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_or2_1.sym} 3060 1040 0 0 {name=xgdnb
+C {sg13g2_stdcells/sg13g2_or2_1.sym} 3540 400 0 0 {name=xgdnb
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13_lv_pmos3.sym} 3260 965 0 0 {name=T1dnbp
+C {sg13_lv_pmos3.sym} 3720 325 0 0 {name=T1dnbp
 l=0.13u
 w=2u
 ng=1
@@ -824,7 +818,7 @@ m=2
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3260 1115 0 0 {name=T1dnbn
+C {sg13_lv_nmos3.sym} 3720 475 0 0 {name=T1dnbn
 l=0.13u
 w=2u
 ng=1
@@ -832,7 +826,7 @@ m=1
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {sg13_lv_pmos3.sym} 3480 965 0 0 {name=Ldnbp
+C {sg13_lv_pmos3.sym} 3960 325 0 0 {name=Ldnbp
 l=0.13u
 w=2u
 ng=1
@@ -840,7 +834,7 @@ m=7.5
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
-C {sg13_lv_nmos3.sym} 3480 1115 0 0 {name=Ldnbn
+C {sg13_lv_nmos3.sym} 3960 475 0 0 {name=Ldnbn
 l=0.13u
 w=2u
 ng=1
@@ -848,147 +842,147 @@ m=3.5
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
-C {devices/lab_pin.sym} 3180 880 0 0 {name=p19
+C {devices/lab_pin.sym} 3640 240 0 0 {name=p19
 sig_type=std_logic
 lab=vdd}
-C {devices/lab_pin.sym} 3180 1200 0 0 {name=p20
+C {devices/lab_pin.sym} 3640 560 0 0 {name=p20
 sig_type=std_logic
 lab=vss}
-C {devices/lab_wire.sym} 270 0 0 0 {name=w1
+C {devices/lab_wire.sym} 290 -560 0 0 {name=w1
 sig_type=std_logic
 lab=pu0}
-C {devices/lab_wire.sym} 410 0 0 0 {name=w2
+C {devices/lab_wire.sym} 470 -560 0 0 {name=w2
 sig_type=std_logic
 lab=pu1}
-C {devices/lab_wire.sym} 550 0 0 0 {name=w3
+C {devices/lab_wire.sym} 650 -560 0 0 {name=w3
 sig_type=std_logic
 lab=pu2}
-C {devices/lab_wire.sym} 690 0 0 0 {name=w4
+C {devices/lab_wire.sym} 830 -560 0 0 {name=w4
 sig_type=std_logic
 lab=pu3}
-C {devices/lab_wire.sym} 825 0 0 0 {name=w5
+C {devices/lab_wire.sym} 1005 -560 0 0 {name=w5
 sig_type=std_logic
 lab=pu4}
-C {devices/lab_wire.sym} 1050 0 0 0 {name=w6
+C {devices/lab_wire.sym} 1260 -560 0 0 {name=w6
 sig_type=std_logic
 lab=sbu}
-C {devices/lab_wire.sym} 1195 70 0 0 {name=w7
+C {devices/lab_wire.sym} 1435 -480 0 0 {name=w7
 sig_type=std_logic
 lab=lqu}
-C {devices/lab_wire.sym} 1215 100 0 0 {name=w8
+C {devices/lab_wire.sym} 1455 -500 0 0 {name=w8
 sig_type=std_logic
 lab=lqbu}
-C {devices/lab_wire.sym} 1525 0 0 0 {name=w9
+C {devices/lab_wire.sym} 1760 -560 0 0 {name=w9
 sig_type=std_logic
 lab=qub}
-C {devices/lab_wire.sym} 1735 0 0 0 {name=w10
+C {devices/lab_wire.sym} 1995 -560 0 0 {name=w10
 sig_type=std_logic
 lab=dumu}
-C {devices/lab_wire.sym} 270 800 0 0 {name=w11
+C {devices/lab_wire.sym} 290 560 0 0 {name=w11
 sig_type=std_logic
 lab=pd0}
-C {devices/lab_wire.sym} 410 800 0 0 {name=w12
+C {devices/lab_wire.sym} 470 560 0 0 {name=w12
 sig_type=std_logic
 lab=pd1}
-C {devices/lab_wire.sym} 550 800 0 0 {name=w13
+C {devices/lab_wire.sym} 650 560 0 0 {name=w13
 sig_type=std_logic
 lab=pd2}
-C {devices/lab_wire.sym} 690 800 0 0 {name=w14
+C {devices/lab_wire.sym} 830 560 0 0 {name=w14
 sig_type=std_logic
 lab=pd3}
-C {devices/lab_wire.sym} 825 800 0 0 {name=w15
+C {devices/lab_wire.sym} 1005 560 0 0 {name=w15
 sig_type=std_logic
 lab=pd4}
-C {devices/lab_wire.sym} 1050 800 0 0 {name=w16
+C {devices/lab_wire.sym} 1260 560 0 0 {name=w16
 sig_type=std_logic
 lab=sbd}
-C {devices/lab_wire.sym} 1195 730 0 0 {name=w17
+C {devices/lab_wire.sym} 1435 480 0 0 {name=w17
 sig_type=std_logic
 lab=lqd}
-C {devices/lab_wire.sym} 1320 750 0 0 {name=w18
+C {devices/lab_wire.sym} 1455 500 0 0 {name=w18
 sig_type=std_logic
 lab=lqbd}
-C {devices/lab_wire.sym} 1525 800 0 0 {name=w19
+C {devices/lab_wire.sym} 1760 560 0 0 {name=w19
 sig_type=std_logic
 lab=qdb}
-C {devices/lab_wire.sym} 1735 800 0 0 {name=w20
+C {devices/lab_wire.sym} 1995 560 0 0 {name=w20
 sig_type=std_logic
 lab=dumd}
-C {devices/lab_wire.sym} 1950 160 0 0 {name=w21
+C {devices/lab_wire.sym} 2290 -400 0 0 {name=w21
 sig_type=std_logic
 lab=qu}
-C {devices/lab_wire.sym} 1960 640 0 0 {name=w22
+C {devices/lab_wire.sym} 2290 400 0 0 {name=w22
 sig_type=std_logic
 lab=qd}
-C {devices/lab_wire.sym} 1960 330 0 0 {name=w23
+C {devices/lab_wire.sym} 2210 -70 0 0 {name=w23
 sig_type=std_logic
 lab=rst}
-C {devices/lab_wire.sym} 1970 400 0 0 {name=w24
+C {devices/lab_wire.sym} 2210 0 0 0 {name=w24
 sig_type=std_logic
 lab=rdl0}
-C {devices/lab_wire.sym} 2150 420 0 0 {name=w25
+C {devices/lab_wire.sym} 2370 0 0 0 {name=w25
 sig_type=std_logic
 lab=rdl1}
-C {devices/lab_wire.sym} 1700 480 0 0 {name=w26
+C {devices/lab_wire.sym} 1960 100 0 0 {name=w26
 sig_type=std_logic
 lab=rstb}
-C {devices/lab_wire.sym} 2765 -270 0 0 {name=w27
+C {devices/lab_wire.sym} 3240 -830 0 0 {name=w27
 sig_type=std_logic
 lab=u_tg}
-C {devices/lab_wire.sym} 2750 -200 0 0 {name=w28
+C {devices/lab_wire.sym} 3210 -760 0 0 {name=w28
 sig_type=std_logic
 lab=up_d0}
-C {devices/lab_wire.sym} 2910 -200 0 0 {name=w29
+C {devices/lab_wire.sym} 3380 -760 0 0 {name=w29
 sig_type=std_logic
 lab=up_d1}
-C {devices/lab_wire.sym} 3180 -200 0 0 {name=w30
+C {devices/lab_wire.sym} 3650 -760 0 0 {name=w30
 sig_type=std_logic
 lab=up_g}
-C {devices/lab_wire.sym} 3370 -200 0 0 {name=w31
+C {devices/lab_wire.sym} 3840 -760 0 0 {name=w31
 sig_type=std_logic
 lab=up_t1}
-C {devices/lab_wire.sym} 2765 130 0 0 {name=w32
+C {devices/lab_wire.sym} 3240 -470 0 0 {name=w32
 sig_type=std_logic
 lab=u_inv}
-C {devices/lab_wire.sym} 2750 200 0 0 {name=w33
+C {devices/lab_wire.sym} 3210 -400 0 0 {name=w33
 sig_type=std_logic
 lab=upb_d0}
-C {devices/lab_wire.sym} 2910 200 0 0 {name=w34
+C {devices/lab_wire.sym} 3380 -400 0 0 {name=w34
 sig_type=std_logic
 lab=upb_d1}
-C {devices/lab_wire.sym} 3180 200 0 0 {name=w35
+C {devices/lab_wire.sym} 3650 -400 0 0 {name=w35
 sig_type=std_logic
 lab=upb_g}
-C {devices/lab_wire.sym} 3370 200 0 0 {name=w36
+C {devices/lab_wire.sym} 3840 -400 0 0 {name=w36
 sig_type=std_logic
 lab=upb_t1}
-C {devices/lab_wire.sym} 2765 570 0 0 {name=w37
+C {devices/lab_wire.sym} 3240 690 0 0 {name=w37
 sig_type=std_logic
 lab=d_tg}
-C {devices/lab_wire.sym} 2750 640 0 0 {name=w38
+C {devices/lab_wire.sym} 3210 760 0 0 {name=w38
 sig_type=std_logic
 lab=dn_d0}
-C {devices/lab_wire.sym} 2910 640 0 0 {name=w39
+C {devices/lab_wire.sym} 3380 760 0 0 {name=w39
 sig_type=std_logic
 lab=dn_d1}
-C {devices/lab_wire.sym} 3180 640 0 0 {name=w40
+C {devices/lab_wire.sym} 3650 760 0 0 {name=w40
 sig_type=std_logic
 lab=dn_g}
-C {devices/lab_wire.sym} 3370 640 0 0 {name=w41
+C {devices/lab_wire.sym} 3840 760 0 0 {name=w41
 sig_type=std_logic
 lab=dn_t1}
-C {devices/lab_wire.sym} 2765 970 0 0 {name=w42
+C {devices/lab_wire.sym} 3240 330 0 0 {name=w42
 sig_type=std_logic
 lab=d_inv}
-C {devices/lab_wire.sym} 2750 1040 0 0 {name=w43
+C {devices/lab_wire.sym} 3210 400 0 0 {name=w43
 sig_type=std_logic
 lab=dnb_d0}
-C {devices/lab_wire.sym} 2910 1040 0 0 {name=w44
+C {devices/lab_wire.sym} 3380 400 0 0 {name=w44
 sig_type=std_logic
 lab=dnb_d1}
-C {devices/lab_wire.sym} 3180 1040 0 0 {name=w45
+C {devices/lab_wire.sym} 3650 400 0 0 {name=w45
 sig_type=std_logic
 lab=dnb_g}
-C {devices/lab_wire.sym} 3370 1040 0 0 {name=w46
+C {devices/lab_wire.sym} 3840 400 0 0 {name=w46
 sig_type=std_logic
 lab=dnb_t1}

@@ -176,8 +176,6 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M914.927 549.345L938.27 557.126"/>
 <path class="l4" d="M914.927 549.345L926.598 545.455"/>
 <path class="l4" d="M926.598 529.893L926.598 545.455"/>
-<path class="l4" d="M930.489 541.564L938.27 541.564"/>
-<path class="l4" d="M934.379 537.674L934.379 545.455"/>
 <path class="l4" d="M969.394 759.433L969.394 829.462"/>
 <path class="l4" d="M988.847 747.761L988.847 767.214"/>
 <path class="l4" d="M988.847 821.681L988.847 841.133"/>
@@ -214,11 +212,13 @@ text {font-family: Sans-Serif;}
 <text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(446.12, 674.92)" >w=2u</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="12.1384" transform="translate(432.504, 739.33)" >S</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="12.1384" transform="translate(432.504, 670.94)" >D</text>
-<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(901.036, 550.424)" >1</text>
-<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(901.036, 616.563)" >2</text>
-<text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 562.096)" >R1</text>
-<text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 581.548)" >64k</text>
-<text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 601.001)" >m=1</text>
+<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 585.439)" >w/l = 0.5e-6 / 123e-6</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 565.986)" >rppd</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 546.533)" >R1</text>
+<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 637.96)" >R=63.34k</text>
+<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 601.001)" >b=0</text>
+<text fill="#666600"  xml:space="preserve" font-size="16.1845" transform="translate(949.941, 616.563)" >m=1</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="8.09226" transform="translate(892.362, 580.814)" >vss</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(944.503, 762.457)" >C1</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="12.1384" transform="translate(933.16, 789.907)" >G</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.1845" transform="translate(1004.41, 839.211)" >sg13_lv_nmos</text>
@@ -263,8 +263,8 @@ text {font-family: Sans-Serif;}
 <circle class="l1" cx="988.847" cy="996.754" r="5.75796"/>
 <circle class="l1" cx="1191.15" cy="996.754" r="5.75796"/>
 <text fill="#222222"  xml:space="preserve" font-size="56.6458" transform="translate(24, 154.927)" >loop_filter: second-order passive filter, MOS capacitors</text>
-<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 250.032)" >Loop filter, Matt's sizing (STATUS item 0w, 2026-12-26): C1 9.3 pF, C2 0.72 pF at 11.5 fF/um^2, R 64 kOhm.</text>
+<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 250.032)" >Loop filter, Matt's sizing (STATUS item 0w, 2026-12-26): C1 9.3 pF, C2 0.72 pF at 11.5 fF/um^2, R 64 kOhm (model).</text>
 <text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 290.494)" >C2 (6 fingers, 63 um^2) || R + C1 (81 fingers, 810 um^2): NMOS gate on the node, source / drain / body to the CP ground.</text>
-<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 330.955)" >No bench simulates this whole filter yet: the device form is sim/lf/lf_moscap.py's (sg13_lv_nmos 2/5 um fingers), the</text>
-<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 371.416)" >topology sim/lf/lf_cscale.py's. PENDING: the resistor type and geometry (drawn as an ideal 64 kOhm).</text>
+<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 330.955)" >R: rppd 0.5 x 123 um, 62.5 kOhm typical (Matt, STATUS item 0t). Device forms: sim/lf/lf_moscap.py (sg13_lv_nmos 2/5 um</text>
+<text fill="#222222"  xml:space="preserve" font-size="24.2768" transform="translate(24, 371.416)" >fingers), sim/lf/lf_res.py (rppd); whole-filter bench sim/lf/lf_block.py (schematic against layout/pex/loop_filter.spice).</text>
 </svg>
