@@ -37,7 +37,7 @@ ap.add_argument("--vctrl0", type=float, default=0.64)
 ap.add_argument("--vg0", type=float, default=None, help="vg's running value (open_loop.py); default: the tt estimate")
 ap.add_argument("--tref0", type=float, default=37e-9, help="reference pulse delay (first edge about 0.4 ns later at the PFD)")
 ap.add_argument("--reset-divs", type=float, default=1, help="divisions with the sigma-delta in reset")
-ap.add_argument("--x3hold", type=float, default=0, help="start value of divider cell 3's TSPC hold node, in VDD (0 or 1); 1 got ss pex past a 21.9 ns timestep stall")
+ap.add_argument("--x3hold", type=float, default=0, help="start value of divider cell 3's TSPC hold node, in VDD (0 or 1)")
 ap.add_argument("--hold", type=float, default=None, help="hold Vctrl at --vctrl0 through a switch until this time (s); default 36 ns with --pex, none without. Stops a stray divider pulse before the first reference edge pumping Vctrl to a rail (2026-12-29)")
 ap.add_argument("--pex", action="store_true", help="the extracted blocks (layout/pex/, sim/pll/pexnet.py)")
 ap.add_argument("--pex-keep", default="", help="with --pex: extracted cells to keep as schematic sheets (tests), e.g. divider")
@@ -94,6 +94,11 @@ one = lambda bb: " ".join("d1" if x else "d0" for x in bb)  # noqa: E731
 bits = lambda x, n: [(x >> k) & 1 for k in reversed(range(n))]  # noqa: E731
 T = 1 / 1.7357e9
 trst = (A.reset_divs + 0.5) * 64 * T
+# Sigma-delta output delay: 0.8 ns + 1 ps, so that mo6 -> p (0.1 ns bridge + this) is NOT a whole number of 2 ps steps. With
+# 0.8 ns exactly, the p-bit event lands on the solver's own time grid but for rounding (4.7e-22 s after a grid point at 21.9 ns);
+# ngspice takes that gap as a time step and Newton cannot converge on it: "timestep too small" (2026-12-29, layout/pll_pex_notes.md
+# "The timestep stall"; sim/pll/diag/grid_event.py). .options minbreak does not help: ngspice-46 / 47 ignore it for a tran in .control.
+TSD = 0.801e-9
 so = os.path.join(b, "vl_rtl", "sd_top.so") if A.deck_only else build_so()
 head = f""".lib cornerMOSlv.lib mos_{A.corner}
 .lib cornerMOShv.lib mos_{A.corner}
@@ -153,7 +158,7 @@ ic = ".ic " + " ".join(icl[:3]) + "\n+ " + " ".join(icl[3:10]) + "\n+ " + " ".jo
 SV = " ".join(f"v({nd(n)})" for n in ("vctrl", "ck", "mo1", "ref", "up", "dn", "vg", "xdac.vbbf"))
 SV0 = " ".join(f"v({nd(n)})" for n in ("vctrl", "ck", "mo1", "ref", "up", "dn", "vg"))
 deck = f"""* full PLL lock, {A.corner}{" (extracted blocks, sim/pll/pexnet.py)" if A.pex else ""}
-{head}{chr(10) + ".options klu" if A.klu else ""}{chr(10) + "* 1 Tohm on every node (2026-12-29): the extracted runs stalled with timestep too small at random points" + chr(10) + ".options rshunt=1e12" if A.pex else ""}
+{head}{chr(10) + ".options klu" if A.klu else ""}{chr(10) + "* 1 Tohm on every node (2026-12-29; not the cure for the timestep stall, see TSD in lock.py)" + chr(10) + ".options rshunt=1e12" if A.pex else ""}
 {subs}
 Vdd vdd 0 {v}
 Vap vapwr 0 3.3
@@ -164,7 +169,7 @@ Asd [dmo6 drstn {one(bits(A.nint, 7))} {one(bits(A.frac, W))}] [dp5 dp4 dp3 dp2 
 Adac [dp0 dp1 dp2 dp3 dp4 dp5] [p0 p1 p2 p3 p4 p5] dacb
 Vrst rstn 0 PWL(0 0 {trst:.4g} 0 {trst + 50e-12:.4g} {v})
 .model adcb adc_bridge(in_low={v/2 - 0.01} in_high={v/2 + 0.01} rise_delay=100p fall_delay=100p)
-.model sdm d_cosim(simulation="{so}" delay=0.8n)
+.model sdm d_cosim(simulation="{so}" delay={TSD:.4g})
 .model dacb dac_bridge(out_low=0 out_high={v} out_undef={v/2} t_rise=100p t_fall=100p)
 {ic}
 .control
