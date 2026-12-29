@@ -1,5 +1,8 @@
 # Handoff: the ss "timestep too small" stall in the extracted full PLL
 
+**Answered 2026-12-29:** a simulator timing coincidence, not the circuit; fixed in `sim/pll/lock.py`. See
+`layout/pll_pex_notes.md`, "The timestep stall".
+
 Written by Claude (AI) for a cloud agent, 2026-12-29. Matt (the designer) wants the cause found off his laptop. Read
 `CLAUDE.md`, `docs/agent_start.md` and `layout/pll_pex_notes.md` first. Matt designs the circuits: **find and explain
 the cause; don't change a circuit or a layout without asking him.** Bench or extraction fixes are fine if you say so.

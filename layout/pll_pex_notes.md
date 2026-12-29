@@ -116,6 +116,77 @@ new file.
   should use code 30 and `--vg0 0.2763`. ss and ff codes need the same short open-loop check on today's sheets
   (the schematic matches the extraction to 0.1 %, so the 3 s/ns schematic bench is good enough for choosing them).
 
+## The timestep stall: found, a simulator timing coincidence, not a circuit fault (Claude, AI, 2026-12-29)
+Answers `docs/handoff_ss_stall.md`. ngspice-46, `hpretl/iic-osic-tools:2026.05`, PDK ihp-sg13g2 commit 20aa8ad9, in a
+cloud container (x86-64). No circuit, layout or extraction was changed.
+
+**Problem.** The full ss run stops at 21.8966 ns with "Timestep too small". It reproduces here to the same time, step
+and node, in the shared library (`NG_LIVE`) and in the plain `ngspice` program.
+
+**Cause.** A digital event lands on the solver's own time grid, but for floating-point rounding.
+1. A mo6 edge reaches the p bits after 0.1 ns (adc_bridge) + 0.8 ns (sigma-delta output delay) = 0.9 ns, which is exactly
+   450 steps of 2 ps. If no step is cut in between, the event falls on a grid point.
+2. The solver reaches that point by 450 additions, each with a rounding error of 1.044e-24 s at this time. The event
+   time is one sum. They differ by 450 x 1.044e-24 = **4.698e-22 s**, the event just after the grid point.
+3. dac_bridge sets a breakpoint at the event. ngspice drops a breakpoint only if it is within 2e-22 s of the present
+   time (10 x its minimum step), so it takes a step of 4.698e-22 s.
+4. At that step the capacitor conductances (C / dt) are so large that the last digit of a node voltage is nanoamps of
+   current. Newton's iterations never agree on the source currents to 1 pA. ngspice cuts the step further, which makes it worse,
+   and stops. The node it names (`vref#branch`) is only the source with the least current to hide the rounding noise.
+
+**Evidence.**
+- Newton trace (ngspice-46 rebuilt with print-outs): **no failed step at all from 21.7 ns until one of 4.6984e-22 s**. In
+  the failed iterations every node voltage has converged; only branch currents (p-bit bridges, vref, vdd, vap) have not.
+- Debugger: the breakpoint is requested by `cm_dac_bridge` for 21.8965599999988977 ns; the last grid point is
+  21.8965599999984279 ns.
+- From the same saved state at 21.7 ns, moving the time grid by one 0.3 ps step, with nothing else changed, passes.
+- **Reproduced without the PLL**: `sim/pll/diag/grid_event.py` (bridges, a buffer and five inverters) takes the same
+  4.6e-22 s step. (The small circuit survives it; the PLL does not.)
+- The rounding error's sign depends on the time (the size of a double's last digit doubles at 14.9, 29.8, ... ns). With 2 ps
+  steps the event falls after the grid point **only at 14.9-29.8 ns and 477-954 ns** (up to 3.8 us). That covers all three stalls:
+  ss 21.9 ns, tt 512.2 ns, ff 511.6 ns. The tt / ff runs were not repeated here; the small circuit shows the step at 511 ns.
+
+**The earlier trials, explained.**
+
+| Trial | Why |
+|---|---|
+| KLU, Gear, abstol, rshunt, 50 ohm, ideal tap resistor, start states | the time grid and the 0.9 ns stay the same |
+| 1.5 ps step stalls; 0.5 ps passes (new) | 900 ps is a whole number of both; the rounding error is +9.7e-22 s for 1.5 ps, negative for 0.5 ps |
+| fixed p-bit sources pass | no digital event |
+| `--pex-keep divider`, `--pex-keep quad_div4` pass | rerun to 24 ns: no event at all in that time, the grid is 2 ps throughout. The edge comes at another time, so neither block is at fault |
+
+**Fix (bench only, `sim/pll/lock.py`).** Sigma-delta output delay 0.801 ns in place of 0.8 ns, so the event falls half a
+step off the grid. It applies to the schematic deck too, which has the same delays. 1 ps on a 0.8 ns stand-in delay.
+- Full extracted ss deck on the unmodified ngspice: **passes to 28 ns**, smallest step
+  after 1 ns 0.2 ps, and every saved node is identical to the stalled run up to 21.8966 ns.
+- `.options minbreak=1e-16` also works, but **only with a `.tran` card and `run`**: for a `tran` command inside `.control`
+  ngspice-46 ignores it without a message (`CKTnewTask` in `cktntask.c` does not copy it; ngspice-47 has the same code).
+  Checked on the full deck to 24 ns: passes, and up to the stall every saved node is within 0.3 uV of the stalled run.
+- `sim/div/div_chain6_cosim.py` also has a delay that is a whole number of steps, so it can stall the same way. Not changed.
+
+**Not shown yet:** a full 3 us lock run (hours of processor time, not started), and tt / ff past 512 ns with the fix.
+
+### The nodes outside the rails: real, but not the cause
+`sim/pll/diag/tspc_swing.py`: each block alone, ideal clock at 1.7357 GHz with the extracted tap's edges, ss 1.16 V 40 C.
+
+| Node | Schematic | Extraction | Junction charge per clock cycle (upper bound) | Charge stored (estimate) |
+|---|---|---|---|---|
+| divider cell 1 `hold` (`a_3233_1018#`), lowest | -0.404 V | -0.510 V | 0.006 aC | 24,000 aC |
+| divider cell 1 `a` (`a_4416_1200#`), highest | +1.407 V | +1.422 V | below the six worst, not printed | |
+| quad_div4 `a`, highest | +1.410 V | +1.434 V | 0.0007 aC | 18,000 aC |
+| quad_div4 `bb`, highest | below +1.37 V | +1.372 V | 0.0004 aC | 14,000 aC |
+
+- **The schematic does nearly the same**, so the kick is mostly the clocked transistors' own gate overlap (8 um PMOS, 4 um
+  NMOS on `hold`), not wiring. The layout adds 0.02 V on the `a` nodes and 0.11 V on `hold`.
+- The junctions carry at most 0.17 nA, so they take a negligible part of the stored charge. Charge lost through the
+  channel of the clocked transistor (its gate at 0 V, `hold` at -0.5 V) was not measured separately.
+- `a_15995_3391#` is a node between two series NMOS inside a standard-cell latch (0.42 um, 0.01 fF of wiring): it holds
+  almost no charge.
+
+### Found on the way
+`pex_check.py` has reported FAIL since `--hold` was added: it is on by default with `--pex` only, so the two decks differ
+by the hold switch. With `--hold 0` passed to both decks it reports PASS and all 10 mutations fail. Not changed.
+
 ## Wall-time estimate for a 3 µs lock run
 At 13.4 s/ns (measured, light sharing): **tt about 11 h** (3000 ns × 13.4 s); about 9-10 h on an idle Mac if the rate
 reaches 11-12 s/ns, 18 h at the 21-22 s/ns seen with four other ngspice running. ss and ff should cost about the same
