@@ -145,6 +145,8 @@ and node, in the shared library (`NG_LIVE`) and in the plain `ngspice` program.
 - The rounding error's sign depends on the time (the size of a double's last digit doubles at 14.9, 29.8, ... ns). With 2 ps
   steps the event falls after the grid point **only at 14.9-29.8 ns and 477-954 ns** (up to 3.8 us). That covers all three stalls:
   ss 21.9 ns, tt 512.2 ns, ff 511.6 ns. The tt / ff runs were not repeated here; the small circuit shows the step at 511 ns.
+  A fourth stall, reported after this window was worked out, is also inside it: tt, code 30, 591.7 ns.
+- `--pex-keep divider` only moves the edges, so with the 0.8 ns delay such a run can still stall at 477-954 ns.
 
 **The earlier trials, explained.**
 
