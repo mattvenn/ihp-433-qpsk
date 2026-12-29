@@ -1,0 +1,16 @@
+* ref_buf: LVS reference from build/quad_div4/xschem/ref_buf.spice (xschem netlist of the sheet),
+* standard cells from the PDK spice library with M device lines (layout/gen/stdcell_rows.py)
+.subckt sg13g2_inv_1 Y A VDD VSS
+MN0 Y A VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 ad=2.516e-13 as=2.516e-13 pd=2.16e-06 ps=2.16e-06 m=1
+MP0 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 ad=3.808e-13 as=3.808e-13 pd=2.92e-06 ps=2.92e-06 m=1
+.ends
+.subckt sg13g2_inv_4 Y A VDD VSS
+MP0 Y A VDD VDD sg13_lv_pmos w=4.48u l=130.00n ng=4 ad=8.512e-13 as=1.187e-12 pd=6e-06 ps=8.84e-06 m=1
+MN0 Y A VSS VSS sg13_lv_nmos w=2.96u l=130.00n ng=4 ad=5.624e-13 as=7.844e-13 pd=4.48e-06 ps=6.56e-06 m=1
+.ends
+
+.subckt ref_buf in out vdd vss
+x1 n in vdd vss sg13g2_inv_1
+x2 out n vdd vss sg13g2_inv_4
+.ends
+.end

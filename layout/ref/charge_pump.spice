@@ -1,0 +1,35 @@
+* charge_pump: LVS reference from charge_pump.spice (layout/gen/pfdcp_lib.py ref_from_xschem)
+.subckt charge_pump up upb dn dnb vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb
+MMNR nb nb vss vss sg13_lv_nmos W=160.0000u L=1.0000u
+MMPS x pb vdd vdd sg13_lv_pmos W=320.0000u L=0.5000u
+MMPU vctrl upb x vdd sg13_lv_pmos W=24.0000u L=0.1300u
+MMPUD dummy up x vdd sg13_lv_pmos W=24.0000u L=0.1300u
+MMNU vctrl dn y vss sg13_lv_nmos W=20.0000u L=0.1300u
+MMNUD dummy dnb y vss sg13_lv_nmos W=20.0000u L=0.1300u
+MMNS y nb vss vss sg13_lv_nmos W=160.0000u L=1.0000u
+MCdum vss dummy vss vss sg13_lv_nmos W=35.0000u L=5.0000u
+MMTR tb tb vapwr vapwr sg13_hv_pmos W=40.0000u L=1.0000u
+MMT t tb vapwr vapwr sg13_hv_pmos W=40.0000u L=1.0000u
+MMI1 o1a dummy t t sg13_hv_pmos W=40.0000u L=0.4500u
+MMI2 o1 vctrl t t sg13_hv_pmos W=40.0000u L=0.4500u
+MML1 o1a o1a vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MML2 o1 o1a vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MMO dummy o1 vdd vdd sg13_hv_pmos W=50.0000u L=0.4500u
+RRz o1 cz vss rppd w=1.0000u l=7.5000u
+MMS dummy sb vss vss sg13_hv_nmos W=20.0000u L=1.0000u
+MMSR sb sb vss vss sg13_hv_nmos W=20.0000u L=1.0000u
+MMPSr xr pb vdd vdd sg13_lv_pmos W=80.0000u L=0.5000u
+MMPUr rep vss xr vdd sg13_lv_pmos W=6.0000u L=0.1300u
+MMNUr rep vdd yr vss sg13_lv_nmos W=5.0000u L=0.1300u
+MMNSr yr nb vss vss sg13_lv_nmos W=40.0000u L=1.0000u
+MMTR_r tb_r tb_r vapwr vapwr sg13_hv_pmos W=20.0000u L=1.0000u
+MMT_r t_r tb_r vapwr vapwr sg13_hv_pmos W=20.0000u L=1.0000u
+MMI1_r o1a_r vctrl t_r t_r sg13_hv_pmos W=20.0000u L=1.0000u
+MMI2_r o1_r rep t_r t_r sg13_hv_pmos W=20.0000u L=1.0000u
+MML1_r o1a_r o1a_r vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MML2_r o1_r o1a_r vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MMO_r pb o1_r vdd vdd sg13_hv_pmos W=200.0000u L=0.4500u
+RRz_r o1_r cz_r vss rppd w=1.0000u l=3.6600u
+MMS_r pb sb_r vss vss sg13_hv_nmos W=80.0000u L=1.0000u
+MMSR_r sb_r sb_r vss vss sg13_hv_nmos W=80.0000u L=1.0000u
+.ends

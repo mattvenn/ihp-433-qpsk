@@ -1,0 +1,6 @@
+* loop_filter: LVS reference from the xschem netlist (layout/gen/loop_filter_ref.py)
+.subckt loop_filter vctrl vss
+MC2 vss vctrl vss vss sg13_lv_nmos w=2u l=5u ng=1 m=6
+RR1 vctrl vc1 vss rppd w=0.5u l=123u m=1 b=0
+MC1 vss vc1 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=81
+.ends

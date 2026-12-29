@@ -110,6 +110,9 @@ svg.dg{display:block; width:100%; height:auto}
   .dgwrap{flex:1; min-height:0} .dgwrap svg.dg.big{width:100%; height:100%}
 }
 .dgb{cursor:pointer} .dgb:hover .hl, .dgb:focus-visible .hl{stroke:var(--sig); stroke-width:3}
+.lyb:focus{outline:none} .lyb:focus-visible .hl{stroke:var(--sig); stroke-width:4}
+svg.dg [data-dgid]{transform-box:view-box; transform-origin:0 0} svg.lyanim .lyimg{animation:lyin .6s ease-in both} @keyframes lyin{from{opacity:0}to{opacity:1}}
+.focus .side .laybox{margin-top:auto} .focus .side .laybox + .links{margin-top:0} .laythumb{max-width:22rem; background:#090612} .laythumb img{max-height:24vh; object-fit:contain} .laynote{margin:.3rem 0 0; font-size:.75rem; color:var(--muted)}
 .hl.on{stroke:var(--sig); stroke-width:3}
 @media (max-width:1000px){ .focus{grid-template-columns:minmax(0,1fr)} }
 .detail{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.1rem; min-width:0}
@@ -380,7 +383,9 @@ function nlPost(email) {
   $('nlmsg').className = 'msg ok'; $('nlmsg').textContent = 'Finish in the Mailchimp tab, then check your inbox to confirm. Thanks!';
 }
 const REPO = 'https://github.com/mattvenn/ihp-433-pll/blob/main/';
-const RAW = 'https://raw.githubusercontent.com/mattvenn/ihp-433-pll/main/';
+/* a block's xschem sheet, opened in xschem-viewer (the repo is now mattvenn/ihp-433-qpsk; the old name redirects on GitHub) */
+const SCHV = n => `https://xschem-viewer.com/?file=https://github.com/mattvenn/ihp-433-qpsk/blob/main/xschem/${n}.sch`;
+const RAW = 'https://raw.githubusercontent.com/mattvenn/ihp-433-qpsk/main/';   // the new name: raw files don't follow the rename
 // 3D view of a layout cell in the TT GDS viewer (IHP SG13G2 layers; CMOS5L is SG13G2's MOS without the bipolar)
 const GDS = (n, dir = 'layout') => 'https://gds-viewer.tinytapeout.com/?url=' + RAW + dir + '/' + n + '.gds&pdk=ihp-sg13g2';
 let D = null;                       // decoded payload
@@ -518,23 +523,25 @@ const ed = (id, f, tag, attrs, html) => {
 };
 // ------------------------------------------------------------------ blocks
 /* lvl: story (the opening and closing pages) or the diagram section the block is in (loop, vco, tx, dig).
-   st: the block's status, as the diagram draws it (STL). doc: the write-up behind it; gds: a layout cell in layout/;
-   code: the script or model the numbers come from */
+   st: the block's status, as the diagram draws it (STL). doc: the write-up behind it; gds: its layout cell(s) in layout/,
+   a name or [[link label, name], ...]: each opens in the 3D viewer, and the first with a render (D.lay) is the page's thumbnail;
+   code: the script or model the numbers come from; sch: its xschem sheet(s) in xschem/, a name or [[link label, name], ...] */
 const B = {
   intro: {lvl: 'story', more: false, plot: () => figIntro()},
-  ref: {lvl: 'loop', st: 'plan', doc: 'STATUS.md', plot: () => figRef()},
-  pfd: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_pfd.py', plot: () => figPfd()},
-  cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cplib.py', plot: () => figCp()},
-  rep: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', code: 'sim/cp/cp_dc_pb.py', plot: () => figRep()},
-  lf: {lvl: 'loop', st: 'mod', doc: 'STATUS.md', code: 'sim/lf/lf_moscap.py', plot: () => figLf()},
-  div: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'sim/div/div_chain6.py', plot: () => figDiv()},
-  mmd: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'docs/explainer/test_divider.mjs', plot: () => figMmd()},
-  mmdsd: {lvl: 'loop', st: 'sim', doc: 'docs/verification.md', code: 'sim/div/div_chain6_cosim.py', plot: () => figMmdSd()},
-  bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/bias_dac_ring.py', plot: () => figBias()},
-  cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/dac/coarse_dac.py', plot: () => figCdac()},
-  fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', code: 'sim/fine/fine_leg_full.py', plot: () => figFine()},
-  ring: {lvl: 'vco', st: 'sim', doc: 'docs/vco_results.md', gds: 'ring5', code: 'sim/pn/isf.py', plot: () => figRing()},
-  quad: {lvl: 'tx', st: 'plan', doc: 'docs/history.md', plot: () => figQuad()},
+  ref: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'ref_buf', code: 'sim/ref/ref_buf.py', sch: 'ref_buf', plot: () => figRef()},
+  pfd: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Layout 3D', 'pfd'], ['PFD + charge pump 3D', 'pfd_cp']], code: 'sim/cp/cp_pfd.py', sch: 'pfd', plot: () => figPfd()},
+  cp: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Layout 3D', 'charge_pump'], ['PFD + charge pump 3D', 'pfd_cp']], code: 'sim/cp/cplib.py', sch: 'charge_pump', plot: () => figCp()},
+  rep: {lvl: 'loop', st: 'sim', doc: 'docs/cp_results.md', gds: [['Charge pump layout 3D', 'charge_pump']], code: 'sim/cp/cp_dc_pb.py', sch: 'charge_pump', plot: () => figRep()},
+  lf: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'loop_filter', code: 'sim/lf/lf_moscap.py', sch: 'loop_filter', plot: () => figLf()},
+  div: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: 'divider', code: 'sim/div/div_chain6.py', sch: 'divider', plot: () => figDiv()},
+  mmd: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', gds: [['TSPC cell 3D', 'tspc23'], ['Standard-cell cell 3D', 'std23'], ['Whole divider 3D', 'divider']], code: 'docs/explainer/test_divider.mjs', sch: [['TSPC cell (1-2)', 'tspc23'], ['Standard-cell cell (3-6)', 'std23']], plot: () => figMmd()},
+  mmdsd: {lvl: 'loop', st: 'sim', doc: 'docs/verification.md', gds: 'divider', code: 'sim/div/div_chain6_cosim.py', sch: 'divider', plot: () => figMmdSd()},
+  lock: {lvl: 'loop', st: 'sim', doc: 'STATUS.md', code: 'sim/pll/lock.py', sch: 'pll_top', plot: () => figLock()},
+  bias: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: 'bias_b', code: 'sim/dac/bias_dac_ring.py', sch: 'bias_ref_b', plot: () => figBias()},
+  cdac: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: [['Layout 3D', 'coarse_dac'], ['Ring + coarse DAC 3D', 'ring_dac']], code: 'sim/dac/coarse_dac.py', sch: 'coarse_dac', plot: () => figCdac()},
+  fine: {lvl: 'vco', st: 'sim', doc: 'STATUS.md', gds: 'fine_leg', code: 'sim/fine/fine_leg_full.py', sch: 'fine_leg', plot: () => figFine()},
+  ring: {lvl: 'vco', st: 'sim', doc: 'docs/vco_results.md', gds: [['Layout 3D', 'ring_vco'], ['Ring + coarse DAC 3D', 'ring_dac'], ['Ring core 3D', 'ring5']], code: 'sim/pn/isf.py', sch: 'ring_vco', plot: () => figRing()},
+  quad: {lvl: 'tx', st: 'sim', doc: 'STATUS.md', gds: 'quad_div4', code: 'sim/quad/tpair_shift.py', sch: 'quad_div4', plot: () => figQuad()},
   pi: {lvl: 'tx', st: 'mod', doc: 'model/README.md', code: 'model/tx_spectrum.py', plot: () => figPi()},
   ls: {lvl: 'tx', st: 'plan', doc: 'STATUS.md', plot: () => figLs()},
   drv: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/pn_mask.py', plot: () => figDrv()},
@@ -566,7 +573,7 @@ function figImg(key, title, src, maxh) {
   if (!im) return NODATA(key);
   return fig(title, `<a href="${REPO}docs/img/${IMGFILE[key] || key + '.png'}" target="_blank" rel="noopener" title="Open the full-size figure"><img class="figimg" src="data:${im.m};base64,${im.b}" alt="${String(title).replace(/<[^>]*>/g, '').replace(/"/g, '')}" style="aspect-ratio:${im.w}/${im.h}${maxh ? '; max-height:' + maxh : ''}"></a>`, src);
 }
-const IMGFILE = {model_pn_ring: 'model_phase_noise_ring.png'};
+const IMGFILE = {model_pn_ring: 'model_phase_noise_ring.png', sch_quad_div4: 'xschem/quad_div4.png', sch_pll_top: 'xschem/pll_top.png', sch_ref_buf: 'xschem/ref_buf.png'};
 /* a small table: rows of cells, the first row the header */
 const tbl = rows => `<table class="regs"><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 /* log-spaced points */
@@ -586,11 +593,12 @@ function figIntro() {
     fig('the whole chip', `<div class="dgwrap">${dgSVG({cls: 'mini'})}</div>`, 'functional diagram');
 }
 function figRef() {
-  return `<div class="readouts">${ro('reference', '25 MHz')}${ro('its harmonics nearest the carrier', '425 / 450 MHz')}${ro('closest to 433.92 MHz', '8.92 MHz away')}${ro('its phase noise', 'not measured', 'mid')}</div>` +
-    fig('how much of the reference\'s phase noise reaches each point (inside the loop bandwidth)', tbl([['where', 'multiplied by', 'in dB'], ['the ring, 1735.68 MHz', 'N = 69.43', '+36.8 dB'], ['the carrier, 433.92 MHz', 'N / 4 = 17.36', '+24.8 dB']]), '20 log10 of the ratio');
+  return `<div class="readouts">${ro('reference', '25 MHz')}${ro('its harmonics nearest the carrier', '425 / 450 MHz')}${ro('closest to 433.92 MHz', '8.92 MHz away')}${ro('its phase noise', 'not measured', 'mid')}${ro('buffer to the PFD, output edge tt / ss', '24 / 29 ps', '', '20-80 %, inv_1 then inv_4 into about 10 fF, 100 ps input edge; sim/ref/results/ref_buf.txt')}</div>` +
+    fig('how much of the reference\'s phase noise reaches each point (inside the loop bandwidth)', tbl([['where', 'multiplied by', 'in dB'], ['the ring, 1735.68 MHz', 'N = 69.43', '+36.8 dB'], ['the carrier, 433.92 MHz', 'N / 4 = 17.36', '+24.8 dB']]), '20 log10 of the ratio') +
+    figImg('sch_ref_buf', 'the buffer\'s PFD branch: inv_1 then inv_4', 'xschem/ref_buf.sch', '30vh');
 }
 function figPfd() {
-  return `<div class="readouts">${ro('UP / DN pulse, ff / tt / ss', '292 / 358 / 435 ps', '', '1.2 V, 27 °C, docs/cp_results.md Result 6')}${ro('pulse, full corners', '265-495 ps', '', '5 corners × 1.14 / 1.2 / 1.26 V × 20 / 40 °C, sim/cp/results/cp_pfd_nov_pvt.txt')}${ro('static charge, full corners', '−4.25 to +0.53 fC', '', 'sim/cp/results/cp_pfd_nov_pvt.txt, Bounding conditions')}${ro('reference spur from it', 'about −70 dBc', '', 'tt / ss / ff, 1.2 V, 27 °C, scaled from Table III')}${ro('in the lock runs', 'still behavioural', 'mid', 'two XSPICE flip-flops and an AND gate in sim/cp/cp_lock.py')}</div>` +
+  return `<div class="readouts">${ro('UP / DN pulse, ff / tt / ss', '292 / 358 / 435 ps', '', '1.2 V, 27 °C, docs/cp_results.md Result 6')}${ro('pulse, full corners', '265-495 ps', '', '5 corners × 1.14 / 1.2 / 1.26 V × 20 / 40 °C, sim/cp/results/cp_pfd_nov_pvt.txt')}${ro('static charge, full corners', '−4.25 to +0.53 fC', '', 'sim/cp/results/cp_pfd_nov_pvt.txt, Bounding conditions')}${ro('reference spur from it', 'about −70 dBc', '', 'tt / ss / ff, 1.2 V, 27 °C, scaled from Table III')}${ro('in the charge pump page\'s lock runs', 'behavioural', 'mid', 'two XSPICE flip-flops and an AND gate in sim/cp/cp_lock.py')}${ro('in the whole-loop run', 'this PFD, transistor level', '', 'sim/pll/lock.py, tt and ss: the lock page')}</div>` +
     figImg('pfd_timing', 'UP and DN for a reference edge that arrives first', 'docs/img/pfd_timing.png, illustration, not to scale');
 }
 
@@ -1042,12 +1050,19 @@ function figRing() {
   } else h += NODATA('phase noise');
   return h + figImg('ring5_layout', 'the ring core\'s layout, 8.5 × 9.6 µm: PMOS at the top, NMOS below', 'layout/ring5.gds, docs/img/ring5_layout.png', '22vh');
 }
+/* the whole loop at transistor level: sim/pll/lock.py, typed in from sim/pll/results/lock_{tt,ss}.txt */
+function figLock() {
+  return `<div class="readouts">${ro('target, N × 25 MHz', '1735.68 MHz')}${ro('ring mean 1-3 µs, tt / ss (MHz)', '1735.64 / 1735.48', '', 'mean of the per-reference-cycle frequency over 1-3 µs; sim/pll/results/lock_tt.txt, lock_ss.txt')}${ro('settles in', '200-400 ns', '', 'from Vctrl 0.64 V, read from the plot')}${ro('divider - reference edge', '0.42 ns rms', '', 'scatter about its mean over 1-3 µs, both corners; one ring cycle is 0.576 ns')}${ro('wall time per 3 µs run', '2.6 h', '', '9,501 s for 3,000 ns, one ngspice per corner')}</div>` +
+    figImg('pll_lock_tt_ss', 'Vctrl, the ring frequency and the edge timing over 3 µs, tt and ss', 'docs/img/pll_lock_tt_ss.png, sim/pll/lock_plot.py') +
+    figImg('sch_pll_top', 'the top-level schematic the run is netlisted from', 'xschem/pll_top.sch', '30vh');
+}
 /* the ÷4: a two-flip-flop Johnson counter, drawn ideal */
 const lanes = (rows, gap, w = 1.8) => rows.map(([d, label, color, dash], i) => ({d: {x: d.x, y: d.y.map(v => v - i * gap)}, label, color, w, dash, step: true}));
 function figQuad() {
   const P = 1e3 / 1735.68, N = 12, sq = f => { const x = [], y = []; for (let k = 0; k <= N * 2; k++) { x.push(k * P / 2); y.push(f(k)); } return {x, y}; };
   const vco = sq(k => k % 2 ? 0 : 1), I = sq(k => Math.floor(k / 2) % 4 < 2 ? 1 : 0), Q = sq(k => { const m = (Math.floor(k / 2) + 3) % 4; return m < 2 ? 1 : 0; });
-  return `<div class="readouts">${ro('in', '1735.68 MHz')}${ro('out', '4 × 433.92 MHz')}${ro('I to Q', '90°, one ring period')}</div>` +
+  return `<div class="readouts">${ro('out', '4 × 433.92 MHz')}${ro('phase error at 1.74 GHz', '≤ 0.04°', '', 'against 90 / 180 / 270°, ss / tt / ff, ideal 40 ps clock edges; sim/quad/results/tpair_shift.txt')}${ro('duty cycle', '48.7-49.5 %')}${ro('divides to, ss / tt / ff (GHz)', '2.2 / 2.7 / 3.2', '', 'the highest frequency tried that still divides by 4; ss fails at 2.7 GHz')}</div>` +
+    figImg('sch_quad_div4', 'the schematic: twisted pair A, B, copies C and D, dummy loads and tap buffers', 'xschem/quad_div4.sch, drawn by the AI\'s generator from the bench', '34vh') +
     fig('ring clock in, I and Q out (ideal flip-flops)', plot({series: lanes([[vco, 'ring, 1735.68 MHz', 'var(--vco)'], [I, 'I, 433.92 MHz', 'var(--sig)'], [Q, 'Q: one ring period, 90°, later', 'var(--tx)']], 1.6),
       xl: 'time (ns)', yl: 'each signal, offset', h: 230, yfmt: () => ''}), 'illustration');
 }
@@ -1109,8 +1124,9 @@ function chipPage() {
   const f = S.focus, nar = !fits();
   return `<div class="chippage">
   ${f ? `<p class="lede">${xrefs(T('chip:' + f, 'body'))}</p>` : `<p class="lede">${xrefs(T('chip', 'body'))}</p>`}
-  <div class="dgwrap">${dgSVG({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
-  ${stLegend()}
+  <div class="segrow"><div class="seg small" role="group" aria-label="Diagram view">${[['fn', 'Functional'], ['ly', 'Layouts']].map(([v, n]) => `<button type="button" data-chipview="${v}" aria-pressed="${(S.chipView || 'fn') === v}">${n}</button>`).join('')}</div>${S.chipView === 'ly' ? `<span>${LYNOTE}</span>` : ''}</div>
+  <div class="dgwrap">${(S.chipView === 'ly' ? lySVG : dgSVG)({hl: f ? DGHALF[f] : null, cls: 'big', vb: nar && f ? DGVB[f] : null})}</div>
+  ${S.chipView === 'ly' ? '' : stLegend()}
   ${nar ? `<div class="chipblks">${chipBlocks(f)}</div>` : ''}
   </div>`;
 }
@@ -1121,17 +1137,17 @@ const DG = {
   // [id, name, sub, x, y, w, h, colour group, section, status]
   blocks: [
     ['rp', 'RP2350', 'off chip: 25 MHz', 20, 30, 110, 56, 'board', 'loop', 'off'],
-    ['xrefb', 'ref. buffer', '25 MHz in', 160, 30, 120, 56, 'loop', 'loop', 'plan'],
+    ['xrefb', 'ref. buffer', '25 MHz in', 160, 30, 120, 56, 'loop', 'loop', 'sim'],
     ['xpfd', 'PFD', 'latch, 292-435 ps', 310, 30, 110, 56, 'loop', 'loop', 'sim'],
     ['xcp', 'charge pump', '178 µA', 460, 20, 130, 76, 'loop', 'loop', 'sim'],
-    ['xlf', 'loop filter', '9.28p · 64k · 0.72p', 630, 20, 150, 76, 'loop', 'loop', 'mod'],
+    ['xlf', 'loop filter', '9.28p · 64k · 0.72p', 630, 20, 150, 76, 'loop', 'loop', 'sim'],
     ['xdiv', 'divider ÷ N', 'N 64-127, ≈ 69.43', 440, 122, 160, 54, 'loop', 'loop', 'sim'],
     ['xbias', 'bias B', 'PTAT + CTAT', 20, 232, 120, 56, 'bias', 'vco', 'sim'],
     ['xfilt', 'RC filters', 'vbf, vbbf', 170, 232, 140, 56, 'bias', 'vco', 'sim'],
     ['xcdac', 'coarse DAC', '6 bit + base', 340, 232, 130, 56, 'vco', 'vco', 'sim'],
     ['xfine', 'fine leg', 'Vctrl → current', 640, 214, 140, 56, 'vco', 'vco', 'sim'],
     ['xring', 'ring VCO', '1.74 GHz', 520, 300, 140, 80, 'vco', 'vco', 'sim'],
-    ['xquad', '÷ 4', 'I / Q, 433.92 MHz', 540, 450, 120, 56, 'tx', 'tx', 'plan'],
+    ['xquad', '÷ 4', 'I / Q, 433.92 MHz', 540, 450, 120, 56, 'tx', 'tx', 'sim'],
     ['xpi', 'interpolator', 'offset QPSK', 330, 450, 150, 56, 'tx', 'tx', 'mod'],
     ['xls', 'level shifter', '1.2 → 3.3 V', 170, 450, 130, 56, 'tx', 'tx', 'plan'],
     ['xdrv', 'TX driver', '3.3 V, +5 dBm', 20, 450, 130, 56, 'tx', 'tx', 'plan'],
@@ -1174,17 +1190,17 @@ const DG = {
 /* one-sentence descriptions, shown when the mouse is over a block */
 const TIP = {
   rp: 'The RP2350 microcontroller on the demo board makes the 25 MHz reference clock. Its phase noise is not measured yet.',
-  xrefb: 'Reference input buffer: squares up the 25 MHz clock from the pin for the PFD. Planned.',
+  xrefb: 'Reference input buffer: squares up the 25 MHz clock from the pin for the PFD: two tapered inverters (inv_1, inv_4) on the PFD branch, simulated at schematic level.',
   xpfd: 'Phase-frequency detector (PFD): compares the reference with the divided ring and turns the difference into UP and DN pulses. A reset delay of 292-435 ps (Matt\'s latch PFD, simulated at schematic level) means there is no dead zone.',
   xcp: 'Charge pump: pushes about 180-210 µA (178 µA design value) into the loop filter for as long as UP is on, and pulls it out for DN. A replica-bias loop matches UP to DN. Simulated at transistor level.',
-  xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth. CMOS5L has no MIM, so C1 and C2 are NMOS capacitors (810 and 63 µm², gate on Vctrl), characterised at transistor level; R not designed yet.',
+  xlf: 'Loop filter: C1 9.28 pF in series with R 64 kΩ, and C2 0.72 pF across them, turn the charge pump\'s current into the control voltage Vctrl. Sized for a 1 MHz loop bandwidth. CMOS5L has no MIM, so C1 and C2 are NMOS capacitors (810 and 63 µm², gate on Vctrl), characterised at transistor level; R is an rppd resistor, 0.5 × 123 µm (62.5 kΩ typical). Run in the whole loop at transistor level.',
   xdiv: 'Feedback divider: divides the 1.74 GHz ring by N, 69.4272 on average, so it can be compared with the 25 MHz reference: six ÷2/3 cells, N 64-127. Simulated at transistor level with the ΣΔ changing N every division, at ss / tt / ff.',
   xbias: 'Bias reference B: adds a current that rises with temperature (PTAT) to one that falls (CTAT), so the ring hardly moves with temperature or the process corner.',
   xfilt: 'RC filters on the DAC\'s two bias lines: about 100 kHz on the bits\' line vbf, 1.5 MΩ and 10 pF on the base\'s line vbbf. They keep the reference\'s noise off the ring.',
   xcdac: 'Coarse DAC (digital-to-analog converter): a base current of about 146 µA plus 6 binary bits of about 1.7 µA, drawn from the ring\'s bottom rail vg. Set once by calibration.',
   xfine: 'Fine tuning leg: turns the loop\'s control voltage into a small extra current from vg, 40-48 MHz per volt at the ring.',
   xring: 'Ring VCO (voltage-controlled oscillator): five inverters in a loop at 1.74 GHz, 4 × the carrier. The current drawn from its bottom rail vg sets its speed. The core is laid out.',
-  xquad: 'Divide by 4: two flip-flops turn the 1.74 GHz ring into four 433.92 MHz square waves exactly 90° apart. Planned.',
+  xquad: 'Divide by 4: a twisted pair of standard-cell flip-flops and two copies turn the 1.74 GHz ring into four 433.92 MHz square waves, 90° apart to within 0.04° in simulation. Simulated at schematic level.',
   xpi: 'Phase interpolator: a current-steering pair per tap, the tail currents as weights, blends neighbouring taps to set the carrier\'s phase for each offset-QPSK symbol. The weights are smoothed by an RC of about 4 µs. Modelled.',
   xls: 'Level shifter: lifts the 1.2 V signal to 3.3 V for the driver. Planned.',
   xdrv: 'TX (transmit) driver: on the 3.3 V VAPWR supply with high-voltage (hv) devices, about +5 dBm. An estimate, not simulated yet.',
@@ -1207,7 +1223,7 @@ const tipAttr = t => t ? ` data-tip="${esc(t).replace(/"/g, '&quot;')}"` : '';
 // explainer page <-> diagram boxes
 const B2DG = {ref: ['rp', 'xrefb'], pfd: ['xpfd'], cp: ['xcp'], lf: ['xlf'], div: ['xdiv', 'macro:sd'], bias: ['xbias', 'xfilt'], cdac: ['xcdac'], fine: ['xfine'], ring: ['xring'],
   quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cnt', 'macro:cal', 'pad:spi', 'pad:data'],
-  supply: ['sup:vd', 'sup:va'], rep: [], mmd: [], mmdsd: [], intro: [], more: []};
+  supply: ['sup:vd', 'sup:va'], rep: [], mmd: [], mmdsd: [], lock: [], intro: [], more: []};
 const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
 const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
 const DGDASH = {sim: '', rtl: '', mod: '7 3', plan: '2 3', fut: '2 3', off: '8 4'};
@@ -1235,7 +1251,7 @@ function dgSVG(opts = {}) {
   for (const [id, name, sub, x, y, w, h, g, , st] of DG.blocks) {
     const col = DGC[g], pad = g === 'pad', lit = on(id), sel = hl && lit && !pad && id !== 'macro', bid = DG2B[id];
     const dash = DGDASH[st] ? ` stroke-dasharray="${DGDASH[st]}"` : '';
-    o.push(`<g opacity="${lit ? (st === 'fut' ? .6 : 1) : DIM}"${tipAttr(TIP[id])}${bid ? ` class="hit dgb" role="button" tabindex="0" data-block="${bid}" aria-label="${nm(bid)}"` : ''}>`);
+    o.push(`<g data-dgid="${id}" opacity="${lit ? (st === 'fut' ? .6 : 1) : DIM}"${tipAttr(TIP[id])}${bid ? ` class="hit dgb" role="button" tabindex="0" data-block="${bid}" aria-label="${nm(bid)}"` : ''}>`);
     o.push(`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="${pad ? 0 : 3}" fill="${col}" fill-opacity="${pad ? .9 : sel ? .3 : id === 'macro' ? .06 : .12}" stroke="${col}" stroke-width="${sel ? 3 : 1.5}"${dash}/>`);
     if (pad) o.push(`<text x="${x + w / 2}" y="${y + 15}" font-size="10" text-anchor="middle" fill="#090612" font-family="var(--mono)">${name}</text>` + (opts.small || !sub ? '' : `<text x="${x + w / 2}" y="${y - 4}" font-size="9" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`));
     else if (id === 'macro') o.push(`<text x="${x + w / 2}" y="${y + 250}" font-size="13" font-weight="600" text-anchor="middle" fill="#f1edf8">${name}</text><text x="${x + w / 2}" y="${y + 266}" font-size="10" text-anchor="middle" fill="#b4a9cf" font-family="var(--mono)">${sub}</text>`);
@@ -1259,6 +1275,74 @@ function dgSVG(opts = {}) {
   return o.join('') + '</svg>';
 }
 
+// ------------------------------------------------------------------ the layout view (first-cut block layouts by AI, 2026-12-29; no floorplan yet)
+/* each diagram box that has a layout shows that block's own layout, top down (docs/img/gen_block_layouts.py), in a
+   box of its own (r: x, y, w, h in the diagram's units) in the same section and order as the functional diagram, sized
+   to show it: not placed and not to scale. A click opens the cell in the Tiny Tapeout GDS viewer in 3D.
+   c: the cell; in: the combined cell it is also part of; inside: drawn as part of another block's cell */
+const LAYB = {
+  xrefb: {c: 'ref_buf', r: [150, 30, 110, 92]}, xpfd: {c: 'pfd', in: 'pfd_cp', r: [274, 24, 124, 170]},
+  xcp: {c: 'charge_pump', in: 'pfd_cp', r: [412, 24, 256, 112]}, xlf: {c: 'loop_filter', r: [682, 24, 186, 62]},
+  xdiv: {c: 'divider', r: [412, 144, 300, 56]},
+  xbias: {c: 'bias_b', r: [20, 232, 150, 150]}, xfilt: {c: 'coarse_dac', inside: 'inside the coarse DAC', r: [184, 232, 104, 74]},
+  xcdac: {c: 'coarse_dac', in: 'ring_dac', r: [302, 228, 150, 182]}, xring: {c: 'ring_vco', in: 'ring_dac', r: [470, 292, 182, 112]},
+  xfine: {c: 'fine_leg', r: [670, 228, 150, 122]}, xquad: {c: 'quad_div4', r: [496, 446, 196, 62]},
+};
+const LYNOTE = 'First-cut layouts by AI, 2026-12-29: no floorplan yet, so the blocks are not placed and not to scale (each is fitted to its box; sizes in µm). Click a block to open its layout in 3D.';
+const umFmt = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+const laySize = n => D.lay && D.lay[n] ? `${umFmt(D.lay[n].w)} × ${umFmt(D.lay[n].h)} µm` : '';
+const gdsList = b => !b.gds ? [] : typeof b.gds === 'string' ? [['Layout 3D', b.gds]] : b.gds;
+/* a block page's layout thumbnail: the first of its cells with a render; it opens the 3D viewer */
+function layThumb(b) {
+  const g = gdsList(b).find(([, n]) => D.lay && D.lay[n] && D.lay[n].im);
+  if (!g) return '';
+  const n = g[1], im = D.lay[n].im;
+  return `<div class="laybox"><a class="morethumb laythumb" href="${GDS(n)}" target="_blank" rel="noopener" title="Open layout/${n}.gds in the 3D viewer"><img src="data:${im.m};base64,${im.b}" alt="the first-cut layout of ${n}, top down" style="aspect-ratio:${im.w}/${im.h}"><span>${n}, ${laySize(n)}: 3D ↗</span></a><p class="laynote">First-cut layout by AI, 2026-12-29; not floorplanned yet.</p></div>`;
+}
+/* switching views: each block with a layout slides and stretches from its box in one view to its box in the other */
+function lyMorph() {
+  const t = S.lyAnim; S.lyAnim = 0;
+  if (!t || performance.now() - t > 400 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const toLy = S.chipView === 'ly';
+  document.querySelectorAll('svg.dg [data-dgid]').forEach(el => {
+    const id = el.dataset.dgid, L = LAYB[id], d = DG.blocks.find(b => b[0] === id), z = L && D.lay && D.lay[L.c];
+    if (!d || !z || !z.im || typeof el.animate !== 'function') return;
+    const fn = d.slice(3, 7), [fx, fy, fw, fh] = toLy ? fn : L.r, [tx, ty, tw, th] = toLy ? L.r : fn;
+    el.animate([{transform: `translate(${fx}px, ${fy}px) scale(${fw / tw}, ${fh / th}) translate(${-tx}px, ${-ty}px)`}, {transform: 'translate(0px, 0px) scale(1, 1) translate(0px, 0px)'}],
+      {duration: 600, easing: 'ease-in-out'});
+  });
+}
+function lySVG(opts = {}) {
+  const hl = opts.hl ? new Set(opts.hl) : null, on = id => !hl || hl.has(id) || (id === 'macro' && [...hl].some(h => h.startsWith('macro:')));
+  const DIM = .2, o = [], anim = S.lyAnim && performance.now() - S.lyAnim < 400 && !matchMedia('(prefers-reduced-motion: reduce)').matches;   // the renders fade in
+  o.push(`<svg class="dg ly ${anim ? 'lyanim ' : ''}${opts.cls || ''}" viewBox="${opts.vb || '0 0 1120 646'}" role="img" aria-label="Layout view: each block's own first-cut layout where the functional diagram draws it; not a floorplan, not to scale">`);
+  o.push(`<line x1="8" y1="205" x2="870" y2="205" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="418" x2="870" y2="418" stroke="#382c5a" stroke-dasharray="4 4"/><line x1="8" y1="607" x2="1112" y2="607" stroke="#382c5a" stroke-dasharray="4 4"/>`);
+  const lab = (h, x, y, c) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c}" letter-spacing="1" opacity="${!hl || DGHALF[h].some(on) ? 1 : DIM}">${HALF[h].toUpperCase()}</text>`;
+  o.push(lab('loop', 12, 16, DGC.loop), lab('vco', 12, 222, DGC.vco), lab('tx', 12, 435, DGC.tx), lab('dig', 880, 14, DGC.dig));
+  for (const [id, name, , x0, y0, w0, h0, g] of DG.blocks) {
+    const col = DGC[g], L = LAYB[id], lit = on(id), sel = hl && lit;
+    const z = L && D.lay && D.lay[L.c], im = z && z.im, [x, y, w, h] = im ? L.r : [x0, y0, w0, h0];
+    if (!im) {   // no layout yet (or off chip, a pin, a supply): a faint outline
+      const what = g === 'pad' || g === 'sup' ? '' : g === 'board' ? 'off chip' : id === 'macro' ? 'RTL, not hardened yet' : 'no layout yet';
+      o.push(`<g opacity="${lit ? .55 : DIM * .7}"${tipAttr(TIP[id] && what ? `${name}: ${what}.` : TIP[id])}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/>`);
+      if (g === 'sup') o.push(`<text x="${x + 8}" y="${y + 17}" font-size="12" fill="#b4a9cf">${name}</text>`);
+      else if (g !== 'pad') o.push(`<text x="${x + (id === 'macro' ? w / 2 : 8)}" y="${y + (id === 'macro' ? 250 : 20)}" font-size="12" fill="#b4a9cf"${id === 'macro' ? ' text-anchor="middle"' : ''}>${name}</text><text x="${x + (id === 'macro' ? w / 2 : 8)}" y="${y + (id === 'macro' ? 266 : 34)}" font-size="9.5" fill="#7d7196" font-family="var(--mono)"${id === 'macro' ? ' text-anchor="middle"' : ''}>${what}</text>`);
+      o.push('</g>');
+      continue;
+    }
+    const cell = L.c, size = laySize(cell), part = L.in ? ` Also in ${L.in} (${laySize(L.in)}).` : '';
+    const tip = `${name}: ${L.inside ? L.inside + ', ' : ''}layout/${cell}.gds, ${size}. First-cut layout by AI, 2026-12-29.${part} Click: open it in 3D.`;
+    const ix = x + 4, iy = y + 31, iw = w - 8, ih = h - 35, k = Math.min(iw / im.w, ih / im.h), dw = im.w * k, dh = im.h * k;
+    o.push(`<a href="${GDS(cell)}" target="_blank" rel="noopener" class="dgb lyb" data-dgid="${id}" opacity="${lit ? 1 : DIM}"${tipAttr(tip)} aria-label="${esc(name)}: open its layout in 3D">`);
+    o.push(`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#090612" stroke="${col}" stroke-width="${sel ? 3 : 1.5}"/>`);
+    o.push(`<text x="${x + 6}" y="${y + 15}" font-size="12" font-weight="600" fill="#f1edf8">${name}</text><text x="${x + 6}" y="${y + 27}" font-size="9" fill="#b4a9cf" font-family="var(--mono)">${L.inside ? L.inside : size}</text>`);
+    o.push(`<image class="lyimg" href="data:${im.m};base64,${im.b}" x="${ix + (iw - dw) / 2}" y="${iy + (ih - dh) / 2}" width="${dw}" height="${dh}" preserveAspectRatio="none"${L.inside ? ' opacity=".45"' : ''}/>`);
+    o.push(`<g pointer-events="none"><rect x="${x + w - 26}" y="${y + h - 15}" width="23" height="12" rx="6" fill="#0c0818" stroke="${col}" stroke-width=".8"/><text x="${x + w - 14.5}" y="${y + h - 6}" font-size="7.5" text-anchor="middle" fill="${col}" font-family="var(--mono)">3D</text></g></a>`);
+  }
+  for (const [id, name, x, y, w, h] of DG.sub) o.push(`<g opacity="${on(id) ? .5 : DIM * .7}"${tipAttr(TIP[id])}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${DGC.dig}" stroke-dasharray="3 3"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="10.5" text-anchor="middle" fill="#b4a9cf">${name}</text></g>`);
+  return o.join('') + '</svg>';
+}
+
 // ------------------------------------------------------------------ tour
 const TOUR = [
   {level: 'story', block: 'intro'},
@@ -1272,6 +1356,7 @@ const TOUR = [
   {level: 'chip', block: 'div'},
   {level: 'chip', block: 'mmd'},
   {level: 'chip', block: 'mmdsd'},
+  {level: 'chip', block: 'lock'},
   {level: 'chip', focus: 'vco', block: null},
   {level: 'chip', block: 'bias'},
   {level: 'chip', block: 'cdac'},
@@ -1301,12 +1386,14 @@ function focusPage(id) {
   const plots = b.plot();
   useGeo('stage');
   const links = b.more === false ? [] : [`<a class="primary" href="${REPO + b.doc}" target="_blank" rel="noopener">More details ↗</a>`];
-  if (b.gds) links.push(`<a class="secondary" href="${GDS(b.gds)}" target="_blank" rel="noopener">Layout ↗</a>`);
+  gdsList(b).forEach(([t, n]) => links.push(`<a class="secondary" href="${GDS(n)}" target="_blank" rel="noopener" title="layout/${n}.gds in the Tiny Tapeout GDS viewer${laySize(n) ? ', ' + laySize(n) : ''}">${t} ↗</a>`));
   if (b.code) links.push(`<a class="secondary" href="${REPO + b.code}" target="_blank" rel="noopener">Script ↗</a>`);
+  if (b.sch) (typeof b.sch === 'string' ? [['Schematic', b.sch]] : b.sch).forEach(([t, n]) => links.push(`<a class="secondary" href="${SCHV(n)}" target="_blank" rel="noopener" title="xschem/${n}.sch in xschem-viewer">${t} ↗</a>`));
   return `<div class="focus">
     <div class="side">
       <div>${ed(id, 'name', 'h2', 'id="dh"', nm(id))}${ed(id, 'sub', 'p', 'class="sub"', T(id, 'sub'))}${b.st ? `<p class="status">${stPill(b.st)}<span>${STL[b.st][2]}</span></p>` : ''}${S.edit ? `<p class="sub">breadcrumb: ${ed(id, 'short', 'span', '', '')}</p>` : ''}</div>
       ${S.edit ? ed(bodyId(id), 'body', 'div', '', '') : prose(T(bodyId(id), 'body'))}
+      ${layThumb(b)}
       ${links.length ? `<div class="links">${links.join('')}</div>` : ''}
     </div>
     <div class="fplots"${COL.pz < 1 ? ` style="zoom:${COL.pz}"` : ''}>${plots || ''}</div>
@@ -1359,6 +1446,7 @@ function build() {
   main.innerHTML = `<section class="stage" aria-label="${S.block ? nm(S.block) : S.level}"><div class="inner"${COL.z < 1 ? ` style="zoom:${COL.z}; --sidemax:${(30 / COL.z).toFixed(2)}rem"` : ''}>${page}</div></section>`;
   wirePlots(main);
   biasUpdate(); repUpdate(); mmdUpdate();   // the live views fill their numbers after each build
+  lyMorph();   // after the Functional / Layouts switch
   // breadcrumbs follow the tour: Story › idea, or Chip › Oscillator / Transmitter / Receiver › block; the last one is this page
   const half = S.focus || (S.block && HALF[B[S.block].lvl] ? B[S.block].lvl : null);
   const path = S.level === 'story'
@@ -1407,6 +1495,8 @@ document.addEventListener('click', e => {
     else if (d.sdstep) { S.sdCyc = Math.max(0, Math.min(SD_SHOW - 3, (S.sdCyc || 0) + +d.sdstep)); render(); }
     else if (d.sdcyc) { S.sdCyc = Math.min(SD_SHOW - 3, +d.sdcyc); render(); }
     return; }
+  const cv = e.target.closest('[data-chipview]');
+  if (cv) { if (cv.dataset.chipview !== (S.chipView || 'fn')) { S.chipView = cv.dataset.chipview; S.lyAnim = performance.now(); render(); interacted('explainer_view', {view: S.chipView}); } return; }
   const bc = e.target.closest('[data-biasc]');
   if (bc) { S.biasC = +bc.dataset.biasc; render(); interacted('explainer_bias', {fingers: S.biasC}); return; }
   const st = e.target.closest('[data-step]');

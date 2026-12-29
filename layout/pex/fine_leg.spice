@@ -1,0 +1,50 @@
+* fine_leg: magic C-only extraction of fine_leg.gds; ports in fine_leg.spice order, substrate = VSS
+.subckt fine_leg vctrl vg vdd vss
+X0 fd fd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X1 vdd fd fd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X2 fd vctrl fs vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.5u
+X3 vdd fd fd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X4 vdd fd fd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X5 fd fd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X6 vss fm fm vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X7 vg fm vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X8 fd fd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X9 fs vss vss rppd l=14u w=0.5u
+X10 fd fd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X11 vdd fd fd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X12 vdd fd fd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X13 fd fd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X14 fm fd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+C0 fs vg 0
+C1_1 vss fm 4.1665e-17
+C1_2 fs fm 4.1665e-17
+C2 vg vdd 0.68229f
+C3 fm fd 4.97645f
+C4_1 vss fd 3.401e-17
+C4_2 fs fd 3.401e-17
+C5 fs vctrl 0.16099f
+C6 fs vdd 0.01886f
+C7 vctrl vdd 0
+C8 vg fm 0.08587f
+C9_1 vg vss 0
+C9_2 vg fs 0
+C10 vg fd 0.0054f
+C11 fs fm 1.06947f
+C12_1 fs vss 3.111e-17
+C13 fs fd 1.98022f
+C14 vctrl fm 0.05165f
+C15_1 vctrl vss 7.215e-18
+C15_2 vctrl fs 7.215e-18
+C16 vctrl fd 0.10824f
+C17 vdd fm 0.51369f
+C18_1 vss vdd 3.4255e-17
+C18_2 fs vdd 3.4255e-17
+C19 vdd fd 7.87423f
+C20 vctrl vss 1.48145f
+C21 vg vss 1.64791f
+C22 vdd vss 3.19783f
+C23 fm vss 2.44584f
+C24 fd vss 2.4214f
+C25_2 fs vss 8.8664e-16
+C26 fs vss 1.50721f
+.ends

@@ -1,0 +1,3290 @@
+* divider: magic 8.3.642 (ihp-sg13g2 tech) C-only extraction (coupling + substrate, cthresh 0) of divider.gds; ports in divider.spice order, substrate = VSS
+.subckt divider ck p0 p1 p2 p3 p4 p5 mo1 mo6 q6 vdd vss
+X0 a_16035_2921# a_15779_2957# vdd vdd sg13_lv_pmos ad=0.19p pd=1.38u as=0.24367p ps=1.81u w=1u l=0.13u
+X1 a_21066_3360# a_20778_2939# a_21004_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X2 vdd a_24006_2987# a_24126_2989# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3822p ps=2.59u w=0.84u l=0.13u
+X3 a_32646_2987# q3 vdd vdd sg13_lv_pmos ad=0.2856p pd=2.36u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X4 vdd mo3 a_17646_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X5 vdd mo2 a_7038_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X6 a_1812_1200# ck a_833_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X7 a_20760_140# a_20334_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X8 a_14941_2935# a_14643_3283# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1918p ps=1.5u w=1.12u l=0.13u
+X9 a_7038_1200# ck a_7344_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X10 vss a_24023_934# a_25632_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X11 vss a_30108_1200# a_30840_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X12 a_20240_3305# q5 vss vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X13 vdd a_36149_3296# a_36406_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X14 a_34890_2939# a_34864_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X15 vdd a_22049_850# a_22092_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X16 a_14922_1200# a_13415_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X17 a_22092_1200# a_22049_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X18 a_30879_3058# a_29937_2946# a_30677_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X19 a_24455_3347# a_23798_3291# vss vss sg13_lv_nmos ad=83.2f pd=0.9u as=2.60487p ps=16.25u w=0.64u l=0.13u
+X20 vdd vdd a_34604_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X21 mo1 ck a_876_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X22 a_26058_3373# a_25730_3283# a_25964_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X23 a_876_1200# ck mo1 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X24 vss a_16794_140# a_17220_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X25 a_30934_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X26 vss a_32221_2935# a_32438_3291# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.187p ps=1.78u w=0.55u l=0.13u
+X27 a_13841_1018# q1 a_20760_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X28 vdd a_15024_1200# a_15858_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X29 a_15924_2957# a_15366_2987# a_15779_2957# vdd sg13_lv_pmos ad=0.11655p pd=0.975u as=0.2308p ps=1.595u w=0.42u l=0.13u
+X30 vdd a_18027_2946# a_18129_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X31 vss a_35307_2946# a_35409_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X32 a_26568_1200# q2 a_26466_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X33 vss a_11441_850# mo2 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X34 vss a_23921_578# a_22985_850# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X35 vdd vdd a_20752_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X36 vdd a_4416_1200# a_5250_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X37 a_6186_140# a_5352_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X38 a_35178_3360# a_35409_2946# a_34864_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X39 a_25424_3283# q5 a_25330_2932# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X40 vdd a_30108_1200# a_30942_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X41 vdd vdd a_16690_2932# vdd sg13_lv_pmos ad=0.36195p pd=1.84u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X42 a_25530_1200# a_24023_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X43 a_20282_2899# a_28346_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X44 a_25632_1200# q2 a_25530_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X45 vdd a_4416_1200# a_5250_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X46 a_36351_3058# a_35409_2946# a_36149_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X47 a_28880_3305# a_28922_2899# a_28880_2935# vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1176p ps=1.33u w=1.12u l=0.13u
+X48 vss a_29835_2946# a_29937_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X49 a_30006_1200# q2 a_30108_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X50 a_5250_1200# a_4416_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X51 a_33315_2921# a_33059_2957# vdd vdd sg13_lv_pmos ad=0.19p pd=1.38u as=0.24367p ps=1.81u w=1u l=0.13u
+X52 a_18869_3296# a_18027_2946# a_18775_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X53 vdd a_28560_1200# a_30006_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X54 vss a_6186_140# a_6612_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X55 vdd a_13415_934# a_14922_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X56 a_4314_1200# ck a_4416_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X57 a_17220_140# a_16794_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X58 a_24023_934# a_24449_1018# a_24390_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X59 vdd p1 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X60 vdd a_13654_3177# a_13599_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X61 a_24390_1200# a_24449_1018# a_24023_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X62 a_4314_1200# ck a_4416_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X63 a_35116_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X64 a_36149_3296# a_35307_2946# a_34890_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X65 a_17898_3360# a_17610_2939# a_17836_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X66 a_26667_2946# q4 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X67 a_20760_140# q1 a_13841_1018# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X68 vdd vdd a_26224_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X69 vdd q2 a_13782_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X70 a_16277_3327# a_15779_2957# a_16035_2921# vss sg13_lv_nmos ad=88.8f pd=0.98u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X71 a_30840_140# a_30108_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X72 vdd a_23921_578# a_22985_850# vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.4352p ps=3.24u w=1.28u l=0.13u
+X73 a_13782_1200# q2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X74 a_29706_3360# a_29937_2946# a_29392_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X75 vdd q1 a_3174_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X76 a_30006_1200# a_28560_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X77 vdd a_25632_1200# a_26466_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X78 a_19398_1200# q1 a_19500_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X79 a_9726_140# a_8892_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X80 a_3174_1200# q1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X81 vdd a_17952_1200# a_19398_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X82 a_11946_3373# a_11600_3305# a_11852_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X83 a_9624_140# a_8892_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X84 vdd mo3 a_13313_578# vdd sg13_lv_pmos ad=0.4352p pd=3.24u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X85 a_20282_2899# a_28346_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X86 a_12426_3360# a_12138_2939# a_12364_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X87 a_26607_2982# a_26250_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X88 vss q2 a_13415_934# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X89 vdd mo2 a_2705_578# vdd sg13_lv_pmos ad=0.4352p pd=3.24u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X90 vdd a_24023_934# a_25530_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X91 a_24006_2987# q4 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X92 a_29418_2939# a_29392_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X93 vdd q3 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X94 vss a_19126_3177# a_18775_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X95 q2 q1 a_17220_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X96 a_11441_850# q1 a_12420_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X97 vdd a_35307_2946# a_35409_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X98 a_26250_2939# a_26769_2946# a_27509_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X99 vdd q5 a_25330_2932# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X100 a_34166_3283# p3 a_34064_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X101 a_17646_1200# mo3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X102 a_11441_850# q1 a_12420_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X103 vdd p2 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X104 vdd mo3 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X105 a_833_850# ck a_1812_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X106 vdd a_9726_140# a_3233_1018# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X107 a_17646_1200# q1 a_17952_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X108 vdd vdd a_29132_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X109 a_30942_140# q2 a_30840_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X110 vdd mo2 a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X111 vdd a_29835_2946# a_29937_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X112 a_11484_1200# a_11441_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X113 q3 a_27402_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X114 q2 a_16794_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X115 a_7038_1200# q1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X116 a_22294_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X117 vdd a_30934_3177# a_30879_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X118 a_13415_934# a_13841_1018# vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X119 q1 a_6186_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X120 vss a_24006_2987# a_24126_2989# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X121 a_25964_3373# a_26769_2946# a_26224_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X122 vdd mo4 a_23921_578# vdd sg13_lv_pmos ad=0.4352p pd=3.24u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X123 a_26667_2946# q4 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X124 a_33059_2957# a_32766_2989# a_32997_2957# vdd sg13_lv_pmos ad=0.2308p pd=1.595u as=89.99999f ps=1.18u w=1u l=0.13u
+X125 a_17220_140# q1 q2 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X126 a_33557_3327# a_33059_2957# a_33315_2921# vss sg13_lv_nmos ad=88.8f pd=0.98u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X127 a_28254_1200# p2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X128 a_17610_2939# a_17584_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X129 a_16784_3283# q6 a_16690_2932# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X130 a_30934_3177# a_30677_3296# a_31096_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X131 a_8892_1200# ck a_8790_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X132 a_20492_3373# a_20240_3305# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X133 a_26224_2903# a_26667_2946# a_25964_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X134 a_18156_140# p1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X135 a_22049_850# q2 a_23028_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X136 a_23028_1200# q2 a_22049_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X137 vdd vdd a_16035_2921# vdd sg13_lv_pmos ad=0.2254p pd=1.53u as=0.19p ps=1.38u w=1u l=0.13u
+X138 vdd a_18869_3296# a_19706_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X139 a_23377_3283# a_20240_3305# a_23283_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X140 vss a_21195_2946# a_21297_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X141 a_22722_2935# a_22037_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X142 vss a_1769_850# a_833_850# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X143 vdd q1 a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X144 a_20752_2903# a_21195_2946# a_21135_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X145 a_31368_140# a_30942_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X146 vdd a_22049_850# a_22092_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X147 vdd a_1769_850# a_1812_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X148 a_12138_2939# a_12112_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X149 vss a_20282_2899# a_20240_3305# vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X150 vss a_36406_3177# a_36055_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X151 a_22092_1200# a_22049_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X152 vdd a_19500_1200# a_20334_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X153 vss vdd a_24917_3327# vss sg13_lv_nmos ad=0.1702p pd=1.2u as=88.8f ps=0.98u w=0.74u l=0.13u
+X154 mo3 q2 a_22092_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X155 a_15024_1200# q1 a_14922_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X156 vss q1 a_2807_934# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X157 vdd a_1769_850# a_1812_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X158 vdd a_27402_140# q3 vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X159 a_33970_2932# p3 vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X160 a_26476_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X161 a_27509_3296# a_26667_2946# a_26250_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X162 mo5 a_24675_2921# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.1702p ps=1.2u w=0.74u l=0.13u
+X163 vss vdd a_29226_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X164 vdd a_13397_3296# a_14234_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X165 a_18027_2946# q5 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X166 vss a_16794_140# a_17220_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X167 a_27828_140# q2 q3 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X168 a_11484_1200# q1 mo2 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X169 a_876_1200# ck mo1 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X170 a_25730_3283# a_25330_2932# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.36195p ps=1.84u w=1.12u l=0.13u
+X171 a_25964_3373# a_25730_3283# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X172 vdd a_833_850# a_876_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X173 a_18258_140# q2 a_18156_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X174 vdd a_30677_3296# a_30934_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X175 a_12555_2946# q5 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X176 a_13782_1200# a_13841_1018# a_13415_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X177 a_28194_2935# a_27509_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X178 a_26568_1200# q2 a_26466_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X179 a_20240_2935# q5 vdd vdd sg13_lv_pmos ad=0.1176p pd=1.33u as=0.4032p ps=2.96u w=1.12u l=0.13u
+X180 a_17967_2982# a_17610_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X181 mo5 a_24675_2921# vdd vdd sg13_lv_pmos ad=0.56p pd=3.24u as=0.2254p ps=1.53u w=1.12u l=0.13u
+X182 a_26466_1200# q2 a_26568_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X183 vss a_18869_3296# a_19706_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X184 a_15779_2957# a_15366_2987# a_15815_3347# vss sg13_lv_nmos ad=0.1095p pd=1.02u as=83.2f ps=0.9u w=0.64u l=0.13u
+X185 a_22722_2935# a_22037_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X186 a_24449_1018# q2 a_31368_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X187 vdd a_5352_1200# a_6186_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X188 vss a_22049_850# mo3 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X189 vss vdd a_20586_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X190 a_17610_2939# a_18129_2946# a_18869_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X191 a_34890_2939# a_34864_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X192 a_2807_934# a_3233_1018# vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X193 a_15858_1200# a_15024_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X194 vdd q6 a_16690_2932# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X195 a_25526_3283# p4 a_25424_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X196 a_25530_1200# q2 a_25632_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X197 a_12495_2982# a_12138_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X198 a_5250_1200# a_4416_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X199 vss mo5 a_32017_3283# vss sg13_lv_nmos ad=0.1331p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X200 vdd a_28560_1200# a_30006_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X201 a_5352_1200# ck a_5250_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X202 vdd vdd a_33315_2921# vdd sg13_lv_pmos ad=0.2254p pd=1.53u as=0.19p ps=1.38u w=1u l=0.13u
+X203 vss a_27402_140# a_27828_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X204 a_15717_2957# a_15158_3291# vdd vdd sg13_lv_pmos ad=89.99999f pd=1.18u as=2.18992p ps=14.095u w=1u l=0.13u
+X205 a_30006_1200# a_28560_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X206 vss a_13397_3296# a_14234_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X207 vdd a_21195_2946# a_21297_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X208 vdd a_13415_934# a_14922_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X209 a_12138_2939# a_12657_2946# a_13397_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X210 vss p0 a_7548_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X211 a_14922_1200# a_13415_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X212 a_7548_140# p0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X213 a_17952_1200# mo3 a_18258_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X214 a_13816_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X215 a_24390_1200# a_24449_1018# a_24023_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X216 a_27766_3177# a_27509_3296# a_27928_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X217 a_17646_1200# mo3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X218 a_27828_140# a_27402_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X219 vdd a_2807_934# a_4314_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X220 a_23283_3283# a_20240_3305# vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X221 a_4314_1200# a_2807_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X222 q5 a_22874_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X223 a_28194_2935# a_27509_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X224 vss a_25632_1200# a_26568_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X225 a_31368_140# q2 a_24449_1018# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X226 a_13782_1200# q2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X227 vss vdd a_26058_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X228 a_18027_2946# q5 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X229 a_13415_934# a_13841_1018# a_13782_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X230 a_3174_1200# q1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X231 vdd a_8892_1200# a_9726_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X232 a_13397_3296# a_12555_2946# a_13303_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X233 a_2807_934# a_3233_1018# a_3174_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X234 vss a_12377_850# a_11441_850# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X235 a_11852_3373# a_11600_3305# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X236 a_6084_140# a_5352_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X237 vdd a_14941_2935# a_15158_3291# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X238 a_12555_2946# q5 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X239 a_29835_2946# q3 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X240 a_2807_934# a_3233_1018# a_3174_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X241 a_14737_3283# a_11600_3305# a_14643_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X242 a_19398_1200# a_17952_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X243 a_7548_140# p0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X244 vdd a_15366_2987# a_15486_2989# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3822p ps=2.59u w=0.84u l=0.13u
+X245 a_19288_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X246 a_24006_2987# q4 vdd vdd sg13_lv_pmos ad=0.2856p pd=2.36u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X247 a_18258_140# mo3 a_17952_1200# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X248 a_8790_1200# a_7344_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X249 a_7650_140# q1 a_7548_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X250 a_6186_140# ck a_6084_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X251 a_12112_2903# a_12555_2946# a_12495_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X252 q3 q2 a_27828_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X253 vss a_27766_3177# a_27415_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X254 a_27828_140# a_27402_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X255 vss mo5 a_34166_3283# vss sg13_lv_nmos ad=0.1371p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X256 a_17952_1200# q1 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X257 a_12420_1200# q1 a_11441_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X258 a_9726_140# ck a_9624_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X259 a_11600_3305# q6 vss vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X260 a_33275_3391# a_32766_2989# a_33059_2957# vss sg13_lv_nmos ad=49.34999f pd=0.655u as=0.1095p ps=1.02u w=0.42u l=0.13u
+X261 a_28254_1200# mo4 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X262 a_17646_1200# q2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X263 vdd a_19126_3177# a_19071_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X264 a_25330_2932# p4 vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X265 a_17836_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X266 vss a_30942_140# a_31368_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X267 a_7038_1200# q1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X268 mo6 a_16035_2921# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.1702p ps=1.2u w=0.74u l=0.13u
+X269 q5 a_22874_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X270 mo2 q1 a_11484_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X271 a_32997_2957# a_32438_3291# vdd vdd sg13_lv_pmos ad=89.99999f pd=1.18u as=2.18992p ps=14.095u w=1u l=0.13u
+X272 vss a_22294_3177# a_21943_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X273 vdd a_27402_140# q3 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X274 a_24390_1200# q3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X275 a_29418_2939# a_29937_2946# a_30677_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X276 a_15815_3347# a_15158_3291# vss vss sg13_lv_nmos ad=83.2f pd=0.9u as=2.60487p ps=16.25u w=0.64u l=0.13u
+X277 a_7038_1200# ck a_7344_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X278 a_17418_3373# a_17090_3283# a_17324_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X279 vdd mo5 a_31923_3283# vdd sg13_lv_pmos ad=0.1918p pd=1.5u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X280 vdd a_16794_140# q2 vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X281 a_12364_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X282 vdd p0 a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X283 mo2 q1 a_11484_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X284 a_20778_2939# a_20752_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X285 vdd a_22037_3296# a_22294_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X286 a_19554_2935# a_18869_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X287 a_7650_140# q1 a_7548_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X288 mo6 a_16035_2921# vdd vdd sg13_lv_pmos ad=0.56p pd=3.24u as=0.2254p ps=1.53u w=1.12u l=0.13u
+X289 vss a_23581_2935# a_23798_3291# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.187p ps=1.78u w=0.55u l=0.13u
+X290 a_7344_1200# mo2 a_7650_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X291 a_18156_140# q2 a_18258_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X292 a_17584_2903# a_18027_2946# a_17967_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X293 a_6084_140# ck a_6186_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X294 a_16794_140# a_15960_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X295 vss a_28560_1200# a_30108_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X296 vss a_16035_2921# a_15995_3391# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=49.34999f ps=0.655u w=0.42u l=0.13u
+X297 a_27828_140# q2 q3 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X298 vdd mo4 a_28254_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X299 q3 q2 a_27828_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X300 vdd vdd a_20492_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X301 a_30677_3296# a_29835_2946# a_30583_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X302 a_8790_1200# ck a_8892_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X303 a_9624_140# ck a_9726_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X304 a_23028_1200# q2 a_22049_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X305 vdd a_16035_2921# a_15924_2957# vdd sg13_lv_pmos ad=0.24367p pd=1.81u as=0.11655p ps=0.975u w=0.42u l=0.13u
+X306 a_26538_3360# a_26769_2946# a_26224_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X307 vss p1 a_18156_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X308 vdd a_22985_850# a_23028_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X309 a_11642_2899# a_19706_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X310 a_30942_140# a_30108_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X311 a_28560_1200# q2 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X312 vss mo6 a_23377_3283# vss sg13_lv_nmos ad=0.1331p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X313 a_17646_1200# p1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X314 a_27711_3058# a_26769_2946# a_27509_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X315 vdd a_32221_2935# a_32438_3291# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X316 a_28254_1200# q3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X317 a_29835_2946# q3 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X318 a_24675_2921# a_24419_2957# vdd vdd sg13_lv_pmos ad=0.19p pd=1.38u as=0.24367p ps=1.81u w=1u l=0.13u
+X319 a_33204_2957# a_32646_2987# a_33059_2957# vdd sg13_lv_pmos ad=0.11655p pd=0.975u as=0.2308p ps=1.595u w=0.42u l=0.13u
+X320 a_20492_3373# a_21297_2946# a_20752_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X321 vdd a_32646_2987# a_32766_2989# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3822p ps=2.59u w=0.84u l=0.13u
+X322 a_10152_140# a_9726_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X323 a_36568_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X324 mo3 q2 a_22092_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X325 a_26250_2939# a_26224_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X326 vdd a_27509_3296# a_27766_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X327 vss a_13415_934# a_15024_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X328 a_1812_1200# a_1769_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X329 vdd mo5 a_33970_2932# vdd sg13_lv_pmos ad=0.36195p pd=1.84u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X330 a_14643_3283# a_11600_3305# vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X331 a_7038_1200# mo2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X332 a_20752_2903# a_21195_2946# a_20492_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X333 a_7344_1200# mo2 a_7650_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X334 q6 a_14234_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X335 a_7650_140# mo2 a_7344_1200# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X336 vdd a_11441_850# a_11484_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X337 vdd a_36406_3177# a_36351_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X338 a_19554_2935# a_18869_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X339 a_22239_3058# a_21297_2946# a_22037_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X340 mo4 a_33315_2921# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.1702p ps=1.2u w=0.74u l=0.13u
+X341 vss a_13313_578# a_12377_850# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X342 vss a_5352_1200# a_6084_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X343 a_16692_140# a_15960_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X344 vss a_27402_140# a_27828_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X345 vdd vdd a_17584_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X346 vdd a_833_850# a_876_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X347 vdd vdd a_25964_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X348 a_876_1200# a_833_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X349 a_36149_3296# a_35307_2946# a_36055_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X350 vss a_8892_1200# a_9624_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X351 a_27402_140# a_26568_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X352 a_18156_140# p1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X353 a_7548_140# q1 a_7650_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X354 a_29775_2982# a_29418_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X355 a_34698_3373# a_34370_3283# a_34604_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X356 a_13782_1200# q2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X357 vdd a_25632_1200# a_26466_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X358 a_36834_2935# a_36149_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X359 a_11642_2899# a_19706_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X360 a_22037_3296# a_21195_2946# a_20778_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X361 a_35178_3360# a_34890_2939# a_35116_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X362 vss a_26667_2946# a_26769_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X363 vdd vdd a_12112_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X364 mo4 a_33315_2921# vdd vdd sg13_lv_pmos ad=0.56p pd=3.24u as=0.2254p ps=1.53u w=1.12u l=0.13u
+X365 a_3233_1018# ck a_10152_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X366 a_17090_3283# a_16690_2932# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1371p ps=1.12u w=0.74u l=0.13u
+X367 a_34864_2903# a_35307_2946# a_35247_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X368 vss a_33315_2921# a_33275_3391# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=49.34999f ps=0.655u w=0.42u l=0.13u
+X369 a_15960_1200# q1 a_15858_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X370 vss mo6 a_25526_3283# vss sg13_lv_nmos ad=0.1371p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X371 a_15858_1200# q1 a_15960_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X372 a_5352_1200# ck a_5250_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X373 a_24635_3391# a_24126_2989# a_24419_2957# vss sg13_lv_nmos ad=49.34999f pd=0.655u as=0.1095p ps=1.02u w=0.42u l=0.13u
+X374 a_32221_2935# a_31923_3283# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1331p ps=1.12u w=0.74u l=0.13u
+X375 vdd a_33315_2921# a_33204_2957# vdd sg13_lv_pmos ad=0.24367p pd=1.81u as=0.11655p ps=0.975u w=0.42u l=0.13u
+X376 a_10152_140# ck a_3233_1018# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X377 a_876_1200# a_833_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X378 a_13458_412# mo3 vss vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X379 a_5250_1200# ck a_5352_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X380 a_16794_140# q1 a_16692_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X381 q6 a_14234_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X382 a_15024_1200# q1 a_14922_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X383 a_18258_140# q2 a_18156_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X384 a_17952_1200# q1 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X385 a_16692_140# q1 a_16794_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X386 vdd a_17952_1200# a_19398_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X387 a_4314_1200# a_2807_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X388 vdd mo6 a_23283_3283# vdd sg13_lv_pmos ad=0.1918p pd=1.5u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X389 a_30108_1200# q2 a_30006_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X390 a_29706_3360# a_29418_2939# a_29644_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X391 a_13415_934# a_13841_1018# a_13782_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X392 a_13654_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X393 vdd q3 a_24390_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X394 vss a_15366_2987# a_15486_2989# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X395 a_24390_1200# q3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X396 a_13782_1200# a_13841_1018# a_13415_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X397 a_29392_2903# a_29835_2946# a_29775_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X398 a_36834_2935# a_36149_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X399 vdd a_30677_3296# a_31514_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X400 a_20232_140# a_19500_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X401 vss a_2807_934# a_4416_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X402 a_35307_2946# q3 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X403 a_24419_2957# a_24126_2989# a_24357_2957# vdd sg13_lv_pmos ad=0.2308p pd=1.595u as=89.99999f ps=1.18u w=1u l=0.13u
+X404 a_24917_3327# a_24419_2957# a_24675_2921# vss sg13_lv_nmos ad=88.8f pd=0.98u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X405 a_28880_3305# q4 vss vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X406 a_22294_3177# a_22037_3296# a_22456_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X407 vss a_9726_140# a_10152_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X408 a_13313_578# a_13415_934# a_13458_412# vss sg13_lv_nmos ad=0.2176p pd=1.96u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X409 vss a_2705_578# a_1769_850# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X410 a_19398_1200# a_17952_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X411 a_3174_1200# a_3233_1018# a_2807_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X412 vss vdd a_14737_3283# vss sg13_lv_nmos ad=0.1331p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X413 a_19500_1200# q1 a_19398_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X414 vss a_12555_2946# a_12657_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X415 vss q3 a_24023_934# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X416 a_8892_1200# ck a_8790_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X417 a_15366_2987# q5 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X418 a_17952_1200# mo3 a_18258_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X419 a_24564_2957# a_24006_2987# a_24419_2957# vdd sg13_lv_pmos ad=0.11655p pd=0.975u as=0.2308p ps=1.595u w=0.42u l=0.13u
+X420 a_17220_140# a_16794_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X421 a_28866_140# mo4 a_28560_1200# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X422 vdd a_13313_578# a_12377_850# vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.4352p ps=3.24u w=1.28u l=0.13u
+X423 a_11852_3373# a_12657_2946# a_12112_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X424 vdd a_26667_2946# a_26769_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X425 a_27928_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X426 vss a_15960_1200# a_16692_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X427 vdd a_2705_578# a_1769_850# vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.4352p ps=3.24u w=1.28u l=0.13u
+X428 a_29644_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X429 a_34370_3283# a_33970_2932# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1371p ps=1.12u w=0.74u l=0.13u
+X430 a_28254_1200# p2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X431 a_25632_1200# q2 a_25530_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X432 a_17646_1200# q1 a_17952_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X433 a_13841_1018# a_20334_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X434 vss a_11642_2899# a_11600_3305# vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X435 a_34064_3283# q4 a_33970_2932# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X436 vdd p1 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X437 a_28560_1200# q2 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X438 a_19126_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X439 vdd mo6 a_25330_2932# vdd sg13_lv_pmos ad=0.36195p pd=1.84u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X440 vdd a_12377_850# a_12420_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X441 a_28254_1200# q3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X442 a_12112_2903# a_12555_2946# a_11852_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X443 vss a_22985_850# a_22049_850# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X444 a_18869_3296# a_18027_2946# a_17610_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X445 vdd a_27766_3177# a_27711_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X446 vdd a_36149_3296# a_36986_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X447 a_20334_140# q1 a_20232_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X448 a_1812_1200# ck a_833_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X449 q3 a_27402_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X450 a_24023_934# a_24449_1018# a_24390_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X451 vdd q2 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X452 vdd a_2807_934# a_4314_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X453 a_29226_3373# a_28880_3305# a_29132_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X454 vss a_30677_3296# a_31514_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X455 vdd q1 a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X456 a_17324_3373# a_17090_3283# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X457 a_32221_2935# a_31923_3283# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1918p ps=1.5u w=1.12u l=0.13u
+X458 a_2850_412# mo2 vss vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X459 a_7038_1200# mo2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X460 a_11484_1200# q1 mo2 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X461 a_20232_140# q1 a_20334_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X462 vss a_7344_1200# a_8892_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X463 vdd a_22294_3177# a_22239_3058# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=93.45f ps=0.865u w=0.42u l=0.13u
+X464 a_24023_934# a_24449_1018# vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X465 a_11600_2935# q6 vdd vdd sg13_lv_pmos ad=0.1176p pd=1.33u as=0.4032p ps=2.96u w=1.12u l=0.13u
+X466 a_13397_3296# a_12555_2946# a_12138_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X467 a_17324_3373# a_18129_2946# a_17584_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X468 a_26538_3360# a_26250_2939# a_26476_3360# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X469 q2 q1 a_17220_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X470 a_28764_140# q3 a_28866_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X471 q2 a_16794_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X472 vdd a_6186_140# q1 vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X473 vss a_32646_2987# a_32766_2989# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X474 q1 a_6186_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X475 a_29418_2939# a_29392_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X476 a_20240_3305# a_20282_2899# a_20240_2935# vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1176p ps=1.33u w=1.12u l=0.13u
+X477 vdd a_7344_1200# a_8790_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X478 a_35307_2946# q3 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X479 vdd a_22985_850# a_23028_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X480 a_17584_2903# a_18027_2946# a_17324_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X481 a_16886_3283# p5 a_16784_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X482 a_23581_2935# a_23283_3283# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1331p ps=1.12u w=0.74u l=0.13u
+X483 a_28254_1200# q2 a_28560_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X484 a_24449_1018# a_30942_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X485 vdd p2 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X486 vdd a_7344_1200# a_8790_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X487 a_14082_2935# a_13397_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X488 a_35247_2982# a_34890_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X489 vdd vdd a_24675_2921# vdd sg13_lv_pmos ad=0.2254p pd=1.53u as=0.19p ps=1.38u w=1u l=0.13u
+X490 vss a_36149_3296# a_36986_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X491 a_32017_3283# a_28880_3305# a_31923_3283# vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X492 a_33059_2957# a_32646_2987# a_33095_3347# vss sg13_lv_nmos ad=0.1095p pd=1.02u as=83.2f ps=0.9u w=0.64u l=0.13u
+X493 a_23028_1200# a_22985_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X494 a_15858_1200# a_15024_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X495 a_12420_1200# q1 a_11441_850# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X496 vdd a_12555_2946# a_12657_2946# vdd sg13_lv_pmos ad=2.18992p pd=14.095u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X497 a_32646_2987# q3 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X498 a_22092_1200# q2 mo3 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X499 a_2705_578# a_2807_934# a_2850_412# vss sg13_lv_nmos ad=0.2176p pd=1.96u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X500 vss vdd a_16277_3327# vss sg13_lv_nmos ad=0.1702p pd=1.2u as=88.8f ps=0.98u w=0.74u l=0.13u
+X501 vss a_19500_1200# a_20232_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X502 a_20334_140# a_19500_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X503 a_7038_1200# p0 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X504 a_833_850# ck a_1812_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X505 a_34890_2939# a_35409_2946# a_36149_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X506 vdd vdd a_14643_3283# vdd sg13_lv_pmos ad=0.1918p pd=1.5u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X507 a_7344_1200# ck a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X508 a_21066_3360# a_21297_2946# a_20752_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X509 a_20778_2939# a_20752_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X510 vdd q4 a_33970_2932# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X511 q1 ck a_6612_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X512 a_22092_1200# q2 mo3 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X513 a_36406_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X514 a_17220_140# q1 q2 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X515 vss p2 a_28764_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X516 a_6612_140# a_6186_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X517 vdd vdd a_29392_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X518 a_28764_140# p2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X519 a_27300_140# a_26568_1200# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X520 vss vdd a_17418_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X521 vdd a_22037_3296# a_22874_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X522 a_15779_2957# a_15486_2989# a_15717_2957# vdd sg13_lv_pmos ad=0.2308p pd=1.595u as=89.99999f ps=1.18u w=1u l=0.13u
+X523 a_17090_3283# a_16690_2932# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.36195p ps=1.84u w=1.12u l=0.13u
+X524 vdd a_26568_1200# a_27402_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X525 a_31096_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X526 a_28764_140# p2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X527 a_34604_3373# a_34370_3283# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X528 a_28866_140# q3 a_28764_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X529 a_13654_3177# a_13397_3296# a_13816_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X530 a_13415_934# a_13841_1018# a_13782_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X531 a_26466_1200# a_25632_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X532 a_21195_2946# q4 vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=2.46777p ps=15.395u w=0.74u l=0.13u
+X533 a_14082_2935# a_13397_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X534 a_30677_3296# a_29835_2946# a_29418_2939# vdd sg13_lv_pmos ad=0.2048p pd=1.63u as=0.34p ps=2.68u w=1u l=0.13u
+X535 a_34604_3373# a_35409_2946# a_34864_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X536 vss vdd a_11946_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X537 a_15858_1200# q1 a_15960_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X538 a_25730_3283# a_25330_2932# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1371p ps=1.12u w=0.74u l=0.13u
+X539 a_26250_2939# a_26224_2903# vdd vdd sg13_lv_pmos ad=0.34p pd=2.68u as=0.36237p ps=2.605u w=1u l=0.13u
+X540 a_26466_1200# a_25632_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X541 vdd a_15024_1200# a_15858_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X542 a_5250_1200# ck a_5352_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X543 a_6612_140# ck q1 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X544 mo1 ck a_876_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X545 a_34864_2903# a_35307_2946# a_34604_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X546 q1 ck a_6612_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X547 a_24066_412# mo4 vss vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X548 a_16690_2932# p5 vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X549 a_27402_140# q2 a_27300_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X550 vdd a_24023_934# a_25530_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X551 vdd a_27509_3296# a_28346_2935# vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3864p ps=2.93u w=1.12u l=0.13u
+X552 a_14922_1200# q1 a_15024_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X553 a_31362_2935# a_30677_3296# vdd vdd sg13_lv_pmos ad=0.4312p pd=3.01u as=0.2639p ps=1.81u w=1.12u l=0.13u
+X554 a_25530_1200# a_24023_934# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X555 a_30108_1200# q2 a_30006_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X556 vss a_13654_3177# a_13303_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X557 vss a_22037_3296# a_22874_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X558 a_28866_140# q3 a_28764_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X559 a_6612_140# ck q1 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X560 a_19126_3177# a_18869_3296# a_19288_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X561 a_28560_1200# mo4 a_28866_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X562 a_30006_1200# q2 a_30108_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X563 a_4416_1200# ck a_4314_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X564 a_23581_2935# a_23283_3283# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1918p ps=1.5u w=1.12u l=0.13u
+X565 vss vdd a_33557_3327# vss sg13_lv_nmos ad=0.1702p pd=1.2u as=88.8f ps=0.98u w=0.74u l=0.13u
+X566 a_14922_1200# q1 a_15024_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X567 vdd a_13397_3296# a_13654_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X568 a_24390_1200# q3 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X569 a_17646_1200# q2 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X570 a_31923_3283# a_28880_3305# vdd vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X571 a_29132_3373# a_29937_2946# a_29392_2903# vdd sg13_lv_pmos ad=0.1428p pd=1.52u as=79.8f ps=0.8u w=0.42u l=0.13u
+X572 vss a_15024_1200# a_15960_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X573 a_24023_934# a_24449_1018# a_24390_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X574 a_4416_1200# ck a_4314_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X575 q4 a_31514_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X576 vss a_28922_2899# a_28880_3305# vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X577 vss vdd a_34698_3373# vss sg13_lv_nmos ad=0.1626p pd=1.415u as=60.89999f ps=0.71u w=0.42u l=0.13u
+X578 a_11600_3305# a_11642_2899# a_11600_2935# vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.1176p ps=1.33u w=1.12u l=0.13u
+X579 vss a_17952_1200# a_19500_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X580 a_33095_3347# a_32438_3291# vss vss sg13_lv_nmos ad=83.2f pd=0.9u as=2.60487p ps=16.25u w=0.64u l=0.13u
+X581 a_34370_3283# a_33970_2932# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.36195p ps=1.84u w=1.12u l=0.13u
+X582 a_29392_2903# a_29835_2946# a_29132_3373# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1296p ps=1.52u w=0.42u l=0.13u
+X583 vdd q2 a_13782_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X584 a_3174_1200# a_3233_1018# a_2807_934# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X585 vss a_20334_140# a_20760_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X586 a_19500_1200# q1 a_19398_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X587 a_26466_1200# q2 a_26568_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X588 vdd q1 a_3174_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X589 a_14941_2935# a_14643_3283# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1331p ps=1.12u w=0.74u l=0.13u
+X590 a_23921_578# a_24023_934# a_24066_412# vss sg13_lv_nmos ad=0.2176p pd=1.96u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X591 a_27300_140# q2 a_27402_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X592 a_19398_1200# q1 a_19500_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X593 a_3174_1200# q1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X594 a_8790_1200# ck a_8892_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X595 a_15366_2987# q5 vdd vdd sg13_lv_pmos ad=0.2856p pd=2.36u as=0.1596p ps=1.22u w=0.84u l=0.13u
+X596 a_13313_578# a_13415_934# vdd vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X597 vdd a_23581_2935# a_23798_3291# vdd sg13_lv_pmos ad=0.1596p pd=1.22u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X598 vss a_27509_3296# a_28346_2935# vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X599 a_21195_2946# q4 vdd vdd sg13_lv_pmos ad=0.4088p pd=2.97u as=2.09472p ps=13.48u w=1.12u l=0.13u
+X600 a_24419_2957# a_24006_2987# a_24455_3347# vss sg13_lv_nmos ad=0.1095p pd=1.02u as=83.2f ps=0.9u w=0.64u l=0.13u
+X601 a_28560_1200# mo4 a_28866_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X602 vss a_6186_140# a_6612_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X603 a_31362_2935# a_30677_3296# vss vss sg13_lv_nmos ad=0.2849p pd=2.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X604 a_2705_578# a_2807_934# vdd vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X605 vdd q2 a_17646_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X606 vss a_26568_1200# a_27300_140# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X607 vdd mo4 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X608 a_25530_1200# q2 a_25632_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X609 vdd a_20334_140# a_13841_1018# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X610 a_28254_1200# q2 a_28560_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X611 a_17610_2939# a_17584_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X612 vdd a_18869_3296# a_19126_3177# vdd sg13_lv_pmos ad=0.2639p pd=1.81u as=79.8f ps=0.8u w=0.42u l=0.13u
+X613 a_12420_1200# a_12377_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X614 a_12426_3360# a_12657_2946# a_12112_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X615 a_28880_2935# q4 vdd vdd sg13_lv_pmos ad=0.1176p pd=1.33u as=0.4032p ps=2.96u w=1.12u l=0.13u
+X616 a_21135_2982# a_20778_2939# vdd vdd sg13_lv_pmos ad=63f pd=0.72u as=0.1563p ps=1.22u w=0.42u l=0.13u
+X617 a_27766_3177# vdd vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=2.09472p ps=13.48u w=0.42u l=0.13u
+X618 a_28922_2899# a_36986_2935# vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X619 a_12420_1200# a_12377_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X620 vss a_833_850# mo1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X621 a_17646_1200# p1 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X622 vdd p0 a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X623 a_13599_3058# a_12657_2946# a_13397_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X624 a_24357_2957# a_23798_3291# vdd vdd sg13_lv_pmos ad=89.99999f pd=1.18u as=2.18992p ps=14.095u w=1u l=0.13u
+X625 a_3233_1018# a_9726_140# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X626 a_1812_1200# a_1769_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X627 a_29132_3373# a_28880_3305# vdd vdd sg13_lv_pmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X628 q4 a_31514_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X629 vdd q3 a_24390_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X630 a_7038_1200# p0 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X631 vdd vdd a_17324_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X632 a_20778_2939# a_21297_2946# a_22037_3296# vss sg13_lv_nmos ad=0.3473p pd=2.71u as=0.12665p ps=1.145u w=0.74u l=0.13u
+X633 a_27509_3296# a_26667_2946# a_27415_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X634 a_7344_1200# ck a_7038_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X635 vss a_4416_1200# a_5352_1200# vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X636 a_22456_3373# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=79.8f ps=0.8u w=0.42u l=0.13u
+X637 vss a_30934_3177# a_30583_3296# vss sg13_lv_nmos ad=79.8f pd=0.8u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X638 vdd a_11441_850# a_11484_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X639 a_36406_3177# a_36149_3296# a_36568_3373# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=37.8f ps=0.6u w=0.42u l=0.13u
+X640 a_12138_2939# a_12112_2903# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1626p ps=1.415u w=0.74u l=0.13u
+X641 a_11484_1200# a_11441_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X642 a_21004_3360# vdd vss vss sg13_lv_nmos ad=37.8f pd=0.6u as=0.1701p ps=1.65u w=0.42u l=0.13u
+X643 vdd a_16794_140# q2 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X644 a_2807_934# a_3233_1018# a_3174_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X645 vss a_14941_2935# a_15158_3291# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.187p ps=1.78u w=0.55u l=0.13u
+X646 a_6612_140# a_6186_140# vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X647 vdd a_6186_140# q1 vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X648 vss a_18027_2946# a_18129_2946# vss sg13_lv_nmos ad=2.60487p pd=16.25u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X649 vdd vdd a_34864_2903# vdd sg13_lv_pmos ad=0.1563p pd=1.22u as=0.147p ps=1.54u w=0.42u l=0.13u
+X650 vdd a_15960_1200# a_16794_140# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X651 vdd vdd a_11852_3373# vdd sg13_lv_pmos ad=0.36237p pd=2.605u as=79.8f ps=0.8u w=0.42u l=0.13u
+X652 a_22037_3296# a_21195_2946# a_21943_3296# vss sg13_lv_nmos ad=0.12665p pd=1.145u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X653 a_26224_2903# a_26667_2946# a_26607_2982# vdd sg13_lv_pmos ad=79.8f pd=0.8u as=63f ps=0.72u w=0.42u l=0.13u
+X654 a_23921_578# a_24023_934# vdd vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X655 a_17898_3360# a_18129_2946# a_17584_2903# vss sg13_lv_nmos ad=0.2373p pd=1.97u as=79.8f ps=0.8u w=0.42u l=0.13u
+X656 vss a_24675_2921# a_24635_3391# vss sg13_lv_nmos ad=0.1428p pd=1.52u as=49.34999f ps=0.655u w=0.42u l=0.13u
+X657 vss vdd a_16886_3283# vss sg13_lv_nmos ad=0.1371p pd=1.12u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X658 vdd q3 a_28254_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X659 vdd a_30942_140# a_24449_1018# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X660 vdd a_24675_2921# a_24564_2957# vdd sg13_lv_pmos ad=0.24367p pd=1.81u as=0.11655p ps=0.975u w=0.42u l=0.13u
+X661 a_28254_1200# mo4 vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X662 a_15995_3391# a_15486_2989# a_15779_2957# vss sg13_lv_nmos ad=49.34999f pd=0.655u as=0.1095p ps=1.02u w=0.42u l=0.13u
+X663 a_20586_3373# a_20240_3305# a_20492_3373# vss sg13_lv_nmos ad=60.89999f pd=0.71u as=0.1428p ps=1.52u w=0.42u l=0.13u
+X664 a_8790_1200# a_7344_1200# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X665 a_19071_3058# a_18129_2946# a_18869_3296# vdd sg13_lv_pmos ad=93.45f pd=0.865u as=0.2048p ps=1.63u w=0.42u l=0.13u
+X666 a_23028_1200# a_22985_850# vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X667 a_30840_140# q2 a_30942_140# vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X668 a_15960_1200# q1 a_15858_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X669 vdd a_12377_850# a_12420_1200# vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X670 a_28922_2899# a_36986_2935# vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X671 a_22049_850# q2 a_23028_1200# vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+C0 q5 a_16035_2921# 0.00813f
+C1 a_10152_140# a_11441_850# 0
+C2 mo5 a_26250_2939# 0.00548f
+C3 a_11484_1200# a_11600_3305# 0
+C4 q5 a_13816_3373# 0
+C5 a_23798_3291# a_23283_3283# 0
+C6 a_14941_2935# a_12555_2946# 0
+C7 a_15924_2957# a_14941_2935# 0
+C8 a_25730_3283# a_20282_2899# 0
+C9 a_20334_140# p4 0.00179f
+C10 a_34166_3283# p3 0.00341f
+C11 a_17324_3373# a_16690_2932# 0
+C12 a_1812_1200# a_833_850# 1.54461f
+C13 a_15366_2987# p4 0
+C14 a_34370_3283# a_33059_2957# 0
+C15 q5 a_21066_3360# 0.00122f
+C16 vdd a_28764_140# 0.00427f
+C17 a_31923_3283# a_32017_3283# 0.0038f
+C18 a_15158_3291# a_15486_2989# 0.40161f
+C19 a_34166_3283# mo5 0
+C20 a_21195_2946# a_22294_3177# 0
+C21 a_18258_140# a_17220_140# 0
+C22 a_36351_3058# p3 0
+C23 q5 q1 0
+C24 a_26058_3373# mo5 0
+C25 q6 mo6 4.57269f
+C26 a_11642_2899# a_15366_2987# 0
+C27 a_22874_2935# q4 0.00165f
+C28 mo6 a_15779_2957# 0.00134f
+C29 q4 p2 0.00179f
+C30 a_23283_3283# a_20240_3305# 0.12139f
+C31 a_19500_1200# a_20282_2899# 0
+C32 a_11600_3305# a_13313_578# 0
+C33 a_19126_3177# mo3 0
+C34 a_27928_3373# a_27766_3177# 0.00188f
+C35 a_15995_3391# q6 0
+C36 a_22092_1200# a_23028_1200# 0.00677f
+C37 q5 a_17836_3360# 0
+C38 mo4 a_33204_2957# 0
+C39 a_18869_3296# a_19288_3373# 0.00174f
+C40 a_15995_3391# a_15779_2957# 0.00536f
+C41 a_27402_140# mo5 0
+C42 a_24023_934# a_24449_1018# 1.51155f
+C43 a_15158_3291# a_11600_3305# 0.00429f
+C44 a_13415_934# vdd 0.86582f
+C45 a_8892_1200# a_7650_140# 0
+C46 a_17898_3360# a_18027_2946# 0.01562f
+C47 a_13841_1018# a_20232_140# 0.01634f
+C48 a_13397_3296# p5 0
+C49 a_18129_2946# a_18775_3296# 0.00647f
+C50 a_6186_140# a_6612_140# 0.69705f
+C51 a_11484_1200# a_12420_1200# 0.00677f
+C52 a_31923_3283# a_33315_2921# 0
+C53 a_15960_1200# vdd 0.46764f
+C54 a_17090_3283# q6 0.0117f
+C55 p3 a_35116_3360# 0
+C56 a_30942_140# vdd 0.72456f
+C57 a_20334_140# q2 0.02219f
+C58 a_32766_2989# a_28880_3305# 0.00131f
+C59 a_15366_2987# q2 0
+C60 a_20586_3373# a_20492_3373# 0.00716f
+C61 a_31923_3283# vdd 0.39977f
+C62 a_24390_1200# a_24449_1018# 0.32334f
+C63 a_24675_2921# a_23283_3283# 0
+C64 a_17090_3283# a_15779_2957# 0
+C65 mo4 a_31368_140# 0.00699f
+C66 a_24419_2957# q3 0
+C67 a_36406_3177# q3 0.00292f
+C68 mo4 a_32766_2989# 0.00286f
+C69 a_13841_1018# a_22049_850# 0
+C70 vdd a_15815_3347# 0
+C71 a_18027_2946# a_20240_3305# 0
+C72 mo3 a_13841_1018# 1.19163f
+C73 a_12420_1200# a_13313_578# 0.00203f
+C74 q5 a_16886_3283# 0
+C75 a_25730_3283# q4 0.10187f
+C76 a_22985_850# a_20240_3305# 0
+C77 a_13654_3177# a_11600_3305# 0.0031f
+C78 a_29418_2939# mo5 0.00551f
+C79 a_28346_2935# q3 0
+C80 a_28922_2899# a_32766_2989# 0
+C81 mo5 a_28880_3305# 0.57578f
+C82 a_28866_140# q2 0
+C83 a_22456_3373# a_22294_3177# 0.00188f
+C84 a_13782_1200# mo3 0
+C85 mo4 p3 0.10085f
+C86 a_32221_2935# a_32646_2987# 0.0047f
+C87 a_24006_2987# mo6 0
+C88 a_24126_2989# p4 0
+C89 a_7548_140# a_7650_140# 1.32046f
+C90 a_32646_2987# q3 0.19498f
+C91 mo5 a_30583_3296# 0
+C92 q4 a_25964_3373# 0.00556f
+C93 a_12657_2946# a_12138_2939# 0.34102f
+C94 mo4 mo5 0.02999f
+C95 a_26224_2903# a_26607_2982# 0.00333f
+C96 a_15960_1200# a_17220_140# 0
+C97 a_17324_3373# a_17610_2939# 0.41329f
+C98 a_17324_3373# q2 0
+C99 a_15486_2989# a_13415_934# 0
+C100 a_28922_2899# p3 0.00173f
+C101 a_25632_1200# a_23921_578# 0
+C102 a_11642_2899# a_12426_3360# 0.00105f
+C103 q5 mo5 0.15745f
+C104 q4 a_34890_2939# 0.00187f
+C105 a_24023_934# a_24066_412# 0.01219f
+C106 a_12555_2946# a_13303_3296# 0.01058f
+C107 a_28922_2899# mo5 0.00431f
+C108 a_35409_2946# a_34890_2939# 0.34102f
+C109 a_26538_3360# a_26250_2939# 0.43707f
+C110 a_17584_2903# a_18027_2946# 0.02242f
+C111 a_28346_2935# p2 0
+C112 a_24449_1018# q3 0.786f
+C113 p4 p1 0.00164f
+C114 a_26568_1200# a_28254_1200# 0.00115f
+C115 a_15486_2989# a_15815_3347# 0.00411f
+C116 a_18258_140# a_18156_140# 1.32046f
+C117 a_16690_2932# a_16035_2921# 0.00116f
+C118 a_32997_2957# vdd 0.00343f
+C119 a_15366_2987# p5 0
+C120 a_34064_3283# p3 0.00334f
+C121 a_36149_3296# a_34604_3373# 0
+C122 a_21135_2982# q5 0
+C123 a_19126_3177# a_19288_3373# 0.00188f
+C124 a_34698_3373# vdd 0
+C125 a_33275_3391# a_33059_2957# 0.00536f
+C126 a_13415_934# a_11600_3305# 0
+C127 a_36834_2935# q3 0.00126f
+C128 a_15960_1200# a_16692_140# 0.23633f
+C129 a_34064_3283# mo5 0
+C130 mo4 a_22049_850# 0
+C131 a_27509_3296# mo5 0.00429f
+C132 a_30108_1200# a_28764_140# 0.00212f
+C133 q5 a_22049_850# 0
+C134 a_28922_2899# a_35307_2946# 0.00321f
+C135 a_34370_3283# q3 0.10168f
+C136 q5 mo3 0
+C137 a_11441_850# a_12377_850# 0.29839f
+C138 a_24023_934# a_26466_1200# 0
+C139 a_13841_1018# q6 0
+C140 a_29226_3373# vdd 0
+C141 a_12657_2946# q6 0.00439f
+C142 mo6 a_23921_578# 0
+C143 p2 a_24449_1018# 0.03722f
+C144 p4 a_23028_1200# 0.01003f
+C145 vdd a_28560_1200# 0.78663f
+C146 a_13599_3058# q6 0
+C147 a_7038_1200# a_6612_140# 0.00218f
+C148 a_25730_3283# a_24419_2957# 0
+C149 a_28880_3305# a_33095_3347# 0
+C150 a_11600_3305# a_15815_3347# 0
+C151 a_27415_3296# mo5 0
+C152 a_21066_3360# a_20778_2939# 0.43707f
+C153 a_22049_850# a_22722_2935# 0
+C154 a_13782_1200# q6 0
+C155 a_28922_2899# a_36986_2935# 0.12747f
+C156 a_16035_2921# p4 0
+C157 q5 a_12138_2939# 0.07599f
+C158 p1 q2 2.71104f
+C159 mo4 a_33095_3347# 0
+C160 a_30006_1200# q2 0.19941f
+C161 a_17324_3373# p5 0
+C162 q4 a_20282_2899# 0.09151f
+C163 a_14922_1200# vdd 0.99103f
+C164 a_29835_2946# a_29418_2939# 0.37583f
+C165 a_29835_2946# a_28880_3305# 0.00326f
+C166 a_12420_1200# a_13415_934# 0.00242f
+C167 q4 a_28254_1200# 0.00673f
+C168 a_6186_140# a_7344_1200# 0
+C169 a_31514_2935# a_30677_3296# 0.08776f
+C170 a_16035_2921# a_11642_2899# 0
+C171 p4 q1 0.23257f
+C172 a_30942_140# a_30108_1200# 0.35018f
+C173 a_29835_2946# a_30583_3296# 0.01058f
+C174 a_27766_3177# a_26250_2939# 0.00139f
+C175 a_26568_1200# q4 0.00349f
+C176 a_29418_2939# a_29132_3373# 0.41329f
+C177 a_36406_3177# a_34890_2939# 0.00139f
+C178 a_29132_3373# a_28880_3305# 0.28068f
+C179 a_14643_3283# vdd 0.6686f
+C180 mo3 a_22092_1200# 1.554f
+C181 a_13654_3177# a_12555_2946# 0
+C182 a_25632_1200# vdd 0.60465f
+C183 a_24023_934# a_22985_850# 0.00352f
+C184 a_15717_2957# vdd 0.00343f
+C185 a_27928_3373# vdd 0
+C186 a_22049_850# a_22092_1200# 0.07468f
+C187 a_11642_2899# q1 0
+C188 a_3233_1018# a_9726_140# 0.6474f
+C189 q5 a_21195_2946# 0.00539f
+C190 a_25424_3283# mo6 0
+C191 a_16690_2932# a_16886_3283# 0.00339f
+C192 a_32438_3291# a_32766_2989# 0.40161f
+C193 a_23028_1200# q2 0.09005f
+C194 mo4 a_29132_3373# 0
+C195 a_29835_2946# a_28922_2899# 0.00225f
+C196 a_11484_1200# a_12112_2903# 0
+C197 a_16794_140# p1 0.01417f
+C198 a_36055_3296# vdd 0.00231f
+C199 a_28922_2899# a_29132_3373# 0.00399f
+C200 a_24390_1200# a_22985_850# 0.00177f
+C201 a_16035_2921# q2 0
+C202 q5 a_26538_3360# 0
+C203 q5 a_14737_3283# 0
+C204 a_32438_3291# p3 0
+C205 vdd a_30840_140# 0.00398f
+C206 a_26224_2903# vdd 0.3754f
+C207 q5 q6 1.8137f
+C208 a_2807_934# a_3233_1018# 1.51155f
+C209 a_8790_1200# a_3233_1018# 0
+C210 a_27402_140# a_27766_3177# 0
+C211 mo5 a_32438_3291# 0.00247f
+C212 a_18129_2946# a_19071_3058# 0
+C213 a_26466_1200# q3 0.02129f
+C214 a_31096_3373# a_28880_3305# 0
+C215 a_21297_2946# mo6 0
+C216 a_26667_2946# q3 0
+C217 a_12657_2946# a_11852_3373# 0.097f
+C218 q1 q2 2.12753f
+C219 q5 a_15779_2957# 0.00803f
+C220 a_27402_140# a_27828_140# 0.69705f
+C221 a_17610_2939# q1 0
+C222 a_31096_3373# a_30583_3296# 0
+C223 a_18869_3296# vdd 0.39864f
+C224 mo6 vdd 0.8044f
+C225 a_18775_3296# a_18027_2946# 0.01058f
+C226 a_29937_2946# q4 0.00115f
+C227 q4 a_33970_2932# 0.10455f
+C228 a_21004_3360# a_21066_3360# 0
+C229 a_13415_934# a_12555_2946# 0
+C230 a_15717_2957# a_15486_2989# 0.00436f
+C231 a_21297_2946# a_22294_3177# 0.03093f
+C232 q4 a_35409_2946# 0
+C233 a_17836_3360# a_17610_2939# 0.0052f
+C234 a_23283_3283# a_22874_2935# 0.00104f
+C235 a_17646_1200# p1 0.10009f
+C236 a_876_1200# vdd 1.07277f
+C237 q5 a_19288_3373# 0
+C238 a_20282_2899# a_24419_2957# 0
+C239 a_23581_2935# mo6 0.22898f
+C240 a_15995_3391# vdd 0
+C241 vdd a_22294_3177# 0.24423f
+C242 a_31923_3283# a_33059_2957# 0
+C243 a_27766_3177# a_28880_3305# 0
+C244 a_34370_3283# a_34890_2939# 0.01142f
+C245 a_28346_2935# a_20282_2899# 0.12747f
+C246 a_20586_3373# a_20282_2899# 0
+C247 a_16794_140# q1 1.65138f
+C248 a_22985_850# q3 0.00873f
+C249 mo5 p4 0.10211f
+C250 q5 a_22456_3373# 0
+C251 a_30942_140# a_30677_3296# 0
+C252 a_23581_2935# a_22294_3177# 0
+C253 a_36149_3296# p3 0.00358f
+C254 a_11600_3305# a_14643_3283# 0.12139f
+C255 a_20752_2903# mo6 0
+C256 vdd a_15858_1200# 0.97936f
+C257 a_30108_1200# a_28560_1200# 0.33282f
+C258 a_17090_3283# vdd 0.94078f
+C259 a_7038_1200# a_7344_1200# 1.30938f
+C260 a_17952_1200# a_19500_1200# 0.33282f
+C261 a_17952_1200# a_20760_140# 0
+C262 mo4 a_27828_140# 0.01521f
+C263 mo4 a_24006_2987# 0
+C264 a_24564_2957# q4 0
+C265 a_16035_2921# p5 0
+C266 q5 a_24357_2957# 0
+C267 a_1812_1200# vdd 1.02903f
+C268 a_23377_3283# q4 0
+C269 mo2 mo6 0
+C270 a_31368_140# q2 0.03445f
+C271 a_25330_2932# mo5 0.10652f
+C272 a_19706_2935# vdd 0.31705f
+C273 q5 a_24006_2987# 0.00257f
+C274 a_15486_2989# mo6 0
+C275 a_32438_3291# a_33095_3347# 0.00247f
+C276 a_32221_2935# a_31514_2935# 0
+C277 p5 q1 0
+C278 q5 a_11852_3373# 0.00556f
+C279 a_8892_1200# vdd 0.4103f
+C280 a_31514_2935# q3 0.00166f
+C281 mo5 a_25526_3283# 0
+C282 a_22874_2935# a_22985_850# 0
+C283 mo3 p4 0.01001f
+C284 a_3233_1018# ck 0.15918f
+C285 a_28254_1200# a_24449_1018# 0
+C286 a_8790_1200# a_9726_140# 0.00677f
+C287 a_17646_1200# q1 0.0859f
+C288 a_22049_850# p4 0.01001f
+C289 a_26667_2946# a_25730_3283# 0.0019f
+C290 a_26568_1200# a_24449_1018# 0.01966f
+C291 a_27509_3296# a_27766_3177# 0.29858f
+C292 q4 a_24419_2957# 0.00716f
+C293 a_11484_1200# a_11441_850# 0.07468f
+C294 a_36149_3296# a_35307_2946# 0.00308f
+C295 a_16035_2921# a_16277_3327# 0.0065f
+C296 mo5 q2 0
+C297 a_22037_3296# mo6 0.00148f
+C298 a_17952_1200# a_19398_1200# 0.09293f
+C299 a_8892_1200# p0 0
+C300 a_32997_2957# a_33059_2957# 0.00165f
+C301 a_11600_3305# mo6 0.00566f
+C302 a_13397_3296# a_13816_3373# 0.00174f
+C303 a_19126_3177# vdd 0.24428f
+C304 a_26667_2946# a_25964_3373# 0.02432f
+C305 a_36406_3177# a_35409_2946# 0.03093f
+C306 a_30934_3177# a_28880_3305# 0.0031f
+C307 a_29418_2939# a_30934_3177# 0.00139f
+C308 a_20232_140# q2 0
+C309 a_15486_2989# a_17090_3283# 0
+C310 a_28346_2935# q4 0.0147f
+C311 a_36149_3296# a_36986_2935# 0.08776f
+C312 mo2 a_1812_1200# 0
+C313 a_30934_3177# a_30583_3296# 0.008f
+C314 a_22037_3296# a_22294_3177# 0.29858f
+C315 a_27415_3296# a_27766_3177# 0.008f
+C316 a_11441_850# a_13313_578# 0.00568f
+C317 a_21943_3296# a_21195_2946# 0.01058f
+C318 a_30108_1200# a_30840_140# 0.07618f
+C319 a_12138_2939# a_11642_2899# 0.00449f
+C320 a_15995_3391# a_11600_3305# 0
+C321 a_16690_2932# q6 0.10455f
+C322 a_32646_2987# q4 0.00257f
+C323 a_3233_1018# q1 0.78954f
+C324 vdd a_26250_2939# 0.47294f
+C325 mo4 a_23921_578# 0.73365f
+C326 vdd a_7548_140# 0.00427f
+C327 a_21195_2946# a_20778_2939# 0.37583f
+C328 a_28764_140# q3 0.53669f
+C329 mo2 a_8892_1200# 0.05651f
+C330 a_34166_3283# vdd 0
+C331 a_28922_2899# a_30934_3177# 0
+C332 a_36055_3296# a_36568_3373# 0
+C333 a_13458_412# q1 0.00133f
+C334 a_20334_140# p1 0
+C335 a_26058_3373# vdd 0
+C336 a_34604_3373# a_34864_2903# 0.75507f
+C337 q5 a_23921_578# 0
+C338 mo3 q2 1.18655f
+C339 a_36351_3058# vdd 0.00519f
+C340 a_27711_3058# a_20282_2899# 0
+C341 a_16886_3283# p5 0.00318f
+C342 a_22049_850# q2 1.39587f
+C343 a_23798_3291# mo6 0.00247f
+C344 a_4314_1200# a_3233_1018# 0
+C345 a_21195_2946# p4 0
+C346 a_24564_2957# a_24419_2957# 0.00161f
+C347 a_35178_3360# a_34864_2903# 0.00463f
+C348 a_24917_3327# q4 0
+C349 q4 a_24449_1018# 0
+C350 a_3174_1200# a_3233_1018# 0.32334f
+C351 p0 a_7548_140# 0.08131f
+C352 a_30879_3058# mo5 0
+C353 a_32017_3283# a_28880_3305# 0.00521f
+C354 a_13841_1018# vdd 0.88159f
+C355 a_5250_1200# a_3233_1018# 0
+C356 a_12657_2946# vdd 0.65089f
+C357 a_18869_3296# a_20240_3305# 0
+C358 a_13599_3058# vdd 0.00519f
+C359 a_7344_1200# a_10152_140# 0
+C360 q5 a_24455_3347# 0
+C361 p2 a_28764_140# 0.08131f
+C362 a_27402_140# vdd 0.88307f
+C363 mo6 a_20240_3305# 0.55732f
+C364 q6 p4 0.00192f
+C365 a_13782_1200# vdd 1.24104f
+C366 a_30942_140# q3 0.02392f
+C367 a_31923_3283# a_32221_2935# 0.11583f
+C368 mo3 a_16794_140# 0.06526f
+C369 p4 a_15779_2957# 0
+C370 a_17898_3360# a_17090_3283# 0
+C371 a_34370_3283# a_33970_2932# 0.17164f
+C372 mo2 a_7548_140# 0.01921f
+C373 ck a_9726_140# 0.56952f
+C374 a_31923_3283# q3 0.00133f
+C375 a_17324_3373# p1 0
+C376 a_34370_3283# q4 0.0117f
+C377 a_23283_3283# a_20282_2899# 0
+C378 a_11642_2899# q6 0.15627f
+C379 q5 a_25424_3283# 0.0121f
+C380 vdd a_35116_3360# 0
+C381 a_16035_2921# a_15366_2987# 0.09261f
+C382 a_22294_3177# a_20240_3305# 0.0031f
+C383 a_34370_3283# a_35409_2946# 0.00262f
+C384 a_11642_2899# a_15779_2957# 0
+C385 a_13841_1018# a_20752_2903# 0
+C386 a_26667_2946# a_20282_2899# 0.00321f
+C387 a_19500_1200# a_18258_140# 0
+C388 a_29835_2946# q2 0
+C389 a_33315_2921# a_28880_3305# 0
+C390 a_21195_2946# q2 0
+C391 a_20334_140# q1 0.56952f
+C392 a_21943_3296# a_22456_3373# 0
+C393 a_13841_1018# a_17220_140# 0.01987f
+C394 a_15366_2987# q1 0
+C395 a_26568_1200# a_26466_1200# 1.04493f
+C396 a_28880_3305# vdd 0.8325f
+C397 a_2807_934# ck 1.44352f
+C398 a_29418_2939# vdd 0.47282f
+C399 a_26667_2946# a_26568_1200# 0
+C400 vdd a_17967_2982# 0.0013f
+C401 a_8790_1200# ck 0.19941f
+C402 a_29132_3373# q2 0
+C403 a_24675_2921# mo6 0
+C404 q5 a_24635_3391# 0
+C405 mo4 a_33315_2921# 0.19891f
+C406 a_17584_2903# mo6 0
+C407 a_30942_140# p2 0
+C408 a_19288_3373# a_11642_2899# 0
+C409 a_27711_3058# q4 0
+C410 mo3 p5 0
+C411 vdd a_30583_3296# 0.00231f
+C412 a_14082_2935# q6 0.00296f
+C413 q5 a_21297_2946# 0.00641f
+C414 q6 q2 0.0015f
+C415 a_19706_2935# a_20240_3305# 0
+C416 mo4 vdd 0.89693f
+C417 q1 a_9726_140# 0.02219f
+C418 a_17610_2939# q6 0.00187f
+C419 a_28922_2899# a_33315_2921# 0
+C420 mo3 a_17646_1200# 0.99499f
+C421 a_15924_2957# mo6 0
+C422 a_12555_2946# mo6 0
+C423 a_26769_2946# mo5 0.00429f
+C424 a_25530_1200# vdd 0.99103f
+C425 q5 vdd 10.0743f
+C426 a_15779_2957# q2 0
+C427 a_13415_934# a_11441_850# 0
+C428 a_28922_2899# vdd 0.36339f
+C429 a_3233_1018# a_9624_140# 0.01634f
+C430 a_24449_1018# a_24419_2957# 0
+C431 a_13841_1018# a_16692_140# 0.0103f
+C432 a_25632_1200# a_24023_934# 0.16839f
+C433 a_23581_2935# q5 0.04245f
+C434 a_32221_2935# a_32997_2957# 0
+C435 a_3233_1018# a_6084_140# 0.0103f
+C436 a_29392_2903# a_28560_1200# 0
+C437 a_13841_1018# a_11600_3305# 0
+C438 a_24006_2987# p4 0
+C439 a_32997_2957# q3 0
+C440 a_12657_2946# a_11600_3305# 0.00329f
+C441 a_2807_934# q1 1.99491f
+C442 a_8790_1200# q1 0.02403f
+C443 a_13599_3058# a_11600_3305# 0
+C444 a_22722_2935# vdd 0.1583f
+C445 a_17584_2903# a_17090_3283# 0.00707f
+C446 a_13397_3296# mo3 0
+C447 a_29775_2982# a_28880_3305# 0
+C448 a_23283_3283# q4 0.00202f
+C449 a_36834_2935# a_36406_3177# 0.12081f
+C450 a_19126_3177# a_20240_3305# 0
+C451 a_13782_1200# a_11600_3305# 0
+C452 a_23581_2935# a_22722_2935# 0
+C453 q4 a_26466_1200# 0.00336f
+C454 a_34604_3373# a_35178_3360# 0.31978f
+C455 a_26224_2903# a_24023_934# 0
+C456 a_11852_3373# a_11642_2899# 0.00399f
+C457 a_34064_3283# vdd 0.00101f
+C458 a_4314_1200# a_2807_934# 0.19238f
+C459 a_27509_3296# vdd 0.39871f
+C460 a_26667_2946# q4 0.25662f
+C461 q5 a_20752_2903# 0.00321f
+C462 mo3 a_13458_412# 0.02506f
+C463 a_3174_1200# a_2807_934# 2.03977f
+C464 a_13397_3296# a_12138_2939# 0.01529f
+C465 a_14941_2935# a_15024_1200# 0
+C466 a_2807_934# a_5250_1200# 0
+C467 a_28560_1200# q3 0.39856f
+C468 a_22092_1200# vdd 1.07357f
+C469 a_3233_1018# a_833_850# 0
+C470 a_22239_3058# a_21297_2946# 0
+C471 q5 a_15486_2989# 0.01277f
+C472 a_24023_934# mo6 0
+C473 a_34370_3283# a_32646_2987# 0
+C474 a_27415_3296# vdd 0.00231f
+C475 p3 a_34864_2903# 0.00205f
+C476 a_12420_1200# a_13841_1018# 0
+C477 q6 p5 0.36172f
+C478 a_27828_140# q2 0.06814f
+C479 mo5 a_34864_2903# 0
+C480 a_22239_3058# vdd 0.00519f
+C481 a_17952_1200# a_18129_2946# 0
+C482 q4 a_33557_3327# 0.0014f
+C483 p5 a_15779_2957# 0
+C484 a_23283_3283# a_23377_3283# 0.0038f
+C485 a_13841_1018# a_20240_3305# 0
+C486 a_20334_140# a_20232_140# 0.63101f
+C487 a_3233_1018# a_7650_140# 0.01711f
+C488 q4 a_33275_3391# 0
+C489 a_13782_1200# a_12420_1200# 0
+C490 a_876_1200# mo1 1.5616f
+C491 a_1812_1200# a_2705_578# 0.00203f
+C492 q4 a_22985_850# 0
+C493 p4 a_23921_578# 0.00319f
+C494 p2 a_28560_1200# 0.09603f
+C495 a_22037_3296# q5 0.01054f
+C496 a_13841_1018# a_18156_140# 0.01604f
+C497 p1 q1 0.20871f
+C498 a_25632_1200# q3 0.04443f
+C499 a_12112_2903# mo6 0
+C500 q5 a_11600_3305# 1.87595f
+C501 a_16277_3327# q6 0.0014f
+C502 a_28764_140# a_28254_1200# 0
+C503 a_9624_140# a_9726_140# 0.63101f
+C504 a_13397_3296# q6 0.00555f
+C505 mo3 a_20334_140# 0.05582f
+C506 a_22037_3296# a_22722_2935# 0.04109f
+C507 a_20334_140# a_22049_850# 0.0102f
+C508 a_35307_2946# a_34864_2903# 0.02242f
+C509 a_18869_3296# a_18775_3296# 0.28931f
+C510 a_20240_2935# vdd 0.00968f
+C511 a_23283_3283# a_24419_2957# 0
+C512 a_30108_1200# a_28880_3305# 0
+C513 ck q1 2.12753f
+C514 a_33315_2921# a_32438_3291# 0
+C515 a_26224_2903# q3 0
+C516 a_31514_2935# q4 0.1201f
+C517 a_26538_3360# a_26769_2946# 0.12701f
+C518 a_27300_140# a_27828_140# 0.00677f
+C519 a_30840_140# q3 0
+C520 a_1812_1200# mo1 0
+C521 a_25632_1200# p2 0
+C522 a_28880_2935# mo5 0
+C523 a_3233_1018# a_2850_412# 0
+C524 q5 a_17898_3360# 0.00278f
+C525 a_32438_3291# vdd 0.22145f
+C526 mo4 a_30108_1200# 0.05664f
+C527 a_4314_1200# ck 0.08373f
+C528 a_24066_412# a_24449_1018# 0
+C529 a_25424_3283# p4 0.00331f
+C530 q5 a_23798_3291# 0.00234f
+C531 a_23921_578# q2 0.06455f
+C532 a_16690_2932# vdd 0.85045f
+C533 a_3174_1200# ck 0.01695f
+C534 a_16035_2921# q1 0
+C535 a_22037_3296# a_22092_1200# 0
+C536 mo6 q3 0
+C537 a_21297_2946# a_21943_3296# 0.00647f
+C538 a_14941_2935# a_14234_2935# 0
+C539 a_5250_1200# ck 0.08209f
+C540 a_12657_2946# a_12555_2946# 0.47795f
+C541 a_21297_2946# a_20778_2939# 0.34102f
+C542 mo5 a_24126_2989# 0
+C543 q5 a_20240_3305# 3.94432f
+C544 a_22239_3058# a_22037_3296# 0.00668f
+C545 a_25330_2932# a_25424_3283# 0.00565f
+C546 a_21943_3296# vdd 0.00231f
+C547 a_18775_3296# a_17090_3283# 0
+C548 a_28922_2899# a_36568_3373# 0
+C549 a_21297_2946# p4 0
+C550 a_11484_1200# a_12377_850# 0.00362f
+C551 vdd a_20778_2939# 0.47282f
+C552 a_18129_2946# a_18027_2946# 0.47795f
+C553 a_4314_1200# q1 0.02552f
+C554 a_24023_934# a_26250_2939# 0
+C555 a_26466_1200# a_24449_1018# 0
+C556 a_22722_2935# a_20240_3305# 0.00324f
+C557 a_23581_2935# a_20778_2939# 0
+C558 a_22874_2935# mo6 0.00175f
+C559 p4 vdd 0.88878f
+C560 a_34604_3373# p3 0.00351f
+C561 a_2807_934# a_833_850# 0
+C562 a_17584_2903# a_17967_2982# 0.00333f
+C563 a_3174_1200# q1 0.12963f
+C564 a_25632_1200# a_25730_3283# 0
+C565 a_34604_3373# mo5 0
+C566 a_5250_1200# q1 0.02129f
+C567 a_30879_3058# a_30934_3177# 0.0046f
+C568 a_36149_3296# vdd 0.39761f
+C569 p3 a_35178_3360# 0
+C570 a_15366_2987# q6 0.00257f
+C571 a_12377_850# a_13313_578# 0.1427f
+C572 a_31362_2935# mo5 0.00206f
+C573 a_13397_3296# a_11852_3373# 0
+C574 a_33059_2957# a_28880_3305# 0
+C575 a_23581_2935# p4 0.00134f
+C576 a_26769_2946# a_27766_3177# 0.03093f
+C577 a_15024_1200# a_13313_578# 0
+C578 a_11642_2899# vdd 0.41536f
+C579 a_3174_1200# a_4314_1200# 0.00677f
+C580 a_24675_2921# q5 0.01709f
+C581 a_4314_1200# a_5250_1200# 0.00677f
+C582 a_15366_2987# a_15779_2957# 0.2731f
+C583 a_25632_1200# a_25964_3373# 0
+C584 q5 a_17584_2903# 0.0072f
+C585 a_25330_2932# vdd 0.6429f
+C586 a_20752_2903# a_20778_2939# 0.36952f
+C587 a_30677_3296# a_28880_3305# 0.00633f
+C588 mo4 a_33059_2957# 0.00364f
+C589 a_29418_2939# a_30677_3296# 0.01529f
+C590 a_26224_2903# a_25730_3283# 0.00707f
+C591 a_25526_3283# vdd 0
+C592 a_19126_3177# a_18775_3296# 0.008f
+C593 mo6 a_11441_850# 0
+C594 a_15158_3291# a_15024_1200# 0
+C595 a_20752_2903# p4 0
+C596 a_30677_3296# a_30583_3296# 0.28931f
+C597 a_30942_140# q4 0
+C598 a_28922_2899# a_33059_2957# 0
+C599 a_21297_2946# q2 0
+C600 q5 a_12555_2946# 0.25849f
+C601 a_15924_2957# q5 0.00104f
+C602 a_12138_2939# a_12426_3360# 0.43707f
+C603 a_34864_2903# a_35247_2982# 0.00333f
+C604 a_24449_1018# a_22985_850# 0.00113f
+C605 a_31923_3283# q4 0.06937f
+C606 ck a_9624_140# 0.03637f
+C607 q6 a_12495_2982# 0
+C608 a_17090_3283# a_17418_3373# 0
+C609 a_34604_3373# a_35307_2946# 0.02432f
+C610 a_22239_3058# a_20240_3305# 0
+C611 a_31514_2935# a_32646_2987# 0
+C612 mo3 p1 2.61912f
+C613 a_26224_2903# a_25964_3373# 0.75507f
+C614 a_14082_2935# vdd 0.15861f
+C615 a_17610_2939# vdd 0.47305f
+C616 vdd q2 4.03038f
+C617 a_11642_2899# a_20752_2903# 0
+C618 mo2 p4 0.00754f
+C619 a_36055_3296# a_34890_2939# 0.43239f
+C620 ck a_6084_140# 0.03619f
+C621 a_28922_2899# a_30677_3296# 0
+C622 a_12657_2946# a_12112_2903# 0.01f
+C623 a_17324_3373# q6 0.0019f
+C624 a_28880_2935# a_29132_3373# 0
+C625 a_25730_3283# mo6 0.14465f
+C626 a_15486_2989# p4 0
+C627 a_35178_3360# a_35307_2946# 0.01562f
+C628 a_22037_3296# a_21943_3296# 0.28931f
+C629 a_28560_1200# a_20282_2899# 0
+C630 a_28194_2935# a_28880_3305# 0
+C631 a_23581_2935# q2 0
+C632 a_21004_3360# vdd 0
+C633 a_2807_934# a_2850_412# 0.01219f
+C634 a_22037_3296# a_20778_2939# 0.01529f
+C635 a_18869_3296# a_19500_1200# 0
+C636 a_15486_2989# a_11642_2899# 0
+C637 a_28254_1200# a_28560_1200# 1.30938f
+C638 mo6 a_25964_3373# 0
+C639 a_6186_140# a_7548_140# 0
+C640 a_31514_2935# a_24449_1018# 0
+C641 a_13841_1018# a_20492_3373# 0
+C642 a_19500_1200# mo6 0
+C643 a_26568_1200# a_28560_1200# 0.00176f
+C644 a_22049_850# a_23028_1200# 1.54461f
+C645 a_22037_3296# p4 0
+C646 a_9624_140# q1 0
+C647 a_20232_140# q1 0.03637f
+C648 a_20240_2935# a_20240_3305# 0.01485f
+C649 a_15158_3291# a_14941_2935# 0.27021f
+C650 a_20752_2903# q2 0
+C651 mo4 a_24023_934# 0.51458f
+C652 a_36351_3058# q3 0
+C653 a_16794_140# vdd 0.88299f
+C654 a_11600_3305# p4 0.00373f
+C655 a_17952_1200# a_18027_2946# 0
+C656 ck a_833_850# 1.39342f
+C657 a_6084_140# q1 0.00113f
+C658 q6 a_12426_3360# 0.0011f
+C659 a_17220_140# q2 1.12038f
+C660 q5 a_24023_934# 0
+C661 a_24023_934# a_25530_1200# 0.19238f
+C662 vdd a_27300_140# 0.00406f
+C663 a_30879_3058# vdd 0.00519f
+C664 a_11600_3305# a_11642_2899# 0.25324f
+C665 a_27928_3373# a_20282_2899# 0
+C666 a_29835_2946# a_30006_1200# 0
+C667 a_32997_2957# q4 0
+C668 a_26667_2946# a_26466_1200# 0
+C669 a_15486_2989# q2 0
+C670 mo4 a_24390_1200# 0
+C671 a_3233_1018# a_5352_1200# 0.01966f
+C672 a_24066_412# a_22985_850# 0.0194f
+C673 a_22049_850# q1 0
+C674 mo3 q1 1.45793f
+C675 q4 a_34698_3373# 0
+C676 a_18869_3296# a_19071_3058# 0.00668f
+C677 a_27402_140# q3 0.52274f
+C678 a_28866_140# a_27828_140# 0
+C679 a_25632_1200# a_26568_1200# 0.56335f
+C680 a_29392_2903# a_28880_3305# 0.00717f
+C681 a_13654_3177# a_14941_2935# 0
+C682 a_13415_934# a_12377_850# 0.00352f
+C683 a_29392_2903# a_29418_2939# 0.36952f
+C684 ck a_7650_140# 0
+C685 a_25530_1200# a_24390_1200# 0.00677f
+C686 a_28194_2935# a_27509_3296# 0.04109f
+C687 a_13415_934# a_15024_1200# 0.16839f
+C688 p5 vdd 0.83516f
+C689 a_23798_3291# p4 0
+C690 a_28764_140# a_24449_1018# 0.01604f
+C691 a_21943_3296# a_20240_3305# 0.00106f
+C692 a_19500_1200# a_19706_2935# 0
+C693 q5 a_12112_2903# 0.00403f
+C694 a_32766_2989# p3 0
+C695 q1 a_833_850# 0
+C696 a_12138_2939# q1 0
+C697 a_11852_3373# a_12495_2982# 0.00801f
+C698 a_16692_140# q2 0.00113f
+C699 a_7038_1200# a_8892_1200# 0.00105f
+C700 a_29937_2946# a_28560_1200# 0
+C701 a_15024_1200# a_15960_1200# 0.56335f
+C702 a_20778_2939# a_20240_3305# 0.0121f
+C703 a_17646_1200# vdd 2.81397f
+C704 a_16794_140# a_17220_140# 0.69705f
+C705 a_17952_1200# a_18258_140# 1.3227f
+C706 a_22037_3296# q2 0
+C707 q4 a_28560_1200# 0.00295f
+C708 mo5 a_32766_2989# 0
+C709 a_29706_3360# a_28880_3305# 0
+C710 a_29418_2939# a_29706_3360# 0.43707f
+C711 a_12420_1200# p4 0.01003f
+C712 a_11600_3305# a_14082_2935# 0.00324f
+C713 a_23283_3283# a_22985_850# 0
+C714 a_11600_3305# q2 0
+C715 a_29392_2903# a_28922_2899# 0.00159f
+C716 a_27402_140# p2 0.01417f
+C717 a_32221_2935# a_28880_3305# 0.00628f
+C718 p4 a_20240_3305# 0.00349f
+C719 q5 a_20492_3373# 0.00542f
+C720 a_29418_2939# a_32221_2935# 0
+C721 a_16690_2932# a_17584_2903# 0
+C722 a_28880_3305# q3 1.86106f
+C723 mo6 a_20282_2899# 0
+C724 a_29418_2939# q3 0.07369f
+C725 mo5 p3 0.63729f
+C726 a_34604_3373# a_35247_2982# 0.00801f
+C727 q5 a_18775_3296# 0
+C728 q1 a_7650_140# 0.0768f
+C729 a_32438_3291# a_33059_2957# 0.02013f
+C730 a_16277_3327# vdd 0.00298f
+C731 a_21195_2946# a_21066_3360# 0.01562f
+C732 ck a_2850_412# 0.00133f
+C733 a_32221_2935# mo4 0.00978f
+C734 a_28922_2899# a_29706_3360# 0.00105f
+C735 a_11642_2899# a_20240_3305# 0.02659f
+C736 a_25730_3283# a_26250_2939# 0.01142f
+C737 a_24126_2989# a_24357_2957# 0.00436f
+C738 a_13397_3296# vdd 0.39977f
+C739 a_36568_3373# a_36149_3296# 0.00174f
+C740 mo4 q3 1.04523f
+C741 a_24006_2987# a_24126_2989# 0.46325f
+C742 a_22294_3177# a_20282_2899# 0
+C743 a_30942_140# a_24449_1018# 0.6474f
+C744 a_13841_1018# a_11441_850# 0
+C745 a_3233_1018# vdd 0.88071f
+C746 a_16794_140# a_16692_140# 0.63286f
+C747 a_25632_1200# q4 0.00337f
+C748 a_13415_934# a_14941_2935# 0
+C749 a_16035_2921# q6 0.01709f
+C750 a_17610_2939# a_17898_3360# 0.43707f
+C751 a_4416_1200# a_3233_1018# 0.02254f
+C752 a_26058_3373# a_25730_3283# 0
+C753 a_32221_2935# a_28922_2899# 0
+C754 mo2 p5 0.00209f
+C755 a_11852_3373# a_12426_3360# 0.31978f
+C756 a_25530_1200# q3 0.02552f
+C757 a_28922_2899# q3 0.00907f
+C758 vdd a_13458_412# 0
+C759 q5 q3 0
+C760 a_15486_2989# p5 0
+C761 a_25964_3373# a_26250_2939# 0.41329f
+C762 a_17646_1200# a_17220_140# 0.00218f
+C763 a_30108_1200# q2 1.11709f
+C764 a_26769_2946# vdd 0.65072f
+C765 a_7038_1200# a_7548_140# 0
+C766 a_16035_2921# a_15779_2957# 0.43752f
+C767 a_28880_3305# p2 0.00101f
+C768 q6 q1 0
+C769 a_12420_1200# q2 0.00134f
+C770 a_24675_2921# p4 0
+C771 a_17584_2903# p4 0
+C772 a_26058_3373# a_25964_3373# 0.00716f
+C773 a_3233_1018# p0 0.03722f
+C774 p3 a_35307_2946# 0.003f
+C775 a_36055_3296# a_35409_2946# 0.00647f
+C776 a_20240_3305# q2 0
+C777 a_26224_2903# q4 0.00416f
+C778 mo4 p2 2.61912f
+C779 a_17610_2939# a_20240_3305# 0
+C780 a_17836_3360# q6 0
+C781 a_19706_2935# a_20282_2899# 0
+C782 p5 a_16692_140# 0
+C783 a_12555_2946# p4 0
+C784 a_27509_3296# q3 0
+C785 q5 a_22874_2935# 0.12324f
+C786 p3 a_36986_2935# 0.00212f
+C787 a_25330_2932# a_24675_2921# 0.00116f
+C788 a_13841_1018# a_19500_1200# 0.03024f
+C789 a_32997_2957# a_32646_2987# 0.00718f
+C790 a_13841_1018# a_20760_140# 0.65466f
+C791 a_18156_140# q2 0.53669f
+C792 a_19126_3177# a_19071_3058# 0.0046f
+C793 a_13415_934# a_14234_2935# 0
+C794 a_11600_3305# p5 0.00456f
+C795 a_32766_2989# a_33095_3347# 0.00411f
+C796 q5 a_17418_3373# 0
+C797 mo3 a_20232_140# 0.00631f
+C798 mo2 a_3233_1018# 1.19163f
+C799 a_17952_1200# a_15960_1200# 0.00176f
+C800 a_11600_2935# q6 0.00134f
+C801 a_11642_2899# a_12555_2946# 0.00225f
+C802 a_29418_2939# a_29644_3360# 0.0052f
+C803 a_13654_3177# a_13303_3296# 0.008f
+C804 q4 mo6 4.66402f
+C805 a_22874_2935# a_22722_2935# 0.18808f
+C806 a_2807_934# a_5352_1200# 0.00108f
+C807 a_8892_1200# a_10152_140# 0
+C808 a_16784_3283# mo6 0.0011f
+C809 a_17584_2903# q2 0
+C810 a_15366_2987# vdd 0.5695f
+C811 a_20334_140# vdd 0.72498f
+C812 a_17610_2939# a_17584_2903# 0.36952f
+C813 q4 a_22294_3177# 0.00301f
+C814 vdd a_34864_2903# 0.37521f
+C815 mo3 a_22049_850# 0.26508f
+C816 a_16886_3283# q6 0.00871f
+C817 a_1769_850# a_876_1200# 0.00362f
+C818 a_11600_3305# a_16277_3327# 0
+C819 a_28922_2899# a_29644_3360# 0
+C820 a_16794_140# a_18156_140# 0
+C821 a_13397_3296# a_11600_3305# 0.00633f
+C822 a_35116_3360# a_34890_2939# 0.0052f
+C823 a_13841_1018# a_19398_1200# 0
+C824 a_14922_1200# a_15024_1200# 1.55977f
+C825 a_20240_2935# a_20492_3373# 0
+C826 a_29835_2946# mo5 0.00363f
+C827 a_24455_3347# a_24126_2989# 0.00411f
+C828 a_26250_2939# a_20282_2899# 0.00223f
+C829 vdd a_9726_140# 0.72455f
+C830 a_9624_140# a_7650_140# 0.00135f
+C831 q5 a_25730_3283# 0.0117f
+C832 a_25730_3283# a_25530_1200# 0
+C833 a_24023_934# p4 0.0081f
+C834 a_28560_1200# a_24449_1018# 0.03992f
+C835 mo5 a_29132_3373# 0.00434f
+C836 a_11852_3373# q1 0
+C837 a_31362_2935# a_30934_3177# 0.12081f
+C838 vdd a_28866_140# 0
+C839 a_26538_3360# mo5 0.001f
+C840 a_36055_3296# a_36406_3177# 0.008f
+C841 a_23377_3283# mo6 0.00823f
+C842 a_34370_3283# a_34698_3373# 0
+C843 a_26568_1200# a_26250_2939# 0
+C844 a_12495_2982# vdd 0.0013f
+C845 a_20334_140# a_20752_2903# 0
+C846 a_16784_3283# a_17090_3283# 0.00133f
+C847 q5 a_25964_3373# 0.0019f
+C848 a_17324_3373# vdd 0.92158f
+C849 mo4 a_34890_2939# 0
+C850 p0 a_9726_140# 0
+C851 q5 a_19500_1200# 0
+C852 p4 a_24390_1200# 0.0081f
+C853 a_1812_1200# a_1769_850# 0.48374f
+C854 a_2807_934# vdd 0.86496f
+C855 a_8790_1200# vdd 0.99077f
+C856 a_25330_2932# a_24023_934# 0
+C857 a_32221_2935# a_32438_3291# 0.27021f
+C858 a_12112_2903# p4 0
+C859 a_2807_934# a_4416_1200# 0.16839f
+C860 a_17646_1200# a_18156_140# 0
+C861 a_27509_3296# a_25730_3283# 0
+C862 a_32438_3291# q3 0.02162f
+C863 a_28922_2899# a_34890_2939# 0.00223f
+C864 a_23921_578# a_23028_1200# 0.00203f
+C865 a_21195_2946# a_22049_850# 0
+C866 a_15486_2989# a_15366_2987# 0.46325f
+C867 a_28880_2935# vdd 0.00968f
+C868 p3 a_35247_2982# 0
+C869 a_18869_3296# a_18129_2946# 0.26905f
+C870 a_18869_3296# a_19554_2935# 0.04109f
+C871 mo6 a_24419_2957# 0
+C872 a_14922_1200# a_14941_2935# 0
+C873 a_27402_140# a_28254_1200# 0.00916f
+C874 a_25632_1200# a_24449_1018# 0.02254f
+C875 a_20492_3373# a_20778_2939# 0.41329f
+C876 a_11852_3373# a_11600_2935# 0
+C877 a_31096_3373# mo5 0
+C878 a_12112_2903# a_11642_2899# 0.00159f
+C879 a_18129_2946# mo6 0
+C880 a_26476_3360# a_26250_2939# 0.0052f
+C881 a_26568_1200# a_27402_140# 0.22441f
+C882 mo2 a_9726_140# 0.05582f
+C883 a_27509_3296# a_25964_3373# 0
+C884 a_17584_2903# p5 0
+C885 ck a_5352_1200# 1.20361f
+C886 a_13415_934# a_13313_578# 0.27018f
+C887 a_24023_934# q2 1.44352f
+C888 mo6 a_12377_850# 0
+C889 mo3 q6 0
+C890 a_27415_3296# a_25730_3283# 0
+C891 a_30879_3058# a_30677_3296# 0.00668f
+C892 a_14941_2935# a_14643_3283# 0.11583f
+C893 a_24126_2989# vdd 0.10049f
+C894 a_15717_2957# a_14941_2935# 0
+C895 a_15024_1200# mo6 0
+C896 vdd a_12426_3360# 0.00875f
+C897 q5 a_19071_3058# 0.00109f
+C898 a_12555_2946# p5 0
+C899 a_11642_2899# a_20492_3373# 0
+C900 a_11600_3305# a_15366_2987# 0.00166f
+C901 q4 a_26250_2939# 0.07392f
+C902 a_15158_3291# a_13415_934# 0
+C903 a_30840_140# a_24449_1018# 0.01634f
+C904 a_11642_2899# a_18775_3296# 0
+C905 a_34166_3283# a_33970_2932# 0.00339f
+C906 a_23581_2935# a_24126_2989# 0
+C907 a_28880_3305# a_20282_2899# 0.02659f
+C908 a_29418_2939# a_20282_2899# 0
+C909 a_24390_1200# q2 0.01695f
+C910 a_34166_3283# q4 0.00871f
+C911 mo2 a_2807_934# 0.51458f
+C912 mo2 a_8790_1200# 0
+C913 a_12138_2939# q6 0.00433f
+C914 a_28880_3305# a_28254_1200# 0
+C915 p4 q3 0.08673f
+C916 mo5 a_24357_2957# 0
+C917 mo5 a_27766_3177# 0.00202f
+C918 a_18129_2946# a_17090_3283# 0.00262f
+C919 a_36055_3296# a_34370_3283# 0
+C920 a_36351_3058# a_35409_2946# 0
+C921 mo5 a_24006_2987# 0.00206f
+C922 a_36149_3296# q3 0.00568f
+C923 a_34604_3373# vdd 0.92144f
+C924 mo6 a_24449_1018# 0
+C925 vdd a_30006_1200# 0.99082f
+C926 a_5352_1200# q1 0.06308f
+C927 vdd p1 0.31886f
+C928 mo4 a_28254_1200# 0.99499f
+C929 a_19706_2935# a_19554_2935# 0.18808f
+C930 a_15158_3291# a_15815_3347# 0.00247f
+C931 a_31923_3283# a_31514_2935# 0.00104f
+C932 a_29392_2903# q2 0
+C933 a_14234_2935# a_14643_3283# 0.00104f
+C934 q5 a_20282_2899# 0.12146f
+C935 a_31362_2935# vdd 0.1583f
+C936 a_15024_1200# a_15858_1200# 0.59869f
+C937 a_28922_2899# a_20282_2899# 0.05594f
+C938 mo4 a_26568_1200# 0.05351f
+C939 vdd a_35178_3360# 0.00875f
+C940 a_29835_2946# a_29132_3373# 0.02432f
+C941 a_25330_2932# q3 0
+C942 a_13397_3296# a_12555_2946# 0.00308f
+C943 a_11600_3305# a_12495_2982# 0
+C944 a_27402_140# q4 0.00241f
+C945 a_17610_2939# a_18775_3296# 0.43239f
+C946 a_4314_1200# a_5352_1200# 0.00159f
+C947 a_14941_2935# mo6 0.00479f
+C948 a_26568_1200# a_25530_1200# 0.00159f
+C949 a_22874_2935# p4 0
+C950 ck vdd 1.70475f
+C951 a_3174_1200# a_5352_1200# 0
+C952 a_4416_1200# ck 1.49484f
+C953 a_5250_1200# a_5352_1200# 1.04493f
+C954 a_26607_2982# mo5 0
+C955 vdd a_23028_1200# 1.02903f
+C956 a_20334_140# a_20240_3305# 0
+C957 q4 a_35116_3360# 0
+C958 a_14737_3283# q6 0
+C959 q3 q2 2.12386f
+C960 a_27509_3296# a_20282_2899# 0.01125f
+C961 a_21297_2946# a_21066_3360# 0.12701f
+C962 a_30108_1200# a_28866_140# 0
+C963 a_6612_140# a_7548_140# 0.00677f
+C964 p0 ck 0.20871f
+C965 a_19126_3177# a_18129_2946# 0.03093f
+C966 a_19126_3177# a_19554_2935# 0.12081f
+C967 a_23581_2935# a_23028_1200# 0
+C968 p1 a_17220_140# 0.00296f
+C969 a_17324_3373# a_17898_3360# 0.31978f
+C970 a_16035_2921# vdd 0.96825f
+C971 q6 a_15779_2957# 0.00458f
+C972 a_2705_578# a_3233_1018# 0.01192f
+C973 a_18869_3296# a_17952_1200# 0
+C974 a_13816_3373# vdd 0
+C975 a_29418_2939# a_29937_2946# 0.34102f
+C976 a_29937_2946# a_28880_3305# 0.00329f
+C977 q4 a_28880_3305# 3.91353f
+C978 a_29418_2939# q4 0
+C979 a_25632_1200# a_26466_1200# 0.59869f
+C980 p4 a_11441_850# 0.01001f
+C981 a_17952_1200# mo6 0
+C982 a_21066_3360# vdd 0.00875f
+C983 q5 a_26476_3360# 0
+C984 a_25632_1200# a_26667_2946# 0
+C985 a_30934_3177# mo5 0.00223f
+C986 a_14234_2935# mo6 0
+C987 a_11600_3305# a_12426_3360# 0
+C988 a_12112_2903# p5 0
+C989 a_27415_3296# a_20282_2899# 0
+C990 a_29937_2946# a_30583_3296# 0.00647f
+C991 vdd q1 4.02766f
+C992 a_4416_1200# q1 0.04443f
+C993 a_11852_3373# a_12138_2939# 0.41329f
+C994 mo4 a_33970_2932# 0.10391f
+C995 mo4 q4 0.1605f
+C996 p2 q2 0.20871f
+C997 a_36351_3058# a_36406_3177# 0.0046f
+C998 mo2 ck 1.45793f
+C999 a_28922_2899# a_33970_2932# 0
+C1000 q4 a_25530_1200# 0.00317f
+C1001 a_13415_934# a_15960_1200# 0.00108f
+C1002 a_25730_3283# p4 0.00239f
+C1003 a_17836_3360# vdd 0
+C1004 a_4314_1200# vdd 0.99103f
+C1005 q5 q4 0.17559f
+C1006 a_4314_1200# a_4416_1200# 1.55977f
+C1007 a_28922_2899# q4 0.11732f
+C1008 a_29937_2946# a_28922_2899# 0
+C1009 p1 a_16692_140# 0
+C1010 a_33315_2921# a_33204_2957# 0
+C1011 p0 q1 2.71104f
+C1012 a_26224_2903# a_26667_2946# 0.02242f
+C1013 a_28922_2899# a_35409_2946# 0.0021f
+C1014 a_3174_1200# vdd 1.241f
+C1015 a_30879_3058# q3 0
+C1016 a_27300_140# q3 0.00113f
+C1017 q5 a_16784_3283# 0
+C1018 a_5250_1200# vdd 0.97936f
+C1019 a_15924_2957# a_15366_2987# 0.00733f
+C1020 a_20752_2903# a_21066_3360# 0.00463f
+C1021 vdd a_33204_2957# 0.01118f
+C1022 p4 a_25964_3373# 0
+C1023 a_4416_1200# a_5250_1200# 0.59869f
+C1024 a_23798_3291# a_24126_2989# 0.40161f
+C1025 a_13841_1018# a_12377_850# 0.00113f
+C1026 a_11600_2935# vdd 0.00968f
+C1027 a_22722_2935# q4 0.00126f
+C1028 a_23283_3283# mo6 0.26939f
+C1029 a_12657_2946# a_12377_850# 0
+C1030 a_19500_1200# p4 0.00273f
+C1031 a_15486_2989# a_16035_2921# 0.05733f
+C1032 a_25330_2932# a_25730_3283# 0.17164f
+C1033 a_13841_1018# a_15024_1200# 0.02254f
+C1034 mo5 a_32017_3283# 0.00823f
+C1035 a_22049_850# a_23921_578# 0.00568f
+C1036 a_11441_850# q2 0
+C1037 a_17952_1200# a_19706_2935# 0
+C1038 a_17220_140# q1 0.06814f
+C1039 a_25730_3283# a_25526_3283# 0.00209f
+C1040 a_34064_3283# a_33970_2932# 0.00565f
+C1041 a_34064_3283# q4 0.0121f
+C1042 a_27509_3296# q4 0.00815f
+C1043 mo5 a_25424_3283# 0.00147f
+C1044 mo2 q1 1.18655f
+C1045 a_19500_1200# a_11642_2899# 0
+C1046 a_13782_1200# a_12377_850# 0.00177f
+C1047 a_6084_140# a_5352_1200# 0.23633f
+C1048 a_15486_2989# q1 0
+C1049 a_24126_2989# a_20240_3305# 0.00131f
+C1050 a_17324_3373# a_17584_2903# 0.75507f
+C1051 a_25330_2932# a_25964_3373# 0
+C1052 a_36149_3296# a_34890_2939# 0.01529f
+C1053 a_33315_2921# a_32766_2989# 0.05733f
+C1054 a_11852_3373# q6 0.00485f
+C1055 a_16886_3283# vdd 0
+C1056 a_7344_1200# a_8892_1200# 0.33282f
+C1057 vdd a_31368_140# 0.00408f
+C1058 p2 a_27300_140# 0
+C1059 q5 a_23377_3283# 0
+C1060 a_15158_3291# a_14643_3283# 0
+C1061 a_4314_1200# mo2 0
+C1062 a_30108_1200# a_30006_1200# 1.56547f
+C1063 a_25730_3283# q2 0
+C1064 a_32766_2989# vdd 0.10027f
+C1065 a_3174_1200# mo2 0
+C1066 a_11600_3305# a_16035_2921# 0
+C1067 a_33315_2921# p3 0
+C1068 a_18869_3296# a_18027_2946# 0.00308f
+C1069 a_11600_3305# a_13816_3373# 0
+C1070 a_19398_1200# p4 0.00365f
+C1071 a_22239_3058# q4 0
+C1072 a_16692_140# q1 0.03619f
+C1073 mo2 a_5250_1200# 0
+C1074 a_25964_3373# q2 0
+C1075 a_34166_3283# a_34370_3283# 0.00209f
+C1076 a_33315_2921# mo5 0
+C1077 a_18027_2946# mo6 0
+C1078 p3 vdd 0.43955f
+C1079 a_28346_2935# a_28880_3305# 0
+C1080 a_28764_140# a_28560_1200# 0.04611f
+C1081 a_19126_3177# a_17952_1200# 0
+C1082 a_27402_140# a_24449_1018# 0.02096f
+C1083 a_19500_1200# q2 0.03632f
+C1084 a_20760_140# q2 0
+C1085 a_21943_3296# a_20282_2899# 0
+C1086 a_11600_3305# q1 0
+C1087 a_29835_2946# a_30934_3177# 0
+C1088 mo5 vdd 0.86202f
+C1089 mo6 a_22985_850# 0.0027f
+C1090 a_6186_140# a_3233_1018# 0.02096f
+C1091 a_24675_2921# a_24126_2989# 0.05733f
+C1092 a_11642_2899# a_19071_3058# 0
+C1093 p1 a_18156_140# 0.08131f
+C1094 mo6 a_13313_578# 0
+C1095 a_32646_2987# a_28880_3305# 0.00166f
+C1096 q5 a_24419_2957# 0.00458f
+C1097 a_28346_2935# mo4 0
+C1098 a_20778_2939# a_20282_2899# 0.00449f
+C1099 a_36406_3177# a_28922_2899# 0.00461f
+C1100 q5 a_18129_2946# 0.03172f
+C1101 q5 a_19554_2935# 0.00444f
+C1102 a_23581_2935# mo5 0.00263f
+C1103 vdd a_9624_140# 0.00398f
+C1104 a_26769_2946# q3 0
+C1105 a_2807_934# a_2705_578# 0.27018f
+C1106 a_20232_140# vdd 0.00398f
+C1107 q5 a_12377_850# 0
+C1108 p4 a_20282_2899# 0
+C1109 a_7344_1200# a_7548_140# 0.04611f
+C1110 mo4 a_32646_2987# 0.00523f
+C1111 a_21135_2982# vdd 0.0013f
+C1112 a_12555_2946# a_12426_3360# 0.01562f
+C1113 a_28346_2935# a_28922_2899# 0
+C1114 q5 a_20586_3373# 0
+C1115 vdd a_6084_140# 0.00406f
+C1116 q5 a_15024_1200# 0
+C1117 a_15158_3291# mo6 0
+C1118 a_21297_2946# mo3 0
+C1119 p5 a_11441_850# 0
+C1120 a_23028_1200# a_20240_3305# 0
+C1121 a_21297_2946# a_22049_850# 0
+C1122 a_4416_1200# a_6084_140# 0.0035f
+C1123 a_28922_2899# a_32646_2987# 0
+C1124 a_28880_3305# a_24449_1018# 0
+C1125 a_24006_2987# a_24357_2957# 0.00718f
+C1126 a_11642_2899# a_20282_2899# 0.05594f
+C1127 a_11600_3305# a_11600_2935# 0.01485f
+C1128 a_17584_2903# p1 0
+C1129 a_17952_1200# a_13841_1018# 0.03992f
+C1130 a_17090_3283# a_18027_2946# 0.0019f
+C1131 a_19398_1200# q2 0.02403f
+C1132 vdd a_35307_2946# 0.287f
+C1133 a_13841_1018# a_14234_2935# 0
+C1134 a_30942_140# a_28560_1200# 0.00162f
+C1135 a_22049_850# vdd 0.47668f
+C1136 mo3 vdd 0.6965f
+C1137 a_17836_3360# a_17898_3360# 0
+C1138 a_25330_2932# a_20282_2899# 0
+C1139 a_12420_1200# q1 0.09005f
+C1140 a_32438_3291# q4 0.00234f
+C1141 a_14922_1200# a_13415_934# 0.19238f
+C1142 mo4 a_24449_1018# 1.17915f
+C1143 p0 a_6084_140# 0
+C1144 a_29775_2982# mo5 0
+C1145 a_20334_140# a_20492_3373# 0
+C1146 a_21066_3360# a_20240_3305# 0
+C1147 a_28346_2935# a_27509_3296# 0.08776f
+C1148 a_24917_3327# q5 0.0014f
+C1149 a_30934_3177# a_31096_3373# 0.00188f
+C1150 q1 a_20240_3305# 0
+C1151 a_14922_1200# a_15960_1200# 0.00159f
+C1152 a_13782_1200# a_14234_2935# 0
+C1153 q5 a_24449_1018# 0
+C1154 a_25530_1200# a_24449_1018# 0
+C1155 a_13654_3177# mo6 0
+C1156 vdd a_36986_2935# 0.3146f
+C1157 a_12138_2939# vdd 0.4729f
+C1158 a_13415_934# a_14643_3283# 0
+C1159 vdd a_833_850# 0.47511f
+C1160 a_21135_2982# a_20752_2903# 0.00333f
+C1161 a_12112_2903# a_12495_2982# 0.00333f
+C1162 a_16690_2932# a_16784_3283# 0.00565f
+C1163 a_26667_2946# a_26250_2939# 0.37583f
+C1164 mo2 a_9624_140# 0.00631f
+C1165 a_18156_140# q1 0
+C1166 a_15158_3291# a_17090_3283# 0
+C1167 mo2 a_6084_140# 0.00671f
+C1168 a_20282_2899# q2 0
+C1169 a_3233_1018# a_11441_850# 0
+C1170 a_31362_2935# a_30677_3296# 0.04109f
+C1171 mo4 a_34370_3283# 0.00607f
+C1172 q5 a_14941_2935# 1.13291f
+C1173 a_36834_2935# a_28922_2899# 0.00625f
+C1174 a_34864_2903# q3 0.00413f
+C1175 vdd a_33095_3347# 0
+C1176 a_28254_1200# q2 0.0859f
+C1177 a_19500_1200# a_17646_1200# 0.00105f
+C1178 q4 a_20778_2939# 0.07369f
+C1179 a_21297_2946# a_21195_2946# 0.47795f
+C1180 mo3 a_17220_140# 0.01521f
+C1181 a_26568_1200# q2 1.20361f
+C1182 a_19126_3177# a_18027_2946# 0
+C1183 vdd a_7650_140# 0
+C1184 a_28922_2899# a_34370_3283# 0
+C1185 a_21004_3360# a_20282_2899# 0
+C1186 q4 p4 4.51879f
+C1187 a_29835_2946# vdd 0.28759f
+C1188 a_21195_2946# vdd 0.28746f
+C1189 a_30108_1200# a_31368_140# 0
+C1190 a_27402_140# a_26466_1200# 0.00677f
+C1191 a_15924_2957# a_16035_2921# 0
+C1192 a_28866_140# q3 0.0768f
+C1193 a_30942_140# a_30840_140# 0.63101f
+C1194 a_24126_2989# a_24390_1200# 0
+C1195 a_26667_2946# a_27402_140# 0
+C1196 a_25730_3283# a_26769_2946# 0.00262f
+C1197 a_2705_578# ck 0.06455f
+C1198 a_23581_2935# a_21195_2946# 0
+C1199 a_29132_3373# vdd 0.92208f
+C1200 a_7038_1200# a_3233_1018# 0
+C1201 a_36149_3296# a_35409_2946# 0.26905f
+C1202 a_12112_2903# a_12426_3360# 0.00463f
+C1203 a_26538_3360# vdd 0.00875f
+C1204 a_12657_2946# a_13303_3296# 0.00647f
+C1205 p0 a_7650_140# 0.03954f
+C1206 mo2 a_833_850# 0
+C1207 a_13415_934# mo6 0
+C1208 mo4 a_24066_412# 0.02506f
+C1209 q5 a_17952_1200# 0
+C1210 a_14737_3283# vdd 0.00826f
+C1211 a_12555_2946# q1 0
+C1212 q5 a_14234_2935# 0.00479f
+C1213 a_25330_2932# q4 0
+C1214 q6 vdd 8.29297f
+C1215 a_34064_3283# a_34370_3283# 0.00133f
+C1216 a_17646_1200# a_19398_1200# 0.00677f
+C1217 a_26769_2946# a_25964_3373# 0.097f
+C1218 mo3 a_16692_140# 0.00671f
+C1219 a_15960_1200# mo6 0
+C1220 a_23798_3291# mo5 0
+C1221 a_30108_1200# mo5 0
+C1222 vdd a_15779_2957# 0.17998f
+C1223 mo3 a_11600_3305# 0
+C1224 vdd a_2850_412# 0
+C1225 a_21195_2946# a_20752_2903# 0.02242f
+C1226 a_26568_1200# a_27300_140# 0.23633f
+C1227 mo2 a_7650_140# 0.06552f
+C1228 p2 a_28866_140# 0.03954f
+C1229 a_13841_1018# a_13313_578# 0.01192f
+C1230 a_26667_2946# a_28880_3305# 0
+C1231 a_33059_2957# a_33204_2957# 0.00161f
+C1232 q4 q2 0.00619f
+C1233 a_2705_578# q1 0.03849f
+C1234 a_36568_3373# p3 0
+C1235 a_24023_934# a_23028_1200# 0.00242f
+C1236 a_29937_2946# q2 0
+C1237 a_12657_2946# a_13313_578# 0
+C1238 a_19288_3373# vdd 0
+C1239 mo1 ck 0.31153f
+C1240 a_31096_3373# vdd 0
+C1241 vdd a_35247_2982# 0.0013f
+C1242 a_32438_3291# a_32646_2987# 0.18972f
+C1243 a_27711_3058# a_27509_3296# 0.00668f
+C1244 a_12138_2939# a_11600_3305# 0.0121f
+C1245 a_13415_934# a_15858_1200# 0
+C1246 mo4 a_26466_1200# 0
+C1247 a_29775_2982# a_29132_3373# 0.00801f
+C1248 q5 a_23283_3283# 0.06937f
+C1249 a_13782_1200# a_13313_578# 0.01063f
+C1250 a_17324_3373# a_17418_3373# 0.00716f
+C1251 a_24126_2989# q3 0
+C1252 a_15960_1200# a_15858_1200# 1.04493f
+C1253 a_25530_1200# a_26466_1200# 0.00677f
+C1254 a_11441_850# a_9726_140# 0.0102f
+C1255 mo2 q6 0
+C1256 q5 a_26667_2946# 0
+C1257 a_24390_1200# a_23028_1200# 0
+C1258 a_3174_1200# a_2705_578# 0.01063f
+C1259 vdd a_22456_3373# 0
+C1260 a_15486_2989# q6 0.00305f
+C1261 p4 a_24419_2957# 0
+C1262 a_21135_2982# a_20240_3305# 0
+C1263 a_13841_1018# a_18258_140# 0.01711f
+C1264 a_33557_3327# a_28880_3305# 0
+C1265 mo3 a_12420_1200# 0
+C1266 a_22037_3296# a_21195_2946# 0.00308f
+C1267 a_18129_2946# p4 0
+C1268 a_32766_2989# a_33059_2957# 0.39912f
+C1269 mo2 a_2850_412# 0.02506f
+C1270 q5 a_13303_3296# 0
+C1271 a_15486_2989# a_15779_2957# 0.39912f
+C1272 a_19500_1200# a_20334_140# 0.35018f
+C1273 a_27766_3177# vdd 0.24427f
+C1274 a_20334_140# a_20760_140# 0.07847f
+C1275 a_33275_3391# a_28880_3305# 0
+C1276 a_11642_2899# a_11946_3373# 0
+C1277 vdd a_24357_2957# 0.00343f
+C1278 a_24675_2921# mo5 0.19576f
+C1279 p4 a_12377_850# 0.0082f
+C1280 mo4 a_33557_3327# 0
+C1281 a_36406_3177# a_36149_3296# 0.29858f
+C1282 a_22049_850# a_20240_3305# 0
+C1283 mo3 a_20240_3305# 0
+C1284 a_34604_3373# q3 0.00556f
+C1285 a_30006_1200# q3 0.02787f
+C1286 a_32221_2935# a_31362_2935# 0
+C1287 vdd a_27828_140# 0.00436f
+C1288 a_15024_1200# p4 0.00351f
+C1289 a_11642_2899# a_18129_2946# 0.0021f
+C1290 a_14922_1200# a_14643_3283# 0
+C1291 a_11642_2899# a_19554_2935# 0.00625f
+C1292 a_13654_3177# a_13841_1018# 0
+C1293 a_24006_2987# vdd 0.56881f
+C1294 a_30879_3058# q4 0
+C1295 a_34890_2939# a_34864_2903# 0.36952f
+C1296 a_30879_3058# a_29937_2946# 0
+C1297 a_13654_3177# a_12657_2946# 0.03093f
+C1298 a_31362_2935# q3 0.00126f
+C1299 mo4 a_33275_3391# 0
+C1300 a_11852_3373# vdd 0.92208f
+C1301 p3 a_33059_2957# 0
+C1302 mo4 a_22985_850# 0.00255f
+C1303 a_23581_2935# a_24357_2957# 0
+C1304 a_13654_3177# a_13599_3058# 0.0046f
+C1305 a_26667_2946# a_27509_3296# 0.00308f
+C1306 a_35178_3360# q3 0.00156f
+C1307 mo3 a_18156_140# 0.01921f
+C1308 a_26769_2946# a_20282_2899# 0.0021f
+C1309 a_11600_3305# a_14737_3283# 0.00521f
+C1310 mo5 a_33059_2957# 0
+C1311 a_30840_140# a_28560_1200# 0.00173f
+C1312 a_23581_2935# a_24006_2987# 0.0047f
+C1313 a_34370_3283# a_32438_3291# 0
+C1314 q5 a_18027_2946# 0.26087f
+C1315 a_11600_3305# q6 3.93897f
+C1316 a_3233_1018# a_10152_140# 0.65466f
+C1317 a_6186_140# ck 1.65138f
+C1318 q5 a_22985_850# 0
+C1319 a_26568_1200# a_26769_2946# 0
+C1320 q5 a_13313_578# 0
+C1321 a_11600_3305# a_15779_2957# 0
+C1322 a_31514_2935# a_28880_3305# 0.01677f
+C1323 mo5 a_30677_3296# 0.00561f
+C1324 a_21066_3360# a_20492_3373# 0.31978f
+C1325 a_23028_1200# q3 0.00134f
+C1326 a_27415_3296# a_26667_2946# 0.01058f
+C1327 a_29835_2946# a_30108_1200# 0
+C1328 p4 a_24449_1018# 0.00341f
+C1329 a_7038_1200# a_8790_1200# 0.00677f
+C1330 a_19398_1200# a_20334_140# 0.00677f
+C1331 a_26607_2982# vdd 0.0013f
+C1332 a_16784_3283# p5 0.00331f
+C1333 a_17610_2939# a_18129_2946# 0.34102f
+C1334 a_18129_2946# q2 0
+C1335 a_27402_140# a_28764_140# 0
+C1336 a_17898_3360# q6 0
+C1337 q5 a_15158_3291# 0.02526f
+C1338 a_12377_850# q2 0.00873f
+C1339 a_28346_2935# q2 0
+C1340 a_26224_2903# a_25632_1200# 0
+C1341 a_15024_1200# q2 0.04443f
+C1342 a_14941_2935# p4 0.00133f
+C1343 a_21195_2946# a_20240_3305# 0.00326f
+C1344 a_31514_2935# a_28922_2899# 0
+C1345 a_13841_1018# a_13415_934# 1.51155f
+C1346 a_25730_3283# a_24126_2989# 0
+C1347 a_6186_140# q1 0.52274f
+C1348 a_12657_2946# a_13415_934# 0
+C1349 a_22037_3296# a_22456_3373# 0.00174f
+C1350 a_36834_2935# a_36149_3296# 0.04109f
+C1351 a_30934_3177# vdd 0.24423f
+C1352 a_22874_2935# a_23028_1200# 0
+C1353 a_28194_2935# mo5 0.00175f
+C1354 vdd a_23921_578# 0.56423f
+C1355 a_22092_1200# a_22985_850# 0.00362f
+C1356 a_14941_2935# a_11642_2899# 0
+C1357 a_13841_1018# a_15960_1200# 0.01966f
+C1358 a_14643_3283# mo6 0
+C1359 a_24023_934# mo5 0
+C1360 a_25632_1200# mo6 0
+C1361 a_36149_3296# a_34370_3283# 0
+C1362 a_13782_1200# a_13415_934# 2.03977f
+C1363 a_15717_2957# mo6 0
+C1364 a_12138_2939# a_12555_2946# 0.37583f
+C1365 a_13654_3177# q5 0.00547f
+C1366 a_23581_2935# a_23921_578# 0
+C1367 a_26769_2946# q4 0.02647f
+C1368 a_1769_850# a_3233_1018# 0.00113f
+C1369 a_13782_1200# a_15960_1200# 0
+C1370 a_24449_1018# q2 0.15918f
+C1371 a_32221_2935# a_33204_2957# 0
+C1372 a_6186_140# a_5250_1200# 0.00677f
+C1373 a_24455_3347# vdd 0
+C1374 a_33059_2957# a_33095_3347# 0.00399f
+C1375 a_16794_140# a_15024_1200# 0
+C1376 a_33204_2957# q3 0
+C1377 a_17952_1200# p4 0.00354f
+C1378 ck a_11441_850# 0
+C1379 mo4 a_28764_140# 0.01921f
+C1380 a_14234_2935# p4 0
+C1381 a_14922_1200# a_15858_1200# 0.00677f
+C1382 mo5 a_24390_1200# 0
+C1383 vdd a_5352_1200# 0.46712f
+C1384 a_11852_3373# a_11600_3305# 0.28068f
+C1385 a_4416_1200# a_5352_1200# 0.56335f
+C1386 a_26224_2903# mo6 0
+C1387 a_14941_2935# a_14082_2935# 0
+C1388 a_14941_2935# q2 0
+C1389 a_2705_578# a_833_850# 0.00568f
+C1390 a_28866_140# a_28254_1200# 0.00554f
+C1391 a_11642_2899# a_14234_2935# 0
+C1392 a_10152_140# a_9726_140# 0.07847f
+C1393 a_32017_3283# vdd 0
+C1394 a_19500_1200# p1 0
+C1395 a_24023_934# a_22049_850# 0
+C1396 a_25424_3283# vdd 0.00101f
+C1397 a_17584_2903# q6 0
+C1398 p0 a_5352_1200# 0
+C1399 a_18869_3296# mo6 0
+C1400 a_34604_3373# a_34890_2939# 0.41329f
+C1401 a_29392_2903# mo5 0.0025f
+C1402 p5 a_12377_850# 0
+C1403 a_30942_140# a_28880_3305# 0
+C1404 a_31368_140# q3 0
+C1405 a_29835_2946# a_30677_3296# 0.00308f
+C1406 a_32221_2935# a_32766_2989# 0
+C1407 a_31923_3283# a_28880_3305# 0.12139f
+C1408 a_35178_3360# a_34890_2939# 0.43707f
+C1409 a_15024_1200# p5 0
+C1410 a_7038_1200# ck 0.0859f
+C1411 a_28880_2935# a_20282_2899# 0
+C1412 a_22456_3373# a_20240_3305# 0
+C1413 a_32766_2989# q3 0.00924f
+C1414 a_23798_3291# a_24006_2987# 0.18972f
+C1415 q1 a_11441_850# 1.39587f
+C1416 q5 a_13415_934# 0
+C1417 a_24635_3391# vdd 0
+C1418 a_12555_2946# q6 0.00318f
+C1419 a_23283_3283# p4 0
+C1420 a_3233_1018# a_6612_140# 0.01987f
+C1421 a_30942_140# mo4 0.05337f
+C1422 a_29132_3373# a_30677_3296# 0
+C1423 a_27300_140# a_24449_1018# 0.0103f
+C1424 a_31923_3283# mo4 0.00146f
+C1425 mo5 a_29706_3360# 0.001f
+C1426 a_17952_1200# q2 0.39781f
+C1427 a_21297_2946# vdd 0.65072f
+C1428 mo6 a_22294_3177# 0
+C1429 a_33970_2932# a_34864_2903# 0
+C1430 a_15924_2957# a_15779_2957# 0.00161f
+C1431 a_32221_2935# p3 0
+C1432 q5 a_15960_1200# 0
+C1433 a_14234_2935# a_14082_2935# 0.18808f
+C1434 a_14234_2935# q2 0
+C1435 mo2 a_5352_1200# 0.05351f
+C1436 q4 a_34864_2903# 0
+C1437 mo1 a_833_850# 0.26574f
+C1438 p3 q3 0.04183f
+C1439 a_33315_2921# vdd 0.96759f
+C1440 a_32221_2935# mo5 0.22898f
+C1441 a_21135_2982# a_20492_3373# 0.00801f
+C1442 a_35409_2946# a_34864_2903# 0.01f
+C1443 a_24006_2987# a_20240_3305# 0.00166f
+C1444 mo5 q3 2.78336f
+C1445 a_31923_3283# a_28922_2899# 0
+C1446 a_24066_412# q2 0.00133f
+C1447 a_24126_2989# a_20282_2899# 0
+C1448 a_18869_3296# a_17090_3283# 0
+C1449 q5 a_15815_3347# 0
+C1450 mo6 a_15858_1200# 0.00102f
+C1451 a_4416_1200# vdd 0.6034f
+C1452 a_7038_1200# q1 0.79054f
+C1453 a_17090_3283# mo6 0.00631f
+C1454 a_12138_2939# a_12112_2903# 0.36952f
+C1455 a_18869_3296# a_19706_2935# 0.08776f
+C1456 a_11484_1200# p4 0.01068f
+C1457 a_23581_2935# vdd 0.46611f
+C1458 a_19500_1200# q1 1.11709f
+C1459 a_20760_140# q1 0.03445f
+C1460 a_6186_140# a_6084_140# 0.63286f
+C1461 a_13458_412# a_12377_850# 0.0194f
+C1462 a_2705_578# a_2850_412# 0.43411f
+C1463 a_11642_2899# a_13303_3296# 0
+C1464 a_19706_2935# mo6 0
+C1465 a_14941_2935# p5 0.00169f
+C1466 a_31096_3373# a_30677_3296# 0.00174f
+C1467 a_17952_1200# a_16794_140# 0
+C1468 a_27402_140# a_28560_1200# 0
+C1469 a_18027_2946# p4 0
+C1470 p0 vdd 0.31818f
+C1471 a_21297_2946# a_20752_2903# 0.01f
+C1472 a_11484_1200# a_11642_2899# 0
+C1473 a_4416_1200# p0 0
+C1474 a_1812_1200# a_876_1200# 0.00677f
+C1475 p4 a_22985_850# 0.0082f
+C1476 mo5 p2 0
+C1477 a_23283_3283# q2 0
+C1478 a_14922_1200# a_13841_1018# 0
+C1479 a_11642_2899# a_12364_3360# 0
+C1480 a_35307_2946# q3 0.25634f
+C1481 a_24675_2921# a_24006_2987# 0.09261f
+C1482 a_30108_1200# a_30934_3177# 0
+C1483 a_30006_1200# a_28254_1200# 0.00677f
+C1484 p4 a_13313_578# 0.00319f
+C1485 a_20752_2903# vdd 0.37531f
+C1486 a_22049_850# q3 0
+C1487 a_26466_1200# q2 0.08209f
+C1488 a_11642_2899# a_18027_2946# 0.00321f
+C1489 a_26667_2946# q2 0
+C1490 a_28880_2935# q4 0
+C1491 vdd a_17220_140# 0.00436f
+C1492 a_29775_2982# vdd 0.0013f
+C1493 a_2807_934# a_1769_850# 0.00352f
+C1494 a_13782_1200# a_14922_1200# 0.00677f
+C1495 a_13841_1018# a_14643_3283# 0
+C1496 mo4 a_32997_2957# 0
+C1497 mo2 vdd 0.69547f
+C1498 a_26224_2903# a_26250_2939# 0.36952f
+C1499 a_19126_3177# a_18869_3296# 0.29858f
+C1500 q3 a_36986_2935# 0.00155f
+C1501 a_15158_3291# p4 0
+C1502 a_19398_1200# q1 0.19941f
+C1503 a_15486_2989# vdd 0.10105f
+C1504 mo2 a_4416_1200# 0.06028f
+C1505 a_13397_3296# a_14941_2935# 0
+C1506 a_19126_3177# mo6 0
+C1507 a_11852_3373# a_12555_2946# 0.02432f
+C1508 a_29392_2903# a_29835_2946# 0.02242f
+C1509 a_24455_3347# a_23798_3291# 0.00247f
+C1510 a_14234_2935# p5 0
+C1511 a_28880_3305# a_28560_1200# 0
+C1512 a_12112_2903# q6 0.00291f
+C1513 a_25632_1200# a_27402_140# 0
+C1514 a_21195_2946# a_20492_3373# 0.02432f
+C1515 a_17952_1200# a_17646_1200# 1.30938f
+C1516 ck a_10152_140# 0.03445f
+C1517 a_29644_3360# mo5 0
+C1518 q4 a_24126_2989# 0.01186f
+C1519 a_22037_3296# a_21297_2946# 0.26905f
+C1520 a_29392_2903# a_29132_3373# 0.75507f
+C1521 a_15158_3291# a_11642_2899# 0
+C1522 mo6 a_26250_2939# 0
+C1523 mo2 p0 2.61912f
+C1524 a_29835_2946# a_29706_3360# 0.01562f
+C1525 mo4 a_28560_1200# 0.18173f
+C1526 a_17610_2939# a_18027_2946# 0.37583f
+C1527 a_18027_2946# q2 0
+C1528 a_24455_3347# a_20240_3305# 0
+C1529 a_6186_140# a_7650_140# 0.00223f
+C1530 a_22985_850# q2 1.16227f
+C1531 vdd a_16692_140# 0.00406f
+C1532 a_22037_3296# vdd 0.39852f
+C1533 a_21066_3360# a_20282_2899# 0.00105f
+C1534 a_28922_2899# a_29226_3373# 0
+C1535 a_15024_1200# a_15366_2987# 0
+C1536 a_29835_2946# a_32221_2935# 0
+C1537 a_25730_3283# mo5 0.01062f
+C1538 a_11600_3305# vdd 1.37845f
+C1539 a_29706_3360# a_29132_3373# 0.31978f
+C1540 q2 a_13313_578# 0.03849f
+C1541 a_28922_2899# a_28560_1200# 0
+C1542 a_13654_3177# p4 0
+C1543 a_29835_2946# q3 0.25648f
+C1544 a_28194_2935# a_27766_3177# 0.12081f
+C1545 a_13397_3296# a_14234_2935# 0.08776f
+C1546 a_23581_2935# a_22037_3296# 0
+C1547 a_34604_3373# a_33970_2932# 0
+C1548 a_34604_3373# q4 0.0019f
+C1549 q4 a_30006_1200# 0.00168f
+C1550 a_13841_1018# mo6 0
+C1551 a_13654_3177# a_11642_2899# 0
+C1552 mo5 a_25964_3373# 0.00438f
+C1553 a_29132_3373# q3 0.00557f
+C1554 a_12657_2946# mo6 0
+C1555 a_34604_3373# a_35409_2946# 0.097f
+C1556 a_31362_2935# q4 0.00296f
+C1557 mo3 a_11441_850# 0
+C1558 p3 a_34890_2939# 0.00448f
+C1559 a_15158_3291# q2 0
+C1560 q5 a_14922_1200# 0
+C1561 a_10152_140# q1 0
+C1562 a_7344_1200# a_3233_1018# 0.03992f
+C1563 a_24023_934# a_24006_2987# 0
+C1564 q4 a_35178_3360# 0
+C1565 a_31923_3283# a_32438_3291# 0
+C1566 a_25632_1200# mo4 0.06028f
+C1567 a_35409_2946# a_35178_3360# 0.12701f
+C1568 mo5 a_34890_2939# 0
+C1569 a_16690_2932# a_15960_1200# 0
+C1570 a_17324_3373# a_18129_2946# 0.097f
+C1571 a_27711_3058# a_26769_2946# 0
+C1572 a_19288_3373# a_18775_3296# 0
+C1573 a_17898_3360# vdd 0.00875f
+C1574 a_18258_140# q2 0.0768f
+C1575 a_19500_1200# a_20232_140# 0.07618f
+C1576 a_20232_140# a_20760_140# 0.00677f
+C1577 a_30934_3177# a_30677_3296# 0.29858f
+C1578 a_23798_3291# vdd 0.2217f
+C1579 q5 a_14643_3283# 0.00324f
+C1580 a_17220_140# a_16692_140# 0.00677f
+C1581 q5 a_15717_2957# 0.00102f
+C1582 a_25632_1200# a_25530_1200# 1.55977f
+C1583 a_24635_3391# a_20240_3305# 0
+C1584 a_12138_2939# a_11441_850# 0
+C1585 a_30108_1200# vdd 0.41075f
+C1586 a_21297_2946# a_20240_3305# 0.00329f
+C1587 a_24006_2987# a_24390_1200# 0
+C1588 a_1769_850# ck 1.16206f
+C1589 a_12420_1200# vdd 1.02916f
+C1590 a_14941_2935# a_15366_2987# 0.0047f
+C1591 a_23581_2935# a_23798_3291# 0.27021f
+C1592 a_8892_1200# a_7548_140# 0.00212f
+C1593 a_13841_1018# a_15858_1200# 0
+C1594 q3 a_35247_2982# 0
+C1595 mo2 a_11600_3305# 0
+C1596 a_13654_3177# a_14082_2935# 0.12081f
+C1597 a_13654_3177# q2 0
+C1598 mo4 a_30840_140# 0.00631f
+C1599 a_13415_934# p4 0.00711f
+C1600 a_11852_3373# a_12112_2903# 0.75507f
+C1601 mo3 a_19500_1200# 0.05651f
+C1602 a_36055_3296# a_28922_2899# 0
+C1603 mo3 a_20760_140# 0.00722f
+C1604 a_15486_2989# a_11600_3305# 0.00131f
+C1605 a_22049_850# a_20760_140# 0
+C1606 a_28866_140# a_24449_1018# 0.01711f
+C1607 vdd a_20240_3305# 0.83135f
+C1608 a_34370_3283# a_34864_2903# 0.00707f
+C1609 a_24126_2989# a_24419_2957# 0.39912f
+C1610 a_26224_2903# q5 0
+C1611 a_17418_3373# q6 0
+C1612 a_35307_2946# a_34890_2939# 0.37583f
+C1613 a_36568_3373# vdd 0
+C1614 a_15960_1200# p4 0.00276f
+C1615 q4 a_21066_3360# 0.00156f
+C1616 a_16794_140# a_18258_140# 0.00223f
+C1617 a_17646_1200# a_18027_2946# 0
+C1618 vdd a_18156_140# 0.00427f
+C1619 a_27928_3373# a_27509_3296# 0.00174f
+C1620 p5 a_13313_578# 0
+C1621 a_23581_2935# a_20240_3305# 0.00628f
+C1622 a_13397_3296# a_13303_3296# 0.28931f
+C1623 a_24675_2921# a_24635_3391# 0
+C1624 a_28764_140# q2 0
+C1625 a_26667_2946# a_26769_2946# 0.47795f
+C1626 mo4 mo6 0
+C1627 q5 a_18869_3296# 0.01316f
+C1628 a_17952_1200# a_20334_140# 0.00162f
+C1629 a_1769_850# q1 0.00873f
+C1630 a_24023_934# a_23921_578# 0.27018f
+C1631 mo6 a_25530_1200# 0
+C1632 a_14234_2935# a_15366_2987# 0
+C1633 q5 mo6 5.84681f
+C1634 a_15158_3291# p5 0
+C1635 a_27766_3177# q3 0
+C1636 mo5 a_20282_2899# 0.00477f
+C1637 q6 a_11441_850# 0
+C1638 a_27928_3373# a_27415_3296# 0
+C1639 a_11484_1200# a_3233_1018# 0.00149f
+C1640 a_20752_2903# a_20240_3305# 0.00717f
+C1641 a_18129_2946# p1 0
+C1642 q3 a_27828_140# 1.12038f
+C1643 a_7038_1200# a_7650_140# 0.00554f
+C1644 ck a_6612_140# 0.06814f
+C1645 mo3 a_19398_1200# 0
+C1646 a_24006_2987# q3 0
+C1647 a_24675_2921# vdd 0.96795f
+C1648 a_17584_2903# vdd 0.37567f
+C1649 q5 a_15995_3391# 0
+C1650 q5 a_22294_3177# 0.00316f
+C1651 a_26568_1200# mo5 0
+C1652 a_33315_2921# a_33059_2957# 0.43752f
+C1653 a_13415_934# q2 1.99491f
+C1654 a_17090_3283# a_17967_2982# 0
+C1655 a_22722_2935# mo6 0
+C1656 a_26538_3360# a_25730_3283# 0
+C1657 a_24390_1200# a_23921_578# 0.01063f
+C1658 a_7344_1200# a_9726_140# 0.00162f
+C1659 a_3174_1200# a_1769_850# 0.00177f
+C1660 a_23581_2935# a_24675_2921# 0
+C1661 a_15024_1200# p1 0
+C1662 a_17646_1200# a_18258_140# 0.00554f
+C1663 a_33059_2957# vdd 0.1794f
+C1664 a_15960_1200# q2 0.06308f
+C1665 a_17220_140# a_18156_140# 0.00677f
+C1666 a_30942_140# q2 0.56952f
+C1667 a_12555_2946# vdd 0.28768f
+C1668 a_15924_2957# vdd 0.01118f
+C1669 a_13654_3177# p5 0
+C1670 a_26538_3360# a_25964_3373# 0.31978f
+C1671 a_22722_2935# a_22294_3177# 0.12081f
+C1672 a_10152_140# a_9624_140# 0.00677f
+C1673 a_13458_412# a_13313_578# 0.43411f
+C1674 a_30677_3296# vdd 0.39847f
+C1675 q5 a_17090_3283# 0.10841f
+C1676 a_22874_2935# a_24006_2987# 0
+C1677 p2 a_27828_140# 0.00296f
+C1678 a_6612_140# q1 1.12038f
+C1679 a_8790_1200# a_7344_1200# 0.09293f
+C1680 q5 a_19706_2935# 0.01784f
+C1681 q4 a_32766_2989# 0.00305f
+C1682 a_22037_3296# a_20240_3305# 0.00633f
+C1683 a_30006_1200# a_24449_1018# 0
+C1684 a_2705_578# vdd 0.56403f
+C1685 a_26476_3360# mo5 0
+C1686 a_4416_1200# a_2705_578# 0
+C1687 a_16794_140# a_15960_1200# 0.22441f
+C1688 a_22092_1200# a_22294_3177# 0
+C1689 a_32221_2935# a_30934_3177# 0
+C1690 a_33970_2932# p3 0.18423f
+C1691 a_12657_2946# a_13599_3058# 0
+C1692 a_18129_2946# q1 0
+C1693 a_30934_3177# q3 0.00301f
+C1694 a_19554_2935# q1 0
+C1695 q4 p3 0.35897f
+C1696 a_16035_2921# a_15024_1200# 0
+C1697 a_13654_3177# a_13397_3296# 0.29858f
+C1698 a_23921_578# q3 0.03849f
+C1699 mo5 a_33970_2932# 0.20755f
+C1700 a_13782_1200# a_13841_1018# 0.32334f
+C1701 a_29937_2946# mo5 0.00444f
+C1702 p3 a_35409_2946# 0.00351f
+C1703 a_28194_2935# vdd 0.15841f
+C1704 mo5 q4 10.3345f
+C1705 q1 a_12377_850# 1.16227f
+C1706 a_28880_3305# a_26250_2939# 0
+C1707 a_34604_3373# a_34370_3283# 0.29188f
+C1708 a_11852_3373# a_11441_850# 0
+C1709 a_22239_3058# a_22294_3177# 0.0046f
+C1710 a_15024_1200# q1 1.49484f
+C1711 a_24023_934# vdd 0.86558f
+C1712 a_23028_1200# a_24449_1018# 0
+C1713 a_19126_3177# q5 0.00568f
+C1714 a_13415_934# p5 0
+C1715 a_34370_3283# a_35178_3360# 0
+C1716 a_23798_3291# a_20240_3305# 0.00429f
+C1717 a_21135_2982# q4 0
+C1718 a_21195_2946# a_20282_2899# 0.00225f
+C1719 a_14922_1200# p4 0.00365f
+C1720 mo1 vdd 0.18934f
+C1721 a_6186_140# a_5352_1200# 0.22441f
+C1722 a_15960_1200# p5 0.00202f
+C1723 a_25730_3283# a_24006_2987# 0
+C1724 q5 a_26250_2939# 0.00187f
+C1725 mo2 a_2705_578# 0.73365f
+C1726 a_17646_1200# a_15960_1200# 0.00115f
+C1727 a_29132_3373# a_20282_2899# 0
+C1728 a_17952_1200# p1 0.09603f
+C1729 vdd a_24390_1200# 1.241f
+C1730 a_32221_2935# a_32017_3283# 0.00153f
+C1731 a_14643_3283# p4 0
+C1732 a_32017_3283# q3 0
+C1733 q4 a_35307_2946# 0
+C1734 a_12112_2903# vdd 0.3753f
+C1735 mo3 q4 0
+C1736 a_11600_3305# a_12555_2946# 0.00326f
+C1737 a_22049_850# q4 0
+C1738 q5 a_26058_3373# 0
+C1739 a_32646_2987# a_33204_2957# 0.00733f
+C1740 a_15158_3291# a_15366_2987# 0.18972f
+C1741 a_35409_2946# a_35307_2946# 0.47795f
+C1742 a_16035_2921# a_14941_2935# 0
+C1743 a_24564_2957# mo5 0
+C1744 a_36351_3058# a_28922_2899# 0
+C1745 a_21297_2946# a_20492_3373# 0.097f
+C1746 a_13397_3296# a_13415_934# 0
+C1747 a_16690_2932# mo6 0.10395f
+C1748 a_11642_2899# a_14643_3283# 0
+C1749 a_17324_3373# a_18027_2946# 0.02432f
+C1750 a_28560_1200# q2 1.20272f
+C1751 a_25730_3283# a_26607_2982# 0
+C1752 a_29392_2903# vdd 0.3753f
+C1753 a_17584_2903# a_17898_3360# 0.00463f
+C1754 a_24675_2921# a_23798_3291# 0
+C1755 mo4 a_27402_140# 0.06526f
+C1756 q5 a_13841_1018# 0
+C1757 a_14941_2935# q1 0.00102f
+C1758 a_27509_3296# a_26250_2939# 0.01529f
+C1759 a_12657_2946# q5 0.02805f
+C1760 vdd a_20492_3373# 0.92208f
+C1761 a_7344_1200# ck 1.20272f
+C1762 a_25330_2932# a_25632_1200# 0
+C1763 q5 a_13599_3058# 0.00109f
+C1764 a_18775_3296# vdd 0.00231f
+C1765 a_13415_934# a_13458_412# 0.01219f
+C1766 a_36055_3296# a_36149_3296# 0.28931f
+C1767 a_26224_2903# p4 0
+C1768 a_1769_850# a_833_850# 0.29839f
+C1769 a_14922_1200# q2 0.02552f
+C1770 a_26607_2982# a_25964_3373# 0.00801f
+C1771 a_29706_3360# vdd 0.00875f
+C1772 a_36406_3177# p3 0.00166f
+C1773 a_32221_2935# a_33315_2921# 0
+C1774 mo6 a_20778_2939# 0
+C1775 q4 a_33095_3347# 0
+C1776 a_33315_2921# q3 0.00342f
+C1777 mo5 a_24419_2957# 0.00129f
+C1778 a_32646_2987# a_32766_2989# 0.46325f
+C1779 a_24675_2921# a_20240_3305# 0
+C1780 a_29418_2939# a_28880_3305# 0.0121f
+C1781 a_18869_3296# p4 0
+C1782 a_27415_3296# a_26250_2939# 0.43239f
+C1783 a_6612_140# a_6084_140# 0.00677f
+C1784 a_32221_2935# vdd 0.46253f
+C1785 a_6186_140# vdd 0.88236f
+C1786 a_14643_3283# q2 0
+C1787 vdd q3 3.6269f
+C1788 a_12420_1200# a_12555_2946# 0
+C1789 a_12364_3360# a_12426_3360# 0
+C1790 a_21943_3296# a_22294_3177# 0.008f
+C1791 p4 mo6 2.54868f
+C1792 a_25632_1200# q2 1.49484f
+C1793 a_4416_1200# a_6186_140# 0
+C1794 a_26224_2903# a_25330_2932# 0
+C1795 a_26538_3360# a_26476_3360# 0
+C1796 a_16690_2932# a_17090_3283# 0.17164f
+C1797 a_28880_3305# a_30583_3296# 0.00106f
+C1798 a_21195_2946# q4 0.25648f
+C1799 a_29418_2939# a_30583_3296# 0.43239f
+C1800 a_29835_2946# a_29937_2946# 0.47795f
+C1801 a_28346_2935# mo5 0.00258f
+C1802 a_29835_2946# q4 0.00114f
+C1803 a_17952_1200# q1 1.20272f
+C1804 a_18869_3296# a_11642_2899# 0.01125f
+C1805 mo4 a_28880_3305# 0
+C1806 a_32646_2987# p3 0
+C1807 a_20752_2903# a_20492_3373# 0.75507f
+C1808 a_20778_2939# a_22294_3177# 0.00139f
+C1809 a_27402_140# a_27509_3296# 0
+C1810 a_7344_1200# q1 0.39781f
+C1811 a_29392_2903# a_29775_2982# 0.00333f
+C1812 a_31368_140# a_24449_1018# 0.65466f
+C1813 mo5 a_32646_2987# 0
+C1814 a_13841_1018# a_22092_1200# 0.00149f
+C1815 a_11642_2899# mo6 0
+C1816 a_29937_2946# a_29132_3373# 0.097f
+C1817 a_27766_3177# a_20282_2899# 0.00461f
+C1818 a_23283_3283# a_23028_1200# 0
+C1819 p4 a_22294_3177# 0
+C1820 a_26538_3360# q4 0.00156f
+C1821 a_28922_2899# a_28880_3305# 0.25324f
+C1822 q5 a_17967_2982# 0
+C1823 a_6186_140# p0 0.01417f
+C1824 a_29418_2939# a_28922_2899# 0.00449f
+C1825 a_25330_2932# mo6 0.20755f
+C1826 a_30840_140# q2 0.03637f
+C1827 a_28922_2899# a_30583_3296# 0
+C1828 a_36406_3177# a_35307_2946# 0
+C1829 q5 mo4 0
+C1830 a_24006_2987# a_20282_2899# 0
+C1831 a_22874_2935# vdd 0.31674f
+C1832 mo4 a_25530_1200# 0
+C1833 mo6 a_25526_3283# 0
+C1834 p2 vdd 0.31889f
+C1835 a_18027_2946# p1 0
+C1836 mo4 a_28922_2899# 0
+C1837 a_28254_1200# a_27828_140# 0.00218f
+C1838 a_24917_3327# mo5 0
+C1839 mo3 a_18129_2946# 0
+C1840 a_12112_2903# a_11600_3305# 0.00717f
+C1841 a_28866_140# a_28764_140# 1.32046f
+C1842 p4 a_15858_1200# 0.00365f
+C1843 a_17418_3373# vdd 0
+C1844 a_16784_3283# q6 0.0121f
+C1845 a_7038_1200# a_5352_1200# 0.00115f
+C1846 a_26568_1200# a_27828_140# 0
+C1847 mo5 a_24449_1018# 0
+C1848 a_17090_3283# p4 0
+C1849 a_13415_934# a_15366_2987# 0
+C1850 a_18869_3296# a_17610_2939# 0.01529f
+C1851 a_18869_3296# q2 0
+C1852 mo3 a_12377_850# 0.00255f
+C1853 a_23581_2935# a_22874_2935# 0
+C1854 a_29775_2982# q3 0
+C1855 a_25730_3283# a_25424_3283# 0.00133f
+C1856 a_34370_3283# a_32766_2989# 0
+C1857 mo2 a_6186_140# 0.06526f
+C1858 mo3 a_15024_1200# 0.06028f
+C1859 a_17610_2939# mo6 0
+C1860 mo6 q2 0.00145f
+C1861 a_36834_2935# p3 0.00143f
+C1862 a_27509_3296# a_28880_3305# 0
+C1863 a_25632_1200# a_27300_140# 0.0035f
+C1864 a_1769_850# a_2850_412# 0.0194f
+C1865 a_19706_2935# p4 0
+C1866 a_15960_1200# a_15366_2987# 0
+C1867 a_22037_3296# a_20492_3373# 0
+C1868 a_11642_2899# a_17090_3283# 0
+C1869 q5 a_22722_2935# 0.00512f
+C1870 a_6612_140# a_7650_140# 0
+C1871 a_34064_3283# mo4 0.0011f
+C1872 a_13816_3373# a_13303_3296# 0
+C1873 mo4 a_27509_3296# 0
+C1874 a_34370_3283# p3 0.00571f
+C1875 a_11642_2899# a_19706_2935# 0.12747f
+C1876 vdd a_11441_850# 0.47669f
+C1877 a_29644_3360# vdd 0
+C1878 a_22294_3177# q2 0
+C1879 a_34370_3283# mo5 0.14465f
+C1880 a_14643_3283# p5 0
+C1881 a_23028_1200# a_22985_850# 0.48374f
+C1882 a_18258_140# p1 0.03954f
+C1883 a_31514_2935# a_31362_2935# 0.18808f
+C1884 a_22049_850# a_24449_1018# 0
+C1885 a_11484_1200# q1 0.1052f
+C1886 a_16794_140# mo6 0
+C1887 q2 a_15858_1200# 0.02129f
+C1888 a_25730_3283# vdd 0.79637f
+C1889 a_19126_3177# p4 0
+C1890 q4 a_27766_3177# 0.00322f
+C1891 a_17610_2939# a_17090_3283# 0.01142f
+C1892 a_17090_3283# q2 0
+C1893 q4 a_24357_2957# 0
+C1894 a_18027_2946# q1 0
+C1895 a_27711_3058# mo5 0
+C1896 q4 a_24006_2987# 0.19848f
+C1897 a_19706_2935# q2 0
+C1898 a_7038_1200# vdd 2.81383f
+C1899 q6 a_11946_3373# 0
+C1900 p4 a_26250_2939# 0
+C1901 a_25964_3373# vdd 0.92144f
+C1902 a_19126_3177# a_11642_2899# 0.00461f
+C1903 a_24675_2921# a_24023_934# 0
+C1904 a_34370_3283# a_35307_2946# 0.0019f
+C1905 a_22239_3058# q5 0
+C1906 q1 a_13313_578# 0.06455f
+C1907 a_19500_1200# vdd 0.41071f
+C1908 vdd a_20760_140# 0.00408f
+C1909 a_18129_2946# q6 0
+C1910 a_17952_1200# a_20232_140# 0.00173f
+C1911 a_22037_3296# a_22874_2935# 0.08776f
+C1912 a_36834_2935# a_36986_2935# 0.18808f
+C1913 a_15158_3291# a_16035_2921# 0
+C1914 mo2 a_11441_850# 0.26508f
+C1915 a_7344_1200# a_9624_140# 0.00173f
+C1916 vdd a_34890_2939# 0.47294f
+C1917 a_12138_2939# a_14941_2935# 0
+C1918 a_20492_3373# a_20240_3305# 0.28068f
+C1919 q6 a_12377_850# 0
+C1920 p5 mo6 7.57503f
+C1921 a_16794_140# a_15858_1200# 0.00677f
+C1922 a_30108_1200# q3 0.03888f
+C1923 a_7038_1200# p0 0.10009f
+C1924 a_15024_1200# q6 0
+C1925 a_27415_3296# a_27509_3296# 0.28931f
+C1926 a_16794_140# a_17090_3283# 0
+C1927 a_25632_1200# a_26769_2946# 0
+C1928 a_36351_3058# a_36149_3296# 0.00668f
+C1929 a_13841_1018# p4 0.00441f
+C1930 a_26607_2982# q4 0
+C1931 a_15024_1200# a_15779_2957# 0
+C1932 a_32438_3291# a_28880_3305# 0.00429f
+C1933 mo3 a_17952_1200# 0.18169f
+C1934 a_12657_2946# p4 0
+C1935 a_19126_3177# a_17610_2939# 0.00139f
+C1936 a_19126_3177# q2 0
+C1937 a_18258_140# q1 0
+C1938 q5 a_20240_2935# 0.00137f
+C1939 a_24564_2957# a_24006_2987# 0.00733f
+C1940 mo4 a_32438_3291# 0.00264f
+C1941 a_13782_1200# p4 0.0081f
+C1942 a_26667_2946# mo5 0.00361f
+C1943 a_13654_3177# a_13816_3373# 0.00188f
+C1944 a_19398_1200# vdd 0.99077f
+C1945 a_12657_2946# a_11642_2899# 0
+C1946 mo2 a_7038_1200# 0.99499f
+C1947 a_19071_3058# vdd 0.00519f
+C1948 a_26224_2903# a_26769_2946# 0.01f
+C1949 a_12112_2903# a_12555_2946# 0.02242f
+C1950 a_16277_3327# mo6 0
+C1951 a_11600_3305# a_11441_850# 0
+C1952 a_13397_3296# mo6 0
+C1953 a_29937_2946# a_30934_3177# 0.03093f
+C1954 a_30934_3177# q4 0
+C1955 a_30108_1200# p2 0
+C1956 a_17090_3283# p5 0.00239f
+C1957 a_28922_2899# a_32438_3291# 0
+C1958 a_15960_1200# p1 0
+C1959 q4 a_23921_578# 0
+C1960 a_16690_2932# q5 0.00342f
+C1961 a_30942_140# a_30006_1200# 0.00677f
+C1962 a_21297_2946# a_20282_2899# 0
+C1963 a_14922_1200# a_15366_2987# 0
+C1964 a_14941_2935# a_14737_3283# 0.00153f
+C1965 a_24357_2957# a_24419_2957# 0.00165f
+C1966 a_14941_2935# q6 0.04245f
+C1967 a_22874_2935# a_20240_3305# 0.01677f
+C1968 a_23283_3283# a_22049_850# 0
+C1969 a_24006_2987# a_24419_2957# 0.2731f
+C1970 a_28866_140# a_28560_1200# 1.3227f
+C1971 vdd a_20282_2899# 0.4147f
+C1972 a_13841_1018# q2 0.78954f
+C1973 a_24675_2921# q3 0
+C1974 a_14941_2935# a_15779_2957# 0
+C1975 a_11852_3373# a_11946_3373# 0.00716f
+C1976 a_7344_1200# a_7650_140# 1.3227f
+C1977 q5 a_21943_3296# 0
+C1978 a_24455_3347# q4 0
+C1979 vdd a_28254_1200# 2.8139f
+C1980 a_15717_2957# a_15366_2987# 0.00718f
+C1981 a_23581_2935# a_20282_2899# 0
+C1982 q5 a_20778_2939# 0.00705f
+C1983 a_27402_140# q2 1.65138f
+C1984 a_26568_1200# vdd 0.46753f
+C1985 mo4 p4 0
+C1986 a_32221_2935# a_33059_2957# 0
+C1987 a_13782_1200# q2 0.12963f
+C1988 a_33059_2957# q3 0.00458f
+C1989 a_12420_1200# a_11441_850# 1.54461f
+C1990 vdd a_10152_140# 0.00408f
+C1991 a_24023_934# a_24390_1200# 2.03977f
+C1992 a_32017_3283# q4 0
+C1993 q5 p4 0.37388f
+C1994 p4 a_25530_1200# 0
+C1995 a_16035_2921# a_15960_1200# 0
+C1996 a_23798_3291# a_25730_3283# 0
+C1997 a_34370_3283# a_35247_2982# 0
+C1998 a_32221_2935# a_30677_3296# 0
+C1999 a_13415_934# q1 1.44352f
+C2000 a_14234_2935# q6 0.12011f
+C2001 a_30677_3296# q3 0.00631f
+C2002 a_1812_1200# a_3233_1018# 0
+C2003 a_20752_2903# a_20282_2899# 0.00159f
+C2004 a_13841_1018# a_16794_140# 0.02096f
+C2005 a_19126_3177# a_17646_1200# 0
+C2006 a_28922_2899# a_36149_3296# 0.01125f
+C2007 q5 a_11642_2899# 0.10066f
+C2008 a_12138_2939# a_13303_3296# 0.43239f
+C2009 a_15960_1200# q1 1.20361f
+C2010 mo3 a_18027_2946# 0
+C2011 a_31514_2935# mo5 0.00431f
+C2012 a_3233_1018# a_8892_1200# 0.03024f
+C2013 a_24635_3391# q4 0
+C2014 a_24449_1018# a_27828_140# 0.01987f
+C2015 a_25330_2932# a_25530_1200# 0
+C2016 mo3 a_22985_850# 0.00126f
+C2017 a_25330_2932# q5 0.10455f
+C2018 a_22049_850# a_22985_850# 0.29839f
+C2019 a_28880_3305# q2 0
+C2020 a_29418_2939# q2 0
+C2021 a_24006_2987# a_24449_1018# 0
+C2022 a_26476_3360# vdd 0
+C2023 mo3 a_13313_578# 0.73365f
+C2024 a_15366_2987# mo6 0.00215f
+C2025 a_20334_140# mo6 0
+C2026 a_21297_2946# q4 0.02638f
+C2027 a_12138_2939# a_12364_3360# 0.0052f
+C2028 a_34604_3373# a_34698_3373# 0.00716f
+C2029 q5 a_25526_3283# 0.00871f
+C2030 a_33315_2921# a_33970_2932# 0.00116f
+C2031 a_28866_140# a_30840_140# 0.00135f
+C2032 a_20232_140# a_18258_140# 0.00135f
+C2033 a_27402_140# a_27300_140# 0.63286f
+C2034 a_33315_2921# q4 0.01709f
+C2035 mo4 q2 1.45751f
+C2036 a_28194_2935# q3 0
+C2037 mo2 a_10152_140# 0.00722f
+C2038 a_33970_2932# vdd 0.64264f
+C2039 q4 vdd 7.39715f
+C2040 a_13841_1018# p5 0
+C2041 a_6612_140# a_5352_1200# 0
+C2042 a_29937_2946# vdd 0.65075f
+C2043 a_22092_1200# p4 0.01068f
+C2044 a_19500_1200# a_20240_3305# 0
+C2045 q5 q2 0.0029f
+C2046 a_25530_1200# q2 0.08373f
+C2047 vdd a_35409_2946# 0.65048f
+C2048 a_26667_2946# a_26538_3360# 0.01562f
+C2049 a_12657_2946# p5 0
+C2050 a_24023_934# q3 1.99491f
+C2051 q5 a_14082_2935# 0.00342f
+C2052 q5 a_17610_2939# 0.08055f
+C2053 a_30006_1200# a_28560_1200# 0.09293f
+C2054 a_22037_3296# a_20282_2899# 0
+C2055 a_16784_3283# vdd 0.00103f
+C2056 a_23581_2935# q4 1.12181f
+C2057 a_1769_850# vdd 0.8694f
+C2058 a_24455_3347# a_24419_2957# 0.00399f
+C2059 a_19500_1200# a_18156_140# 0.00212f
+C2060 a_13841_1018# a_17646_1200# 0
+C2061 mo3 a_18258_140# 0.06552f
+C2062 a_17324_3373# a_18869_3296# 0
+C2063 a_24675_2921# a_25730_3283# 0
+C2064 q5 a_21004_3360# 0
+C2065 a_3233_1018# a_7548_140# 0.01604f
+C2066 a_15366_2987# a_15858_1200# 0
+C2067 a_15366_2987# a_17090_3283# 0
+C2068 a_17324_3373# mo6 0
+C2069 a_27711_3058# a_27766_3177# 0.0046f
+C2070 a_24390_1200# q3 0.12963f
+C2071 a_26769_2946# a_26250_2939# 0.34102f
+C2072 a_30879_3058# a_28880_3305# 0
+C2073 a_30942_140# a_31368_140# 0.07847f
+C2074 a_29392_2903# a_29706_3360# 0.00463f
+C2075 a_20752_2903# q4 0.00403f
+C2076 a_11484_1200# q6 0
+C2077 a_12657_2946# a_13397_3296# 0.26905f
+C2078 a_23921_578# a_24449_1018# 0.01192f
+C2079 q5 a_16794_140# 0
+C2080 mo4 a_27300_140# 0.00671f
+C2081 a_12364_3360# q6 0
+C2082 a_13397_3296# a_13599_3058# 0.00668f
+C2083 a_24564_2957# vdd 0.01118f
+C2084 a_23377_3283# vdd 0
+C2085 a_18027_2946# q6 0
+C2086 a_23798_3291# a_20282_2899# 0
+C2087 a_29392_2903# q3 0.00405f
+C2088 a_22092_1200# q2 0.1052f
+C2089 a_13841_1018# a_13458_412# 0
+C2090 a_24635_3391# a_24419_2957# 0.00536f
+C2091 a_13654_3177# a_12138_2939# 0.00139f
+C2092 a_23581_2935# a_24564_2957# 0
+C2093 a_23581_2935# a_23377_3283# 0.00153f
+C2094 q6 a_13313_578# 0
+C2095 a_30108_1200# a_28254_1200# 0.00105f
+C2096 mo2 a_1769_850# 0.00255f
+C2097 vdd a_6612_140# 0.00436f
+C2098 a_8892_1200# a_9726_140# 0.35018f
+C2099 a_30942_140# mo5 0
+C2100 a_31923_3283# mo5 0.26939f
+C2101 a_24126_2989# mo6 0
+C2102 a_17324_3373# a_17090_3283# 0.29188f
+C2103 a_29706_3360# q3 0.00156f
+C2104 a_27402_140# a_26769_2946# 0
+C2105 a_11642_2899# a_20240_2935# 0
+C2106 a_20282_2899# a_20240_3305# 0.25324f
+C2107 q5 p5 0.07095f
+C2108 a_26667_2946# a_27766_3177# 0
+C2109 vdd a_24419_2957# 0.17967f
+C2110 a_11946_3373# vdd 0
+C2111 a_16690_2932# p4 0
+C2112 a_2807_934# a_1812_1200# 0.00242f
+C2113 a_32221_2935# q3 1.1131f
+C2114 a_15158_3291# q6 0.00234f
+C2115 a_22037_3296# q4 0.00631f
+C2116 a_36406_3177# vdd 0.24407f
+C2117 a_18129_2946# vdd 0.6507f
+C2118 a_19554_2935# vdd 0.15841f
+C2119 q5 a_17646_1200# 0
+C2120 p0 a_6612_140# 0.00296f
+C2121 a_21943_3296# a_20778_2939# 0.43239f
+C2122 a_14922_1200# q1 0.08373f
+C2123 mo3 a_13415_934# 0.51458f
+C2124 a_18869_3296# p1 0
+C2125 a_15158_3291# a_15779_2957# 0.02013f
+C2126 a_23581_2935# a_24419_2957# 0
+C2127 a_16690_2932# a_11642_2899# 0
+C2128 vdd a_12377_850# 0.87073f
+C2129 a_8790_1200# a_8892_1200# 1.56547f
+C2130 a_16035_2921# a_14643_3283# 0
+C2131 a_33315_2921# a_32646_2987# 0.09261f
+C2132 a_28346_2935# vdd 0.31708f
+C2133 a_24023_934# a_25730_3283# 0
+C2134 mo6 p1 0
+C2135 a_20586_3373# vdd 0
+C2136 a_15024_1200# vdd 0.60417f
+C2137 mo3 a_15960_1200# 0.05351f
+C2138 a_12112_2903# a_11441_850# 0
+C2139 a_32646_2987# vdd 0.56814f
+C2140 a_24066_412# a_23921_578# 0.43411f
+C2141 a_26769_2946# a_28880_3305# 0
+C2142 q5 a_16277_3327# 0
+C2143 a_32997_2957# a_32766_2989# 0.00436f
+C2144 a_13654_3177# q6 0
+C2145 a_24023_934# a_25964_3373# 0
+C2146 q5 a_13397_3296# 0.01132f
+C2147 mo2 a_6612_140# 0.01521f
+C2148 a_24675_2921# a_20282_2899# 0
+C2149 a_13841_1018# a_20334_140# 0.6474f
+C2150 p2 q3 2.71104f
+C2151 a_11642_2899# a_20778_2939# 0
+C2152 a_23798_3291# q4 0.0243f
+C2153 a_24917_3327# vdd 0.00298f
+C2154 a_30108_1200# q4 0.00103f
+C2155 a_876_1200# ck 0.09904f
+C2156 vdd a_24449_1018# 0.88102f
+C2157 a_16690_2932# q2 0
+C2158 a_7344_1200# a_5352_1200# 0.00176f
+C2159 a_31368_140# a_28560_1200# 0
+C2160 mo6 a_23028_1200# 0
+C2161 a_11642_2899# p4 0
+C2162 q5 a_26769_2946# 0
+C2163 p3 a_34698_3373# 0
+C2164 a_29644_3360# a_29706_3360# 0
+C2165 a_25330_2932# p4 0.18265f
+C2166 mo2 a_12377_850# 0.00126f
+C2167 a_16035_2921# mo6 0.19581f
+C2168 q4 a_20240_3305# 1.86092f
+C2169 a_36834_2935# vdd 0.1583f
+C2170 a_14941_2935# vdd 0.69561f
+C2171 a_33315_2921# a_34370_3283# 0
+C2172 p4 a_25526_3283# 0.00318f
+C2173 a_15486_2989# a_15024_1200# 0
+C2174 mo5 a_29226_3373# 0
+C2175 a_34370_3283# vdd 0.79499f
+C2176 a_27402_140# a_28866_140# 0.00223f
+C2177 mo6 q1 0.00327f
+C2178 mo5 a_28560_1200# 0
+C2179 a_15995_3391# a_16035_2921# 0
+C2180 a_27509_3296# a_26769_2946# 0.26905f
+C2181 a_13415_934# q6 0
+C2182 a_16690_2932# a_16794_140# 0
+C2183 p4 q2 0.9744f
+C2184 a_1812_1200# ck 0.08946f
+C2185 a_25730_3283# q3 0
+C2186 a_21004_3360# a_20778_2939# 0.0052f
+C2187 a_25330_2932# a_25526_3283# 0.00339f
+C2188 a_15960_1200# q6 0
+C2189 a_8892_1200# ck 1.11709f
+C2190 a_15024_1200# a_16692_140# 0.0035f
+C2191 a_28194_2935# a_20282_2899# 0.00625f
+C2192 a_11600_3305# a_12377_850# 0
+C2193 a_16035_2921# a_15858_1200# 0
+C2194 a_17610_2939# a_11642_2899# 0.00223f
+C2195 a_11642_2899# q2 0
+C2196 a_7038_1200# a_6186_140# 0.00916f
+C2197 mo4 a_34864_2903# 0
+C2198 a_16035_2921# a_17090_3283# 0
+C2199 a_24675_2921# q4 0.0069f
+C2200 a_17952_1200# vdd 0.78657f
+C2201 a_27415_3296# a_26769_2946# 0.00647f
+C2202 a_15960_1200# a_15779_2957# 0
+C2203 a_14234_2935# vdd 0.31847f
+C2204 a_27711_3058# vdd 0.00519f
+C2205 q5 a_20334_140# 0
+C2206 a_7344_1200# vdd 0.78574f
+C2207 a_23921_578# a_22985_850# 0.1427f
+C2208 q6 a_15815_3347# 0
+C2209 q5 a_15366_2987# 0.19976f
+C2210 a_25330_2932# q2 0
+C2211 a_23377_3283# a_20240_3305# 0.00521f
+C2212 a_31368_140# a_30840_140# 0.00677f
+C2213 q1 a_15858_1200# 0.08209f
+C2214 vdd a_24066_412# 0
+C2215 a_25632_1200# mo5 0
+C2216 a_27928_3373# mo5 0
+C2217 a_34890_2939# q3 0.07369f
+C2218 a_15779_2957# a_15815_3347# 0.00399f
+C2219 q4 a_33059_2957# 0.00458f
+C2220 a_23798_3291# a_24419_2957# 0.02013f
+C2221 a_24023_934# a_26568_1200# 0.00108f
+C2222 a_15486_2989# a_14941_2935# 0
+C2223 a_16690_2932# p5 0.18265f
+C2224 a_18129_2946# a_17898_3360# 0.12701f
+C2225 a_12657_2946# a_12426_3360# 0.12701f
+C2226 a_28764_140# a_27828_140# 0.00677f
+C2227 a_16794_140# p4 0.0026f
+C2228 a_36055_3296# p3 0
+C2229 a_1812_1200# q1 0.00134f
+C2230 a_17324_3373# a_17967_2982# 0.00801f
+C2231 a_19706_2935# q1 0
+C2232 mo4 a_28866_140# 0.06552f
+C2233 a_7344_1200# p0 0.09603f
+C2234 q4 a_30677_3296# 0.00552f
+C2235 a_29937_2946# a_30677_3296# 0.26905f
+C2236 a_8892_1200# q1 0.03632f
+C2237 a_28880_2935# a_28880_3305# 0.01485f
+C2238 a_14082_2935# q2 0
+C2239 mo3 a_14922_1200# 0
+C2240 a_17610_2939# q2 0
+C2241 a_24419_2957# a_20240_3305# 0
+C2242 a_26568_1200# a_24390_1200# 0
+C2243 a_12420_1200# a_12377_850# 0.48374f
+C2244 a_26224_2903# mo5 0.00251f
+C2245 q5 a_12495_2982# 0
+C2246 ck a_7548_140# 0
+C2247 a_13841_1018# p1 0.03722f
+C2248 a_23283_3283# vdd 0.39996f
+C2249 a_18129_2946# a_20240_3305# 0
+C2250 a_19554_2935# a_20240_3305# 0
+C2251 a_36406_3177# a_36568_3373# 0.00188f
+C2252 a_24675_2921# a_24564_2957# 0
+C2253 a_17324_3373# q5 0.01098f
+C2254 a_3174_1200# a_1812_1200# 0
+C2255 a_29392_2903# a_20282_2899# 0
+C2256 a_11600_3305# a_14941_2935# 0.00628f
+C2257 vdd a_26466_1200# 0.9795f
+C2258 a_26667_2946# vdd 0.28769f
+C2259 a_23581_2935# a_23283_3283# 0.11583f
+C2260 mo2 a_7344_1200# 0.18169f
+C2261 p5 p4 7.71558f
+C2262 a_20492_3373# a_20282_2899# 0.00399f
+C2263 a_2705_578# a_1769_850# 0.1427f
+C2264 a_19126_3177# q1 0
+C2265 mo5 mo6 0.02741f
+C2266 a_28194_2935# q4 0.00228f
+C2267 a_17646_1200# p4 0.00729f
+C2268 a_29835_2946# a_28560_1200# 0
+C2269 a_36055_3296# a_35307_2946# 0.01058f
+C2270 a_13303_3296# vdd 0.00231f
+C2271 a_11642_2899# p5 0
+C2272 a_16794_140# q2 0.52274f
+C2273 a_30108_1200# a_24449_1018# 0.03024f
+C2274 a_16886_3283# a_17090_3283# 0.00209f
+C2275 a_33315_2921# a_33557_3327# 0.0065f
+C2276 a_29132_3373# a_29226_3373# 0.00716f
+C2277 a_24023_934# q4 0.00138f
+C2278 a_24675_2921# a_24419_2957# 0.43752f
+C2279 a_29132_3373# a_28560_1200# 0
+C2280 a_11484_1200# vdd 1.07357f
+C2281 a_7548_140# q1 0.53669f
+C2282 a_20282_2899# q3 0
+C2283 a_27300_140# q2 0.03619f
+C2284 a_24917_3327# a_20240_3305# 0
+C2285 a_12364_3360# vdd 0
+C2286 a_33315_2921# a_33275_3391# 0
+C2287 a_35178_3360# a_35116_3360# 0
+C2288 a_33557_3327# vdd 0.00298f
+C2289 a_17584_2903# a_18129_2946# 0.01f
+C2290 a_11600_3305# a_14234_2935# 0.01677f
+C2291 q5 a_24126_2989# 0.00305f
+C2292 a_28254_1200# q3 0.79054f
+C2293 a_18027_2946# vdd 0.28764f
+C2294 q5 a_12426_3360# 0.00156f
+C2295 a_13397_3296# p4 0
+C2296 a_25730_3283# a_25964_3373# 0.29188f
+C2297 a_33275_3391# vdd 0
+C2298 vdd a_22985_850# 0.87004f
+C2299 a_26568_1200# q3 0.06308f
+C2300 a_31362_2935# a_28880_3305# 0.00324f
+C2301 a_1769_850# mo1 0.00154f
+C2302 vdd a_13313_578# 0.56421f
+C2303 a_22049_850# mo6 0
+C2304 mo3 mo6 0
+C2305 a_13841_1018# q1 0.15918f
+C2306 a_13397_3296# a_11642_2899# 0
+C2307 a_17610_2939# p5 0
+C2308 p5 q2 0
+C2309 mo4 a_30006_1200# 0
+C2310 a_23581_2935# a_22985_850# 0
+C2311 mo4 a_34604_3373# 0
+C2312 a_12657_2946# q1 0
+C2313 a_12555_2946# a_12377_850# 0
+C2314 a_17646_1200# q2 0.79054f
+C2315 a_22874_2935# a_20282_2899# 0
+C2316 a_19500_1200# a_20760_140# 0
+C2317 q5 p1 0
+C2318 a_29392_2903# q4 0
+C2319 a_32646_2987# a_33059_2957# 0.2731f
+C2320 a_29392_2903# a_29937_2946# 0.01f
+C2321 a_14737_3283# a_14643_3283# 0.0038f
+C2322 a_13782_1200# q1 0.01695f
+C2323 p2 a_28254_1200# 0.10009f
+C2324 a_22049_850# a_22294_3177# 0
+C2325 a_15158_3291# vdd 0.22415f
+C2326 a_24917_3327# a_24675_2921# 0.0065f
+C2327 a_14643_3283# q6 0.06937f
+C2328 a_30942_140# a_30934_3177# 0
+C2329 q4 a_20492_3373# 0.00556f
+C2330 a_31514_2935# vdd 0.31674f
+C2331 a_24675_2921# a_24449_1018# 0
+C2332 a_15717_2957# q6 0
+C2333 mo2 a_11484_1200# 1.554f
+C2334 a_26568_1200# p2 0
+C2335 a_876_1200# a_833_850# 0.07468f
+C2336 vdd a_18258_140# 0
+C2337 a_14643_3283# a_15779_2957# 0
+C2338 a_15717_2957# a_15779_2957# 0.00165f
+C2339 a_29937_2946# a_29706_3360# 0.12701f
+C2340 a_8892_1200# a_9624_140# 0.07618f
+C2341 mo3 a_15858_1200# 0
+C2342 mo4 a_23028_1200# 0
+C2343 a_13397_3296# q2 0
+C2344 a_16794_140# p5 0
+C2345 a_13397_3296# a_14082_2935# 0.04109f
+C2346 a_26224_2903# a_26538_3360# 0.00463f
+C2347 a_33970_2932# q3 0
+C2348 a_32221_2935# q4 0.04245f
+C2349 q5 a_23028_1200# 0
+C2350 a_16794_140# a_17646_1200# 0.00916f
+C2351 q4 q3 2.22211f
+C2352 a_29937_2946# q3 0.02638f
+C2353 a_13654_3177# vdd 0.24446f
+C2354 a_24023_934# a_24419_2957# 0
+C2355 a_11600_3305# a_13303_3296# 0.00106f
+C2356 a_19500_1200# a_19398_1200# 1.56547f
+C2357 a_17952_1200# a_18156_140# 0.04611f
+C2358 a_21195_2946# mo6 0
+C2359 a_35409_2946# q3 0.02622f
+C2360 a_20334_140# a_20778_2939# 0
+C2361 a_28346_2935# a_28194_2935# 0.18808f
+C2362 a_26769_2946# q2 0
+C2363 a_30677_3296# a_24449_1018# 0
+C2364 mo1 vss 0.9554f
+C2365 p2 vss 1.02514f
+C2366 p1 vss 1.02642f
+C2367 p0 vss 1.02743f
+C2368 ck vss 5.39003f
+C2369 p3 vss 1.45395f
+C2370 p4 vss 1.02434f
+C2371 p5 vss 0.43905f
+C2372 mo6 vss 1.12331f
+C2373 q6 vss 1.65847f
+C2374 vdd vss 16.021f
+C2375 a_31368_140# vss 0.51557f
+C2376 a_30840_140# vss 0.51324f
+C2377 a_28866_140# vss 0.11596f
+C2378 a_28764_140# vss 0.73535f
+C2379 a_27828_140# vss 0.96204f
+C2380 a_27300_140# vss 0.49063f
+C2381 a_24066_412# vss 0.26106f
+C2382 a_20760_140# vss 0.51544f
+C2383 a_20232_140# vss 0.51324f
+C2384 a_18258_140# vss 0.11596f
+C2385 a_18156_140# vss 0.73535f
+C2386 a_17220_140# vss 0.96204f
+C2387 a_16692_140# vss 0.49063f
+C2388 a_13458_412# vss 0.26106f
+C2389 a_10152_140# vss 0.51544f
+C2390 a_9624_140# vss 0.51324f
+C2391 a_7650_140# vss 0.11596f
+C2392 a_7548_140# vss 0.73535f
+C2393 a_6612_140# vss 0.96204f
+C2394 a_6084_140# vss 0.49063f
+C2395 a_2850_412# vss 0.26106f
+C2396 a_30006_1200# vss 0.03928f
+C2397 a_28254_1200# vss 0.04145f
+C2398 a_26466_1200# vss 0.03934f
+C2399 a_25530_1200# vss 0.03871f
+C2400 a_24390_1200# vss 0.04001f
+C2401 a_23921_578# vss 0.50266f
+C2402 a_23028_1200# vss 0.02375f
+C2403 a_22092_1200# vss 0.02266f
+C2404 a_19398_1200# vss 0.03928f
+C2405 a_17646_1200# vss 0.04145f
+C2406 a_15858_1200# vss 0.03934f
+C2407 a_14922_1200# vss 0.03871f
+C2408 a_13782_1200# vss 0.04001f
+C2409 a_13313_578# vss 0.50266f
+C2410 a_12420_1200# vss 0.02375f
+C2411 a_11484_1200# vss 0.02266f
+C2412 a_8790_1200# vss 0.03928f
+C2413 a_7038_1200# vss 0.04145f
+C2414 a_5250_1200# vss 0.03934f
+C2415 a_4314_1200# vss 0.03871f
+C2416 a_3174_1200# vss 0.04001f
+C2417 a_2705_578# vss 0.50306f
+C2418 a_1812_1200# vss 0.02375f
+C2419 a_876_1200# vss 0.02551f
+C2420 a_30942_140# vss 0.76673f
+C2421 a_30108_1200# vss 1.04973f
+C2422 a_28560_1200# vss 1.30983f
+C2423 a_27402_140# vss 1.09613f
+C2424 a_26568_1200# vss 1.04965f
+C2425 a_25632_1200# vss 1.23573f
+C2426 a_24023_934# vss 2.08181f
+C2427 a_24449_1018# vss 2.11715f
+C2428 a_22985_850# vss 1.30639f
+C2429 a_22049_850# vss 1.41597f
+C2430 a_20334_140# vss 0.74952f
+C2431 a_19500_1200# vss 1.04968f
+C2432 a_17952_1200# vss 1.31024f
+C2433 mo3 vss 2.23098f
+C2434 a_16794_140# vss 1.09641f
+C2435 a_15960_1200# vss 1.05104f
+C2436 a_15024_1200# vss 1.23607f
+C2437 a_13415_934# vss 2.08254f
+C2438 a_13841_1018# vss 2.09808f
+C2439 q2 vss 7.26123f
+C2440 a_12377_850# vss 1.30808f
+C2441 a_11441_850# vss 1.41599f
+C2442 a_9726_140# vss 0.75024f
+C2443 a_8892_1200# vss 1.0505f
+C2444 a_7344_1200# vss 1.31148f
+C2445 mo2 vss 2.22945f
+C2446 a_6186_140# vss 1.09761f
+C2447 a_5352_1200# vss 1.05229f
+C2448 a_4416_1200# vss 1.23732f
+C2449 a_2807_934# vss 2.08395f
+C2450 a_3233_1018# vss 2.0992f
+C2451 q1 vss 8.02176f
+C2452 a_1769_850# vss 1.30991f
+C2453 a_833_850# vss 1.43165f
+C2454 a_36351_3058# vss 0
+C2455 a_36834_2935# vss 0.09482f
+C2456 a_35247_2982# vss 0
+C2457 a_36568_3373# vss 0.00421f
+C2458 a_36055_3296# vss 0.1057f
+C2459 a_36986_2935# vss 0.28482f
+C2460 a_36149_3296# vss 0.43246f
+C2461 a_36406_3177# vss 0.25933f
+C2462 a_35409_2946# vss 0.21683f
+C2463 a_35178_3360# vss 0.04794f
+C2464 a_35116_3360# vss 0
+C2465 a_33204_2957# vss 0
+C2466 a_35307_2946# vss 0.49167f
+C2467 a_34890_2939# vss 1.58092f
+C2468 a_34864_2903# vss 0.09353f
+C2469 a_34698_3373# vss 0
+C2470 a_34166_3283# vss 0.00491f
+C2471 a_34064_3283# vss 0.00248f
+C2472 a_32997_2957# vss 0
+C2473 a_34604_3373# vss 0.19636f
+C2474 a_34370_3283# vss 0.32023f
+C2475 a_33970_2932# vss 0.1181f
+C2476 mo4 vss 2.58699f
+C2477 a_33557_3327# vss 0.00991f
+C2478 a_30879_3058# vss 0
+C2479 a_33275_3391# vss 0.00525f
+C2480 a_33095_3347# vss 0.00584f
+C2481 a_32221_2935# vss 0.3256f
+C2482 a_32017_3283# vss 0.00845f
+C2483 a_33059_2957# vss 0.29673f
+C2484 a_33315_2921# vss 0.34373f
+C2485 a_32766_2989# vss 0.16343f
+C2486 a_32438_3291# vss 0.55093f
+C2487 a_32646_2987# vss 0.20571f
+C2488 a_31923_3283# vss 0.11479f
+C2489 a_31362_2935# vss 0.09461f
+C2490 a_29775_2982# vss 0
+C2491 a_31096_3373# vss 0.00421f
+C2492 a_30583_3296# vss 0.1057f
+C2493 a_31514_2935# vss 0.26923f
+C2494 a_30677_3296# vss 0.43107f
+C2495 a_30934_3177# vss 0.25909f
+C2496 a_29937_2946# vss 0.21657f
+C2497 q3 vss 3.60513f
+C2498 a_29706_3360# vss 0.04794f
+C2499 a_29644_3360# vss 0
+C2500 a_28880_2935# vss 0
+C2501 a_27711_3058# vss 0
+C2502 a_29835_2946# vss 0.49034f
+C2503 a_29418_2939# vss 1.58092f
+C2504 a_29392_2903# vss 0.09314f
+C2505 a_29226_3373# vss 0
+C2506 a_29132_3373# vss 0.216f
+C2507 a_28880_3305# vss 1.16746f
+C2508 a_28922_2899# vss 10.5162f
+C2509 a_28194_2935# vss 0.09461f
+C2510 a_26607_2982# vss 0
+C2511 a_27928_3373# vss 0.00421f
+C2512 a_27415_3296# vss 0.1057f
+C2513 a_28346_2935# vss 0.27001f
+C2514 a_27509_3296# vss 0.43094f
+C2515 a_27766_3177# vss 0.25893f
+C2516 a_26769_2946# vss 0.21646f
+C2517 a_26538_3360# vss 0.04794f
+C2518 a_26476_3360# vss 0
+C2519 a_24564_2957# vss 0
+C2520 a_26667_2946# vss 0.49032f
+C2521 a_26250_2939# vss 1.58092f
+C2522 a_26224_2903# vss 0.09309f
+C2523 a_26058_3373# vss 0
+C2524 a_25526_3283# vss 0.00491f
+C2525 a_25424_3283# vss 0.00248f
+C2526 a_24357_2957# vss 0
+C2527 a_25964_3373# vss 0.19636f
+C2528 a_25730_3283# vss 0.31767f
+C2529 a_25330_2932# vss 0.11756f
+C2530 mo5 vss 1.4982f
+C2531 a_24917_3327# vss 0.00991f
+C2532 a_22239_3058# vss 0
+C2533 a_24635_3391# vss 0.00525f
+C2534 a_24455_3347# vss 0.00584f
+C2535 a_23581_2935# vss 0.32109f
+C2536 a_23377_3283# vss 0.00845f
+C2537 a_24419_2957# vss 0.29601f
+C2538 a_24675_2921# vss 0.3428f
+C2539 a_24126_2989# vss 0.1632f
+C2540 a_23798_3291# vss 0.5507f
+C2541 a_24006_2987# vss 0.20474f
+C2542 a_23283_3283# vss 0.1145f
+C2543 a_22722_2935# vss 0.09461f
+C2544 a_21135_2982# vss 0
+C2545 a_22456_3373# vss 0.00421f
+C2546 a_21943_3296# vss 0.1057f
+C2547 a_22874_2935# vss 0.26923f
+C2548 a_22037_3296# vss 0.43119f
+C2549 a_22294_3177# vss 0.25915f
+C2550 a_21297_2946# vss 0.2163f
+C2551 q4 vss 2.8389f
+C2552 a_21066_3360# vss 0.04794f
+C2553 a_21004_3360# vss 0
+C2554 a_20240_2935# vss 0
+C2555 a_19071_3058# vss 0
+C2556 a_21195_2946# vss 0.49094f
+C2557 a_20778_2939# vss 1.58092f
+C2558 a_20752_2903# vss 0.09321f
+C2559 a_20586_3373# vss 0
+C2560 a_20492_3373# vss 0.216f
+C2561 a_20240_3305# vss 1.16836f
+C2562 a_20282_2899# vss 10.3767f
+C2563 a_19554_2935# vss 0.09461f
+C2564 a_17967_2982# vss 0
+C2565 a_19288_3373# vss 0.00421f
+C2566 a_18775_3296# vss 0.1057f
+C2567 a_19706_2935# vss 0.27001f
+C2568 a_18869_3296# vss 0.43088f
+C2569 a_19126_3177# vss 0.25891f
+C2570 a_18129_2946# vss 0.21611f
+C2571 a_17898_3360# vss 0.04794f
+C2572 a_17836_3360# vss 0
+C2573 a_15924_2957# vss 0
+C2574 a_18027_2946# vss 0.49017f
+C2575 a_17610_2939# vss 1.58092f
+C2576 a_17584_2903# vss 0.09303f
+C2577 a_17418_3373# vss 0
+C2578 a_16886_3283# vss 0.00491f
+C2579 a_16784_3283# vss 0.00248f
+C2580 a_15717_2957# vss 0
+C2581 a_17324_3373# vss 0.19636f
+C2582 a_17090_3283# vss 0.31775f
+C2583 a_16690_2932# vss 0.11756f
+C2584 a_16277_3327# vss 0.00991f
+C2585 a_13599_3058# vss 0
+C2586 a_15995_3391# vss 0.00525f
+C2587 a_15815_3347# vss 0.00584f
+C2588 a_14941_2935# vss 0.32085f
+C2589 a_14737_3283# vss 0.00845f
+C2590 a_15779_2957# vss 0.29607f
+C2591 a_16035_2921# vss 0.34275f
+C2592 a_15486_2989# vss 0.1632f
+C2593 a_15158_3291# vss 0.5507f
+C2594 a_15366_2987# vss 0.20448f
+C2595 a_14643_3283# vss 0.11433f
+C2596 a_14082_2935# vss 0.09461f
+C2597 a_12495_2982# vss 0
+C2598 a_13816_3373# vss 0.00421f
+C2599 a_13303_3296# vss 0.1057f
+C2600 a_14234_2935# vss 0.26917f
+C2601 a_13397_3296# vss 0.43107f
+C2602 a_13654_3177# vss 0.25917f
+C2603 a_12657_2946# vss 0.21657f
+C2604 q5 vss 3.49979f
+C2605 a_12426_3360# vss 0.04794f
+C2606 a_12364_3360# vss 0
+C2607 a_11600_2935# vss 0
+C2608 a_12555_2946# vss 0.49072f
+C2609 a_12138_2939# vss 1.58092f
+C2610 a_12112_2903# vss 0.09314f
+C2611 a_11946_3373# vss 0
+C2612 a_11852_3373# vss 0.216f
+C2613 a_11600_3305# vss 1.18473f
+C2614 a_11642_2899# vss 10.3871f
+.ends

@@ -1,0 +1,541 @@
+* quad_div4: magic C-only extraction of quad_div4.gds; ports in ports.spice order, substrate = VSS
+.subckt quad_div4 ck ta tb tc td vdd vss
+X0 quad_ff_2.a ck quad_ff_2.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X1 quad_ff_2.S4m quad_ff_2.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X2 quad_ff_2.S1m ck quad_ff_2.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X3 qd quad_ff_1.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X4 vdd quad_ff_3.x qb vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X5 quad_ff_0.q vss quad_ff_0.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X6 quad_ff_0.S4m quad_ff_0.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X7 quad_ff_3.x quad_ff_3.bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X8 quad_ff_0.S4m vss quad_ff_0.q vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X9 quad_ff_3.S4m quad_ff_3.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X10 quad_ff_1.S4m ck qd vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X11 quad_ff_4.S4m quad_ff_4.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X12 vdd quad_ff_4.a quad_ff_4.S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X13 quad_ff_4.x quad_ff_4.bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X14 quad_ff_1.S2m ck quad_ff_1.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X15 qc ck quad_ff_2.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X16 vdd quad_ff_4.a quad_ff_4.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X17 quad_ff_4.S2m quad_ff_4.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X18 quad_ff_1.a ck quad_ff_1.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X19 vss quad_ff_0.x quad_ff_0.S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X20 qb ck quad_ff_3.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X21 vss quad_ff_1.x quad_ff_1.S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X22 vss qc tc vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X23 quad_ff_4.S4m ck qa vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X24 qa ck quad_ff_4.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X25 quad_ff_2.S4m ck qc vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X26 quad_ff_4.S4m ck qa vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X27 quad_ff_0.x quad_ff_0.bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X28 vdd quad_ff_2.bb quad_ff_2.x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X29 quad_ff_1.bb ck quad_ff_1.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X30 vss qd td vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X31 vdd quad_ff_0.a quad_ff_0.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X32 quad_ff_0.S2m quad_ff_0.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X33 vdd qc quad_ff_1.S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X34 vss quad_ff_3.x quad_ff_3.S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X35 quad_ff_3.bb ck quad_ff_3.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X36 quad_ff_3.S2m quad_ff_3.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X37 vdd qd quad_ff_0.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X38 quad_ff_3.S4m ck qb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X39 quad_ff_2.S2m quad_ff_2.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X40 quad_ff_3.S1m qa vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X41 vdd qa quad_ff_3.S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X42 vss quad_ff_3.x quad_ff_3.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X43 quad_ff_3.a ck quad_ff_3.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X44 quad_ff_2.S1m qb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X45 qc quad_ff_2.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X46 vss quad_ff_2.x quad_ff_2.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X47 vss quad_ff_4.x quad_ff_4.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X48 quad_ff_4.a ck quad_ff_4.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X49 qa quad_ff_4.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X50 vss quad_ff_0.a quad_ff_0.bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X51 quad_ff_2.S4m quad_ff_2.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X52 quad_ff_0.S2m vss quad_ff_0.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X53 quad_ff_4.a ck quad_ff_4.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X54 vss quad_ff_4.a quad_ff_4.bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X55 quad_ff_3.S4m quad_ff_3.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X56 vdd quad_ff_2.a quad_ff_2.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X57 quad_ff_2.S2m ck quad_ff_2.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X58 quad_ff_4.S4m quad_ff_4.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X59 quad_ff_0.a vss quad_ff_0.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X60 quad_ff_2.S1m ck quad_ff_2.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X61 qc ck quad_ff_2.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X62 vss quad_ff_3.a quad_ff_3.bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X63 quad_ff_0.qn quad_ff_0.q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X64 vdd quad_ff_1.x qd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X65 quad_ff_1.x quad_ff_1.bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X66 qb quad_ff_3.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X67 qb ck quad_ff_3.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X68 qa ck quad_ff_4.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X69 vdd quad_ff_4.bb quad_ff_4.x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X70 quad_ff_4.S2m quad_ff_4.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X71 quad_ff_2.S4m ck qc vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X72 quad_ff_4.bb ck quad_ff_4.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X73 quad_ff_1.S1m ck quad_ff_1.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X74 td qd vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X75 vdd qc quad_ff_2.qn vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X76 vss quad_ff_0.q quad_ff_0.qn vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X77 quad_ff_0.S3m quad_ff_0.bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X78 quad_ff_3.S4m ck qb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X79 vss qd quad_ff_1.qn vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X80 vss qc quad_ff_2.qn vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X81 vss qb qbn vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X82 vss quad_ff_2.x quad_ff_2.S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X83 vdd quad_ff_0.bb quad_ff_0.x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X84 vss quad_ff_4.x quad_ff_4.S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X85 quad_ff_0.S2m quad_ff_0.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X86 quad_ff_0.bb vss quad_ff_0.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X87 vss qb tb vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X88 quad_ff_3.bb ck quad_ff_3.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X89 quad_ff_0.x vss quad_ff_0.S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X90 vss qa ta vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X91 quad_ff_3.S2m ck quad_ff_3.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X92 quad_ff_2.bb ck quad_ff_2.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X93 quad_ff_1.S1m qc vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X94 quad_ff_3.a ck quad_ff_3.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X95 vdd quad_ff_2.x qc vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X96 quad_ff_0.S1m qd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X97 vdd qa quad_ff_4.qn vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X98 quad_ff_4.S1m ck quad_ff_4.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X99 quad_ff_4.S1m ck quad_ff_4.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X100 quad_ff_0.S3m vss quad_ff_0.x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X101 vdd quad_ff_2.a quad_ff_2.S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X102 quad_ff_2.S2m quad_ff_2.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X103 quad_ff_0.S1m vss quad_ff_0.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X104 vdd qb quad_ff_2.S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X105 vdd quad_ff_0.q quad_ff_0.qn vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X106 vdd qb quad_ff_2.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X107 vss quad_ff_0.bb quad_ff_0.S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X108 quad_ff_0.q quad_ff_0.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X109 vdd quad_ff_1.bb quad_ff_1.x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X110 vdd quad_ff_3.x qb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X111 quad_ff_1.S2m quad_ff_1.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X112 quad_ff_4.S2m ck quad_ff_4.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X113 quad_ff_4.bb ck quad_ff_4.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X114 vss qbn quad_ff_4.a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X115 quad_ff_3.S2m quad_ff_3.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X116 quad_ff_1.S3m quad_ff_1.bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X117 quad_ff_0.q quad_ff_0.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X118 vss qd quad_ff_0.a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X119 vss qb quad_ff_2.a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X120 vss qa quad_ff_4.qn vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X121 vdd quad_ff_1.a quad_ff_1.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X122 quad_ff_1.S2m ck quad_ff_1.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X123 vss qc quad_ff_1.a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X124 quad_ff_2.S3m quad_ff_2.bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X125 vdd quad_ff_3.a quad_ff_3.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X126 quad_ff_3.S2m ck quad_ff_3.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X127 quad_ff_1.a ck quad_ff_1.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X128 quad_ff_3.S1m ck quad_ff_3.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X129 quad_ff_1.qn qd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X130 quad_ff_0.a vss quad_ff_0.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X131 quad_ff_1.x ck quad_ff_1.S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X132 tb qb vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X133 quad_ff_4.x ck quad_ff_4.S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X134 quad_ff_3.S1m ck quad_ff_3.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X135 qbn qb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X136 qc quad_ff_2.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X137 vdd qbn quad_ff_4.S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X138 vdd quad_ff_4.x qa vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X139 qa quad_ff_4.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X140 quad_ff_2.x ck quad_ff_2.S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X141 quad_ff_4.S1m qbn vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X142 vdd qbn quad_ff_4.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X143 vdd quad_ff_0.a quad_ff_0.S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X144 quad_ff_1.S3m ck quad_ff_1.x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X145 tc qc vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X146 vdd qd quad_ff_0.S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X147 quad_ff_3.S3m ck quad_ff_3.x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X148 quad_ff_0.S1m qd vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X149 quad_ff_1.S4m quad_ff_1.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X150 quad_ff_4.S3m ck quad_ff_4.x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X151 quad_ff_2.S3m ck quad_ff_2.x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X152 quad_ff_2.a ck quad_ff_2.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X153 quad_ff_2.S1m qb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X154 vdd quad_ff_0.x quad_ff_0.q vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X155 vdd quad_ff_1.x qd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X156 vss quad_ff_2.bb quad_ff_2.S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X157 qb quad_ff_3.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X158 vss quad_ff_1.bb quad_ff_1.S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X159 quad_ff_0.q vss quad_ff_0.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X160 vss quad_ff_3.bb quad_ff_3.S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X161 qd ck quad_ff_1.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X162 vss quad_ff_4.bb quad_ff_4.S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X163 quad_ff_4.S2m ck quad_ff_4.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X164 quad_ff_1.bb ck quad_ff_1.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X165 quad_ff_2.qn qc vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X166 ta qa vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X167 quad_ff_1.S1m qc vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X168 quad_ff_0.S4m vss quad_ff_0.q vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X169 quad_ff_4.qn qa vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X170 quad_ff_1.S4m ck qd vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X171 vdd quad_ff_0.x quad_ff_0.q vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X172 vss quad_ff_0.q quad_ff_0.t vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X173 vdd quad_ff_1.a quad_ff_1.S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X174 vdd quad_ff_3.bb quad_ff_3.x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X175 quad_ff_2.x quad_ff_2.bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X176 quad_ff_1.S2m quad_ff_1.a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X177 vdd quad_ff_3.a quad_ff_3.S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X178 vss qa quad_ff_3.a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X179 quad_ff_0.S2m vss quad_ff_0.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X180 vdd qc quad_ff_1.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X181 quad_ff_1.S1m ck quad_ff_1.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X182 vss quad_ff_0.x quad_ff_0.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X183 quad_ff_3.S3m quad_ff_3.bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X184 quad_ff_0.t quad_ff_0.q vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X185 vdd qd quad_ff_1.qn vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X186 quad_ff_0.S1m vss quad_ff_0.a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X187 vss quad_ff_1.x quad_ff_1.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X188 quad_ff_4.S3m quad_ff_4.bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X189 vdd qa quad_ff_3.S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X190 qd quad_ff_1.x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X191 quad_ff_3.S1m qa vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X192 vdd qb qbn vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X193 vdd quad_ff_2.x qc vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X194 vdd quad_ff_4.x qa vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X195 quad_ff_4.S1m qbn vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X196 vss quad_ff_1.a quad_ff_1.bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X197 quad_ff_0.S4m quad_ff_0.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X198 quad_ff_1.S4m quad_ff_1.x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X199 quad_ff_3.x ck quad_ff_3.S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X200 quad_ff_0.bb vss quad_ff_0.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X201 quad_ff_2.bb ck quad_ff_2.S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X202 qd ck quad_ff_1.S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X203 vss quad_ff_2.a quad_ff_2.bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X204 quad_ff_2.S2m ck quad_ff_2.bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+C0 quad_ff_2.S4m vdd 0.0104f
+C1 quad_ff_3.S2m qb 0.00126f
+C2 quad_ff_2.a quad_ff_2.S3m 0.0035f
+C3 quad_ff_1.S3m ck 0.22577f
+C4 ck quad_ff_3.S3m 0.2307f
+C5 quad_ff_0.S4m vdd 0.01112f
+C6 quad_ff_0.S1m td 0.00611f
+C7 vdd quad_ff_2.x 0.91972f
+C8 ck quad_ff_1.qn 0.00395f
+C9 quad_ff_4.S2m quad_ff_4.a 0.48996f
+C10 qa ck 1.06833f
+C11 quad_ff_1.S1m ck 0.50504f
+C12 quad_ff_1.S1m quad_ff_1.S2m 0.00677f
+C13 quad_ff_3.S3m quad_ff_3.x 0.63288f
+C14 quad_ff_1.S3m quad_ff_1.bb 0.05275f
+C15 ck vdd 2.55766f
+C16 qa ta 0.21277f
+C17 vdd quad_ff_1.S2m 0.98647f
+C18 quad_ff_1.qn quad_ff_1.bb 0
+C19 vdd ta 0.57362f
+C20 qa quad_ff_3.x 0
+C21 quad_ff_1.S1m quad_ff_1.bb 0.00143f
+C22 vdd quad_ff_3.x 0.91972f
+C23 vdd quad_ff_1.bb 0.49612f
+C24 quad_ff_0.a quad_ff_0.q 0.00253f
+C25 qc quad_ff_2.S2m 0.00126f
+C26 quad_ff_3.S1m ck 0.50696f
+C27 tb ck 0.00741f
+C28 quad_ff_3.S1m ta 0.00611f
+C29 quad_ff_1.qn td 0.48456f
+C30 quad_ff_0.a quad_ff_0.S1m 1.55893f
+C31 quad_ff_0.bb quad_ff_0.S2m 1.04498f
+C32 quad_ff_3.bb qb 0.01352f
+C33 vdd td 0.57714f
+C34 tb quad_ff_3.x 0
+C35 quad_ff_0.S4m quad_ff_0.qn 0.01981f
+C36 quad_ff_2.bb qb 0.00612f
+C37 quad_ff_0.q quad_ff_0.x 0.87967f
+C38 quad_ff_3.S2m ck 0.50714f
+C39 quad_ff_2.qn qc 0.55611f
+C40 quad_ff_0.S3m quad_ff_0.q 0.00142f
+C41 quad_ff_3.S2m quad_ff_3.x 0.00677f
+C42 qd quad_ff_1.a 0.00253f
+C43 quad_ff_4.x quad_ff_4.qn 0.0125f
+C44 ck quad_ff_1.x 1.09138f
+C45 quad_ff_4.S1m quad_ff_4.bb 0.00143f
+C46 tc qc 0.21277f
+C47 quad_ff_1.S2m quad_ff_1.x 0.00677f
+C48 quad_ff_4.S2m qa 0.00126f
+C49 quad_ff_2.bb quad_ff_2.S4m 0
+C50 quad_ff_4.S2m vdd 0.98647f
+C51 quad_ff_0.a vdd 0.6175f
+C52 quad_ff_1.x quad_ff_1.bb 0.24833f
+C53 quad_ff_2.bb quad_ff_2.x 0.24833f
+C54 quad_ff_2.qn tc 0.48456f
+C55 ck quad_ff_3.bb 0.87022f
+C56 quad_ff_4.qn quad_ff_4.bb 0
+C57 quad_ff_2.bb ck 0.87147f
+C58 quad_ff_3.bb ta 0
+C59 vdd quad_ff_0.x 0.92039f
+C60 quad_ff_1.x td 0
+C61 quad_ff_3.bb quad_ff_3.x 0.24833f
+C62 quad_ff_2.a vdd 0.6175f
+C63 quad_ff_3.a qb 0.00253f
+C64 quad_ff_0.S3m vdd 0.00678f
+C65 quad_ff_2.S1m qb 0.12176f
+C66 quad_ff_4.x quad_ff_4.S3m 0.63288f
+C67 quad_ff_4.S1m ck 0.50114f
+C68 qa quad_ff_4.S4m 1.09376f
+C69 quad_ff_2.a tb 0.00945f
+C70 vdd quad_ff_4.S4m 0.0104f
+C71 vdd quad_ff_2.S3m 0.00678f
+C72 ck qd 0.11426f
+C73 ck quad_ff_4.qn 0.00873f
+C74 quad_ff_1.S2m qd 0.00126f
+C75 quad_ff_4.S3m quad_ff_4.bb 0.05275f
+C76 quad_ff_0.qn quad_ff_0.x 0.0125f
+C77 ta quad_ff_4.qn 0.48456f
+C78 qc quad_ff_1.a 0.30218f
+C79 quad_ff_1.bb qd 0.01352f
+C80 quad_ff_3.a ck 1.26342f
+C81 ck quad_ff_2.S1m 0.50306f
+C82 qa quad_ff_4.a 0.00253f
+C83 quad_ff_4.x qbn 0
+C84 quad_ff_3.a ta 0.00945f
+C85 td qd 0.21277f
+C86 quad_ff_2.S2m qb 0.00532f
+C87 vdd quad_ff_4.a 0.61986f
+C88 quad_ff_3.a quad_ff_3.x 0
+C89 quad_ff_3.S3m quad_ff_3.S4m 0.00677f
+C90 quad_ff_4.S1m quad_ff_4.S2m 0.00677f
+C91 tc quad_ff_1.a 0.00945f
+C92 ck quad_ff_1.S4m 0.50527f
+C93 quad_ff_2.bb quad_ff_2.a 0.5096f
+C94 ck quad_ff_4.S3m 0.23112f
+C95 vdd quad_ff_0.q 1.47874f
+C96 qbn qb 0.59481f
+C97 quad_ff_1.qn quad_ff_0.S1m 0.00263f
+C98 qbn quad_ff_4.bb 0.00626f
+C99 vdd quad_ff_3.S4m 0.0104f
+C100 quad_ff_1.bb quad_ff_1.S4m 0
+C101 vdd quad_ff_0.S1m 0.99665f
+C102 quad_ff_0.a qd 0.30218f
+C103 quad_ff_2.x quad_ff_2.S2m 0.00677f
+C104 quad_ff_0.S4m quad_ff_0.bb 0
+C105 quad_ff_2.S4m qc 1.09376f
+C106 qc quad_ff_2.x 0.88068f
+C107 ck quad_ff_2.S2m 0.50504f
+C108 quad_ff_2.bb quad_ff_2.S3m 0.05275f
+C109 quad_ff_2.qn quad_ff_2.S4m 0.01981f
+C110 quad_ff_0.x qd 0
+C111 ck qc 1.07529f
+C112 quad_ff_1.S3m vdd 0.00678f
+C113 vdd quad_ff_3.S3m 0.00678f
+C114 quad_ff_2.qn quad_ff_2.x 0.0125f
+C115 quad_ff_1.S2m qc 0.00532f
+C116 quad_ff_0.qn quad_ff_0.q 0.54678f
+C117 vdd quad_ff_1.qn 0.61124f
+C118 qa vdd 3.00697f
+C119 quad_ff_1.S1m vdd 0.99665f
+C120 ck qbn 0.93557f
+C121 quad_ff_1.bb qc 0.00612f
+C122 quad_ff_2.qn ck 0.01365f
+C123 qbn ta 0.02645f
+C124 quad_ff_4.S4m quad_ff_4.qn 0.01981f
+C125 qbn quad_ff_3.x 0.01268f
+C126 tc quad_ff_2.x 0
+C127 quad_ff_0.bb td 0
+C128 quad_ff_3.S1m qa 0.12176f
+C129 quad_ff_0.t quad_ff_0.x 0
+C130 quad_ff_2.a quad_ff_2.S1m 1.55893f
+C131 quad_ff_3.S1m vdd 0.99665f
+C132 tb vdd 0.57236f
+C133 tc ck 0.01099f
+C134 quad_ff_3.S2m qa 0.00532f
+C135 quad_ff_3.bb quad_ff_3.S4m 0
+C136 quad_ff_4.S1m quad_ff_4.a 1.55893f
+C137 tc quad_ff_1.bb 0
+C138 quad_ff_3.S2m vdd 0.98647f
+C139 quad_ff_1.S3m quad_ff_1.x 0.63288f
+C140 vdd quad_ff_0.qn 0.61466f
+C141 quad_ff_0.a quad_ff_0.bb 0.5096f
+C142 quad_ff_1.qn quad_ff_1.x 0.0125f
+C143 quad_ff_3.S2m quad_ff_3.S1m 0.00677f
+C144 quad_ff_4.S3m quad_ff_4.S4m 0.00677f
+C145 quad_ff_4.x quad_ff_4.bb 0.24833f
+C146 vdd quad_ff_1.x 0.91972f
+C147 quad_ff_3.S3m quad_ff_3.bb 0.05275f
+C148 quad_ff_0.a quad_ff_0.S2m 0.48996f
+C149 quad_ff_4.S2m qbn 0.00532f
+C150 quad_ff_0.bb quad_ff_0.x 0.24833f
+C151 quad_ff_2.a quad_ff_2.S2m 0.48996f
+C152 qa quad_ff_3.bb 0.00612f
+C153 quad_ff_2.a qc 0.00253f
+C154 vdd quad_ff_3.bb 0.49612f
+C155 quad_ff_0.bb quad_ff_0.S3m 0.05275f
+C156 quad_ff_0.S2m quad_ff_0.x 0.00677f
+C157 quad_ff_2.bb vdd 0.49612f
+C158 quad_ff_0.S1m qd 0.12176f
+C159 quad_ff_3.S1m quad_ff_3.bb 0.00143f
+C160 tb quad_ff_3.bb 0
+C161 ck quad_ff_1.a 1.25378f
+C162 quad_ff_0.q quad_ff_0.t 0.11713f
+C163 quad_ff_1.S2m quad_ff_1.a 0.48996f
+C164 quad_ff_2.bb tb 0
+C165 ck quad_ff_4.x 1.1065f
+C166 quad_ff_4.a quad_ff_4.S3m 0.0035f
+C167 quad_ff_4.S1m vdd 0.99956f
+C168 quad_ff_4.x ta 0
+C169 qc quad_ff_2.S3m 0.00142f
+C170 quad_ff_1.bb quad_ff_1.a 0.5096f
+C171 quad_ff_3.S2m quad_ff_3.bb 1.04498f
+C172 quad_ff_1.S3m qd 0.00142f
+C173 quad_ff_2.x qb 0
+C174 quad_ff_1.qn qd 0.55611f
+C175 qa quad_ff_4.qn 0.55611f
+C176 ck qb 1.06019f
+C177 vdd qd 3.00697f
+C178 vdd quad_ff_4.qn 0.61124f
+C179 ck quad_ff_4.bb 0.8623f
+C180 quad_ff_3.a quad_ff_3.S3m 0.0035f
+C181 ta quad_ff_4.bb 0
+C182 quad_ff_3.x qb 0.88068f
+C183 quad_ff_3.S1m quad_ff_4.qn 0.00263f
+C184 quad_ff_3.a qa 0.30218f
+C185 quad_ff_2.S4m quad_ff_2.x 0.24253f
+C186 quad_ff_3.a vdd 0.6175f
+C187 vdd quad_ff_2.S1m 0.99665f
+C188 quad_ff_4.a qbn 0.29802f
+C189 vdd quad_ff_0.t 0.46158f
+C190 quad_ff_0.bb quad_ff_0.q 0.01352f
+C191 quad_ff_1.S3m quad_ff_1.S4m 0.00677f
+C192 quad_ff_2.S4m ck 0.52573f
+C193 quad_ff_1.qn quad_ff_1.S4m 0.01981f
+C194 ck quad_ff_2.x 1.11907f
+C195 quad_ff_3.a quad_ff_3.S1m 1.55893f
+C196 quad_ff_0.bb quad_ff_0.S1m 0.00143f
+C197 tb quad_ff_2.S1m 0.00611f
+C198 qa quad_ff_4.S3m 0.00142f
+C199 quad_ff_4.S2m quad_ff_4.x 0.00677f
+C200 quad_ff_0.q quad_ff_0.S2m 0.00126f
+C201 vdd quad_ff_1.S4m 0.0104f
+C202 vdd quad_ff_4.S3m 0.00678f
+C203 qbn quad_ff_3.S4m 0.01981f
+C204 ck quad_ff_1.S2m 0.50546f
+C205 quad_ff_0.S1m quad_ff_0.S2m 0.00677f
+C206 ck ta 0.00705f
+C207 quad_ff_3.S2m quad_ff_3.a 0.48996f
+C208 quad_ff_1.x qd 0.88068f
+C209 ck quad_ff_3.x 1.10407f
+C210 ck quad_ff_1.bb 0.86105f
+C211 quad_ff_1.S2m quad_ff_1.bb 1.04498f
+C212 quad_ff_0.qn quad_ff_0.t 0.48456f
+C213 quad_ff_4.S2m quad_ff_4.bb 1.04498f
+C214 vdd quad_ff_2.S2m 0.98647f
+C215 ck td 0
+C216 quad_ff_0.bb vdd 0.49612f
+C217 quad_ff_1.S1m qc 0.12176f
+C218 quad_ff_4.x quad_ff_4.S4m 0.24253f
+C219 vdd qc 3.00697f
+C220 quad_ff_2.a qb 0.30218f
+C221 quad_ff_1.bb td 0
+C222 qa qbn 0.00123f
+C223 quad_ff_2.qn quad_ff_1.S1m 0.00263f
+C224 vdd quad_ff_0.S2m 0.98647f
+C225 quad_ff_3.a quad_ff_3.bb 0.5096f
+C226 vdd qbn 5.49604f
+C227 quad_ff_2.qn vdd 0.61124f
+C228 quad_ff_1.x quad_ff_1.S4m 0.24253f
+C229 quad_ff_2.bb quad_ff_2.S1m 0.00143f
+C230 quad_ff_4.S2m ck 0.50336f
+C231 quad_ff_4.S4m quad_ff_4.bb 0
+C232 tb qbn 0.57059f
+C233 tc quad_ff_1.S1m 0.00611f
+C234 tc vdd 0.57714f
+C235 quad_ff_0.S4m quad_ff_0.x 0.24253f
+C236 quad_ff_0.bb quad_ff_0.qn 0
+C237 quad_ff_2.a quad_ff_2.x 0
+C238 quad_ff_4.x quad_ff_4.a 0
+C239 quad_ff_0.S4m quad_ff_0.S3m 0.00677f
+C240 quad_ff_2.a ck 1.25165f
+C241 quad_ff_1.x qc 0
+C242 quad_ff_0.a td 0.00945f
+C243 quad_ff_2.S4m quad_ff_2.S3m 0.00677f
+C244 ck quad_ff_4.S4m 0.51599f
+C245 quad_ff_2.bb quad_ff_2.S2m 1.04498f
+C246 quad_ff_4.a quad_ff_4.bb 0.5096f
+C247 quad_ff_2.x quad_ff_2.S3m 0.63288f
+C248 quad_ff_2.bb qc 0.01352f
+C249 quad_ff_1.S4m qd 1.09376f
+C250 ck quad_ff_2.S3m 0.23605f
+C251 qbn quad_ff_3.bb 0
+C252 qb quad_ff_3.S4m 1.09376f
+C253 quad_ff_2.bb quad_ff_2.qn 0
+C254 quad_ff_1.S3m quad_ff_1.a 0.0035f
+C255 quad_ff_1.S1m quad_ff_1.a 1.55893f
+C256 qa quad_ff_4.x 0.88068f
+C257 quad_ff_4.S1m qbn 0.11622f
+C258 vdd quad_ff_1.a 0.6175f
+C259 quad_ff_0.a quad_ff_0.x 0
+C260 quad_ff_2.bb tc 0
+C261 ck quad_ff_4.a 1.24201f
+C262 quad_ff_4.x vdd 0.91972f
+C263 quad_ff_0.bb qd 0.00612f
+C264 quad_ff_0.S4m quad_ff_0.q 1.09271f
+C265 quad_ff_3.S3m qb 0.00142f
+C266 quad_ff_0.a quad_ff_0.S3m 0.0035f
+C267 quad_ff_0.S2m qd 0.00532f
+C268 qbn quad_ff_4.qn 0
+C269 qa quad_ff_4.bb 0.01352f
+C270 quad_ff_2.S1m quad_ff_2.S2m 0.00677f
+C271 vdd qb 3.00553f
+C272 ck quad_ff_3.S4m 0.51502f
+C273 vdd quad_ff_4.bb 0.49583f
+C274 quad_ff_0.bb quad_ff_0.t 0
+C275 quad_ff_0.S3m quad_ff_0.x 0.63288f
+C276 quad_ff_3.x quad_ff_3.S4m 0.24253f
+C277 quad_ff_3.a qbn 0
+C278 tb qb 0.19992f
+C279 qbn quad_ff_2.S1m 0.00263f
+C280 quad_ff_1.x quad_ff_1.a 0
+C281 td vss 0.63365f
+C282 tc vss 0.62702f
+C283 tb vss 0.59072f
+C284 ta vss 0.63052f
+C285 ck vss 10.1351f
+C286 vdd vss 7.95033f
+C287 quad_ff_0.S4m vss 1.47591f
+C288 quad_ff_0.S3m vss 0.71481f
+C289 quad_ff_1.S4m vss 0.97065f
+C290 quad_ff_1.S3m vss 0.48904f
+C291 quad_ff_2.S4m vss 0.97065f
+C292 quad_ff_2.S3m vss 0.48904f
+C293 quad_ff_3.S4m vss 0.97065f
+C294 quad_ff_3.S3m vss 0.48904f
+C295 quad_ff_4.S4m vss 0.97065f
+C296 quad_ff_4.S3m vss 0.48904f
+C297 quad_ff_0.t vss 0.66879f
+C298 quad_ff_0.qn vss 0.48889f
+C299 quad_ff_0.S2m vss 0.52794f
+C300 quad_ff_0.S1m vss 0.52599f
+C301 quad_ff_1.qn vss 0.48124f
+C302 quad_ff_1.S2m vss 0.02548f
+C303 quad_ff_1.S1m vss 0.02485f
+C304 quad_ff_2.qn vss 0.47761f
+C305 quad_ff_2.S2m vss 0.02548f
+C306 quad_ff_2.S1m vss 0.02485f
+C307 quad_ff_3.S2m vss 0.02548f
+C308 quad_ff_3.S1m vss 0.02485f
+C309 quad_ff_4.qn vss 0.4811f
+C310 quad_ff_4.S2m vss 0.02548f
+C311 quad_ff_4.S1m vss 0.02993f
+C312 quad_ff_0.q vss 1.09517f
+C313 quad_ff_0.x vss 2.18988f
+C314 quad_ff_0.bb vss 1.89384f
+C315 quad_ff_0.a vss 2.40868f
+C316 qd vss 2.77801f
+C317 quad_ff_1.x vss 1.09861f
+C318 quad_ff_1.bb vss 1.03792f
+C319 quad_ff_1.a vss 1.16742f
+C320 qc vss 1.84497f
+C321 quad_ff_2.x vss 1.09476f
+C322 quad_ff_2.bb vss 1.03419f
+C323 quad_ff_2.a vss 1.16392f
+C324 qb vss 1.83869f
+C325 quad_ff_3.x vss 1.09476f
+C326 quad_ff_3.bb vss 1.03419f
+C327 quad_ff_3.a vss 1.16392f
+C328 qa vss 1.84576f
+C329 quad_ff_4.x vss 1.0985f
+C330 quad_ff_4.bb vss 1.03823f
+C331 quad_ff_4.a vss 1.17783f
+C332 qbn vss 2.50815f
+.ends

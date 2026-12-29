@@ -13,7 +13,7 @@ T {mod_out = AND(d, modin), NAND + inverter} 2980 390 0 0 0.35 0.35 {}
 T {mod_out latch: 2 PMOS-clocked stages} 3720 440 0 0 0.35 0.35 {}
 T {Hold flip-flop: H2 PMOS-clocked, H3, H4 NMOS-clocked} 2160 390 0 0 0.35 0.35 {}
 T {tspc23: TSPC divide-by-2/3 cell} -60 -618 0 0 0.7 0.7 {}
-T {Matt's TSPC /2/3 cell (true single-phase clock), used as divider cells 1 and 2. Source: sim/div/tspclib.py} -60 -538 0 0 0.3 0.3 {}
+T {Matt's TSPC /2/3 cell (true single-phase clock), used as divider cells 1 to 3. Source: sim/div/tspclib.py} -60 -538 0 0 0.3 0.3 {}
 T {cell(nand3=True, modout=True, modlatch=True), as in sim/div/chain6lib.py TSPC. All L = 0.13 um, 2 um fingers.} -60 -512 0 0 0.3 0.3 {}
 T {Feedback: q and d over the top, hold under the bottom (crossing the rails without a junction). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -60 -486 0 0 0.3 0.3 {}
 N 200 -130 200 -80 {

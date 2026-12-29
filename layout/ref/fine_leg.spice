@@ -1,0 +1,9 @@
+* fine_leg: LVS reference from build/xschem/fine_leg.spice (xschem sheet fine_leg)
+.subckt fine_leg vctrl vg vdd vss
+MFPD fd fd vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1 m=10
+MFPC fm fd vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1
+MFM1 fd vctrl fs vss sg13_lv_nmos w=2u l=0.5u ng=1
+RFR fs vss vss rppd w=0.5e-6 l=14e-6 m=1 b=0
+MFND fm fm vss vss sg13_lv_nmos w=2u l=0.5u ng=1
+MFNO vg fm vss vss sg13_lv_nmos w=2u l=0.5u ng=1
+.ends

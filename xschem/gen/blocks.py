@@ -10,7 +10,7 @@ Drawing style (sheet.py): VDD rail at the top, VSS at the bottom, signal left to
 wires, textbook topologies (mirrors with the gate bar and diode wire, PMOS over NMOS, stacks). Labels only for
 supplies, bias lines, clocks and sheet pins; internal nets keep the bench's node names through lab_wire names.
     analog.py   bias_ref_b, coarse_dac, fine_leg, ring_vco, charge_pump, loop_filter
-    logic.py    pfd, tspc23, std23, divider, ref_buf, quad_div4
+    logic.py    pfd, tspc23, std23, divider, ref_buf, quad_ff, quad_div4
     top.py      pll_top
 Net 'vss' is the block's ground pin (the benches' node 0).
 """
@@ -26,7 +26,7 @@ import top  # noqa: E402
 
 XDIR = xsch.XSCHEM_DIR
 BLOCKS = [analog.bias_ref_b, analog.coarse_dac, analog.fine_leg, analog.ring_vco, logic.pfd, analog.charge_pump,
-          analog.loop_filter, logic.tspc23, logic.std23, logic.divider, logic.ref_buf, logic.quad_div4]
+          analog.loop_filter, logic.tspc23, logic.std23, logic.divider, logic.ref_buf, logic.quad_ff, logic.quad_div4]
 
 
 def digital_symbol():

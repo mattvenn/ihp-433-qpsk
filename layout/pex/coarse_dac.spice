@@ -1,0 +1,1067 @@
+* coarse_dac: magic 8.3.642 (ihp-sg13g2 tech) C-only extraction of coarse_dac.gds; ports in layout/ref/coarse_dac.spice order, substrate = vss
+.subckt coarse_dac vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5 vg vss
+X0 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X1 vss bn3 g3 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X2 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X3 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X4 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X5 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X6 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X7 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X8 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X9 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X10 vss bn2 g2 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X11 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X12 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X13 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X14 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X15 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X16 rb_18 rb_17 vss rhigh l=22u w=0.5u
+X17 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X18 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X19 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X20 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=1.03621n ps=6.0437m w=10u l=10u
+X21 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X22 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X23 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X24 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X25 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X26 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X27 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X28 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X29 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X30 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X31 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X32 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X33 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X34 rb_6 rb_7 vss rhigh l=22u w=0.5u
+X35 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X36 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X37 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X38 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X39 vss vbbf vg vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X40 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X41 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X42 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X43 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X44 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X45 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X46 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X47 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X48 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X49 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X50 vss g1 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X51 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X52 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X53 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X54 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X55 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X56 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X57 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X58 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X59 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X60 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X61 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X62 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X63 rb_18 rb_19 vss rhigh l=22u w=0.5u
+X64 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X65 vss g0 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X66 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X67 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X68 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X69 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X70 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X71 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X72 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X73 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X74 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X75 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X76 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X77 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X78 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X79 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X80 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X81 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X82 rb_8 rb_7 vss rhigh l=22u w=0.5u
+X83 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X84 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X85 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X86 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X87 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X88 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X89 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X90 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X91 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X92 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X93 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X94 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X95 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X96 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X97 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X98 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X99 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X100 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X101 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X102 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X103 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X104 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X105 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X106 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X107 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X108 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X109 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X110 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X111 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X112 rb_8 rb_9 vss rhigh l=22u w=0.5u
+X113 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X114 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X115 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X116 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X117 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X118 vss vbbf vg vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X119 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X120 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X121 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X122 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X123 vg g1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X124 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X125 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X126 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X127 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X128 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X129 g1 b1 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X130 rb_20 rb_19 vss rhigh l=22u w=0.5u
+X131 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X132 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X133 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X134 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X135 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X136 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X137 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X138 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X139 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X140 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X141 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X142 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X143 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X144 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X145 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X146 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X147 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X148 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X149 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X150 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X151 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X152 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X153 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X154 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X155 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X156 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X157 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X158 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X159 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X160 vss vbbf vg vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X161 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X162 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X163 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X164 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X165 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X166 vg g1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X167 vss g1 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X168 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X169 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X170 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X171 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X172 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X173 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X174 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X175 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X176 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X177 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X178 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X179 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X180 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X181 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X182 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X183 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X184 rb_20 vbbf vss rhigh l=22u w=0.5u
+X185 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X186 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X187 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X188 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X189 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X190 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X191 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X192 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X193 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X194 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X195 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X196 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X197 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X198 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X199 rb_10 rb_9 vss rhigh l=22u w=0.5u
+X200 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X201 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X202 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X203 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X204 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X205 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X206 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X207 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X208 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X209 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X210 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X211 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X212 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X213 vb rf_m vss rhigh l=15.5u w=0.5u
+X214 vbb rb_1 vss rhigh l=22u w=0.5u
+X215 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X216 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X217 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X218 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X219 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X220 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X221 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X222 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X223 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X224 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X225 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X226 rb_10 rb_11 vss rhigh l=22u w=0.5u
+X227 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X228 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X229 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X230 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X231 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X232 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X233 g4 b4 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X234 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X235 vss vbf vss vss sg13_lv_nmos ad=3.4p pd=20.68u as=0 ps=0 w=10u l=10u
+X236 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X237 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X238 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X239 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X240 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X241 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X242 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X243 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X244 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X245 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X246 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X247 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X248 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X249 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X250 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X251 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X252 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X253 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X254 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X255 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X256 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X257 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X258 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X259 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X260 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X261 vss g0 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X262 vss vbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X263 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X264 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X265 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X266 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X267 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X268 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X269 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X270 rb_2 rb_1 vss rhigh l=22u w=0.5u
+X271 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X272 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X273 vss bn0 g0 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X274 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X275 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X276 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X277 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X278 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X279 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X280 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X281 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X282 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X283 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X284 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X285 vss bn4 g4 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X286 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X287 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X288 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X289 rb_12 rb_11 vss rhigh l=22u w=0.5u
+X290 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X291 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X292 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X293 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X294 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X295 g3 b3 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X296 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X297 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X298 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X299 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X300 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X301 vbf rf_m vss rhigh l=15.5u w=0.5u
+X302 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X303 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X304 g2 b2 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X305 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X306 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X307 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X308 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X309 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X310 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X311 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X312 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X313 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X314 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X315 vg g0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X316 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X317 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X318 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X319 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X320 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X321 vss vbbf vss vss sg13_lv_nmos ad=3.4p pd=20.68u as=0 ps=0 w=10u l=10u
+X322 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X323 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X324 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X325 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X326 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X327 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X328 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X329 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X330 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X331 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X332 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X333 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X334 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X335 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X336 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X337 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X338 vss g1 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X339 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X340 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X341 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X342 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X343 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X344 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X345 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X346 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X347 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X348 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X349 rb_12 rb_13 vss rhigh l=22u w=0.5u
+X350 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X351 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X352 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X353 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X354 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X355 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X356 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X357 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X358 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X359 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X360 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X361 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X362 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X363 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X364 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X365 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X366 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X367 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X368 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X369 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X370 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X371 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X372 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X373 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X374 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X375 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X376 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X377 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X378 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X379 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X380 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X381 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X382 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X383 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X384 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X385 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X386 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X387 rb_14 rb_13 vss rhigh l=22u w=0.5u
+X388 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X389 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X390 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X391 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X392 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X393 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X394 g5 b5 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X395 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X396 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X397 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X398 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X399 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X400 vg g1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X401 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X402 rb_2 rb_3 vss rhigh l=22u w=0.5u
+X403 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X404 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X405 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X406 vss bn1 g1 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X407 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X408 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X409 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X410 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X411 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X412 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X413 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X414 rb_14 rb_15 vss rhigh l=22u w=0.5u
+X415 vss bn5 g5 vss sg13_lv_nmos ad=0.34p pd=2.68u as=0.19p ps=1.38u w=1u l=0.13u
+X416 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X417 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X418 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X419 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X420 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X421 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X422 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X423 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X424 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X425 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X426 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X427 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X428 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X429 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X430 vg g1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X431 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X432 rb_4 rb_3 vss rhigh l=22u w=0.5u
+X433 vss g1 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X434 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X435 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X436 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X437 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X438 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X439 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X440 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X441 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X442 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X443 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X444 vbb vbb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X445 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X446 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X447 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X448 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X449 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X450 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X451 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X452 rb_16 rb_15 vss rhigh l=22u w=0.5u
+X453 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X454 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X455 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X456 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X457 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X458 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X459 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X460 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X461 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X462 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X463 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X464 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X465 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X466 rb_4 rb_5 vss rhigh l=22u w=0.5u
+X467 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X468 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X469 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X470 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X471 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X472 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X473 vg g0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X474 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X475 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X476 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X477 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X478 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X479 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X480 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X481 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X482 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=5u
+X483 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X484 vss g2 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X485 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X486 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X487 vss vbb vbb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X488 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X489 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X490 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X491 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X492 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X493 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X494 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X495 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X496 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X497 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X498 vss vss vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0 ps=0 w=2u l=5u
+X499 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X500 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X501 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X502 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X503 rb_6 rb_5 vss rhigh l=22u w=0.5u
+X504 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X505 vss vbbf vss vss sg13_lv_nmos ad=1.9p pd=10.38u as=0 ps=0 w=10u l=10u
+X506 vb vb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X507 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X508 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X509 g0 b0 vbf vss sg13_lv_nmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X510 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X511 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X512 rb_16 rb_17 vss rhigh l=22u w=0.5u
+X513 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X514 vss vb vb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X515 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X516 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X517 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X518 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X519 vss g5 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X520 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X521 vg vbbf vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X522 vg g2 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X523 vg g4 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X524 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X525 vss g4 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X526 vss g3 vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X527 vg g3 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X528 vg g5 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=5u
+X529 vss vbbf vg vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+C0_rf_m_rb_17 rf_m rb_17 0 $ body cap rf_m a_700_5500#
+C0_rf_m_rb_18 rf_m rb_18 0 $ body cap rf_m a_700_5500#
+C1 g5 b4 0.00105f
+C2 bn5 bn4 0.00568f
+C3 vb rf_m 0.00161f
+C4_rb_7_vbb rb_7 vbb 6.45e-19 $ body cap a_700_2500# vbb
+C4_rb_8_vbb rb_8 vbb 6.45e-19 $ body cap a_700_2500# vbb
+C5 bn0 g0 0.06127f
+C6 bn5 vbf 0.20288f
+C7 b1 g0 0.00362f
+C8 g1 g2 0.15969p
+C9 rb_10 vbf 0.01188f
+C10 bn2 bn3 0.00568f
+C11 vbf rb_1 0
+C12 rb_1 rb_3 0.01283f
+C13 bn5 g5 0.06092f
+C14_rb_4_vbb rb_4 vbb 9.34e-18 $ body cap a_700_1600# vbb
+C14_rb_5_vbb rb_5 vbb 9.34e-18 $ body cap a_700_1600# vbb
+C15 rb_15 rb_13 0.01283f
+C16_rb_19_rb_18 rb_19 rb_18 9.505e-18 $ body cap a_700_5800# rb_18
+C17_rb_7_rb_6 rb_7 rb_6 9.505e-18 $ body cap rb_7 a_700_2200#
+C18_vbb_rb_12 vbb rb_12 6.45e-19 $ body cap vbb a_700_4000#
+C18_vbb_rb_13 vbb rb_13 6.45e-19 $ body cap vbb a_700_4000#
+C19 rb_4 vbf 0.00119f
+C20_rb_19_rf_m rb_19 rf_m 0 $ body cap a_700_6100# rf_m
+C20_rb_20_rf_m rb_20 rf_m 0 $ body cap a_700_6100# rf_m
+C21 rb_15 vbbf 0
+C22 rb_8 rb_10 0.01283f
+C23_rb_10_rb_11 rb_10 rb_11 9.505e-18 $ body cap a_700_3400# rb_11
+C24 vg g3 3.25334f
+C25_rb_8_vbb rb_8 vbb 6.45e-19 $ body cap a_700_2800# vbb
+C25_rb_9_vbb rb_9 vbb 6.45e-19 $ body cap a_700_2800# vbb
+C26_vb_vbf vb vbf 0 $ body cap a_700_6700# vbf
+C26_rf_m_vbf rf_m vbf 0 $ body cap a_700_6700# vbf
+C27 g2 g0 2.03287f
+C28 vg vbb 53.3426f
+C29_rf_m_vb rf_m vb 6.106e-17 $ body cap a_700_6700# vb
+C30 g2 g4 2.91164f
+C31 g1 b5 0
+C32 g1 bn1 0.06097f
+C33_rb_4_rb_5 rb_4 rb_5 9.505e-18 $ body cap rb_4 a_700_1600#
+C34 vbf rb_12 0.01069f
+C35 rb_16 rb_18 0.01283f
+C36_vbf_rb_9 vbf rb_9 2.1075e-17 $ body cap vbf a_700_3100#
+C36_vbf_rb_10 vbf rb_10 2.1075e-17 $ body cap vbf a_700_3100#
+C37_rb_1_rb_2 rb_1 rb_2 6.57875e-17 $ body cap a_700_700# a_700_1000#
+C37_rb_1_rb_3 rb_1 rb_3 6.57875e-17 $ body cap a_700_700# a_700_1000#
+C37_rb_2_rb_3 rb_2 rb_3 6.57875e-17 $ body cap a_700_700# a_700_1000#
+C38 rb_5 vbb 0.00205f
+C39_vb_rb_9 vb rb_9 1.5725e-17 $ body cap vb a_700_3100#
+C39_vb_rb_10 vb rb_10 1.5725e-17 $ body cap vb a_700_3100#
+C40 g1 b3 0
+C41 bn3 g2 0.01414f
+C42_vb_rb_1 vb rb_1 1.5725e-17 $ body cap vb a_700_700#
+C42_vb_rb_2 vb rb_2 1.5725e-17 $ body cap vb a_700_700#
+C43_rb_20_rb_19 rb_20 rb_19 9.505e-18 $ body cap a_700_6100# rb_19
+C44_bn0_rb_20 bn0 rb_20 0 $ body cap bn0 a_700_6400#
+C44_bn0_vbbf bn0 vbbf 0 $ body cap bn0 a_700_6400#
+C45_rb_3_vbb rb_3 vbb 1.2515e-17 $ body cap a_700_1300# vbb
+C45_rb_4_vbb rb_4 vbb 1.2515e-17 $ body cap a_700_1300# vbb
+C46 rb_16 rb_14 0.01283f
+C47 vbbf rb_17 0.01417f
+C48 b2 g3 0.00105f
+C49 g1 bn4 0.00126f
+C50 g1 vbf 0.24687f
+C51 vb g1 3.2674f
+C52 b5 g0 0.00433f
+C53_rb_18_rf_m rb_18 rf_m 0 $ body cap a_700_5800# rf_m
+C53_rb_19_rf_m rb_19 rf_m 0 $ body cap a_700_5800# rf_m
+C54 g4 b5 0
+C55 bn1 g0 0.01848f
+C56 g5 g1 4.6519f
+C57_rb_11_vbf rb_11 vbf 1.33e-17 $ body cap a_700_3700# vbf
+C57_rb_12_vbf rb_12 vbf 1.33e-17 $ body cap a_700_3700# vbf
+C58_vb_rb_11 vb rb_11 1.5725e-17 $ body cap vb a_700_3700#
+C58_vb_rb_12 vb rb_12 1.5725e-17 $ body cap vb a_700_3700#
+C59 b3 g0 0.00362f
+C60_rb_12_rb_13 rb_12 rb_13 9.505e-18 $ body cap rb_12 a_700_4000#
+C61 g4 b3 0.00105f
+C62 b1 bn2 0.14842f
+C63_rf_m_vbf rf_m vbf 9.505e-18 $ body cap rf_m a_700_7000#
+C64_rb_16_rb_17 rb_16 rb_17 9.505e-18 $ body cap rb_16 a_700_5200#
+C65_rb_16_vbb rb_16 vbb 0 $ body cap a_700_5200# vbb
+C65_rb_17_vbb rb_17 vbb 0 $ body cap a_700_5200# vbb
+C66 bn4 g0 0.00518f
+C67_rb_4_rb_3 rb_4 rb_3 9.505e-18 $ body cap rb_4 a_700_1300#
+C68 b0 g1 0.00105f
+C69 bn4 g4 0.06092f
+C70 g3 b4 0
+C71_rb_8_rb_9 rb_8 rb_9 6.57875e-17 $ body cap a_700_2800# a_700_3100#
+C71_rb_8_rb_10 rb_8 rb_10 6.57875e-17 $ body cap a_700_2800# a_700_3100#
+C71_rb_9_rb_10 rb_9 rb_10 6.57875e-17 $ body cap a_700_2800# a_700_3100#
+C72 vbf g0 0.44325f
+C73 vbf rb_6 0.00252f
+C74 bn3 b3 0.04287f
+C75 vb g0 17.3204f
+C76_rf_m_rb_16 rf_m rb_16 0 $ body cap rf_m a_700_5200#
+C76_rf_m_rb_17 rf_m rb_17 0 $ body cap rf_m a_700_5200#
+C77 vbf g4 0.24658f
+C78 vb g4 15.0896f
+C79_rb_18_rb_19 rb_18 rb_19 9.505e-18 $ body cap a_700_5800# rb_19
+C80 g5 g0 12.8867f
+C81_vbbf_rb_20 vbbf rb_20 2.5985e-17 $ body cap vbbf a_700_6400#
+C82 g5 g4 0.16546p
+C83 bn5 g3 0
+C84_rb_15_rb_14 rb_15 rb_14 6.57875e-17 $ body cap a_700_4900# a_700_4600#
+C84_rb_16_rb_14 rb_16 rb_14 6.57875e-17 $ body cap a_700_4900# a_700_4600#
+C84_rb_16_rb_15 rb_16 rb_15 6.57875e-17 $ body cap a_700_4900# a_700_4600#
+C85_rb_17_rb_18 rb_17 rb_18 9.505e-18 $ body cap rb_17 a_700_5500#
+C86_rb_11_rb_12 rb_11 rb_12 6.57875e-17 $ body cap a_700_3700# a_700_4000#
+C86_rb_11_rb_13 rb_11 rb_13 6.57875e-17 $ body cap a_700_3700# a_700_4000#
+C86_rb_12_rb_13 rb_12 rb_13 6.57875e-17 $ body cap a_700_3700# a_700_4000#
+C87 bn3 bn4 0.00568f
+C88 rb_1 vbb 0.01242f
+C89 bn5 b4 0.14842f
+C90_rb_6_vbf rb_6 vbf 1.8695e-17 $ body cap a_700_2200# vbf
+C90_rb_7_vbf rb_7 vbf 1.8695e-17 $ body cap a_700_2200# vbf
+C91 bn2 g2 0.06095f
+C92 vbf bn3 0.20309f
+C93_vb_rb_6 vb rb_6 1.5725e-17 $ body cap vb a_700_2200#
+C93_vb_rb_7 vb rb_7 1.5725e-17 $ body cap vb a_700_2200#
+C94 vg g1 0.87878f
+C95 rb_14 rb_12 0.01283f
+C96_vb_rf_m vb rf_m 4.635e-17 $ body cap a_700_6700# a_700_7000#
+C96_vb_vbf vb vbf 4.635e-17 $ body cap a_700_6700# a_700_7000#
+C96_rf_m_vbf rf_m vbf 4.635e-17 $ body cap a_700_6700# a_700_7000#
+C97 rb_8 rb_6 0.01283f
+C98 rb_9 rb_7 0.01283f
+C99_rb_10_vbf rb_10 vbf 1.6845e-17 $ body cap a_700_3400# vbf
+C99_rb_11_vbf rb_11 vbf 1.6845e-17 $ body cap a_700_3400# vbf
+C100 b0 g0 0.02107f
+C101_rb_10_vb rb_10 vb 1.5725e-17 $ body cap a_700_3400# vb
+C101_rb_11_vb rb_11 vb 1.5725e-17 $ body cap a_700_3400# vb
+C102 rb_4 vbb 0.00285f
+C103_vb_vbb vb vbb 1.5725e-17 $ body cap vb a_700_400#
+C103_vb_rb_1 vb rb_1 1.5725e-17 $ body cap vb a_700_400#
+C104 rb_9 rb_11 0.01283f
+C105 b1 g2 0.00105f
+C106_rb_7_rb_6 rb_7 rb_6 6.57875e-17 $ body cap a_700_2500# a_700_2200#
+C106_rb_8_rb_6 rb_8 rb_6 6.57875e-17 $ body cap a_700_2500# a_700_2200#
+C106_rb_8_rb_7 rb_8 rb_7 6.57875e-17 $ body cap a_700_2500# a_700_2200#
+C107_rb_20_vbbf rb_20 vbbf 9.505e-18 $ body cap rb_20 a_700_6400#
+C108 rb_11 rb_13 0.01283f
+C109 rb_19 vbb 0.001f
+C110_rb_13_rb_14 rb_13 rb_14 6.57875e-17 $ body cap a_700_4300# a_700_4600#
+C110_rb_13_rb_15 rb_13 rb_15 6.57875e-17 $ body cap a_700_4300# a_700_4600#
+C110_rb_14_rb_15 rb_14 rb_15 6.57875e-17 $ body cap a_700_4300# a_700_4600#
+C111 vg g0 0.81011f
+C112 b2 g1 0
+C113 vg g4 6.433f
+C114_vbf_rb_5 vbf rb_5 1.45e-17 $ body cap vbf a_700_1900#
+C114_vbf_rb_6 vbf rb_6 1.45e-17 $ body cap vbf a_700_1900#
+C115_vb_rb_5 vb rb_5 1.5725e-17 $ body cap vb a_700_1900#
+C115_vb_rb_6 vb rb_6 1.5725e-17 $ body cap vb a_700_1900#
+C116_vbf_rb_20 vbf rb_20 3.56e-18 $ body cap vbf a_700_6400#
+C116_vbf_vbbf vbf vbbf 3.56e-18 $ body cap vbf a_700_6400#
+C117_vb_rf_m vb rf_m 9.505e-18 $ body cap a_700_6700# rf_m
+C118_vb_rb_20 vb rb_20 2.3285e-17 $ body cap vb a_700_6400#
+C118_vb_vbbf vb vbbf 2.3285e-17 $ body cap vb a_700_6400#
+C119_rb_9_vbb rb_9 vbb 6.45e-19 $ body cap a_700_3100# vbb
+C119_rb_10_vbb rb_10 vbb 6.45e-19 $ body cap a_700_3100# vbb
+C120 bn2 bn1 0.00568f
+C121_g1_rf_m g1 rf_m 5.5e-19 $ body cap g1 a_700_7000#
+C121_g1_vbf g1 vbf 5.5e-19 $ body cap g1 a_700_7000#
+C122_rb_1_vbb rb_1 vbb 2.0515e-17 $ body cap a_700_700# vbb
+C122_rb_2_vbb rb_2 vbb 2.0515e-17 $ body cap a_700_700# vbb
+C123_rb_14_rb_13 rb_14 rb_13 9.505e-18 $ body cap a_700_4300# rb_13
+C124 bn0 bn1 0.00568f
+C125 b1 bn1 0.04287f
+C126_rb_2_rb_3 rb_2 rb_3 9.505e-18 $ body cap rb_2 a_700_1000#
+C127 rb_10 rb_12 0.01283f
+C128 rb_9 vbbf 0.00112f
+C129 g1 g3 1.37495f
+C130 bn0 rb_20 0
+C131_rb_4_rb_5 rb_4 rb_5 6.57875e-17 $ body cap a_700_1600# a_700_1900#
+C131_rb_4_rb_6 rb_4 rb_6 6.57875e-17 $ body cap a_700_1600# a_700_1900#
+C131_rb_5_rb_6 rb_5 rb_6 6.57875e-17 $ body cap a_700_1600# a_700_1900#
+C132 vbf rb_2 0
+C133_rb_10_rb_9 rb_10 rb_9 9.505e-18 $ body cap rb_10 a_700_3100#
+C134 b2 g0 0.00362f
+C135 bn2 vbf 0.20309f
+C136_rb_19_rb_20 rb_19 rb_20 6.57875e-17 $ body cap a_700_6100# a_700_6400#
+C136_rb_19_vbbf rb_19 vbbf 6.57875e-17 $ body cap a_700_6100# a_700_6400#
+C136_rb_20_vbbf rb_20 vbbf 6.57875e-17 $ body cap a_700_6100# a_700_6400#
+C137_rb_1_rb_2 rb_1 rb_2 9.505e-18 $ body cap rb_1 a_700_700#
+C138 g1 b4 0
+C139_rb_11_vbb rb_11 vbb 6.45e-19 $ body cap a_700_3700# vbb
+C139_rb_12_vbb rb_12 vbb 6.45e-19 $ body cap a_700_3700# vbb
+C140 rb_15 vbb 0.00111f
+C141_rf_m_g0 rf_m g0 2.985e-18 $ body cap a_700_7000# g0
+C141_vbf_g0 vbf g0 2.985e-18 $ body cap a_700_7000# g0
+C142 rb_7 vbf 0.00498f
+C143 bn5 g1 0.00126f
+C144 bn0 vbf 0.23183f
+C145 bn0 vb 0.00186f
+C146_rb_15_vbf rb_15 vbf 3.56e-18 $ body cap a_700_4900# vbf
+C146_rb_16_vbf rb_16 vbf 3.56e-18 $ body cap a_700_4900# vbf
+C147 b1 vbf 0.21273f
+C148_rb_15_vb rb_15 vb 1.5725e-17 $ body cap a_700_4900# vb
+C148_rb_16_vb rb_16 vb 1.5725e-17 $ body cap a_700_4900# vb
+C149 rb_11 vbf 0.00155f
+C150 b2 bn3 0.14842f
+C151 g2 b5 0
+C152 g3 g0 3.67662f
+C153_vbf_rb_14 vbf rb_14 3.56e-18 $ body cap vbf a_700_4600#
+C153_vbf_rb_15 vbf rb_15 3.56e-18 $ body cap vbf a_700_4600#
+C154 rb_6 vbb 0
+C155_vb_rb_14 vb rb_14 1.5725e-17 $ body cap vb a_700_4600#
+C155_vb_rb_15 vb rb_15 1.5725e-17 $ body cap vb a_700_4600#
+C156 g3 g4 0.16039p
+C157_rb_7_rb_8 rb_7 rb_8 9.505e-18 $ body cap rb_7 a_700_2500#
+C158 g2 b3 0
+C159 b4 g0 0.00362f
+C160 b4 g4 0.01802f
+C161_rb_17_rb_16 rb_17 rb_16 9.505e-18 $ body cap rb_17 a_700_5200#
+C162_rb_5_rb_6 rb_5 rb_6 9.505e-18 $ body cap rb_5 a_700_1900#
+C163 rb_17 vbb 0
+C164_bn0_rb_19 bn0 rb_19 0 $ body cap bn0 a_700_6100#
+C164_bn0_rb_20 bn0 rb_20 0 $ body cap bn0 a_700_6100#
+C165 bn0 b0 0.04287f
+C166_vbf_rb_13 vbf rb_13 3.895e-18 $ body cap vbf a_700_4300#
+C166_vbf_rb_14 vbf rb_14 3.895e-18 $ body cap vbf a_700_4300#
+C167 bn5 g0 0.00518f
+C168 bn3 g3 0.06093f
+C169 g2 bn4 0
+C170 rb_9 vbf 0.00354f
+C171 b0 b1 0.00524f
+C172_rb_6_vbb rb_6 vbb 6.45e-19 $ body cap a_700_2200# vbb
+C172_rb_7_vbb rb_7 vbb 6.45e-19 $ body cap a_700_2200# vbb
+C173_vb_rb_13 vb rb_13 1.5725e-17 $ body cap vb a_700_4300#
+C173_vb_rb_14 vb rb_14 1.5725e-17 $ body cap vb a_700_4300#
+C174 bn5 g4 0.01375f
+C175 vbf g2 0.24658f
+C176 vb g2 4.97493f
+C177 vbf rb_13 0
+C178_rb_10_vbb rb_10 vbb 6.45e-19 $ body cap a_700_3400# vbb
+C178_rb_11_vbb rb_11 vbb 6.45e-19 $ body cap a_700_3400# vbb
+C179 g5 g2 5.06226f
+C180_vbb_rb_1 vbb rb_1 7.4265e-17 $ body cap vbb a_700_400#
+C181_vbbf_rb_17 vbbf rb_17 1.92e-18 $ body cap vbbf a_700_5500#
+C181_vbbf_rb_18 vbbf rb_18 1.92e-18 $ body cap vbbf a_700_5500#
+C182 vbbf vbf 1.70642f
+C183 rb_4 rb_6 0.01283f
+C184_rb_11_rb_12 rb_11 rb_12 9.505e-18 $ body cap a_700_3700# rb_12
+C185_rb_11_rb_10 rb_11 rb_10 9.505e-18 $ body cap a_700_3400# rb_10
+C186_vb_g0 vb g0 1.34e-18 $ body cap a_700_6700# g0
+C186_rf_m_g0 rf_m g0 1.34e-18 $ body cap a_700_6700# g0
+C187 rb_7 rb_5 0.01283f
+C188_rb_1_vbb rb_1 vbb 9.505e-18 $ body cap rb_1 a_700_400#
+C189_rb_13_rb_12 rb_13 rb_12 6.57875e-17 $ body cap a_700_4300# a_700_4000#
+C189_rb_14_rb_12 rb_14 rb_12 6.57875e-17 $ body cap a_700_4300# a_700_4000#
+C189_rb_14_rb_13 rb_14 rb_13 6.57875e-17 $ body cap a_700_4300# a_700_4000#
+C190_vbb_rb_5 vbb rb_5 7.1e-18 $ body cap vbb a_700_1900#
+C190_vbb_rb_6 vbb rb_6 7.1e-18 $ body cap vbb a_700_1900#
+C191 b2 bn2 0.04287f
+C192 rb_17 rb_19 0.01283f
+C193_rb_13_rb_12 rb_13 rb_12 9.505e-18 $ body cap rb_13 a_700_4000#
+C194 vbf b5 0.14349f
+C195 vbf bn1 0.20353f
+C196 vb bn1 0
+C197 bn4 b3 0.14842f
+C198_rb_19_vbbf rb_19 vbbf 1.92e-18 $ body cap a_700_6100# vbbf
+C198_rb_20_vbbf rb_20 vbbf 1.92e-18 $ body cap a_700_6100# vbbf
+C199 g5 b5 0.01786f
+C200 vbf rb_20 0.00962f
+C201_rb_9_rb_8 rb_9 rb_8 9.505e-18 $ body cap rb_9 a_700_2800#
+C202 vb rb_20 0.02225f
+C203_rf_m_rb_20 rf_m rb_20 3.23e-18 $ body cap rf_m a_700_6400#
+C203_rf_m_vbbf rf_m vbbf 3.23e-18 $ body cap rf_m a_700_6400#
+C204 vbf b3 0.21254f
+C205 b1 b2 0.00524f
+C206 vg g2 1.67068f
+C207_rb_14_rb_15 rb_14 rb_15 9.505e-18 $ body cap rb_14 a_700_4600#
+C208 rb_2 vbb 0.02225f
+C209_bn0_rf_m bn0 rf_m 0 $ body cap bn0 a_700_7000#
+C209_bn0_vbf bn0 vbf 0 $ body cap bn0 a_700_7000#
+C210 vbf bn4 0.20309f
+C211_vbf_rb_2 vbf rb_2 5.525e-18 $ body cap vbf a_700_1000#
+C211_vbf_rb_3 vbf rb_3 5.525e-18 $ body cap vbf a_700_1000#
+C212_vb_rb_2 vb rb_2 1.5725e-17 $ body cap vb a_700_1000#
+C212_vb_rb_3 vb rb_3 1.5725e-17 $ body cap vb a_700_1000#
+C213 g1 g0 0.16157p
+C214_rb_3_rb_2 rb_3 rb_2 9.505e-18 $ body cap rb_3 a_700_1000#
+C215_vbf_rb_17 vbf rb_17 3.56e-18 $ body cap vbf a_700_5500#
+C215_vbf_rb_18 vbf rb_18 3.56e-18 $ body cap vbf a_700_5500#
+C216_vb_rb_17 vb rb_17 1.9035e-17 $ body cap vb a_700_5500#
+C216_vb_rb_18 vb rb_18 1.9035e-17 $ body cap vb a_700_5500#
+C217 vb vbf 0.23801f
+C218 g1 g4 2.32783f
+C219 vg vbbf 10.2586f
+C220 vbf rb_3 0
+C221 b0 bn1 0.14842f
+C222_rb_10_rb_9 rb_10 rb_9 6.57875e-17 $ body cap a_700_3400# a_700_3100#
+C222_rb_11_rb_9 rb_11 rb_9 6.57875e-17 $ body cap a_700_3400# a_700_3100#
+C222_rb_11_rb_10 rb_11 rb_10 6.57875e-17 $ body cap a_700_3400# a_700_3100#
+C223 g5 vbf 0.24619f
+C224_rb_14_rb_13 rb_14 rb_13 9.505e-18 $ body cap rb_14 a_700_4300#
+C225_rb_15_rb_16 rb_15 rb_16 6.57875e-17 $ body cap a_700_4900# a_700_5200#
+C225_rb_15_rb_17 rb_15 rb_17 6.57875e-17 $ body cap a_700_4900# a_700_5200#
+C225_rb_16_rb_17 rb_16 rb_17 6.57875e-17 $ body cap a_700_4900# a_700_5200#
+C226 rb_7 vbb 0.00114f
+C227_rb_19_rb_20 rb_19 rb_20 9.505e-18 $ body cap a_700_6100# rb_20
+C228 vb g5 0.18116p
+C229_rb_15_vbb rb_15 vbb 6.45e-19 $ body cap a_700_4900# vbb
+C229_rb_16_vbb rb_16 vbb 6.45e-19 $ body cap a_700_4900# vbb
+C230_rb_16_rb_15 rb_16 rb_15 9.505e-18 $ body cap rb_16 a_700_4900#
+C231_rb_1_vbb rb_1 vbb 6.57875e-17 $ body cap a_700_700# a_700_400#
+C231_rb_2_vbb rb_2 vbb 6.57875e-17 $ body cap a_700_700# a_700_400#
+C231_rb_2_rb_1 rb_2 rb_1 6.57875e-17 $ body cap a_700_700# a_700_400#
+C232 rb_11 vbb 0.00111f
+C233_rb_7_vbf rb_7 vbf 2.4875e-17 $ body cap a_700_2500# vbf
+C233_rb_8_vbf rb_8 vbf 2.4875e-17 $ body cap a_700_2500# vbf
+C234 g1 bn3 0.00126f
+C235 b2 g2 0.01829f
+C236_vb_rb_7 vb rb_7 1.5725e-17 $ body cap vb a_700_2500#
+C236_vb_rb_8 vb rb_8 1.5725e-17 $ body cap vb a_700_2500#
+C237_vb_rb_20 vb rb_20 4.635e-17 $ body cap a_700_6700# a_700_6400#
+C237_vb_vbbf vb vbbf 4.635e-17 $ body cap a_700_6700# a_700_6400#
+C237_rf_m_rb_20 rf_m rb_20 4.635e-17 $ body cap a_700_6700# a_700_6400#
+C237_rf_m_vbbf rf_m vbbf 4.635e-17 $ body cap a_700_6700# a_700_6400#
+C238 rb_15 rb_17 0.01283f
+C239_vbb_rb_14 vbb rb_14 6.45e-19 $ body cap vbb a_700_4600#
+C239_vbb_rb_15 vbb rb_15 6.45e-19 $ body cap vbb a_700_4600#
+C240 rb_8 vbf 0.0175f
+C241_rb_4_vbf rb_4 vbf 1.068e-17 $ body cap a_700_1600# vbf
+C241_rb_5_vbf rb_5 vbf 1.068e-17 $ body cap a_700_1600# vbf
+C242_vb_rb_4 vb rb_4 1.5725e-17 $ body cap vb a_700_1600#
+C242_vb_rb_5 vb rb_5 1.5725e-17 $ body cap vb a_700_1600#
+C243_rb_18_vbbf rb_18 vbbf 1.92e-18 $ body cap a_700_5800# vbbf
+C243_rb_19_vbbf rb_19 vbbf 1.92e-18 $ body cap a_700_5800# vbbf
+C244_rb_19_vbf rb_19 vbf 3.56e-18 $ body cap a_700_6100# vbf
+C244_rb_20_vbf rb_20 vbf 3.56e-18 $ body cap a_700_6100# vbf
+C245 b0 vbf 0.21572f
+C246_vb_rb_19 vb rb_19 2.1795e-17 $ body cap vb a_700_6100#
+C246_vb_rb_20 vb rb_20 2.1795e-17 $ body cap vb a_700_6100#
+C247 b0 vb 0
+C248 rb_4 rb_2 0.01283f
+C249 g4 g0 6.43662f
+C250_rb_10_rb_11 rb_10 rb_11 6.57875e-17 $ body cap a_700_3400# a_700_3700#
+C250_rb_10_rb_12 rb_10 rb_12 6.57875e-17 $ body cap a_700_3400# a_700_3700#
+C250_rb_11_rb_12 rb_11 rb_12 6.57875e-17 $ body cap a_700_3400# a_700_3700#
+C251_vbf_rb_12 vbf rb_12 1.074e-17 $ body cap vbf a_700_4000#
+C251_vbf_rb_13 vbf rb_13 1.074e-17 $ body cap vbf a_700_4000#
+C252_vb_rb_12 vb rb_12 1.5725e-17 $ body cap vb a_700_4000#
+C252_vb_rb_13 vb rb_13 1.5725e-17 $ body cap vb a_700_4000#
+C253_rb_13_vbb rb_13 vbb 6.45e-19 $ body cap a_700_4300# vbb
+C253_rb_14_vbb rb_14 vbb 6.45e-19 $ body cap a_700_4300# vbb
+C254 rb_9 vbb 0.00151f
+C255_rb_8_rb_7 rb_8 rb_7 9.505e-18 $ body cap rb_8 a_700_2500#
+C256 g2 g3 0.15898p
+C257 rb_18 rb_20 0.01283f
+C258 rb_13 vbb 0.00111f
+C259 bn3 g0 0.00518f
+C260_rb_7_rb_6 rb_7 rb_6 9.505e-18 $ body cap a_700_2200# rb_6
+C261_vbf_rb_8 vbf rb_8 2.797e-17 $ body cap vbf a_700_2800#
+C261_vbf_rb_9 vbf rb_9 2.797e-17 $ body cap vbf a_700_2800#
+C262 g2 b4 0
+C263_vb_rb_8 vb rb_8 1.5725e-17 $ body cap vb a_700_2800#
+C263_vb_rb_9 vb rb_9 1.5725e-17 $ body cap vb a_700_2800#
+C264 vg vb 0.28172p
+C265_vbbf_rb_16 vbbf rb_16 4.405e-18 $ body cap vbbf a_700_5200#
+C265_vbbf_rb_17 vbbf rb_17 4.405e-18 $ body cap vbbf a_700_5200#
+C266 vg g5 12.7855f
+C267 vbbf vbb 48.4124f
+C268_vb_bn0 vb bn0 0 $ body cap a_700_6700# bn0
+C268_rf_m_bn0 rf_m bn0 0 $ body cap a_700_6700# bn0
+C269_rb_1_rb_2 rb_1 rb_2 9.505e-18 $ body cap a_700_700# rb_2
+C270 bn5 g2 0
+C271_rb_18_rb_17 rb_18 rb_17 9.505e-18 $ body cap rb_18 a_700_5500#
+C272 vbf rb_18 0.00962f
+C273 b2 b3 0.00524f
+C274 vb rb_18 0.00285f
+C275 vbf rb_5 0.00173f
+C276_rb_7_rb_8 rb_7 rb_8 6.57875e-17 $ body cap a_700_2500# a_700_2800#
+C276_rb_7_rb_9 rb_7 rb_9 6.57875e-17 $ body cap a_700_2500# a_700_2800#
+C276_rb_8_rb_9 rb_8 rb_9 6.57875e-17 $ body cap a_700_2500# a_700_2800#
+C277 rb_5 rb_3 0.01283f
+C278_rb_3_rb_2 rb_3 rb_2 6.57875e-17 $ body cap a_700_1300# a_700_1000#
+C278_rb_4_rb_2 rb_4 rb_2 6.57875e-17 $ body cap a_700_1300# a_700_1000#
+C278_rb_4_rb_3 rb_4 rb_3 6.57875e-17 $ body cap a_700_1300# a_700_1000#
+C279_rb_3_vbf rb_3 vbf 7.84e-18 $ body cap a_700_1300# vbf
+C279_rb_4_vbf rb_4 vbf 7.84e-18 $ body cap a_700_1300# vbf
+C280_rb_8_rb_9 rb_8 rb_9 9.505e-18 $ body cap rb_8 a_700_2800#
+C281_rb_3_vb rb_3 vb 1.5725e-17 $ body cap a_700_1300# vb
+C281_rb_4_vb rb_4 vb 1.5725e-17 $ body cap a_700_1300# vb
+C282_rb_18_rb_17 rb_18 rb_17 6.57875e-17 $ body cap a_700_5800# a_700_5500#
+C282_rb_19_rb_17 rb_19 rb_17 6.57875e-17 $ body cap a_700_5800# a_700_5500#
+C282_rb_19_rb_18 rb_19 rb_18 6.57875e-17 $ body cap a_700_5800# a_700_5500#
+C283_rb_4_rb_3 rb_4 rb_3 9.505e-18 $ body cap a_700_1300# rb_3
+C284_rb_18_vbf rb_18 vbf 3.56e-18 $ body cap a_700_5800# vbf
+C284_rb_19_vbf rb_19 vbf 3.56e-18 $ body cap a_700_5800# vbf
+C285 rb_14 vbf 0.00963f
+C286_rb_18_vb rb_18 vb 2.024e-17 $ body cap a_700_5800# vb
+C286_rb_19_vb rb_19 vb 2.024e-17 $ body cap a_700_5800# vb
+C287 g3 b5 0
+C288 g1 bn2 0.01457f
+C289 b2 vbf 0.21254f
+C290_rb_6_rb_5 rb_6 rb_5 9.505e-18 $ body cap rb_6 a_700_1900#
+C291_g0_rb_20 g0 rb_20 8.65e-19 $ body cap g0 a_700_6400#
+C291_g0_vbbf g0 vbbf 8.65e-19 $ body cap g0 a_700_6400#
+C292 b4 b5 0.00524f
+C293 g3 b3 0.01812f
+C294_rb_4_rb_5 rb_4 rb_5 9.505e-18 $ body cap a_700_1600# rb_5
+C295_vbf_rf_m vbf rf_m 2.1715e-17 $ body cap vbf a_700_7000#
+C296_vb_rf_m vb rf_m 2.4325e-17 $ body cap vb a_700_7000#
+C296_vb_vbf vb vbf 2.4325e-17 $ body cap vb a_700_7000#
+C297 b4 b3 0.00524f
+C298 b1 g1 0.01857f
+C299_rb_3_rb_4 rb_3 rb_4 6.57875e-17 $ body cap a_700_1300# a_700_1600#
+C299_rb_3_rb_5 rb_3 rb_5 6.57875e-17 $ body cap a_700_1300# a_700_1600#
+C299_rb_4_rb_5 rb_4 rb_5 6.57875e-17 $ body cap a_700_1300# a_700_1600#
+C300 bn5 b5 0.04287f
+C301_rb_6_rb_5 rb_6 rb_5 6.57875e-17 $ body cap a_700_2200# a_700_1900#
+C301_rb_7_rb_5 rb_7 rb_5 6.57875e-17 $ body cap a_700_2200# a_700_1900#
+C301_rb_7_rb_6 rb_7 rb_6 6.57875e-17 $ body cap a_700_2200# a_700_1900#
+C302 bn4 g3 0.0139f
+C303_rb_17_rb_16 rb_17 rb_16 6.57875e-17 $ body cap a_700_5500# a_700_5200#
+C303_rb_18_rb_16 rb_18 rb_16 6.57875e-17 $ body cap a_700_5500# a_700_5200#
+C303_rb_18_rb_17 rb_18 rb_17 6.57875e-17 $ body cap a_700_5500# a_700_5200#
+C304_rb_18_rb_19 rb_18 rb_19 6.57875e-17 $ body cap a_700_5800# a_700_6100#
+C304_rb_18_rb_20 rb_18 rb_20 6.57875e-17 $ body cap a_700_5800# a_700_6100#
+C304_rb_19_rb_20 rb_19 rb_20 6.57875e-17 $ body cap a_700_5800# a_700_6100#
+C305 vbbf rb_19 0.02574f
+C306_vbf_rb_16 vbf rb_16 3.56e-18 $ body cap vbf a_700_5200#
+C306_vbf_rb_17 vbf rb_17 3.56e-18 $ body cap vbf a_700_5200#
+C307_rb_9_rb_10 rb_9 rb_10 9.505e-18 $ body cap rb_9 a_700_3100#
+C308_rb_2_vbb rb_2 vbb 1.66e-17 $ body cap a_700_1000# vbb
+C308_rb_3_vbb rb_3 vbb 1.66e-17 $ body cap a_700_1000# vbb
+C309_rb_15_rb_16 rb_15 rb_16 9.505e-18 $ body cap rb_15 a_700_4900#
+C310_vb_rb_16 vb rb_16 1.818e-17 $ body cap vb a_700_5200#
+C310_vb_rb_17 vb rb_17 1.818e-17 $ body cap vb a_700_5200#
+C311_rb_12_rb_11 rb_12 rb_11 9.505e-18 $ body cap a_700_3700# rb_11
+C312 vbf g3 0.24658f
+C313 rb_16 vbf 0.00962f
+C314 vbf vbb 0.53947f
+C315 vb g3 8.12604f
+C316 rb_16 vb 0
+C317 bn4 b4 0.04287f
+C318 vb vbb 0.11592f
+C319 rb_3 vbb 0.00308f
+C320 bn2 g0 0.00518f
+C321 vbf b4 0.21254f
+C322 g5 g3 6.86845f
+C323_rb_15_rb_14 rb_15 rb_14 9.505e-18 $ body cap rb_15 a_700_4600#
+C324 rb_1 vss 0.28831f
+C325 rb_2 vss 0.27203f
+C326 rb_3 vss 0.26459f
+C327 rb_4 vss 0.27171f
+C328 rb_5 vss 0.26398f
+C329 rb_6 vss 0.27156f
+C330 rb_7 vss 0.26278f
+C331 rb_8 vss 0.27156f
+C332 rb_9 vss 0.26915f
+C333 rb_10 vss 0.27156f
+C334 rb_11 vss 0.2638f
+C335 rb_12 vss 0.27156f
+C336 rb_13 vss 0.2638f
+C337 rb_14 vss 0.27156f
+C338 rb_15 vss 0.2638f
+C339 rb_16 vss 0.27156f
+C340 rb_17 vss 0.26331f
+C341 rb_18 vss 0.27156f
+C342 rb_19 vss 0.27156f
+C343 rb_20 vss 0.27156f
+C344 rf_m vss 0.28813f
+C345 bn0 vss 0.455f
+C346 b0 vss 0.33802f
+C347 bn1 vss 0.36947f
+C348 b1 vss 0.33468f
+C349 bn2 vss 0.36947f
+C350 b2 vss 0.33468f
+C351 bn3 vss 0.36947f
+C352 b3 vss 0.33468f
+C353 vbb vss 35.1349f
+C354 bn4 vss 0.36947f
+C355 b4 vss 0.33468f
+C356 bn5 vss 0.37481f
+C357 b5 vss 0.42782f
+C358 vg vss 0.16072p
+C359 vb vss 0.18918p
+C360_vbb_vss vbb vss 1.37105e-15 $ body cap a_700_400# vss
+C360_rb_1_vss rb_1 vss 1.37105e-15 $ body cap a_700_400# vss
+C361_rb_1_vss rb_1 vss 1.15941e-15 $ body cap a_700_700# vss
+C361_rb_2_vss rb_2 vss 1.15941e-15 $ body cap a_700_700# vss
+C362_rb_2_vss rb_2 vss 1.14852e-15 $ body cap a_700_1000# vss
+C362_rb_3_vss rb_3 vss 1.14852e-15 $ body cap a_700_1000# vss
+C363_rb_3_vss rb_3 vss 1.14371e-15 $ body cap a_700_1300# vss
+C363_rb_4_vss rb_4 vss 1.14371e-15 $ body cap a_700_1300# vss
+C364_rb_4_vss rb_4 vss 1.14129e-15 $ body cap a_700_1600# vss
+C364_rb_5_vss rb_5 vss 1.14129e-15 $ body cap a_700_1600# vss
+C365_rb_5_vss rb_5 vss 1.13671e-15 $ body cap a_700_1900# vss
+C365_rb_6_vss rb_6 vss 1.13671e-15 $ body cap a_700_1900# vss
+C366_rb_6_vss rb_6 vss 1.13671e-15 $ body cap a_700_2200# vss
+C366_rb_7_vss rb_7 vss 1.13671e-15 $ body cap a_700_2200# vss
+C367_rb_7_vss rb_7 vss 1.13664e-15 $ body cap a_700_2500# vss
+C367_rb_8_vss rb_8 vss 1.13664e-15 $ body cap a_700_2500# vss
+C368_rb_8_vss rb_8 vss 1.13664e-15 $ body cap a_700_2800# vss
+C368_rb_9_vss rb_9 vss 1.13664e-15 $ body cap a_700_2800# vss
+C369_rb_9_vss rb_9 vss 1.13671e-15 $ body cap a_700_3100# vss
+C369_rb_10_vss rb_10 vss 1.13671e-15 $ body cap a_700_3100# vss
+C370_rb_10_vss rb_10 vss 1.13671e-15 $ body cap a_700_3400# vss
+C370_rb_11_vss rb_11 vss 1.13671e-15 $ body cap a_700_3400# vss
+C371_rb_11_vss rb_11 vss 1.13671e-15 $ body cap a_700_3700# vss
+C371_rb_12_vss rb_12 vss 1.13671e-15 $ body cap a_700_3700# vss
+C372_rb_12_vss rb_12 vss 1.13671e-15 $ body cap a_700_4000# vss
+C372_rb_13_vss rb_13 vss 1.13671e-15 $ body cap a_700_4000# vss
+C373_rb_13_vss rb_13 vss 1.13671e-15 $ body cap a_700_4300# vss
+C373_rb_14_vss rb_14 vss 1.13671e-15 $ body cap a_700_4300# vss
+C374_rb_14_vss rb_14 vss 1.13671e-15 $ body cap a_700_4600# vss
+C374_rb_15_vss rb_15 vss 1.13671e-15 $ body cap a_700_4600# vss
+C375_rb_15_vss rb_15 vss 1.13671e-15 $ body cap a_700_4900# vss
+C375_rb_16_vss rb_16 vss 1.13671e-15 $ body cap a_700_4900# vss
+C376_rb_16_vss rb_16 vss 1.13664e-15 $ body cap a_700_5200# vss
+C376_rb_17_vss rb_17 vss 1.13664e-15 $ body cap a_700_5200# vss
+C377_rb_17_vss rb_17 vss 1.13664e-15 $ body cap a_700_5500# vss
+C377_rb_18_vss rb_18 vss 1.13664e-15 $ body cap a_700_5500# vss
+C378_rb_18_vss rb_18 vss 1.13665e-15 $ body cap a_700_5800# vss
+C378_rb_19_vss rb_19 vss 1.13665e-15 $ body cap a_700_5800# vss
+C379_rb_19_vss rb_19 vss 1.13671e-15 $ body cap a_700_6100# vss
+C379_rb_20_vss rb_20 vss 1.13671e-15 $ body cap a_700_6100# vss
+C380_rb_20_vss rb_20 vss 1.18152e-15 $ body cap a_700_6400# vss
+C380_vbbf_vss vbbf vss 1.18152e-15 $ body cap a_700_6400# vss
+C381_vb_vss vb vss 8.01125e-16 $ body cap a_700_6700# vss
+C381_rf_m_vss rf_m vss 8.01125e-16 $ body cap a_700_6700# vss
+C382_rf_m_vss rf_m vss 9.16585e-16 $ body cap a_700_7000# vss
+C382_vbf_vss vbf vss 9.16585e-16 $ body cap a_700_7000# vss
+C383 vbbf vss 0.23218p
+C384 vbf vss 0.14174p
+C385 g1 vss 28.7942f
+C386 g2 vss 45.7522f
+C387 g0 vss 29.4207f
+C388 g3 vss 80.0997f
+C389 g4 vss 0.14879p
+C390 g5 vss 0.28578p
+.ends

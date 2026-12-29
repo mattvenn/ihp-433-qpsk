@@ -40,7 +40,12 @@ The reference is a 25 MHz clock from the RP2350 microcontroller on the demo boar
 
 Inside the loop bandwidth the reference's phase noise is copied to the output, multiplied by the division ratio: 69.43 at the ring, 17.36 at the carrier. The RP2350's 25 MHz comes from its own PLL, and **I haven't measured its phase noise yet**: the model assumes a clean clock, and this is its weakest assumption.
 
-The input buffer on the chip is planned, not designed.
+The input buffer's branch to the phase-frequency detector (PFD) is simulated at schematic level; the rest of the input path is not designed yet.
+
+- Pin (Matt, 2026-12-26): the Tiny Tapeout clk pin, so the 25 MHz is also the project clock for the SPI (Serial Peripheral Interface) registers and the frequency counter. Split at the pin: one branch to the digital clock tree, a separate short branch to the PFD.
+- PFD branch (Matt): two tapered inverters, `inv_1` then `inv_4`, into about 10 fF. It shares a dedicated VDPWR trunk and ground with the PFD and the charge pump, taken straight from Tiny Tapeout's power grid, not from the digital block's wiring.
+- The AI's bench (`sim/ref/ref_buf.py`): output edge (20-80 %) 24 / 29 ps at tt / ss, against 49 / 64 ps for one `buf_1`. Ground sensitivity 0.13 ps/mV with a 100 ps input edge, 1.33 ps/mV with a 2 ns edge (tt); the supply is 4-10 × less sensitive than ground on the rising edge (`sim/ref/results/ref_buf.txt`).
+- Still to do: the real input edge from the clk pad and the multiplexer.
 
 ## pfd
 name: Phase-frequency detector
@@ -58,8 +63,9 @@ That reset delay is on purpose. With no delay, a very small phase error would ma
 - The first try, standard-cell flip-flops: reset 352-531 ps, gates crossing mid-supply, static charge down to −8.6 fC, spur about −62 dBc (`sim/cp/results/cp_pfd_base.txt`).
 - Matt's PFD, tt / ss / ff, 1.2 V, 27 °C: gates cross at the rails, static charge +0.1 to −3.3 fC (spur about −70 dBc), UP / DN pulse 292 / 358 / 435 ps (ff / tt / ss) (`cp_pfd_nov.txt`).
 - Over 5 corners × 1.14 / 1.2 / 1.26 V × 20 / 40 °C × 3 Vctrl (the earlier ±5 % supply corners): static charge −4.25 to +0.53 fC, pulse 265-495 ps (`sim/cp/results/cp_pfd_nov_pvt.txt`).
-- Kept (Matt): the reset is longer than the 200 ps target, but the pump noise it adds is 0.22° of the loop's 4.00° rms (Result 7), and the spur is about 14 dB under the −56 dBc leakage floor. Revisit after extraction.
-- The closed-loop runs on the charge pump page still use a behavioural PFD.
+- Kept (Matt): the reset is longer than the 200 ps target, but the pump noise it adds is 0.22° of the loop's 4.00° rms (Result 7), and its spur, about −70 dBc, is under the loop's larger ones: the UP / DN mismatch spur (about −61 dBc) and the loop filter's leakage spur (−67.5 dBc in the Vctrl band, redone 2026-12-26; the −56 dBc floor compared with here before was too pessimistic). Revisit after extraction.
+- The closed-loop runs on the charge pump page still use a behavioural PFD. The whole-loop run on the [[lock|whole loop page]] uses this PFD at transistor level.
+- Layout matching (Matt, 2026-12-27): the UP and DN turn-off paths (the reset NAND to each driver, each taper to its switch gate) matched in wire length and capacitance. A turn-off skew acts like current mismatch (178 µA × 5 ps ≈ 0.9 fC each way, a spur); a turn-on skew only moves the static phase. Check the static charge on the extraction.
 
 ## cp
 name: Charge pump
@@ -75,12 +81,14 @@ The AI sized the current sources, and the first results were bad: with plain mir
 
 - Matt re-sized the dummy buffer (40/0.45 µm pair, 40 µA tail, Cc 2 pF): it now settles between pulses, rms charge error 0.08-0.37 % (was 0.37-0.77 %) (`docs/cp_results.md` Result 5).
 - Systematic UP / DN mismatch with the replica loop: at most 0.13 % over Vctrl 0.34-0.93 V (both amplifiers real, earlier ±5 % corners). More on its own page: [[rep|replica biasing]].
-- Random mismatch, Monte Carlo (200-1000 chips per condition, `sim/cp/results/cp_mc_*.txt`): σ 1.32-1.46 %, ±4σ up to 5.9 %. Spur from it about −61 dBc (AI estimate), under the −56 dBc leakage floor.
+- Random mismatch, Monte Carlo (200-1000 chips per condition, `sim/cp/results/cp_mc_*.txt`): σ 1.32-1.46 %, ±4σ up to 5.9 %. Spur from it about −61 dBc (AI estimate): now the largest reference spur, since the loop filter's leakage spur was redone at −67.5 dBc in the Vctrl band (it was −56 dBc).
 - Worst static reference spur over 45 corner × supply × Vctrl runs: −72.7 dBc (ss, 1.14 V, Vctrl 0.34 V), set by the dummy buffer's offset (up to −7.9 mV). Was −74.7 dBc with the first-cut buffer (Table III).
 - The pump current is about 204 µA at Vctrl 0.6 V, not the 178 µA design value, and moves 180-210 µA across Vctrl: the loop still has 1.01-1.16 MHz and 59.7-60.0° (STATUS.md). Kept until after layout (Matt).
 - Closed-loop lock, transistor pump with a behavioural PFD and VCO (voltage-controlled oscillator), 31 conditions (5 corners × 1.14 / 1.2 / 1.26 V, the earlier ±5 % corners, × 20 / 40 °C, plus ss 1.1 V 40 °C): within 100 kHz 2.7-3.2 µs after the clocks start, and 1.6-2.1 µs after each ±10 / 20 MHz step (`sim/cp/results/lock_pvt/`).
 - The plot: pick a corner and a supply to compare plain mirrors with the replica loop. The AI re-ran these DC sweeps at the new supply corners, 1.16 / 1.2 / 1.23 V, 27 °C (`sim/cp/cp_dc_pb.py`): plain mirrors 15.5-24.2 % worst, replica loop at most 0.12 %. The spur, Monte Carlo and lock numbers above are still from the earlier ±5 % corners.
-- Still open: a lock run with Matt's PFD instead of the behavioural one, bias currents from the real reference rather than ideal sources, and layout.
+- Layout matching (Matt, 2026-12-27): the main and replica sources (4 : 1, PMOS and NMOS pairs) in common centroid, M M R M M, with a dummy at each end, and no extra area: the 1.4 % σ is random, and common centroid plus dummies keep gradients and edge effects from adding to it.
+- A lock run with Matt's PFD is now done, in the whole loop at transistor level ([[lock|whole loop page]]).
+- Still open: bias currents from the real reference rather than ideal sources, and layout.
 
 ## rep
 name: Replica biasing
@@ -100,7 +108,7 @@ cap: A small always-on copy of the charge pump, an amplifier that makes the copy
 
 **What it can't fix:**
 
-- Random mismatch: Monte Carlo σ 1.32-1.46 %, ±4σ up to 5.9 % (200-1000 chips per condition, earlier ±5 % corners, `cp_mc_*.txt`). UP spreads about 2 × DN: it passes the replica path and the amplifier's offset, and the 1/4-size devices each have 2 × the σ. Spur about −61 dBc (AI estimate), under the −56 dBc floor.
+- Random mismatch: Monte Carlo σ 1.32-1.46 %, ±4σ up to 5.9 % (200-1000 chips per condition, earlier ±5 % corners, `cp_mc_*.txt`). UP spreads about 2 × DN: it passes the replica path and the amplifier's offset, and the 1/4-size devices each have 2 × the σ. Spur about −61 dBc (AI estimate), now larger than the loop filter's leakage spur (−67.5 dBc in the Vctrl band; the earlier −56 dBc floor was redone on 2026-12-26).
 - The amplifiers' offsets: the dummy buffer's (−1.9 to −7.9 mV) sets the worst static spur, −72.7 dBc.
 - Fast switching: charge injection, the jumps on nodes x and y, the buffer's settling between pulses (Results 2, 5, 6).
 - Matt (2026-12-23): keep the 1/4 replica; enlarge it only if a fractional-N lock run shows the mismatch costs phase noise.
@@ -126,7 +134,9 @@ CMOS5L has no MIM (metal-insulator-metal) capacitors, so C1 and C2 are MOS capac
 - C1 and C2 are the same device, so they move together: over the spread the bandwidth stays 0.989-1.006 MHz and the phase margin 59.9-60.0° (`sim/lf/results/lf_cscale.txt`).
 - Gate leakage at ff, 40 °C: 133 pA/µm² at 0.74 V against 430 at 0.93 V, the value behind the earlier −56 dBc spur floor.
 - The leakage spur redone by the AI with the real gate area: worst in the band −67.5 dBc (ff, 40 °C, 0.74 V, 116 nA), 11.4 dB better than before; −57.3 dBc only if Vctrl reached 0.93 V (`sim/lf/results/lf_spur.txt`). The UP / DN mismatch spur, about −61 dBc, is now the larger one.
-- Not done yet: the resistor R, and a lock run with the MOS capacitors (the lock runs use ideal parts), so the page stays at sized / modelled.
+- The resistor R (Matt, 2026-12-26): rppd, 0.5 × 123 µm, 62.5 kΩ typical. Chosen for its flat temperature coefficient (+0.3 % over 20-40 °C, against −4.5 % for rhigh) and because it tracks bias B's rppd: with the pump current copied from B, I_cp × R stays within about ±4 % over the resistor corners (rhigh with a fixed pump current: bandwidth 0.74-1.27 MHz, phase margin 53.7-60°; `sim/lf/lf_res.py`, `lf_rscale.py`).
+- The filter with its MOS capacitors and the rppd R now runs in the whole loop at transistor level ([[lock|whole loop page]]), so this page is marked simulated.
+- First-cut layout by AI, 2026-12-29: 165 × 13.2 µm, not floorplanned yet (the thumbnail opens it in 3D).
 
 ## div
 name: Feedback divider and ΣΔ
@@ -147,6 +157,7 @@ The divider brings the 1735.68 MHz ring down to 25 MHz so the PFD (phase-frequen
 - Overnight (2026-12-26), the transistor-level chain with the bits changed just after mod6 passed at ss, tt and ff: N 64 / 127, 66 / 73 and 69 / 70 (`sim/div/results/div_chain6_reload_m6_*.txt`).
 - Mixed-signal run: the Verilog ΣΔ (Verilator, inside ngspice through d_cosim) driving the transistor-level chain for 60 divisions. At ss, tt and ff all 63 divisions after reset equal the bit-exact model, N 67-72 (`sim/div/results/div_chain6_cosim_{ss,tt,ff}.txt`).
 - The earlier choice, reloading the bits on mod1, passes at 0 ns but fails at ss from 0.1 ns after mod1 (`sim/div/results/div_chain6_reload_fine_ss_*.txt`): no margin, which backs the mod6 choice.
+- In the whole loop at transistor level, this chain and the Verilog ΣΔ hold the ring on 1735.68 MHz at tt and ss ([[lock|whole loop page]]).
 - Still to do: a buffer so the PFD's wire doesn't load cell 1, a check that the PFD's front end works with mod1's 0.6 ns pulse at ss, then the layout and extraction.
 
 The ΣΔ, in the model a third-order MASH (multi-stage noise shaping), in Verilog, pushes its quantisation noise up in frequency, where the loop filter removes most of it. In the model, at 1 MHz bandwidth, the phase error at the carrier is 4.03° rms over 1 kHz - 12.5 MHz: 54 % from the ring, 44 % from the ΣΔ.
@@ -186,6 +197,22 @@ cap: The sigma-delta modulator picks a whole N every reference cycle; the progra
 - The AI's test, `docs/explainer/test_divider.mjs`, runs the modulator's sequence through the chain: every period equals the N loaded for it, and the average is 69.4272 to 4 decimals (2^20 cycles of the modulator).
 - The timing diagram is the AI's ideal behavioural model, not a simulation of the transistor circuit.
 
+## lock
+name: The whole loop at transistor level
+short: whole loop
+sub: locked at tt and ss over 3 µs
+cap: Every analog block from the xschem schematics, with the ΣΔ's Verilog running inside the simulator: at tt and ss the ring settles onto 1735.68 MHz within a few hundred nanoseconds.
+
+- The AI's bench (2026-12-27, `sim/pll/lock.py`): every analog block netlisted from `xschem/pll_top.sch`, with the ΣΔ (sigma-delta) Verilog running inside ngspice (d_cosim); N = 69 + 27997 / 65536.
+- Still ideal: the charge pump's bias sources, the DAC's (digital-to-analog converter's) complementary bit levels, the supplies and the 25 MHz reference.
+- Coarse code set by hand (no calibration yet): 24 at tt (1.2 V, 27 °C), 29 at ss (1.16 V, 40 °C). Vctrl starts at Matt's hold point, 0.64 V.
+- Ring mean over 1-3 µs: 1735.64 MHz (tt), 1735.48 MHz (ss), against 1735.68 MHz. The frequency settles within about 200-400 ns. Vctrl averages 0.61 / 0.56 V, inside the [[lf|loop filter's]] 0.54-0.74 V band.
+- Cycle to cycle the ring moves 1732.8-1738.2 MHz and the divider's edge scatters 0.42 ns rms: the ΣΔ's N pattern (one ring cycle is 0.576 ns).
+- What went wrong first: the night 3 runs were void. vg started near 0 V; its step to about 0.28 V kicked the DAC base's filtered gate (vbbf, τ about 13 µs) up by 12 mV, so 212 instead of 177 µA reached the ring and drained away. The ring drifted 8-12 MHz per µs and the loop chased it to the rail.
+- The AI's fix: vg and the filtered gates start at their running values (`sim/pll/dacstart.py`), and the benches print vbbf's drift as a guard (0.01 mV here). On the chip the same kick happens at start-up, so the calibration should wait several × 13 µs.
+- Open loop with the fixed bench (Vctrl 0.64 V): 1.74 GHz at code 24 / 29 / 22 (tt / ss / ff), near mid-range; vg 0.28 / 0.165 / 0.39 V, at ss close to the DAC's 0.14 V headroom (`sim/pll/results/open_loop*.txt`).
+- Not run yet: the lock at ff, and acquisition from half a cycle of phase error, at ss / tt / ff (queued, `sim/rerun/jobs_night4.py`).
+
 ## chip:vco
 name: VCO and tuning
 sub: 1.74 GHz, set by current
@@ -211,10 +238,13 @@ The AI studied two candidate references, and I chose B for that corner cancellat
 - The currents shown are the copies into the bits' diode MD; the copies into the base's diode MDB are the same to within 0.1 %.
 - The schematic (drawn by the AI, 2026-12-23) is `circuit()` in `sim/dac/bias_dac_ring.py`; each label is that branch's simulated current (`sim/bias/bias_tc_sweep.py`).
 - Start-up devices MS1-MS6 not drawn: once running they leak at most 0.25 nA (MS6, ff, 50 °C).
+- Monte Carlo of the null (the AI, 2026-12-27, `sim/bias/ref_b_mc.py`): 200 chips per corner, MOS and resistor mismatch on bias B and the coarse DAC, vg held, code 24 / 29 / 22 (tt / ss / ff). Mismatch adds σ 0.79 / 0.76 / 0.85 MHz of drift over 20-40 °C (4σ 3.0-3.4 MHz, σ 25-33 ppm/°C), well inside the fine leg's 15.6-18.6 MHz.
+- The absolute current spreads σ 1.2-1.4 % (about 18 MHz), which the calibration removes. B's and the DAC's shares are not separated (`sim/bias/results/ref_b_mc_*.txt`).
+- Layout matching (Matt, 2026-12-27): MN1 / MN2 (1 : 4) as D M2 M2 M1 M2 M2 D (common centroid, a dummy at each end), with more area against threshold-voltage mismatch (a few mV moves the PTAT current 10-20 %, off the null). R1 and R2 from one unit rppd segment (same width, length and orientation), interleaved in common centroid.
 
 Two RC filters keep the reference's noise off the ring: about 100 kΩ and a 10 pF MOS capacitor on the bits' bias line vbf (about 100 kHz), and 1.5 MΩ with 10 pF on the base's line. I sized the second one up after the phase-noise simulation showed the first-cut filter dominating at 1 MHz offset.
 
-Still to do: the schematic in xschem, and the resistor corner (rppd ±10 % moves the ring about ±15 %, which the calibration removes).
+Still to do: the resistor corner (rppd ±10 % moves the ring about ±15 %, which the calibration removes).
 
 ## cdac
 name: Coarse DAC
@@ -245,6 +275,8 @@ I kept its gain low on purpose: 40-48 MHz/V at the ring. With bias B and the cal
 
 Over a 0.4 V window it covers 15.6-18.6 MHz at ss / tt / ff, at least 1.4 coarse steps. The mirror's pole is at 447 MHz, about 0.1° of lag at a 1 MHz loop. Schematic only.
 
+- Layout matching (Matt, 2026-12-27): nothing special. A few % of error in the 10 : 1 or 1 : 1 mirror moves the gain and the loop bandwidth by a few % and the frequency by about 0.3 MHz, which the loop absorbs.
+
 ## ring
 name: Ring VCO
 short: ring VCO
@@ -274,7 +306,14 @@ cap: Two flip-flops count the ring's cycles. Each output is high for two cycles 
 
 Two flip-flops in a ring (a Johnson counter) divide the 1735.68 MHz ring by 4. Their outputs, I and Q, are square waves at 433.92 MHz, and Q is always one ring cycle behind I: a quarter of the carrier's period, 90°, whatever the ring's duty cycle. With the inverses, that's four phases.
 
-My FSK radio took its I and Q straight from a 5-stage ring's taps, which are 72° apart. Dividing a faster ring by 4 fixes that. Planned, not designed: the plot is an ideal illustration.
+My FSK radio took its I and Q straight from a 5-stage ring's taps, which are 72° apart. Dividing a faster ring by 4 fixes that. Simulated at schematic level (below); the plot is an ideal illustration.
+
+- The circuit (Matt, 2026-12-26): a twisted pair A, B of `sg13g2_dfrbp_1` flip-flops (A.D = B̄, B.D = A; it starts by itself from any state) plus two plain copies, C (D = B) and D (D = C), all on the ring clock.
+- All four taps are Q outputs of identical cells. Each Q drives one D input and one `inv_1` tap buffer, with dummy D inputs to even the loads: 8 flip-flops, 4 of them dummies.
+- The AI's bench (`sim/quad/tpair_shift.py`, ideal 40 ps clock edges): at 1.74 GHz the phases are within 0.04° of 90 / 180 / 270° at ss, tt and ff, duty cycle 48.7-49.5 %. It divides correctly up to 2.2 GHz at ss (fails at 2.7: at least 1.26 × margin), 2.7 GHz at tt and 3.2 GHz at ff.
+- Rejected: taking the twisted pair's Q̄ outputs as taps (5-10° early, `sim/quad/twisted_ring_std.py`); a ring of four `sdfbbp_1` flip-flops loaded at reset (exact phases, but fails at 1.74 GHz at ss, `sim/quad/ring4_std.py`).
+- Layout (Matt): a symmetric clock to the 4 cells (one driver, equal branches, cells packed close). 1° at 434 MHz is 6.4 ps of skew; the aim is under 6 ps, checked on the extraction.
+- Still to do: the real ring clock edge and its skew to the 4 cells, and the tap buffers' real load (the phase interpolator).
 
 ## pi
 name: Phase interpolator

@@ -1,0 +1,98 @@
+* loop_filter: magic 8.3.642 (ihp-sg13g2 tech) C-only extraction of loop_filter.gds; ports in layout/ref/loop_filter.spice order, substrate = vss
+.subckt loop_filter vctrl vss
+X0 vss vctrl vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0.33564n ps=1.43592m w=2u l=5u
+X1 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X2 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X3 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X4 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X5 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X6 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X7 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X8 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X9 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X10 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X11 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X12 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X13 vss vctrl vss vss sg13_lv_nmos ad=1p pd=5u as=0 ps=0 w=2u l=5u
+X14 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X15 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X16 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X17 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X18 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X19 vss vctrl vss vss sg13_lv_nmos ad=1p pd=5u as=0 ps=0 w=2u l=5u
+X20 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X21 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X22 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X23 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X24 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X25 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X26 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X27 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X28 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X29 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X30 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X31 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X32 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X33 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X34 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X35 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X36 vss vctrl vss vss sg13_lv_nmos ad=1p pd=5u as=0 ps=0 w=2u l=5u
+X37 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X38 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X39 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X40 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X41 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X42 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X43 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X44 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X45 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X46 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X47 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X48 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X49 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X50 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X51 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X52 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X53 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X54 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X55 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X56 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X57 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X58 vctrl vc1 vss rppd l=0.123m w=0.5u
+X59 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X60 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X61 vss vctrl vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X62 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X63 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X64 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X65 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X66 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X67 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X68 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X69 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X70 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X71 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X72 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X73 vss vctrl vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X74 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X75 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X76 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X77 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X78 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X79 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X80 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X81 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X82 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X83 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X84 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X85 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X86 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+X87 vss vc1 vss vss sg13_lv_nmos ad=0.5p pd=2.5u as=0 ps=0 w=2u l=5u
+C0 vctrl vc1 0.08084f
+C1_vctrl vctrl vc1 3.22445e-16  $ R1 body a_n60_n520#, half
+C2_vc1 vc1 vctrl 4.1025e-17  $ R1 body a_n60_n520#, half
+C3 vctrl vss 15.5972f
+C4_vctrl vctrl vss 9.83655e-15  $ R1 body a_n60_n520#, half
+C4_vc1 vc1 vss 9.83655e-15  $ R1 body a_n60_n520#, half
+C5 vc1 vss 0.19227p
+.ends

@@ -1,0 +1,136 @@
+* pfd_cp: LVS reference = layout/ref/pfd.spice + layout/ref/charge_pump.spice + this top cell
+* pfd: LVS reference from pfd.spice (layout/gen/pfdcp_lib.py ref_from_xschem)
+.SUBCKT sg13g2_and2_1 X A B VDD VSS
+*.PININFO A:I B:I X:O VDD:B VSS:B
+MN0 net4 A net2 VSS sg13_lv_nmos m=1 w=640.00n l=130.00n ng=1
+MN2 X net4 VSS VSS sg13_lv_nmos m=1 w=740.00n l=130.00n ng=1
+MN1 net2 B VSS VSS sg13_lv_nmos m=1 w=640.00n l=130.00n ng=1
+MP0 net4 B VDD VDD sg13_lv_pmos m=1 w=840.00n l=130.00n ng=1
+MP2 X net4 VDD VDD sg13_lv_pmos m=1 w=1.12u l=130.00n ng=1
+MP1 net4 A VDD VDD sg13_lv_pmos m=1 w=840.00n l=130.00n ng=1
+.ENDS
+.SUBCKT sg13g2_inv_1 Y A VDD VSS
+*.PININFO A:I Y:O VDD:B VSS:B
+MN0 Y A VSS VSS sg13_lv_nmos m=1 w=740.00n l=130.00n ng=1
+MP0 Y A VDD VDD sg13_lv_pmos m=1 w=1.12u l=130.00n ng=1
+.ENDS
+.SUBCKT sg13g2_nand2_1 Y A B VDD VSS
+*.PININFO A:I B:I Y:O VDD:B VSS:B
+MP1 Y B VDD VDD sg13_lv_pmos m=1 w=1.12u l=130.00n ng=1
+MP0 Y A VDD VDD sg13_lv_pmos m=1 w=1.12u l=130.00n ng=1
+MN1 net1 B VSS VSS sg13_lv_nmos m=1 w=740.00n l=130.00n ng=1
+MN0 Y A net1 VSS sg13_lv_nmos m=1 w=740.00n l=130.00n ng=1
+.ENDS
+.SUBCKT sg13g2_or2_1 X A B VDD VSS
+*.PININFO A:I B:I X:O VDD:B VSS:B
+MP1 net2 B net3 VDD sg13_lv_pmos m=1 w=840.00n l=130.00n ng=1
+MP0 net3 A VDD VDD sg13_lv_pmos m=1 w=840.00n l=130.00n ng=1
+MP2 X net2 VDD VDD sg13_lv_pmos m=1 w=1.12u l=130.00n ng=1
+MN1 net2 A VSS VSS sg13_lv_nmos m=1 w=550.00n l=130.00n ng=1
+MN0 net2 B VSS VSS sg13_lv_nmos m=1 w=550.00n l=130.00n ng=1
+MN2 X net2 VSS VSS sg13_lv_nmos m=1 w=740.00n l=130.00n ng=1
+.ENDS
+.subckt pfd ref div up upb dn dnb vdd vss
+xpu0 pu0 ref vdd vss sg13g2_inv_1
+xpu1 pu1 pu0 vdd vss sg13g2_inv_1
+xpu2 pu2 pu1 vdd vss sg13g2_inv_1
+xpu3 pu3 pu2 vdd vss sg13g2_inv_1
+xpu4 pu4 pu3 vdd vss sg13g2_inv_1
+xpsu sbu ref pu4 vdd vss sg13g2_nand2_1
+xlbu lqu sbu lqbu vdd vss sg13g2_nand2_1
+xltu lqbu rstb lqu vdd vss sg13g2_nand2_1
+xoqu qu lqbu vdd vss sg13g2_inv_1
+xoqbu qub lqu vdd vss sg13g2_inv_1
+xdumu dumu qub vdd vdd vss sg13g2_and2_1
+xpd0 pd0 div vdd vss sg13g2_inv_1
+xpd1 pd1 pd0 vdd vss sg13g2_inv_1
+xpd2 pd2 pd1 vdd vss sg13g2_inv_1
+xpd3 pd3 pd2 vdd vss sg13g2_inv_1
+xpd4 pd4 pd3 vdd vss sg13g2_inv_1
+xpsd sbd div pd4 vdd vss sg13g2_nand2_1
+xlbd lqd sbd lqbd vdd vss sg13g2_nand2_1
+xltd lqbd rstb lqd vdd vss sg13g2_nand2_1
+xoqd qd lqbd vdd vss sg13g2_inv_1
+xoqbd qdb lqd vdd vss sg13g2_inv_1
+xdumd dumd qdb vdd vdd vss sg13g2_and2_1
+xand rst qu qd vdd vss sg13g2_and2_1
+xrdl0 rdl0 rst vdd vss sg13g2_inv_1
+xrdl1 rdl1 rdl0 vdd vss sg13g2_inv_1
+xrn rstb rst rdl1 vdd vss sg13g2_nand2_1
+MTGnu u_tg vdd qu vss sg13_lv_nmos W=0.7400u L=0.1300u
+MTGpu u_tg vss qu vdd sg13_lv_pmos W=1.1200u L=0.1300u
+xiu u_inv qu vdd vss sg13g2_inv_1
+xdlup0 up_d0 u_tg vdd vss sg13g2_inv_1
+xdlup1 up_d1 up_d0 vdd vss sg13g2_inv_1
+xgup up_g u_tg up_d1 vdd vss sg13g2_and2_1
+MT1upp up_t1 up_g vdd vdd sg13_lv_pmos W=4.0000u L=0.1300u
+MT1upn up_t1 up_g vss vss sg13_lv_nmos W=2.0000u L=0.1300u
+MLupp up up_t1 vdd vdd sg13_lv_pmos W=15.0000u L=0.1300u
+MLupn up up_t1 vss vss sg13_lv_nmos W=7.0000u L=0.1300u
+xdlupb0 upb_d0 u_inv vdd vss sg13g2_inv_1
+xdlupb1 upb_d1 upb_d0 vdd vss sg13g2_inv_1
+xgupb upb_g u_inv upb_d1 vdd vss sg13g2_and2_1
+MT1upbp upb_t1 upb_g vdd vdd sg13_lv_pmos W=4.0000u L=0.1300u
+MT1upbn upb_t1 upb_g vss vss sg13_lv_nmos W=2.0000u L=0.1300u
+MLupbp upb upb_t1 vdd vdd sg13_lv_pmos W=15.0000u L=0.1300u
+MLupbn upb upb_t1 vss vss sg13_lv_nmos W=7.0000u L=0.1300u
+MTGnd d_tg vdd qd vss sg13_lv_nmos W=0.7400u L=0.1300u
+MTGpd d_tg vss qd vdd sg13_lv_pmos W=1.1200u L=0.1300u
+xid d_inv qd vdd vss sg13g2_inv_1
+xdldn0 dn_d0 d_tg vdd vss sg13g2_inv_1
+xdldn1 dn_d1 dn_d0 vdd vss sg13g2_inv_1
+xgdn dn_g d_tg dn_d1 vdd vss sg13g2_or2_1
+MT1dnp dn_t1 dn_g vdd vdd sg13_lv_pmos W=4.0000u L=0.1300u
+MT1dnn dn_t1 dn_g vss vss sg13_lv_nmos W=2.0000u L=0.1300u
+MLdnp dn dn_t1 vdd vdd sg13_lv_pmos W=15.0000u L=0.1300u
+MLdnn dn dn_t1 vss vss sg13_lv_nmos W=7.0000u L=0.1300u
+xdldnb0 dnb_d0 d_inv vdd vss sg13g2_inv_1
+xdldnb1 dnb_d1 dnb_d0 vdd vss sg13g2_inv_1
+xgdnb dnb_g d_inv dnb_d1 vdd vss sg13g2_or2_1
+MT1dnbp dnb_t1 dnb_g vdd vdd sg13_lv_pmos W=4.0000u L=0.1300u
+MT1dnbn dnb_t1 dnb_g vss vss sg13_lv_nmos W=2.0000u L=0.1300u
+MLdnbp dnb dnb_t1 vdd vdd sg13_lv_pmos W=15.0000u L=0.1300u
+MLdnbn dnb dnb_t1 vss vss sg13_lv_nmos W=7.0000u L=0.1300u
+.ends
+
+* charge_pump: LVS reference from charge_pump.spice (layout/gen/pfdcp_lib.py ref_from_xschem)
+.subckt charge_pump up upb dn dnb vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb
+MMNR nb nb vss vss sg13_lv_nmos W=160.0000u L=1.0000u
+MMPS x pb vdd vdd sg13_lv_pmos W=320.0000u L=0.5000u
+MMPU vctrl upb x vdd sg13_lv_pmos W=24.0000u L=0.1300u
+MMPUD dummy up x vdd sg13_lv_pmos W=24.0000u L=0.1300u
+MMNU vctrl dn y vss sg13_lv_nmos W=20.0000u L=0.1300u
+MMNUD dummy dnb y vss sg13_lv_nmos W=20.0000u L=0.1300u
+MMNS y nb vss vss sg13_lv_nmos W=160.0000u L=1.0000u
+MCdum vss dummy vss vss sg13_lv_nmos W=35.0000u L=5.0000u
+MMTR tb tb vapwr vapwr sg13_hv_pmos W=40.0000u L=1.0000u
+MMT t tb vapwr vapwr sg13_hv_pmos W=40.0000u L=1.0000u
+MMI1 o1a dummy t t sg13_hv_pmos W=40.0000u L=0.4500u
+MMI2 o1 vctrl t t sg13_hv_pmos W=40.0000u L=0.4500u
+MML1 o1a o1a vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MML2 o1 o1a vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MMO dummy o1 vdd vdd sg13_hv_pmos W=50.0000u L=0.4500u
+RRz o1 cz vss rppd w=1.0000u l=7.5000u
+MMS dummy sb vss vss sg13_hv_nmos W=20.0000u L=1.0000u
+MMSR sb sb vss vss sg13_hv_nmos W=20.0000u L=1.0000u
+MMPSr xr pb vdd vdd sg13_lv_pmos W=80.0000u L=0.5000u
+MMPUr rep vss xr vdd sg13_lv_pmos W=6.0000u L=0.1300u
+MMNUr rep vdd yr vss sg13_lv_nmos W=5.0000u L=0.1300u
+MMNSr yr nb vss vss sg13_lv_nmos W=40.0000u L=1.0000u
+MMTR_r tb_r tb_r vapwr vapwr sg13_hv_pmos W=20.0000u L=1.0000u
+MMT_r t_r tb_r vapwr vapwr sg13_hv_pmos W=20.0000u L=1.0000u
+MMI1_r o1a_r vctrl t_r t_r sg13_hv_pmos W=20.0000u L=1.0000u
+MMI2_r o1_r rep t_r t_r sg13_hv_pmos W=20.0000u L=1.0000u
+MML1_r o1a_r o1a_r vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MML2_r o1_r o1a_r vss vss sg13_hv_nmos W=20.0000u L=2.0000u
+MMO_r pb o1_r vdd vdd sg13_hv_pmos W=200.0000u L=0.4500u
+RRz_r o1_r cz_r vss rppd w=1.0000u l=3.6600u
+MMS_r pb sb_r vss vss sg13_hv_nmos W=80.0000u L=1.0000u
+MMSR_r sb_r sb_r vss vss sg13_hv_nmos W=80.0000u L=1.0000u
+.ends
+
+.subckt pfd_cp ref div vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb
+Xpfd ref div up upb dn dnb vdd vss pfd
+Xcp up upb dn dnb vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb charge_pump
+.ends
+.end

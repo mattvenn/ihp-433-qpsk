@@ -1,0 +1,27 @@
+* quad_div4: LVS reference from build/quad_div4/xschem/quad_div4.spice (xschem netlist), X -> M lines (layout/gen/quad_div4.py)
+.subckt quad_div4 ck ta tb tc td vdd vss
+XA qbn ck qa qan ta vdd vss quad_ff
+XB qa ck qb qbn tb vdd vss quad_ff
+XC qb ck qc qcn tc vdd vss quad_ff
+XDD qc ck qd qdn td vdd vss quad_ff
+XD1 qd vss dq1 dqn1 dt1 vdd vss quad_ff
+.ends
+.subckt quad_ff d ck q qn t vdd vss
+MS1pi S1m d vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=4
+MS1pc a ck S1m vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=4
+MS1ni a d vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MS2pi S2m a vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=4
+MS2pc bb ck S2m vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=4
+MS2ni bb a vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MS3pi x bb vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=2
+MS3nc x ck S3m vss sg13_lv_nmos w=2u l=0.13u ng=1 m=2
+MS3ni S3m bb vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=2
+MS4pi q x vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=4
+MS4nc q ck S4m vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+MS4ni S4m x vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+MIp qn q vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=2
+MIn qn q vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MTp t q vdd vdd sg13_lv_pmos w=1.12u l=0.13u ng=1
+MTn t q vss vss sg13_lv_nmos w=0.74u l=0.13u ng=1
+.ends
+.end

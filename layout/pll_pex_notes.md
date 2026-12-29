@@ -1,0 +1,130 @@
+# Full PLL on the extracted blocks: notes (first cut)
+
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
+
+Assembled and run by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review. Matt's request:
+"put them all together (probably with perfect wires) and run the lock test sim".
+
+## What was done
+- `sim/pll/lock.py --pex`: every block's schematic subcircuit in the lock bench is replaced by its magic C-only
+  extraction (`layout/pex/<cell>.spice`), joined with ideal wires on the same top-level nets. The schematic path is
+  the default and its deck is byte-for-byte the same as before (checked with `--deck-only`).
+- `sim/pll/pexnet.py`: the assembly. Ports are joined **by name**: each extraction's own `.subckt` order is read
+  from its file and each port is looked up in the sheet's port list, so a different port order cannot shift a net.
+  Each extracted subckt is renamed `pex_<cell>`; every node that only capacitors touch is tied to vss through 1 TΩ
+  (the operating point is otherwise singular; 2 such nodes, both in `pfd_cp`, rppd bodies).
+- `sim/pll/pex_check.py`: the structural check (below). `sim/pll/lock_peek.py --pex` reads a running `--pex` run.
+- New `lock.py` options: `--pex`, `--pex-keep <cell>` (keep a single-sheet cell as its schematic, for tests),
+  `--klu`, `--deck-only <file>`. Runs go to `build/pll_pex/<tag>/`.
+
+## Port mapping
+
+| Extracted cell (instance) | Covers the sheets | Ports, extraction order → top-level net |
+|---|---|---|
+| `ref_buf` (xref) | ref_buf | in → ref_in, out → ref, vdd, vss → 0 |
+| `pfd_cp` (xpc) | pfd + charge_pump | ref → ref, div → mo1buf, vctrl, vdd, vapwr, vss → 0, nb tb sb tb_r sb_r cz_r pb → cp_nb … cp_pb (ideal parts, below) |
+| `loop_filter` (xlf) | loop_filter | vctrl, vss → 0 |
+| `fine_leg` (xfine) | fine_leg | vctrl, vg, vdd, vss → 0 |
+| `bias_b` (xbias) | bias_ref_b | vdd, vss → 0, vb, vbb |
+| `ring_dac` (xrd) | ring_vco + coarse_dac | vg, ck, ck4, vdd, vss → 0, vb, vbb, b0..b5, bn0..bn5 (code bits on vdd / 0) |
+| `quad_div4` (xquad) | quad_div4 | ck → ck4, ta tb tc td → ti tq tib tqb, vdd, vss → 0 |
+| `divider` (xdiv) | divider | ck, p0..p5, mo1, mo6, q6, vdd, vss → 0 (the new extraction with ck as an input, no tap) |
+
+- pfd_cp is used, not separate pfd + charge_pump: the PFD-to-switch wires (up, upb, dn, dnb) are inside the cell, so
+  they are internal nodes now (`xpc.up` etc. in the saved vectors).
+- ring_dac is used, not separate ring_vco + coarse_dac: the vg strap and the shared vss spine are in the extraction.
+  The clock tap is only in ring_dac; the divider no longer has its own copy.
+- Still at the top level, as on the schematic bench: the mo1 buffer (2 × `sg13g2_inv_1`, the standard-cell schematic
+  netlist), Cq6 20 fF, the sigma-delta RTL (d_cosim) and its bridges, the supplies and the reference source.
+
+## Not extracted, or left ideal
+- **The charge pump's five bias current sources** (I_nref 178 µA, I_tref 40 µA, I_sref 50 µA, I_tref_r 2 µA,
+  I_sref_r 200 µA) and **Cc_r 20 pF** (the replica amplifier's compensation, not laid out: see
+  `layout/charge_pump_notes.md`). Values and pins are copied from the charge_pump sheet in `build/xschem/pll_top.spice`.
+- The ring sheet's estimated wire capacitors (Cw1-5 2 fF, Cvg 100 fF) are not in the extraction: they were
+  stand-ins for the wiring that the extraction now has. Cc (9 fF) is a drawn comb in ring_dac; the charge pump's
+  Cc (2 pF) is a drawn metal-finger capacitor in pfd_cp.
+- Wires between blocks are ideal (no R, no C): there is no floorplan yet. No R anywhere (C-only extractions).
+- The DAC's complementary bit levels are tied to vdd / 0 (ideal), as before.
+
+## Starting state
+- `.ic` nodes mapped to the extraction: xdac.vbf / vbbf → xrd.vbf / vbbf, xvco.n1-n5 → xrd.n1-n5, xpfd.lq* → xpc.lq*,
+  xlf.vc1, xdiv.q1 / q2 keep their names.
+- **The divider extraction names no TSPC `hold` node.** Without the two `hold` initial conditions, mo1 started low
+  and pulsed at 1.9 ns, so the PFD set DN until the first reference edge at 37 ns and pulled Vctrl from 0.64 V to
+  0.005 V (first smoke run, stopped at 20 ns, `build/pll_pex/smoke_tt_void1/`). Fix: `pexnet.tspc_hold()` finds each
+  hold node by its devices (source / drain of 2 NMOS fingers on the cell's clock and gate of 5 PMOS fingers, the
+  signature of `hold` in `layout/pex/tspc23.spice`): x1 `a_3233_1018#`, x2 `a_13841_1018#` in the extraction the
+  smoke run used (`a_9505_1018#`, `a_20113_1018#` in the re-ordered one, found the same way). Now mo1 starts high and
+  falls at 0.7 ns (schematic 1.2 ns), with no UP or DN pulse before the first reference edge.
+- DAC start (`pexnet.dac_start`, op on the extracted bias_b + fine_leg + ring_dac, vg held): vbf 0.26834, vbbf
+  0.299974 V, the same as the current sheets to 4 µV.
+
+## Structural check (`tools/osic-mac python3 sim/pll/pex_check.py --mutate`, about 10 s)
+Writes both decks with `lock.py --deck-only` and parses them with its own parser (not the assembly's mapping). Each
+instance port is labelled (cell, port name) from the `.subckt` line in the deck; the schematic sheets take the
+label of the extracted cell that covers them. Result: **PASS** (`build/pll_pex/pex_check.txt`).
+- 37 top-level nets in each deck, each joined to the same set of ports; up, upb, dn, dnb are internal to pfd_cp now.
+- The 7 extra pfd_cp ports carry exactly the sheet's ideal parts (same names, values and pins; the other pin of each
+  on the net the sheet puts it on).
+- Devices / C / R per cell equal to the extraction files: ref_buf 10 / 19 / 2, pfd_cp 998 / 770 / 0, loop_filter
+  88 / 7 / 0, fine_leg 15 / 32 / 0, bias_b 120 / 272 / 0, ring_dac 589 / 629 / 0, quad_div4 205 / 333 / 0, divider
+  660 / 3087 / 0 (2685 devices in all). Rerun at 14:10 on the re-ordered divider (660 / 2892 / 0): PASS, all 10
+  mutations fail.
+- 92 subckt names (deck + standard cells), no duplicates, ignoring case.
+- Every internal node in .ic / save / wrdata exists in its cell.
+
+Mutations (each must fail, and each does): ring_dac ck / ck4 swapped; pfd_cp ref / div swapped; bias_b vb / vbb
+swapped; pfd_cp tb / sb swapped (ideal sources on the wrong nodes); divider p4 / p5 swapped; loop_filter vctrl on its
+own net (floating port); fine_leg vg merged into vctrl; ring_dac's `.subckt` port order changed (vb / vbb); Cc_r
+moved to vss; one ring_dac device line removed.
+
+## Smoke run: tt 1.2 V 27 °C, code 24, `--vg0 0.2805`, 200 ns (the night-4 arguments)
+**Which divider:** the run (13:22-14:07) used the first ck-input divider extraction (13:03, 3087 C). The divider agent
+replaced `layout/pex/divider.spice` at 13:59 with a re-ordered layout (row 2 right to left, 2892 C), because the
+first one divided by 68 instead of 69 at ss 1.16 V 40 °C in `div_chain6 --pex`; its ss re-check was still running
+(`layout/divider_notes.md` status line). At tt the first extraction passed (69), so the smoke run's divider is
+valid at tt; the deck it ran is `build/pll_pex/smoke_tt/lock_smoke_tt.spice`. Any lock run from now on picks up the
+new file.
+
+`MAXPAR=1 NG_LIVE=10e-12 tools/osic-mac python3 sim/pll/lock.py --pex --corner tt --vdd 1.2 --temp 27 --code 24 --vg0 0.2805 --tstop 200e-9 --tag smoke_tt --out build/pll_pex/smoke_tt.txt`
+
+- Log: no "singular", no "timestep too small", no "Transient op started". The op needed true gmin stepping (dynamic
+  gmin stepping failed) and printed 4 OSDI vmax warnings on two rhigh devices in ring_dac during it; the transient is clean.
+- vbbf guard: 0.29997 → 0.30000 V, drift +0.02 mV (limit 0.5 mV).
+- **Wall time: 200 ns in 2686 s, 13.4 s per simulated ns** (one ngspice, but with a second run of mine for part of
+  the time and another agent's two divider runs; 21-22 s/ns during the busiest part). The schematic deck today:
+  2.92 s/ns. KLU gives the same waveforms and about the same speed (21.2 against 22.4 s/ns on a 5 ns run): the run
+  is limited by device-model evaluation, not the matrix solve.
+- **The ring does not run near 1735.68 MHz at code 24: 1672.3 MHz open loop (Vctrl 0.64 V, 0-37 ns).** The layout
+  is not the cause: **today's schematic sheets give 1671.1 MHz at the same code** (36 ns schematic run,
+  `build/pll_pex/schnow_c24.txt`); the extraction is within 0.1 % of the schematic. The sheets have changed since
+  the night-4 open-loop sweep that chose code 24 (the ring's clock tap fix: B1 × 3, RFB 0.5 × 12 µm, about −2.5 % in
+  `layout/ring_dac_notes.md`; bias B's resistor segments). vg is 0.285 V, not 0.2805.
+- The loop responds the right way: the divider is late, UP pulses raise Vctrl from 0.64 to about 1.0-1.1 V and the
+  ring from 1672 to 1688 MHz, but the fine leg (about 45 MHz/V) cannot make up 64 MHz, so it does not lock:
+
+| reference edge, ns | divider − reference, ns | ring, MHz | Vctrl, V |
+|---|---|---|---|
+| 37.44 | 1.359 | 1677.33 | 0.772 |
+| 77.44 | 2.493 | 1683.44 | 0.920 |
+| 117.44 | 3.474 | 1686.39 | 0.990 |
+| 157.44 | 4.975 | 1687.58 | 1.017 |
+
+- **Code 30 on the extraction** (30 ns open loop, `--code 30 --vg0 0.273`, `build/pll_pex/open_c30/`): **1731.1 MHz
+  at Vctrl 0.64 V, vg 0.2763 V**, 4.6 MHz under the target (about +0.1 V of Vctrl at 45 MHz/V). So a lock run at tt
+  should use code 30 and `--vg0 0.2763`. ss and ff codes need the same short open-loop check on today's sheets
+  (the schematic matches the extraction to 0.1 %, so the 3 s/ns schematic bench is good enough for choosing them).
+
+## Wall-time estimate for a 3 µs lock run
+At 13.4 s/ns (measured, light sharing): **tt about 11 h** (3000 ns × 13.4 s); about 9-10 h on an idle Mac if the rate
+reaches 11-12 s/ns, 18 h at the 21-22 s/ns seen with four other ngspice running. ss and ff should cost about the same
+per ns (the schematic benches did). Three at once (tt / ss / ff): the schematic slowed from 3.0 to 3.2 s/ns with two
+at once and 5 with four, so expect roughly 15-20 h for the batch. That is overnight or big-machine work
+(`docs/big_machine_queue.md`), and it needs corrected codes first (tt 30, ss / ff to find).
+
+## Files
+- `sim/pll/lock.py` (`--pex`, `--pex-keep`, `--klu`, `--deck-only`), `sim/pll/pexnet.py`, `sim/pll/pex_check.py`,
+  `sim/pll/lock_peek.py --pex`.
+- Results: `build/pll_pex/smoke_tt.txt`, `build/pll_pex/pex_check.txt`, `build/pll_pex/open_c30/`,
+  `build/pll_pex/schnow_c24.txt`, `build/pll_pex/start_tt*/` (5 ns start-up checks, Sparse and KLU).

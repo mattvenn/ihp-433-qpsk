@@ -1,0 +1,119 @@
+# Charge pump: layout notes (first cut)
+
+[![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
+
+First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review. Generator
+`layout/gen/charge_pump.py` (shared helpers `layout/gen/pfdcp_lib.py`: transistor rows, std cells, a grid router),
+cell `charge_pump`. The PFD is in `layout/pfd_notes.md`, the two together in `layout/pfd_cp_notes.md`.
+
+| | Result |
+|---|---|
+| Area | 246.82 × 80.88 µm = 19 963 µm² (information only; most of the width is the 135 µm NMOS source rows and the 12 µm gap to the amplifiers) |
+| KLayout DRC (no density, `--mp=2`) | 0 violations (44 s) |
+| KLayout LVS | match, no W / L property mismatch |
+| Mutation test | MPUr 3 → 4 fingers (W 6 → 8 µm): FAIL; MI2_r gate rep → dummy: FAIL (both as they should) |
+| magic C-only extraction | `layout/pex/charge_pump.spice`, 828 devices, 246 C (3.14 pF incl. the 2.03 pF Cc); no "shorted"; 16 "device missing 1 terminal" notes, all at the end dummies (every terminal on one rail) |
+| `cp_dc.py`, `cp_tran.py` | extraction within 0.4 µA and 0.25 fC of the schematic (tables below) |
+| `osc_check.py` (replica loop) | **phase margin 3-8.5° lower on the extraction**: 47.1° at the worst corner (ss 1.16 V, Vctrl 0.65 V) against 55.6° |
+
+## Schematic changes (xschem/gen/analog.py, charge_pump only; check.py MATCH with the changes listed)
+- C_dum 2 pF → an NMOS capacitor 4 × 8.75 / 5 µm (gate on dummy, source / drain / body on vss; about 2 pF inverted,
+  dummy sits at 0.33-0.93 V).
+- Rz 2 kΩ → rppd 1 × 7.5 µm (about 2.0 kΩ); Rz_r 1 kΩ → rppd 1 × 3.66 µm (about 1.0 kΩ).
+- End dummies: MNSdum (2 / 1 µm, m 4), MNUdum (2.5 / 0.13 µm, m 2), MPUdum (2 / 0.13 µm, m 2), MPSdum (2 / 0.5 µm, m 4),
+  every terminal on its rail.
+- Cc (2 pF) is a metal-finger capacitor in the layout (Metal1-4, 864 µm², 2.03 pF extracted); the schematic keeps a
+  plain capacitor (C-only extraction checks the value).
+- `sim/cp/cplib.py`: replica Cc 10 → 20 pF (Matt's 2026-12-23 choice; the file still held 10 pF).
+
+## Layout choices for Matt to review
+- **Cc_r (20 pF) is not laid out**: ports cz_r and pb for a capacitor outside the cell. Why: a MOS capacitor across
+  cz_r (about 0.45 V) and pb (about 0.77 V) has 0.3 V across it, in depletion: an NMOS gives about 1 % of its full
+  value, a PMOS 20-33 % (`build/cp_layout/cv*.py`). A metal-finger capacitor would need about 8 600 µm². Two MOS
+  capacitors in series to a biased middle node would work but is a topology change. **Your call.**
+- The ideal current sources stay outside: ports nb (178 µA in), tb / tb_r (40 / 2 µA out), sb / sb_r (50 / 200 µA in).
+- Core column (bottom to top): two NMOS source rows (D MNS MNS MNSr MNS MNS D, then MNR), the NMOS switch row
+  (D UD U UD U R U UD U UD D), the PMOS switch row (same), two PMOS source rows (D MPS MPS MPSr MPS MPS D). Each
+  matched row is mirror-symmetric about its replica unit, dummy at each end (the 4 : 1 common-centroid rule).
+- Finger splits: MNS / MPS 4 × 10 fingers each split over the two rows (20 fingers per row); MNU 20 µm as 2.5 µm
+  fingers in units of 2 (the schematic draws 2 µm × m, so W = 20 µm is kept; L 0.13); MPU 24 µm as 2 µm × 3-finger
+  units. MNUr m 2.5 is drawn as 2 × 2.5 µm (5 µm, as the schematic's W × m).
+- Amplifiers (hv, VAPWR) right of the core, 12 µm away: loads, sinks, tails, the input pairs in their own NWells
+  (t, t_r), the output PMOS (body vdd), then C_dum, Rz / Rz_r and Cc at the top left.
+- The MI1 / MI2 input pairs are side by side, not interleaved (no matching rule given for them).
+- Supplies: Metal4 straps vss / vdd over the core and over the amplifiers, vapwr over the amplifiers; pins at the
+  straps' top ends. Signal ports: Metal4 along the top (vctrl, nb, pb, cz_r, tb, sb, tb_r, sb_r), Metal3 at the
+  left for up / upb / dn / dnb.
+- Every transistor row's Metal3 tracks span only their own connections, not the whole row (the first version ran
+  them full width: rep 48.6 → 37.3 fF, o1_r 137 → 79 fF, pb 222 → 174 fF, and the worst-case phase margin 40.9 →
+  47.1°).
+- Sensitive nets: Vctrl's coupling to the switch gates is 0.02-0.39 fF (in pfd_cp: up 0.0, upb 0.33, dn 0.39 fF);
+  its largest couplings are to rep (15.8 fF) and dummy (7.3 fF), which follow it.
+
+## Why the replica loop lost margin (ss 1.16 V, Vctrl 0.65 V; what-if: one net's extracted capacitance removed)
+| removed | PM | f_u |
+|---|---|---|
+| nothing (extraction) | 47.1° | 12.6 MHz |
+| rep (37.3 fF: 124 µm of Metal3 from the switch rows to MI2_r; 15.8 fF of it to vctrl) | 54.7° | 14.1 MHz |
+| x, xr | 49.6° | 12.6 MHz |
+| o1_r (78.6 fF: its wire to Rz_r at the far left) | 48.3° | 12.6 MHz |
+| pb (174 fF) | 48.0° | 12.6 MHz |
+| rep, x, xr, o1_r, pb, t_r, cz_r, o1a_r, sb_r, tb_r together | 58.0° | 15.8 MHz |
+| schematic | 55.6° | 15.0 MHz |
+
+rep is the loop's second pole (R_rep = MPSr ∥ MNSr r_o, about 14 MHz), and its wire alone accounts for the loss:
+the switch rows sit at the left end of the 135 µm source rows and the amplifiers at the right. Options (not done,
+Matt to choose): right-align the switch rows next to the amplifiers (rep, vctrl and dummy then run about 20-40 µm;
+the PFD's four gate wires get longer instead), or move the replica amplifier's input pair next to the switch rows,
+or a larger Cc_r (a schematic change). Moving Rz / Rz_r beside the amplifiers would give about 1° more (o1_r).
+
+## Run commands (wall times on the Mac)
+```
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py                  # 7 s: layout/charge_pump.gds, layout/ref/charge_pump.spice
+tools/osic-mac build/cp_layout/drc.sh layout/charge_pump.gds charge_pump build/cp_layout/drc_cp     # 44 s
+tools/osic-mac layout/lvs.sh layout/charge_pump.gds layout/ref/charge_pump.spice charge_pump build/cp_layout/lvs_cp   # 6 s
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py -rd mut=size -rd ref=0 -rd out=build/cp_layout/cp_mut_size.gds  # or mut=swap
+tools/osic-mac layout/gen/pfdcp_pex.sh layout/charge_pump.gds charge_pump     # 3 s: layout/pex/charge_pump.spice
+tools/osic-mac python3 sim/cp/cp_dc.py --replica real --buffer real          # schematic; --pex for the extraction
+tools/osic-mac python3 sim/cp/cp_tran.py --replica real --buffer real        # schematic; --pex (about 45 min, 27 runs)
+tools/osic-mac python3 sim/cp/osc_check.py --only-ac --bufreal --corner ss --vdd 1.16 --vctrl 0.65   # schematic
+tools/osic-mac python3 sim/cp/osc_check.py --pex --corner ss --vdd 1.16 --vctrl 0.65                 # extraction
+tools/osic-mac python3 xschem/gen/sim_check.py cp cppex
+```
+`build/cp_layout/drc.sh` is `run_drc.py --no_density --mp=2`.
+
+## Benches, schematic against extraction (27 °C; schematic = real replica amplifier and dummy buffer, Cc_r 20 pF)
+
+DC (`sim/cp/results/cp_dc_real_cc20.txt`, `cp_dc_pex.txt`), I_up / I_dn in µA, tt:
+
+| VDD | Vctrl 0.34 V sch / pex | 0.60 V sch / pex | 0.93 V sch / pex |
+|---|---|---|---|
+| 1.14 V | 179.9/179.7 // 180.0/179.8 | 200.8/200.7 // 201.1/201.1 | 204.6/204.5 // 205.1/204.9 |
+| 1.20 V | 180.2/180.1 // 180.3/180.2 | 204.5/204.4 // 204.8/204.7 | 209.9/209.8 // 210.3/210.2 |
+| 1.26 V | 180.5/180.4 // 180.5/180.4 | 206.9/206.8 // 207.1/207.0 | 215.0/215.0 // 215.4/215.4 |
+
+Worst |mismatch| over 5 corners × 3 supplies × 3 Vctrl: 0.1 % on both.
+
+Transient, ideal drive, t_rst 200 ps (`cp_tran_real_cc20.txt`, `cp_tran_pex.txt`):
+
+| Vctrl | static Q(0) sch / pex | spur sch / pex | gain mismatch ±1 ns sch / pex |
+|---|---|---|---|
+| 0.34 V | −2.20 / −2.33 fC | −74.0 / −73.5 dBc | +0.28 / +0.31 % |
+| 0.60 V | −1.38 / −1.38 fC | −78.1 / −78.1 dBc | −0.06 / −0.13 % |
+| 0.93 V | −0.73 / −0.48 fC | −83.6 / −87.2 dBc | −0.65 / −0.88 % |
+
+`xschem/gen/sim_check.py cp cppex` (tt, 1.2 V, 20 °C, Vctrl 0.6 V): UP / DN current 204.08 / 204.03 µA on the
+xschem sheet, 204.37 / 204.31 µA on the extraction; pb 0.7735 / 0.7734 V.
+
+Replica loop, Middlebrook (`sim/cp/results/osc_check_layout.txt`):
+
+| condition | sch: A0, f_u, PM | pex: A0, f_u, PM |
+|---|---|---|
+| tt 1.2 V, Vctrl 0.60 | 78.4 dB, 8.9 MHz, 81.7° | 78.2 dB, 7.9 MHz, 75.2° |
+| ss 1.16 V, Vctrl 0.65 | 85.2 dB, 15.0 MHz, 55.6° | 85.2 dB, 12.6 MHz, 47.1° |
+| ff 1.23 V, Vctrl 0.34 | 72.4 dB, 4.5 MHz, 91.4° | 72.4 dB, 4.5 MHz, 88.2° |
+| ss 1.16 V, Vctrl 0.93 | 75.2 dB, 6.0 MHz, 84.6° | 75.3 dB, 6.0 MHz, 79.5° |
+
+Notes on the decks: magic names each rppd body as a node with only capacitors on it; `cplib.float_ties` ties such
+nodes to vss through 1 TΩ so the operating point is not singular. The first schematic `cp_dc` run of the day printed "singular" warnings for every corner; a rerun (tt, 3 supplies)
+is clean and gives the same currents, and the extraction's runs are clean.

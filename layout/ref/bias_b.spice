@@ -1,0 +1,41 @@
+* bias_b: LVS reference from build/xschem/bias_ref_b.spice (xschem sheet bias_ref_b)
+* not compared (every terminal on one net, dropped by the extraction): XRD1 XRD2 XMND XMPD
+.subckt bias_b vdd vss vb vbb
+MMP1 n1 n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
+MMP2 n2 n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
+MMN1 n1 n1 vss vss sg13_lv_nmos w=2u l=4u ng=1
+MMN2 n2 n1 nr vss sg13_lv_nmos w=2u l=4u ng=1 m=4
+MMS3 n2 x n1 vss sg13_lv_nmos w=0.5u l=0.13u ng=1
+MMS1 x vss vdd vdd sg13_lv_pmos w=0.15u l=40u ng=1
+MMS2 x n1 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=2
+MMPB zc zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
+MMPA yc zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
+MMB zc yc xc vss sg13_lv_nmos w=2u l=0.5u ng=1 m=10
+MMA yc xc vss vss sg13_lv_nmos w=2u l=1u ng=1 m=10
+MMS6 zc sc vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1
+MMS4 sc vss vdd vdd sg13_lv_pmos w=0.15u l=40u ng=1
+MMS5 sc yc vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=2
+MMCPA vb n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=13
+MMCCA vb zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=12
+MMCPB vbb n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=13
+MMCCB vbb zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=12
+RR1_1 nr r1_1 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RR1_2 r1_1 r1_2 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RR1_3 r1_2 r1_3 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RR1_4 r1_3 r1_4 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RR1_5 r1_4 r1_5 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RR1_6 r1_5 vss vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_1 xc rc_1 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_2 rc_1 rc_2 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_3 rc_2 rc_3 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_4 rc_3 rc_4 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_5 rc_4 rc_5 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_6 rc_5 rc_6 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_7 rc_6 rc_7 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_8 rc_7 rc_8 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_9 rc_8 rc_9 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_10 rc_9 rc_10 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+RRC_11 rc_10 vss vss rppd w=0.5e-6 l=16e-6 m=1 b=0
+MMPDA vb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1
+MMPDB vbb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1
+.ends

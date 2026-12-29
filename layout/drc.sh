@@ -6,5 +6,5 @@ set -u
 GDS=${1:-layout/ring5.gds}; TOP=${2:-ring5}; DIR=${3:-build/drc_$TOP}
 rm -rf "$DIR"; mkdir -p "$DIR"
 python3 $PDK_ROOT/ihp-sg13g2/libs.tech/klayout/tech/drc/run_drc.py --path="$GDS" --topcell="$TOP" \
-    --run_dir="$DIR" --no_density --mp=4 > "$DIR.out" 2>&1
+    --run_dir="$DIR" --no_density --mp=${MP:-2} > "$DIR.out" 2>&1
 grep -E "DRC Check (Passed|Failed)|violations|Total DRC Run time" "$DIR.out" | sed 's/.*| INFO *| //'

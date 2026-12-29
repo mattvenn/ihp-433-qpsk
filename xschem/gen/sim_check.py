@@ -4,7 +4,7 @@ compare with the bench's result (Claude, 2026-12-26). Same stimulus, same analys
 hierarchy), so any wiring or size error shows as a different number.
 
     tools/osic-mac python3 xschem/gen/check.py --no-mutants      # first: writes build/xschem/*.spice
-    tools/osic-mac python3 xschem/gen/sim_check.py [case ...]     # cases: dac ring cp quad div (default all)
+    tools/osic-mac python3 xschem/gen/sim_check.py [case ...]     # cases: dac dacpex dacpex_rd ring ringpex cp cppex quad div (default all)
 
 At most 2 ngspice at once, 1 thread each. Run time about 10 min on the Mac (the divider deck is the longest).
 """
@@ -116,6 +116,26 @@ def case_dac():
                           ('vbf', vb[0], vx[0], 'V'), ('vbbf', vb[1], vx[1], 'V'), ('vb', vb[3], vx[3], 'V')])
 
 
+def case_dacpex():
+    """case_dac with bias B and the fine leg replaced by their layout extractions (layout/pex/bias_b.spice,
+    layout/pex/fine_leg.spice; layout/gen/bias_b.py, fine_leg.py, Claude 2026-12-29); the DAC stays the xschem sheet."""
+    d = open(os.path.join(REPO, 'build/pn/ring/op_dc.spice')).read()
+    d = d.replace('echo "OPDC $&v(vbf) $&v(vbbf)"', 'echo "OPDC $&v(vbf) $&v(vbbf) $&i(Vhold) $&v(vb) $&v(vbb)"')
+    src = ''.join(f'Vb{j} b{j} 0 {1.2 if j == 4 else 0}\nVbn{j} bn{j} 0 {0 if j == 4 else 1.2}\n' for j in range(6))
+    pex = ''.join(open(os.path.join(REPO, 'layout/pex', f + '.spice')).read() + '\n' for f in ('bias_b', 'fine_leg'))
+    add = (subckts('coarse_dac') + pex + src + inst('Xbias', 'bias_ref_b', vss='0').replace(' bias_ref_b', ' bias_b')
+           + inst('Xdac', 'coarse_dac', vss='0') + inst('Xfine', 'fine_leg', vss='0', vctrl='vc'))
+    xs = swap(d, r'X\w+', add, {'vb', 'vbb', 'vg'}, 'xdac')
+    add_s = (subckts('bias_ref_b', 'coarse_dac', 'fine_leg') + src + inst('Xbias', 'bias_ref_b', vss='0')
+             + inst('Xdac', 'coarse_dac', vss='0') + inst('Xfine', 'fine_leg', vss='0', vctrl='vc'))
+    xsch = swap(d, r'X\w+', add_s, {'vb', 'vbb', 'vg'}, 'xdac')
+    (lx, bx), (lp, bp) = run2([('dac_xschem', xsch), ('dac_pex', xs)])
+    vx, vp = grab(lx, 'OPDC'), grab(lp, 'OPDC')
+    R['dacpex'] = (bx + bp, [('sink current into vg (code 16, vg 0.29 V) xschem | pex', -vx[2] * 1e6, -vp[2] * 1e6, 'uA'),
+                             ('vbf', vx[0], vp[0], 'V'), ('vbbf', vx[1], vp[1], 'V'), ('vb', vx[3], vp[3], 'V'),
+                             ('vbb', vx[4], vp[4], 'V')])
+
+
 def case_ring():
     """Ring + clock buffer + TSPC cell (/2) at 200 uA, tt: the bench deck with ring_vco and tspc23 swapped in."""
     base = 'build/bias/clkbuf_new_s4/tt_1.20_27_200_d2'
@@ -142,6 +162,58 @@ def case_ring():
                       ('q period in ring cycles', nb, nx, ''), ('max |dv| n1, vg, g1, ck, q', 0, dv * 1e3, 'mV')])
 
 
+
+def _pex_sub(name):
+    """layout/pex/<name>.spice (layout/gen/rd_pex.sh): the same .subckt line as the xschem netlist."""
+    return open(os.path.join(REPO, 'layout/pex', name + '.spice')).read() + '\n'
+
+
+def case_ringpex():
+    """case_ring with ring_vco replaced by its layout extraction (layout/pex/ring_vco.spice, C only; layout/gen/
+    ring_vco.py, Claude 2026-12-29). The extraction has no Cvg / Cw (wiring estimates): its own wiring instead."""
+    base = 'build/bias/clkbuf_new_s4/tt_1.20_27_200_d2'
+    d = open(os.path.join(REPO, base + '.spice')).read()
+    drop = r'X[1-5]|Cvg|Cc|XRFB|XB\w+|X(S[1-4]|N|H[1-4]|MO|ML[12])\w+'
+    out = {}
+    for tag, sub in (('xschem', subckts('ring_vco')), ('pex', _pex_sub('ring_vco'))):
+        add = sub + subckts('tspc23') + inst('Xvco', 'ring_vco', vss='0') + inst('Xcell', 'tspc23', vss='0')
+        xs = swap(d, drop, add, {'vg', 'ck', 'q'}, 'xvco')
+        if tag == 'pex':      # the bench's own 100 fF on vg stays (the xschem sheet holds it as Cvg)
+            xs = xs.replace('Xvco ', 'Cvgb vg 0 100f\nXvco ', 1)
+        out[tag] = xs.replace('wrdata tt_1.20_27_200_d2.dat', f'wrdata ring_{tag}p.dat')
+    (lx, bx), (lp, bp) = run2([('ring_xschemp', out['xschem']), ('ring_pexp', out['pex'])])
+
+    def freq(path):
+        a = np.loadtxt(path)
+        t, n1, q = a[:, 0], a[:, 1], a[:, 9]
+        late = t > 20e-9
+        mid = (n1[late].min() + n1[late].max()) / 2
+        rc = cross(t[late], n1[late], mid)
+        f = (len(rc) - 1) / (rc[-1] - rc[0])
+        return f, np.median(np.diff(cross(t[late], q[late], 0.6))) * f
+    fx, nx = freq(os.path.join(RUN, 'ring_xschemp.dat'))
+    fp, np_ = freq(os.path.join(RUN, 'ring_pexp.dat'))
+    R['ringpex'] = (bx + bp, [('ring frequency (200 uA, tt, tap + cell /2) xschem | pex', fx / 1e6, fp / 1e6, 'MHz'),
+                              ('q period in ring cycles', nx, np_, '')])
+
+
+def case_dacpex_rd():
+    """case_dac with the coarse DAC replaced by its layout extraction (layout/pex/coarse_dac.spice, C only;
+    layout/gen/coarse_dac.py, Claude 2026-12-29); bias B and the fine leg stay the xschem sheets."""
+    d = open(os.path.join(REPO, 'build/pn/ring/op_dc.spice')).read()
+    d = d.replace('echo "OPDC $&v(vbf) $&v(vbbf)"', 'echo "OPDC $&v(vbf) $&v(vbbf) $&i(Vhold) $&v(vb) $&v(vbb)"')
+    src = ''.join(f'Vb{j} b{j} 0 {1.2 if j == 4 else 0}\nVbn{j} bn{j} 0 {0 if j == 4 else 1.2}\n' for j in range(6))
+    out = {}
+    for tag, sub in (('xschem', subckts('coarse_dac')), ('pex', _pex_sub('coarse_dac'))):
+        add = (subckts('bias_ref_b', 'fine_leg') + sub + src + inst('Xbias', 'bias_ref_b', vss='0')
+               + inst('Xdac', 'coarse_dac', vss='0') + inst('Xfine', 'fine_leg', vss='0', vctrl='vc'))
+        out[tag] = swap(d, r'X\w+', add, {'vb', 'vbb', 'vg'}, 'xdac')
+    (lx, bx), (lp, bp) = run2([('dacrd_xschem', out['xschem']), ('dacrd_pex', out['pex'])])
+    vx, vp = grab(lx, 'OPDC'), grab(lp, 'OPDC')
+    R['dacpex_rd'] = (bx + bp, [('sink current into vg (code 16, vg 0.29 V) xschem | pex', -vx[2] * 1e6, -vp[2] * 1e6,
+                                 'uA'), ('vbf', vx[0], vp[0], 'V'), ('vbbf', vx[1], vp[1], 'V'),
+                                ('vb', vx[3], vp[3], 'V'), ('vbb', vx[4], vp[4], 'V')])
+
 def case_cp():
     """Charge pump DC, tt, 1.2 V, Vctrl 0.6 V: UP current (UP on, DN off) and DN current into Vctrl."""
     d = open(os.path.join(REPO, 'build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice')).read()
@@ -166,7 +238,8 @@ echo "CPDN $&i(Vc) $&v(pb)"
 .end
 """
     bench = head + cpl + ctl
-    xs = head + subckts('charge_pump') + inst('Xcp', 'charge_pump', vss='0') + ctl.replace('v(pb)', 'v(xcp.pb)')
+    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('charge_pump') + inst('Xcp', 'charge_pump', vss='0')
+          + ctl.replace('v(pb)', 'v(xcp.pb)'))     # the sheet's Rz / Rz_r are rppd (layout, 2026-12-29)
     (lb, bb), (lx, bx) = run2([('cp_bench', bench), ('cp_xschem', xs)])
     vb = [-grab(lb, 'CPUP')[0]] + grab(lb, 'CPDN')
     vx = [-grab(lx, 'CPUP')[0]] + grab(lx, 'CPDN')
@@ -174,11 +247,48 @@ echo "CPDN $&i(Vc) $&v(pb)"
                          ('|DN current| at Vctrl 0.6 V', abs(vb[1]) * 1e6, abs(vx[1]) * 1e6, 'uA'), ('pb (DN state)', vb[2], vx[2], 'V')])
 
 
+def case_cppex():
+    """case_cp, the xschem sheet against the layout extraction (layout/pex/charge_pump.spice, layout/gen/charge_pump.py,
+    Claude 2026-12-29) with the ideal current sources and Cc_r outside it (sim/cp/cplib.py pexnet)."""
+    sys.path.insert(0, os.path.join(REPO, 'sim', 'cp'))
+    from cplib import pexnet
+    d = open(os.path.join(REPO, 'build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice')).read()
+    lines = [ln for ln in d.splitlines() if not ln.startswith('.ic')]
+    head = '\n'.join(lines[:8]) + '\n'
+    ctl = """Vup up 0 1.2
+Vupb upb 0 0
+Vdn dn 0 0
+Vdnb dnb 0 1.2
+.nodeset v(pb)=0.64
+.control
+op
+echo "CPUP $&i(Vc)"
+alter Vup dc=0
+alter Vupb dc=1.2
+alter Vdn dc=1.2
+alter Vdnb dc=0
+op
+echo "CPDN $&i(Vc) $&v(pb)"
+.endc
+.end
+"""
+    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('charge_pump') + inst('Xcp', 'charge_pump', vss='0')
+          + ctl.replace('v(pb)', 'v(xcp.pb)'))     # the sheet's Rz / Rz_r are rppd (layout, 2026-12-29)
+    px = head + pexnet() + ctl
+    (lx, bx), (lp, bp) = run2([('cp_xschem', xs), ('cp_pex', px)])
+    vx = [-grab(lx, 'CPUP')[0]] + grab(lx, 'CPDN')
+    vp = [-grab(lp, 'CPUP')[0]] + grab(lp, 'CPDN')
+    R['cppex'] = (bx + bp, [('|UP current| at Vctrl 0.6 V xschem | pex', abs(vx[0]) * 1e6, abs(vp[0]) * 1e6, 'uA'),
+                            ('|DN current| at Vctrl 0.6 V xschem | pex', abs(vx[1]) * 1e6, abs(vp[1]) * 1e6, 'uA'),
+                            ('pb (DN state) xschem | pex', vx[2], vp[2], 'V')])
+
+
 def case_quad():
-    base = 'build/bias/tpair_shift/tt_1.74'
+    base = 'build/bias/tspc_quad/tt_1.74'      # TSPC version (Matt, 2026-12-29; bench sim/quad/tspc_quad.py)
     d = open(os.path.join(REPO, base + '.spice')).read()
+    d = re.sub(r'^\.subckt quad_ff .*?^\.ends.*?$', '', d, flags=re.M | re.S | re.I)   # the bench's own cell
     add = subckts('quad_div4') + inst('Xq', 'quad_div4', vss='0')
-    xs = swap(d, r'X(A|B|C|DD|D[1-4]|I[abcd])', add, {'ck'}, 'xq').replace('wrdata tt_1.74.dat', 'wrdata quad_xschem.dat')
+    xs = swap(d, r'X(A|B|C|DD|D1)', add, {'ck'}, 'xq').replace('wrdata tt_1.74.dat', 'wrdata quad_xschem.dat')
     (_, bx), = run2([('quad_xschem', xs)])
 
     def phases(path):
@@ -219,7 +329,7 @@ def run2(jobs):
         return list(ex.map(lambda j: ngspice(*j), jobs))
 
 
-CASES = {'dac': case_dac, 'ring': case_ring, 'cp': case_cp, 'quad': case_quad, 'div': case_div}
+CASES = {'cppex': case_cppex, 'ringpex': case_ringpex, 'dacpex_rd': case_dacpex_rd, 'dac': case_dac, 'dacpex': case_dacpex, 'ring': case_ring, 'cp': case_cp, 'quad': case_quad, 'div': case_div}
 
 
 def main():

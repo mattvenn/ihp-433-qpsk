@@ -280,7 +280,7 @@ def tspc23():
         s.text(x, 440 if 'NAND3' in txt or 'latch' in txt else 390, txt, 0.35)
     s.text(h[0] - 150, 390, 'Hold flip-flop: H2 PMOS-clocked, H3, H4 NMOS-clocked', 0.35)
     finish(s, 'tspc23', 'tspc23: TSPC divide-by-2/3 cell',
-           ['Matt\'s TSPC /2/3 cell (true single-phase clock), used as divider cells 1 and 2. Source: sim/div/tspclib.py',
+           ['Matt\'s TSPC /2/3 cell (true single-phase clock), used as divider cells 1 to 3. Source: sim/div/tspclib.py',
             'cell(nand3=True, modout=True, modlatch=True), as in sim/div/chain6lib.py TSPC. All L = 0.13 um, 2 um fingers.',
             'Feedback: q and d over the top, hold under the bottom (crossing the rails without a junction). ' + BODY_NOTE],
            sym=(['ck', 'p', 'modin'], ['q', 'modout'], ['vdd'], ['vss']), ports=ports)
@@ -319,7 +319,7 @@ def std23():
     s.port((0, 600), 'vss')
     s.text(30, 500, 'clock (labelled at CLK / GATE_N) and supplies (cell properties, RESET_B tied high)', 0.25)
     finish(s, 'std23', 'std23: standard-cell divide-by-2/3 cell',
-           ['The /2/3 cell in IHP standard cells (divider cells 3-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.',
+           ['The /2/3 cell in IHP standard cells (divider cells 4-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.',
             'q = DFF(NOR(q, hold)); hold = DFF(AND3(q, p, modin)); mod_out = AND(d, modin) through a latch open while ck is low.',
             STD_NOTE],
            sym=(['ck', 'p', 'modin'], ['q', 'modout'], ['vdd'], ['vss']), ports=ports)
@@ -331,7 +331,7 @@ def divider():
     xs = [300 + 420 * k for k in range(6)]
     cells = []
     for k, x in enumerate(xs):
-        c = s.place('tspc23.sym' if k < 2 else 'std23.sym', x, 0, name=f'x{k + 1}')
+        c = s.place('tspc23.sym' if k < 3 else 'std23.sym', x, 0, name=f'x{k + 1}')   # cells 1-3 TSPC (Matt, 2026-12-29)
         cells.append(c)
         s.label(c.pin('vdd'), 'vdd')
         s.label(c.pin('vss'), 'vss')
@@ -353,61 +353,109 @@ def divider():
     finish(s, 'divider', 'divider: 6-cell multi-modulus divider (64-127)',
            ['Multi-modulus feedback divider, Matt\'s architecture (STATUS roadmap 8). Source: sim/div/chain6lib.py chain() (sim/div/div_chain6.py).',
             'Six /2/3 cells: N = 64 + p (64-127); cell k clocked by q(k-1), modin = mod_out(k+1) (drawn under the cells), cell 6 modin high.',
+            'Cells 1-3 TSPC (tspc23), 4-6 standard cells (std23). Cell 3 was std23 until 2026-12-29 (Matt): on the extraction its latch',
+            'delivered mo3 to cell 2 too late at ss (N 69 ran as 68, layout/divider_notes.md).',
             'mo1 goes to the PFD (Matt, 2026-12-25); mo6 clocks the sigma-delta through a kept sg13g2_buf_8 (verilog/rtl/sd_clkgen.v, in the',
             'digital block). The sigma-delta is Verilog (verilog/rtl/sd_mash111.v): shown only as a block in pll_top.sch.',
             'PENDING: a buffer between mo1 and the PFD wire (so it does not load cell 1\'s mod latch), STATUS roadmap 8.'],
            sym=(['ck', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5'], ['mo1', 'mo6', 'q6'], ['vdd'], ['vss']), ports=ports)
 
 
+def quad_ff():
+    """One flip-flop of the TSPC quadrature divider (sim/quad/tspcq.py quad_ff, Matt 2026-12-29): the main TSPC
+    flip-flop of tspc23 as a plain D flip-flop, a side inverter qn and the tap inverter t."""
+    ports = ['d', 'ck', 'q', 'qn', 't', 'vdd', 'vss']
+    s = new(ports)
+    L = 0.13
+    Y1, Y2, Y3 = -160, -50, 90
+    vdd, vss = [], []
+
+    def gbus(xd, net, ys):
+        s.bus((xd - 100, min(ys)), (xd - 100, max(ys)), [(xd - 100, y) for y in ys], net=net)
+        for y in ys:
+            s.net(net, (xd - 100, y), (xd - 40, y))
+
+    def pstage(pre, xd, inp, out, wp=4.0, wn=2.0):
+        pi = P(s, f'{pre}pi', xd, Y1, 2, L, 2 * wp / 2)
+        pc = P(s, f'{pre}pc', xd, Y2, 2, L, 2 * wp / 2)
+        ni = N(s, f'{pre}ni', xd, Y3, 2, L, wn / 2)
+        s.net(f'{pre}m', pi.pin('D'), pc.pin('S'))
+        s.bus(pc.pin('D'), ni.pin('D'), [(xd, 20)], net=out)
+        s.label(pc.pin('G'), 'ck')
+        gbus(xd, inp, [Y1, Y3])
+        vdd.append(pi.pin('S')); vss.append(ni.pin('S'))
+        return (xd, 20)
+
+    def nstage(pre, xd, inp, out, wp=4.0, wn=2.0):
+        pi = P(s, f'{pre}pi', xd, Y1, 2, L, wp / 2)
+        nc = N(s, f'{pre}nc', xd, Y2, 2, L, 2 * wn / 2)
+        ni = N(s, f'{pre}ni', xd, Y3, 2, L, 2 * wn / 2)
+        s.bus(pi.pin('D'), nc.pin('D'), [(xd, -105)], net=out)
+        s.net(f'{pre}m', nc.pin('S'), ni.pin('D'))
+        s.label(nc.pin('G'), 'ck')
+        gbus(xd, inp, [Y1, Y3])
+        vdd.append(pi.pin('S')); vss.append(ni.pin('S'))
+        return (xd, -105)
+
+    xs = [200 + 260 * k for k in range(4)]
+    s.net('d', (0, 20), (xs[0] - 100, 20))
+    s.port((0, 20), 'd')
+    o = pstage('S1', xs[0], 'd', 'a'); s.net('a', o, (xs[1] - 100, o[1]))
+    o = pstage('S2', xs[1], 'a', 'bb'); s.net('bb', o, (xs[2] - 100, o[1]))
+    o = nstage('S3', xs[2], 'bb', 'x'); s.net('x', o, (xs[3] - 100, o[1]))
+    oq = nstage('S4', xs[3], 'x', 'q', 8, 4)
+    # side inverter and tap inverter on q
+    xi, xt = xs[3] + 300, xs[3] + 520
+    ip, inn, gi, di = _tinv_w(s, xi, 0, 'Ip', 'In', 2, 2, 2, 1, 'q', 'qn')
+    tp, tn, gt, dt = _tinv_w(s, xt, 0, 'Tp', 'Tn', 1.12, 1, 0.74, 1, 'q', 't')
+    s.net('q', oq, (xs[3] + 80, -105), (xs[3] + 80, 0), gi)
+    s.net('q', (xi - 40, 0), (xi - 40, 220), (xt - 40, 220), gt)
+    s.net('q', (xs[3] + 80, 0), (xs[3] + 80, 300), (xt + 200, 300))
+    s.port((xt + 200, 300), 'q', right=True)
+    s.net('qn', di, (xi + 60, 0), (xi + 60, 380), (xt + 200, 380))
+    s.port((xt + 200, 380), 'qn', right=True)
+    s.net('t', dt, (xt + 200, 0))
+    s.port((xt + 200, 0), 't', right=True)
+    vdd += [ip.pin('S'), tp.pin('S')]; vss += [inn.pin('S'), tn.pin('S')]
+    s.rail(-260, -60, xt + 120, vdd, 'vdd', port=True)
+    s.rail(460, -60, xt + 120, vss, 'vss', port=True)
+    s.port((0, 120), 'ck')
+    s.text(30, 110, 'clock (labelled at the clocked gates)', 0.25)
+    finish(s, 'quad_ff', 'quad_ff: TSPC D flip-flop + side and tap inverters',
+           ['One flip-flop of the /4 quadrature divider (Matt, 2026-12-29; sim/quad/tspcq.py quad_ff): Matt\'s TSPC flip-flop from',
+            'tspc23 (S1, S2 PMOS-clocked, S3, S4 NMOS-clocked; NMOS 2 / PMOS 4 um, stacks doubled, S4 doubled again) as a plain D',
+            'flip-flop; side inverter qn = not q (NMOS 2 / PMOS 4 um; in B it makes A.D, elsewhere a load copy); tap inverter t at the',
+            'sg13g2_inv_1 sizes (NMOS 0.74 / PMOS 1.12 um). 2 um fingers. ' + BODY_NOTE],
+           sym=(['d', 'ck'], ['q', 'qn', 't'], ['vdd'], ['vss']), ports=ports)
+
+
+def _tinv_w(s, xd, y, pn, nn, wp, mp, wn, mn, gnet, dnet):
+    """Transistor inverter with given finger widths (L 0.13), PMOS over NMOS, drain column xd."""
+    from xsch import inv
+    return inv(s, xd, y, dict(w=wp, l=0.13, m=mp, name=pn, body='vdd'), dict(w=wn, l=0.13, m=mn, name=nn, body='vss'),
+               gnet=gnet, dnet=dnet)
+
+
 def quad_div4():
+    """Matt, 2026-12-29: the sg13g2_dfrbp_1 version failed at ss on the extraction (layout/quad_div4_notes.md);
+    now 5 x quad_ff (Matt's TSPC flip-flop), sim/quad/tspcq.py quad_top."""
     ports = ['vdd', 'vss', 'ck', 'ta', 'tb', 'tc', 'td']
     s = new(ports)
-    ff = {}
-    for nm, x in (('XA', 300), ('XB', 700), ('XC', 1100), ('XDD', 1500)):
-        ff[nm] = X(s, nm, 'dfrbp_1', x, 0)
-        s.label(ff[nm].pin('CLK'), 'ck')
-        s.label(ff[nm].pin('RESET_B'), 'vdd')
-    A, B, Cc, D = ff['XA'], ff['XB'], ff['XC'], ff['XDD']
-    # twisted pair A, B (A.D = B.Q_N) + copies C, D; taps from each Q
-    s.net('qa', A.pin('Q'), (500, -20), (500, 0), B.pin('D'))
-    s.net('qb', B.pin('Q'), (900, -20), (900, 0), Cc.pin('D'))
-    s.net('qc', Cc.pin('Q'), (1300, -20), (1300, 0), D.pin('D'))
-    s.net('qbn', B.pin('Q_N'), (830, 0), (830, -120), (140, -120), (140, 0), A.pin('D'))
-    taps = {}
-    for k, (q, xt) in enumerate((('qa', 450), ('qb', 870), ('qc', 1250))):
-        inv = X(s, f'XI{"abc"[k]}', 'inv_1', xt + 90, 250)
-        s.net(q, (xt, -20), (xt, 250), inv.pin('A'))
-        taps['abc'[k]] = inv
-    s.bus(D.pin('Q'), (1700, -20), [], net='qd')
-    s.bus((1700, -20), (1700, 550), [(1700, 250)], net='qd')
-    taps['d'] = X(s, 'XId', 'inv_1', 1800, 250)
-    s.net('qd', (1700, 250), taps['d'].pin('A'))
-    for k in 'abcd':
-        y = taps[k].pin('Y')
-        s.net(f't{k}', y, (y[0] + 40, y[1]))
-        s.port((y[0] + 40, y[1]), f't{k}', right=True)
-    # dummy D-input loads (clock held low): every Q / Q_N sees the same load
-    dum = {}
-    for i, x, y in ((1, 1890, 550), (2, 600, 550), (3, 1400, 550), (4, 1890, 850)):
-        d = X(s, f'XD{i}', 'dfrbp_1', x, y)
-        s.label(d.pin('CLK'), 'vss')
-        s.label(d.pin('RESET_B'), 'vdd')
-        s.net(f'dq{i}', d.pin('Q'), (x + 200, y - 20))
-        s.net(f'dqn{i}', d.pin('Q_N'), (x + 200, y))
-        dum[i] = d
-    s.net('qd', (1700, 550), dum[1].pin('D'))
-    s.net('qan', A.pin('Q_N'), (420, 0), (420, 550), dum[2].pin('D'))
-    s.net('qcn', Cc.pin('Q_N'), (1220, 0), (1220, 550), dum[3].pin('D'))
-    s.net('qdn', D.pin('Q_N'), (1640, 0), (1640, 850), dum[4].pin('D'))
-    s.port((0, 1000), 'ck')
-    s.port((0, 1040), 'vdd')
-    s.port((0, 1080), 'vss')
-    s.text(30, 980, 'ring clock (labelled at CLK) and supplies (cell properties, RESET_B tied high)', 0.25)
-    s.text(100, -220, 'Twisted pair A, B (A.D = B.Q_N, B.D = A.Q) + copies C (D = B.Q), D (D = C.Q), all on the ring clock', 0.35)
-    s.text(100, 330, 'Tap buffers: 0 / 90 / 180 / 270 degrees', 0.35)
-    s.text(450, 680, 'Dummy D-input loads (clock held low): match every Q / Q_N load', 0.35)
-    finish(s, 'quad_div4', 'quad_div4: divide-by-4 quadrature generator',
-           ['/4 quadrature divider (Matt, STATUS item 0u). Source: sim/quad/tpair_shift.py. All taps are Q outputs of identical cells.',
-            'PENDING: the real ring clock and its skew to the 4 cells; the tap buffers\' real load (the phase interpolator, not designed).',
-            STD_NOTE],
+    conn = [('XA', 'qbn', 'ck', 'qa', 'qan', 'ta'), ('XB', 'qa', 'ck', 'qb', 'qbn', 'tb'),
+            ('XC', 'qb', 'ck', 'qc', 'qcn', 'tc'), ('XDD', 'qc', 'ck', 'qd', 'qdn', 'td'),
+            ('XD1', 'qd', 'vss', 'dq1', 'dqn1', 'dt1')]
+    for k, (nm_, d, ck, q, qn, t) in enumerate(conn):
+        b = s.place('quad_ff.sym', 300 + 450 * k, 0, name=nm_)
+        s.connect(b, d=d, ck=ck, q=q, qn=qn, t=t, vdd='vdd', vss='vss')
+    for k, p in enumerate(['ck', 'ta', 'tb', 'tc', 'td', 'vdd', 'vss']):
+        s.port((0, 300 + 40 * k), p)
+        s.wire((0, 300 + 40 * k), (60, 300 + 40 * k))
+        s.label((60, 300 + 40 * k), p, right=True)
+    s.text(300, -200, 'Twisted pair A, B (A.D = B.qn, B.D = A.q) + copies C (D = B.q), D (D = C.q), all on the ring clock; D1: dummy next D for qd (clock low)', 0.35)
+    finish(s, 'quad_div4', 'quad_div4: divide-by-4 quadrature generator (TSPC)',
+           ['/4 quadrature divider (STATUS item 0u). Matt, 2026-12-29: sg13g2_dfrbp_1 replaced by his TSPC flip-flop (quad_ff), because the',
+            'extracted dfrbp_1 version failed at ss 1.16 V 40 C at 1.74 GHz. Source: sim/quad/tspcq.py, bench sim/quad/tspc_quad.py.',
+            'Every flip-flop is the same quad_ff, so every q sees the same load (next D, side inverter, tap inverter). No reset: a 2-bit',
+            'twisted ring has no illegal state (qa qb 00 -> 10 -> 11 -> 01).',
+            'PENDING: the real ring clock and its driver (about 110 um of clock gate); the tap inverters\' real load (the phase interpolator).'],
            sym=(['ck'], ['ta', 'tb', 'tc', 'td'], ['vdd'], ['vss']), ports=ports)

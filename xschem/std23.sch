@@ -7,7 +7,7 @@ S {}
 E {}
 T {clock (labelled at CLK / GATE_N) and supplies (cell properties, RESET_B tied high)} 30 500 0 0 0.25 0.25 {}
 T {std23: standard-cell divide-by-2/3 cell} -60 -488 0 0 0.7 0.7 {}
-T {The /2/3 cell in IHP standard cells (divider cells 3-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.} -60 -408 0 0 0.3 0.3 {}
+T {The /2/3 cell in IHP standard cells (divider cells 4-6), the same logic as tspc23. Source: sim/div/chain6lib.py STDC.} -60 -408 0 0 0.3 0.3 {}
 T {q = DFF(NOR(q, hold)); hold = DFF(AND3(q, p, modin)); mod_out = AND(d, modin) through a latch open while ck is low.} -60 -382 0 0 0.3 0.3 {}
 T {Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn).} -60 -356 0 0 0.3 0.3 {}
 N 260 0 330 0 {

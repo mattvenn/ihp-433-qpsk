@@ -14,6 +14,7 @@ Sources (see README.md):
   sim/fine/results/fine_leg_full.txt                      fine leg Kvco and range
   sim/lf/results/lf_moscap.txt                            loop-filter MOS capacitor C and gate leakage against Vctrl
   docs/img/*.png                                          existing figures, embedded as they are
+  docs/img/layout_blocks.json, docs/img/layout_*.png      block layouts: sizes and top-down renders (gen_block_layouts.py)
 A missing file is reported and its view shows a "no data" note; the page still builds.
 
 Standard library only (Pillow is used to shrink the PNGs into JPEGs if it is installed):
@@ -202,6 +203,10 @@ IMAGES = {
     'vbf_settling': 'docs/img/vbf_settling.png',
     'ring5_layout': 'docs/img/ring5_layout.png',
     'etsi_mask': 'docs/img/etsi_mask.png',
+    'pll_lock_tt_ss': 'docs/img/pll_lock_tt_ss.png',
+    'sch_quad_div4': 'docs/img/xschem/quad_div4.png',
+    'sch_pll_top': 'docs/img/xschem/pll_top.png',
+    'sch_ref_buf': 'docs/img/xschem/ref_buf.png',
 }
 
 
@@ -210,11 +215,16 @@ def png_size(b):
     return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
 
 
-def picture(rel, width=1100):
+def picture(rel, width=1100, keep=False):
+    """An image as base64: with Pillow a JPEG at most `width` wide; keep=True embeds the PNG as it is."""
     p = path(rel)
     if not p:
         return None
     raw = open(p, 'rb').read()
+    if keep:
+        w, h = png_size(raw)
+        report.append(f'image   {rel} as PNG, {len(raw) / 1e3:.0f} kB')
+        return {'b': base64.b64encode(raw).decode(), 'w': w, 'h': h, 'm': 'image/png'}
     try:
         from PIL import Image
         im = Image.open(io.BytesIO(raw)).convert('RGB')
@@ -230,6 +240,22 @@ def picture(rel, width=1100):
         return {'b': base64.b64encode(raw).decode(), 'w': w, 'h': h, 'm': 'image/png'}
 
 
+# ------------------------------------------------------------------ block layouts (first cuts by AI, 2026-12-29)
+def layouts():
+    """Each block's bounding box (µm) and its top-down render, from docs/img/gen_block_layouts.py (run in the container)."""
+    p = path('docs/img/layout_blocks.json')
+    if not p:
+        return None
+    d = json.load(open(p))
+    out = {}
+    for name, v in d.items():
+        out[name] = {'w': v['w'], 'h': v['h']}
+        if v.get('img'):
+            out[name]['im'] = picture(v['img'], keep=True)   # rendered at 640 px: a JPEG of the hatching would be 3 × larger
+    report.append(f'layout  docs/img/layout_blocks.json ({len(d)} cells, {sum(1 for v in d.values() if v.get("img"))} renders)')
+    return out
+
+
 def words():
     import textfile
     pages = textfile.load()[1]
@@ -240,7 +266,7 @@ def words():
 def main():
     sys.path.insert(0, HERE)
     payload = {'cp': cp(), 'pn': pn(), 'bias': bias(), 'biasT': bias_t(), 'cdac': cdac(), 'fine': fine(), 'lf': lf(),
-               'img': {k: picture(v) for k, v in IMAGES.items()}, 'text': words()}
+               'img': {k: picture(v) for k, v in IMAGES.items()}, 'lay': layouts(), 'text': words()}
     blob = base64.b64encode(gzip.compress(json.dumps(payload, separators=(',', ':'), allow_nan=False).encode(), 9)).decode()
     brand = base64.b64encode(open(os.path.join(HERE, 'brand_header.jpg'), 'rb').read()).decode()   # Zero to ASIC Course header art
     html = open(os.path.join(HERE, 'template.html')).read().replace('/*__PAYLOAD__*/', blob).replace('/*__BRAND__*/', brand)

@@ -1,0 +1,59 @@
+* ring_dac: ring_vco + coarse_dac on one vg (layout/gen/rdref.py)
+* ring_vco: LVS reference from the xschem netlist of xschem/ring_vco.sch (layout/gen/rdref.py)
+* left out (not devices): Cw1 n2 vss 2f; Cw2 n3 vss 2f; Cw3 n4 vss 2f; Cw4 n5 vss 2f; Cw5 n1 vss 2f; Cvg vg vss 100f; Cc n1 g1 9f
+.subckt ring_vco vg ck ck4 vdd vss
+MMP1 n2 n1 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN1 n2 n1 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP2 n3 n2 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN2 n3 n2 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP3 n4 n3 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN3 n4 n3 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP4 n5 n4 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN4 n5 n4 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP5 n1 n5 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN5 n1 n5 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MB1p o1 g1 vdd vdd sg13_lv_pmos w=1.5u l=0.13u ng=1 m=2
+MB1n o1 g1 vss vss sg13_lv_nmos w=1.5u l=0.13u ng=1
+RRFB g1 o1 vss rhigh w=0.5u l=12u m=1 b=0
+MB2p o2 o1 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=2
+MB2n o2 o1 vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MB3p o3 o2 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB3n o3 o2 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+MB4ap ck o3 vdd vdd sg13_lv_pmos w=2.3u l=0.13u ng=1 m=8
+MB4an ck o3 vss vss sg13_lv_nmos w=2.3u l=0.13u ng=1 m=4
+MB4bp ck4 o3 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB4bn ck4 o3 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+.ends
+* coarse_dac: LVS reference from the xschem netlist of xschem/coarse_dac.sch (layout/gen/rdref.py)
+* left out (not devices): XMDUM vss vss vss vss sg13_lv_nmos w=2u l=5u ng=1 m=28 (every terminal on one net: KLayout's extraction leaves such a device out)
+.subckt coarse_dac vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5 vg vss
+MMD vb vb vss vss sg13_lv_nmos w=2u l=5u ng=1 m=56
+RRF vb vbf vss rhigh w=0.5u l=31u m=1 b=0
+MCF vss vbf vss vss sg13_lv_nmos w=10u l=10u ng=1 m=11
+MMDB vbb vbb vss vss sg13_lv_nmos w=2u l=2u ng=1 m=18
+RRB vbb vbbf vss rhigh w=0.5u l=462u m=1 b=0
+MCBB vss vbbf vss vss sg13_lv_nmos w=10u l=10u ng=1 m=10
+MMBASE vg vbbf vss vss sg13_lv_nmos w=2u l=2u ng=1 m=120
+MSW0 g0 b0 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN0 g0 bn0 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT0 vg g0 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=4
+MSW1 g1 b1 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN1 g1 bn1 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT1 vg g1 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=8
+MSW2 g2 b2 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN2 g2 bn2 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT2 vg g2 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=16
+MSW3 g3 b3 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN3 g3 bn3 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT3 vg g3 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=32
+MSW4 g4 b4 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN4 g4 bn4 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT4 vg g4 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=64
+MSW5 g5 b5 vbf vss sg13_lv_nmos w=1u l=0.13u ng=1
+MSN5 g5 bn5 vss vss sg13_lv_nmos w=1u l=0.13u ng=1
+MMBIT5 vg g5 vss vss sg13_lv_nmos w=2u l=5u ng=1 m=128
+.ends
+.subckt ring_dac vg ck ck4 vdd vss vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5
+Xring vg ck ck4 vdd vss ring_vco
+Xdac vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5 vg vss coarse_dac
+.ends

@@ -7,13 +7,14 @@ S {}
 E {}
 T {Diodes and filters: MD 14 units, R_f 100 kOhm + C_f 10 pF; MDB, base filter 1.5 MOhm + 10 pF; base 120 fingers} -60 290 0 0 0.35 0.35 {}
 T {6-bit binary DAC: unit 4 x 2/5 um (1.7 uA); bit j: MBIT 4 x 2^j fingers, gate g_j switched to vbf (b_j high, SW) or ground (bn_j high, SN)} 1300 325 0 0 0.35 0.35 {}
-T {coarse_dac: 6-bit coarse current DAC, base leg and bias filters} -120 -466 0 0 0.7 0.7 {}
-T {Coarse current DAC, Matt's sizing (STATUS roadmap 1b; filters 2026-12-19). Sources: sim/pn/isf.py feed() with --rbl 462 --cbbm 10} -120 -386 0 0 0.3 0.3 {}
-T {(diodes, filters, bits, base) and sim/dac/vbf_settling.py (the gate switches SW / SN, NMOS 1/0.13 um).} -120 -360 0 0 0.3 0.3 {}
-T {PENDING: base 120 fingers as simulated; Matt chose 108 pending the ring + tap + DAC layout (STATUS roadmap 2).} -120 -334 0 0 0.3 0.3 {}
-T {Interface: b0..b5 and their complements bn0..bn5 from the digital block (the complement source is not designed yet).} -120 -308 0 0 0.3 0.3 {}
-T {MOS capacitors CF / CBB: NMOS 10/10 um, gate on the filtered node, source / drain / body to ground. vbf (the filtered} -120 -282 0 0 0.3 0.3 {}
-T {unit-gate bias) reaches the six SW sources as a labelled bias line. Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -120 -256 0 0 0.3 0.3 {}
+T {coarse_dac: 6-bit coarse current DAC, base leg and bias filters} -120 -492 0 0 0.7 0.7 {}
+T {Coarse current DAC, Matt's sizing (STATUS roadmap 1b; filters 2026-12-19). Sources: sim/pn/isf.py feed() with --rbl 462 --cbbm 10} -120 -412 0 0 0.3 0.3 {}
+T {(diodes, filters, bits, base) and sim/dac/vbf_settling.py (the gate switches SW / SN, NMOS 1/0.13 um).} -120 -386 0 0 0.3 0.3 {}
+T {PENDING: base 120 fingers as simulated; Matt chose 108 pending the ring + tap + DAC layout (STATUS roadmap 2).} -120 -360 0 0 0.3 0.3 {}
+T {Interface: b0..b5 and their complements bn0..bn5 from the digital block (the complement source is not designed yet).} -120 -334 0 0 0.3 0.3 {}
+T {MOS capacitors CF / CBB: NMOS 10/10 um, gate on the filtered node, source / drain / body to ground. vbf (the filtered} -120 -308 0 0 0.3 0.3 {}
+T {unit-gate bias) reaches the six SW sources as a labelled bias line. MDUM: the layout's 28 end dummies (2/5 um, all on vss).} -120 -282 0 0 0.3 0.3 {}
+T {Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -120 -256 0 0 0.3 0.3 {}
 N 100 -150 100 -100 {
 lab=vb}
 N 100 -100 100 -60 {
@@ -160,6 +161,16 @@ N 4160 -170 4760 -170 {
 lab=vg}
 N 4760 -170 4900 -170 {
 lab=vg}
+N 5200 -30 5200 -50 {
+lab=vss}
+N 5200 -50 5330 -50 {
+lab=vss}
+N 5330 -50 5330 260 {
+lab=vss}
+N 5200 30 5200 260 {
+lab=vss}
+N 5160 0 5160 260 {
+lab=vss}
 N 100 30 100 260 {
 lab=vss}
 N 650 30 650 260 {
@@ -228,7 +239,11 @@ N 4160 260 4580 260 {
 lab=vss}
 N 4580 260 4760 260 {
 lab=vss}
-N 4760 260 4900 260 {
+N 4760 260 5160 260 {
+lab=vss}
+N 5160 260 5200 260 {
+lab=vss}
+N 5200 260 5330 260 {
 lab=vss}
 C {devices/iopin.sym} -60 260 0 1 {name=p23
 lab=vss}
@@ -483,6 +498,14 @@ body=vss}
 C {devices/lab_pin.sym} 4360 130 0 1 {name=p21
 sig_type=std_logic
 lab=vbf}
+C {sg13_lv_nmos3.sym} 5180 0 0 0 {name=MDUM
+l=5u
+w=2u
+ng=1
+m=28
+model=sg13_lv_nmos
+spiceprefix=X
+body=vss}
 C {devices/lab_wire.sym} 990 -100 0 0 {name=w1
 sig_type=std_logic
 lab=vbbf}

@@ -1,0 +1,84 @@
+{
+ "ref_buf": {
+  "cell": "ref_buf",
+  "w": 7.44,
+  "h": 4.39,
+  "img": "docs/img/layout_ref_buf.png"
+ },
+ "pfd": {
+  "cell": "pfd",
+  "w": 55.01,
+  "h": 57.8,
+  "img": "docs/img/layout_pfd.png"
+ },
+ "charge_pump": {
+  "cell": "charge_pump",
+  "w": 246.82,
+  "h": 80.88,
+  "img": "docs/img/layout_charge_pump.png"
+ },
+ "pfd_cp": {
+  "cell": "pfd_cp",
+  "w": 304.91,
+  "h": 81.1
+ },
+ "loop_filter": {
+  "cell": "loop_filter",
+  "w": 165.16,
+  "h": 13.16,
+  "img": "docs/img/layout_loop_filter.png"
+ },
+ "divider": {
+  "cell": "divider",
+  "w": 191.9,
+  "h": 19.47,
+  "img": "docs/img/layout_divider.png"
+ },
+ "tspc23": {
+  "cell": "tspc23",
+  "w": 50.54,
+  "h": 9.55,
+  "img": "docs/img/layout_tspc23.png"
+ },
+ "std23": {
+  "cell": "std23",
+  "w": 43.8,
+  "h": 6.77,
+  "img": "docs/img/layout_std23.png"
+ },
+ "bias_b": {
+  "cell": "bias_b",
+  "w": 94.56,
+  "h": 74.17,
+  "img": "docs/img/layout_bias_b.png"
+ },
+ "coarse_dac": {
+  "cell": "coarse_dac",
+  "w": 146.72,
+  "h": 160.03,
+  "img": "docs/img/layout_coarse_dac.png"
+ },
+ "fine_leg": {
+  "cell": "fine_leg",
+  "w": 26.98,
+  "h": 18.56,
+  "img": "docs/img/layout_fine_leg.png"
+ },
+ "ring_vco": {
+  "cell": "ring_vco",
+  "w": 30.67,
+  "h": 12.44,
+  "img": "docs/img/layout_ring_vco.png"
+ },
+ "ring_dac": {
+  "cell": "ring_dac",
+  "w": 147.03,
+  "h": 174.97
+ },
+ "quad_div4": {
+  "cell": "quad_div4",
+  "w": 97.07,
+  "h": 12.9,
+  "img": "docs/img/layout_quad_div4.png"
+ }
+}

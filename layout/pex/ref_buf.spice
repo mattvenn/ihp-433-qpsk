@@ -1,0 +1,34 @@
+* ref_buf: magic C-only extraction of ref_buf.gds; ports in ports.spice order, substrate = VSS
+.subckt ref_buf in out vdd vss
+X0 n in vdd vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X1 out n vss vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.2516p ps=2.16u w=0.74u l=0.13u
+X2 out n vdd vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.3808p ps=2.92u w=1.12u l=0.13u
+X3 vss n out vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X4 vdd n out vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X5 out n vss vss sg13_lv_nmos ad=0.1406p pd=1.12u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X6 out n vdd vdd sg13_lv_pmos ad=0.2128p pd=1.5u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X7 vss n out vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.1406p ps=1.12u w=0.74u l=0.13u
+X8 vdd n out vdd sg13_lv_pmos ad=0.3808p pd=2.92u as=0.2128p ps=1.5u w=1.12u l=0.13u
+X9 n in vss vss sg13_lv_nmos ad=0.2516p pd=2.16u as=0.2516p ps=2.16u w=0.74u l=0.13u
+C0 a_40_246# vdd 0.13667f
+C1 out in 0.00434f
+C2 out n 0.49515f
+C3 a_1096_246# out 0.03253f
+C4 out vdd 0.68991f
+C5 n in 0.09638f
+C6 out a_40_246# 0
+C7 a_1096_246# n 0.0105f
+C8 in vdd 0.16853f
+C9 n vdd 0.57495f
+C10 in a_40_246# 0.0309f
+C11 n a_40_246# 0.00355f
+C12 a_1096_246# vdd 0.13101f
+C13 out vss 0.65632f
+C14 in vss 0.29643f
+C15 vdd vss 0.71657f
+C16 a_1096_246# vss 0.13066f $ **FLOATING
+C17 n vss 0.55552f
+C18 a_40_246# vss 0.1298f $ **FLOATING
+Rfloat0 a_1096_246# vss 1G
+Rfloat1 a_40_246# vss 1G
+.ends

@@ -1,0 +1,374 @@
+* tspc23: magic 8.3.642 (ihp-sg13g2 tech) C-only extraction (coupling + substrate, cthresh 0) of tspc23.gds; ports in tspc23.spice order, substrate = VSS
+.subckt tspc23 ck p modin q modout vdd vss
+X0 vdd ha H2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X1 vdd modin mon vdd sg13_lv_pmos ad=0.4352p pd=3.24u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X2 H3m ck hx vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X3 h1m p vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X4 mol ck ML1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X5 vss moa mol vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X6 ML1m ck mol vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X7 h1m modin vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X8 h1n modin ha vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X9 vss q d vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X10 vss hb H3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X11 vdd x q vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X12 bb ck S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X13 d hold vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X14 S2m ck bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X15 h1o q h1n vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X16 vss p h1o vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X17 h1o p vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X18 nm hold d vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X19 nm hold d vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X20 vdd mol ML2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X21 ML2m ck modout vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X22 S3m bb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X23 vdd mon moa vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.4352p ps=3.24u w=1.28u l=0.13u
+X24 H3m hb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X25 h1o p vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X26 h1n q h1o vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X27 vdd d S1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X28 vdd q h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X29 h1m modin vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X30 x ck S3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X31 mox modin vss vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X32 hx ck H3m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X33 vdd hb hx vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X34 vdd x q vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X35 nm q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X36 h1n q h1o vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X37 ha modin h1n vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X38 S3m ck x vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X39 vdd ha H2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X40 ML1m ck mol vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X41 mon d mox vss sg13_lv_nmos ad=0.2176p pd=1.96u as=0.1216p ps=1.02u w=0.64u l=0.13u
+X42 ha ck h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X43 h1m q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X44 ha modin h1n vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X45 H4m hx vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X46 vss bb S3m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X47 x bb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X48 vdd a S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X49 hold ck H4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X50 vss mol modout vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X51 S1m ck a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X52 hx hb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X53 vss d a vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X54 vdd q nm vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X55 vdd mol ML2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X56 nm q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X57 vss mon moa vss sg13_lv_nmos ad=0.1216p pd=1.02u as=0.2176p ps=1.96u w=0.64u l=0.13u
+X58 ML2m mol vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X59 H4m ck hold vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X60 vss hx H4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X61 h1m p vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X62 a ck S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X63 ha ck h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X64 q x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X65 d hold nm vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X66 H2m ha vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X67 hb ck H2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X68 vdd moa ML1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X69 vss ha hb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X70 vdd modin h1m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X71 h1m ck ha vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X72 vdd p h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X73 ML1m moa vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X74 vdd moa ML1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X75 S2m a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X76 vdd d S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X77 S1m d vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X78 hold hx vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X79 d hold nm vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X80 nm q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X81 modout ck ML2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X82 S4m ck q vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X83 S2m ck bb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X84 modout ck ML2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X85 vss x S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X86 vdd modin h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X87 h1m ck ha vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X88 S1m ck a vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X89 h1m q vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X90 S4m x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X91 hb ck H2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X92 vss a bb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X93 H2m ck hb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X94 mon d vdd vdd sg13_lv_pmos ad=0.2432p pd=1.66u as=0.2432p ps=1.66u w=1.28u l=0.13u
+X95 vdd q h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X96 ML1m moa vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X97 mol ck ML1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X98 q ck S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X99 S4m x vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X100 vdd bb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X101 ML2m mol vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X102 S2m a vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X103 S4m ck q vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X104 bb ck S2m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X105 q ck S4m vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X106 S1m d vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X107 a ck S1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X108 vdd hx hold vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X109 d hold nm vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X110 vss x S4m vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X111 ML2m ck modout vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X112 H2m ha vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X113 vdd a S2m vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X114 vdd p h1m vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X115 q x vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X116 H2m ck hb vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X117 vdd q nm vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+C0 ck S3m 0.03619f
+C1 vdd h1m 2.81383f
+C2 modin H3m 0.00631f
+C3 bb a 0.56335f
+C4 ck q 2.12246f
+C5 h1n x 0.00223f
+C6 S1m bb 0.00159f
+C7 ML2m ML1m 0.00677f
+C8 H4m H3m 0.00677f
+C9 p bb 0
+C10 modout vdd 0.1478f
+C11 modin a 0.06028f
+C12 modin S1m 0
+C13 ck h1o 0
+C14 p modin 2.61912f
+C15 vdd bb 0.46712f
+C16 ck hold 0.15918f
+C17 S4m S3m 0.00677f
+C18 ck ML1m 0.08946f
+C19 ck ha 1.20272f
+C20 hx hb 0.35018f
+C21 ck H2m 0.19941f
+C22 a x 0
+C23 h1m bb 0.00115f
+C24 modin vdd 0.4876f
+C25 mol ML2m 0.07468f
+C26 mon d 0.27018f
+C27 p x 0.01417f
+C28 H4m vdd 0.00408f
+C29 q S4m 1.12038f
+C30 modin h1m 0.99499f
+C31 ck S2m 0.08209f
+C32 ML2m moa 0.00362f
+C33 vdd x 0.88236f
+C34 h1o S4m 0.00677f
+C35 mol ck 1.39235f
+C36 q d 1.99491f
+C37 S4m hold 0.01987f
+C38 q mon 0.03849f
+C39 h1m x 0.00916f
+C40 H3m hx 0.63101f
+C41 ck nm 0.01695f
+C42 q S3m 0.00113f
+C43 ck moa 1.16206f
+C44 modin bb 0.05351f
+C45 ck hb 1.11709f
+C46 d hold 1.51155f
+C47 ck mox 0.00133f
+C48 p hx 0
+C49 ML1m d 0.00242f
+C50 mon hold 0.01192f
+C51 mon ML1m 0.00203f
+C52 H4m modin 0.00699f
+C53 S3m hold 0.0103f
+C54 bb x 0.22441f
+C55 ck h1n 0
+C56 vdd hx 0.72426f
+C57 q h1o 0.53669f
+C58 modin x 0.06526f
+C59 S2m d 0
+C60 q hold 0.78394f
+C61 q ML1m 0.00134f
+C62 q ha 0.39773f
+C63 q H2m 0.02383f
+C64 ck H3m 0.03637f
+C65 mol d 0
+C66 mol mon 0.00568f
+C67 h1o hold 0.01604f
+C68 nm d 2.03977f
+C69 h1o ha 0.04611f
+C70 ck a 1.49484f
+C71 vdd ML2m 1.07277f
+C72 mon nm 0.01063f
+C73 ck S1m 0.08373f
+C74 ML1m hold 0
+C75 moa d 0.00352f
+C76 q S2m 0.02129f
+C77 ha hold 0.03992f
+C78 mon moa 0.1427f
+C79 p ck 0.20871f
+C80 H2m hold 0
+C81 h1n S4m 0
+C82 H2m ha 0.09293f
+C83 mol q 0
+C84 mox d 0.01219f
+C85 mox mon 0.43411f
+C86 ck vdd 1.70185f
+C87 modin hx 0.04974f
+C88 q nm 0.12963f
+C89 modout ML2m 1.554f
+C90 S2m hold 0
+C91 H4m hx 0.07847f
+C92 q moa 0.00873f
+C93 ck h1m 0.0859f
+C94 mol hold 0
+C95 q hb 0.03597f
+C96 mol ML1m 1.54461f
+C97 p S4m 0.00296f
+C98 nm hold 0.32334f
+C99 ML1m nm 0
+C100 modout ck 0.26963f
+C101 moa hold 0.00113f
+C102 ML1m moa 0.48374f
+C103 h1o hb 0.00212f
+C104 h1n q 0.0768f
+C105 hb hold 0.03024f
+C106 d a 0.16839f
+C107 S1m d 0.19238f
+C108 vdd S4m 0.00436f
+C109 mox hold 0
+C110 mon a 0
+C111 ha hb 0.33282f
+C112 ck bb 1.20361f
+C113 H2m hb 1.56547f
+C114 S3m a 0.0035f
+C115 S4m h1m 0.00218f
+C116 h1n h1o 1.32046f
+C117 q H3m 0
+C118 ck modin 1.45674f
+C119 p S3m 0
+C120 h1n hold 0.01711f
+C121 H4m ck 0.03445f
+C122 h1n ha 1.3227f
+C123 vdd d 0.86496f
+C124 vdd mon 0.56403f
+C125 q a 0.04443f
+C126 mol moa 0.29839f
+C127 q S1m 0.02552f
+C128 p q 2.71096f
+C129 vdd S3m 0.00406f
+C130 ck x 1.65138f
+C131 H3m hold 0.01634f
+C132 nm moa 0.00177f
+C133 H3m ha 0.00173f
+C134 S4m bb 0
+C135 hold a 0.02254f
+C136 vdd q 2.27654f
+C137 p h1o 0.08131f
+C138 S1m hold 0
+C139 mox moa 0.0194f
+C140 modin S4m 0.01521f
+C141 p hold 0.03659f
+C142 q h1m 0.79054f
+C143 p ha 0.09603f
+C144 d bb 0.00108f
+C145 vdd h1o 0.00427f
+C146 vdd hold 0.88012f
+C147 vdd ML1m 1.02903f
+C148 S2m a 0.59869f
+C149 S4m x 0.69705f
+C150 S3m bb 0.23633f
+C151 vdd ha 0.78574f
+C152 S2m S1m 0.00677f
+C153 modin d 0.51458f
+C154 h1o h1m 0
+C155 h1n hb 0
+C156 modin mon 0.73365f
+C157 vdd H2m 0.99077f
+C158 h1m hold 0
+C159 ck hx 0.56952f
+C160 h1m ha 1.30938f
+C161 modin S3m 0.00671f
+C162 H2m h1m 0.00677f
+C163 q bb 0.06308f
+C164 S1m nm 0.00677f
+C165 H3m hb 0.07618f
+C166 vdd S2m 0.97936f
+C167 modin q 0.7502f
+C168 H4m q 0
+C169 mol vdd 0.47511f
+C170 S3m x 0.63286f
+C171 hold bb 0.01966f
+C172 ck ML2m 0.09904f
+C173 p hb 0
+C174 h1n H3m 0.00135f
+C175 vdd nm 1.241f
+C176 ha bb 0.00176f
+C177 modin h1o 0.01921f
+C178 q x 0.52274f
+C179 vdd moa 0.8694f
+C180 modin hold 1.13216f
+C181 modin ML1m 0
+C182 modin ha 0.18169f
+C183 H4m hold 0.65466f
+C184 vdd hb 0.4103f
+C185 modin H2m 0
+C186 vdd mox 0
+C187 p h1n 0.03954f
+C188 mol modout 0.26264f
+C189 H4m ha 0
+C190 S2m bb 1.04493f
+C191 h1o x 0
+C192 h1m hb 0.00105f
+C193 hold x 0.02096f
+C194 ha x 0
+C195 modout moa 0.00126f
+C196 vdd h1n 0
+C197 modin S2m 0
+C198 S1m a 1.55977f
+C199 nm bb 0
+C200 h1n h1m 0.00554f
+C201 mol modin 0
+C202 p a 0
+C203 vdd H3m 0.00398f
+C204 q hx 0.02057f
+C205 S2m x 0.00677f
+C206 modin nm 0
+C207 ck S4m 0.06814f
+C208 modin moa 0.00255f
+C209 vdd a 0.6034f
+C210 vdd S1m 0.99103f
+C211 modin hb 0.05651f
+C212 modin mox 0.02506f
+C213 p vdd 0.31818f
+C214 H4m hb 0
+C215 hx hold 0.6474f
+C216 ck d 1.44352f
+C217 hx ha 0.00162f
+C218 p h1m 0.10009f
+C219 ck mon 0.06455f
+C220 H2m hx 0.00677f
+C221 modin h1n 0.06552f
+C222 modout vss 0.56003f
+C223 modin vss 1.50915f
+C224 p vss 1.00134f
+C225 q vss 2.90689f
+C226 ck vss 5.22975f
+C227 vdd vss 2.18014f
+C228 H4m vss 0.51557f
+C229 H3m vss 0.51324f
+C230 h1n vss 0.11596f
+C231 h1o vss 0.73535f
+C232 S4m vss 0.96204f
+C233 S3m vss 0.49063f
+C234 mox vss 0.26106f
+C235 H2m vss 0.03928f
+C236 h1m vss 0.04145f
+C237 S2m vss 0.03934f
+C238 S1m vss 0.03871f
+C239 nm vss 0.04001f
+C240 mon vss 0.50306f
+C241 ML1m vss 0.02375f
+C242 ML2m vss 0.02551f
+C243 hx vss 0.7675f
+C244 hb vss 1.0505f
+C245 ha vss 1.31148f
+C246 x vss 1.09761f
+C247 bb vss 1.05229f
+C248 a vss 1.23732f
+C249 d vss 2.08395f
+C250 hold vss 2.18972f
+C251 moa vss 1.30991f
+C252 mol vss 1.43165f
+.ends

@@ -172,7 +172,19 @@ def nmos_key(d, g, s, b, w, l, m, model='sg13_lv_nmos'):
 # ---------------------------------------------------------------- references
 def ref_bias():
     top, subs = deck('build/pn/ring/op_dc.spice', 'tools/osic-mac python3 sim/pn/isf.py --rbl 462 --cbbm 10 --fresh')
-    return flatten(top, subs, keep=r'X(MN1|MN2|R1|MP1|MP2|MS[1-6]|MA|MB|RC|MPB|MPA|MCP[AB]|MCC[AB])'), []
+    # intended layout changes (layout/gen/bias_b.py, 2026-12-29): R1 (96 um) and RC (175 um) as series rppd
+    # 0.5 x 16 um unit segments (6 and 11: RC becomes 176 um), 2 dummy segments, dummy MOS on the rails
+    assert any(s.split()[0] == 'XR1' and 'l=96e-6' in s for s in top)
+    assert any(s.split()[0] == 'XRC' and 'l=175e-6' in s for s in top)
+    top = [s for s in top if s.split()[0] not in ('XR1', 'XRC')]
+    for name, n, a in (('r1', 6, 'nr'), ('rc', 11, 'xc')):
+        nodes = [a] + [f'{name}_{i}' for i in range(1, n)] + ['0']
+        top += [f'XSEG{name}{i} {nodes[i]} {nodes[i + 1]} 0 rppd w=0.5e-6 l=16e-6' for i in range(n)]
+    top += [f'XSEGD{i} 0 0 0 rppd w=0.5e-6 l=16e-6' for i in range(2)]
+    top += ['XMND 0 0 0 0 sg13_lv_nmos w=2u l=4u ng=1 m=2', 'XMPD vdd vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=6',
+            'XMPDA vb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=1', 'XMPDB vbb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=1']
+    keep = r'X(MN1|MN2|MP1|MP2|MS[1-6]|MA|MB|MPB|MPA|MCP[AB]|MCC[AB]|SEG\w+|MND|MPD|MPDA|MPDB)'
+    return flatten(top, subs, keep=keep), ['R1 / RC split into 6 / 11 rppd 16 um segments (RC 176 um) + layout dummies']
 
 
 def ref_dac():
@@ -190,6 +202,8 @@ def ref_dac():
         assert sum(n for (mo, nets, p), n in bits_op.items() if dict(p)['m'] == 4 << j) == 1
         assert sum(n for (mo, nets, p), n in sw.items() if nets[1] == f'g{j}' and dict(p)['m'] == 4 << j) == 1
     notes.append('bit legs and gate switches from sim/dac/vbf_settling.py (their W / L / m checked against the op deck)')
+    c[nmos_key('0', '0', '0', '0', 2, 5, 28)] += 1     # layout dummies (layout/gen/coarse_dac.py), all on vss
+    notes.append('+ MDUM, 28 end dummies of the bit array (2/5 um, every terminal on vss; layout, 2026-12-29)')
     return c, notes
 
 
@@ -201,7 +215,25 @@ def ref_fine():
 def ref_ring():
     top, subs = deck('build/bias/clkbuf_new_s4/tt_1.20_27_200_d2.spice',
                      'tools/osic-mac python3 sim/div/clkbuf.py --newcell --s4 1.15 --tag _new_s4')
-    return flatten(top, subs, keep=r'X[1-5]|Cvg|Cc|XRFB|XB\w+'), []
+    c = flatten(top, subs, keep=r'X[1-5]|Cvg|Cc|XRFB|XB\w+')
+    # B4a as laid out (layout/gen/ring_vco.py, 2026-12-29): the bench's m = 4.6 / 9.2 fingers of 2 um become 4 / 8
+    # fingers of 2.3 um (the same 9.2 / 18.4 um total)
+    out = collections.Counter()
+    for (model, nets, p), n in c.items():
+        d = dict(p)
+        if model.startswith('sg13_lv_') and nets[0] == 'ck' and abs(d['w'] - 2e-6) < 1e-12 and d['m'] in (4.6, 9.2):
+            d['w'], d['m'] = 2.3e-6, {4.6: 4.0, 9.2: 8.0}[d['m']]
+            p = tuple((k, round(d[k], 15)) for k, _ in p)
+        if model.startswith('sg13_lv_') and nets[:2] == ('o1', 'g1') and dict(p)['m'] == 1.0:   # B1 x3
+            d = dict(p)
+            d['w'], d['m'] = (1.5e-6, 1.0) if 'nmos' in model else (1.5e-6, 2.0)
+            p = tuple((k, round(d[k], 15)) for k, _ in p)
+        if model == 'rhigh' and set(nets[:2]) == {'g1', 'o1'}:                                   # RFB 12 um
+            d = dict(p); d['l'] = 12e-6
+            p = tuple((k, round(d[k], 15)) for k, _ in p)
+        out[(model, nets, p)] += n
+    return out, ['B4a as laid out: 4 / 8 fingers of 2.3 um in place of the bench\'s m = 4.6 / 9.2 of 2 um (2026-12-29)',
+                 'B1 x3 (N 1.5 um, P 2 x 1.5 um) and RFB 12 um in place of the bench\'s 0.5 / 1 um and 24 um (tap sweep, 2026-12-29)']
 
 
 PFD_DECK = ('build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice',
@@ -218,16 +250,27 @@ def ref_cp():
     top, subs = deck(*PFD_DECK)
     c = flatten(top, subs, keep=r'I_\w+|XM\w+|Rz\w*|Cc\w*|Cdum')
     edit(c, ('C', ('cz_r', 'pb'), (('value', 1e-11),)), ('C', ('cz_r', 'pb'), (('value', 2e-11),)))
-    return c, ['Cc_r 10 pF (cplib.py) -> 20 pF (Matt, STATUS roadmap 6, 2026-12-23)']
+    # intended layout changes (layout/gen/charge_pump.py, 2026-12-29): C_dum as an NMOS capacitor (4 x 8.75/5 um,
+    # gate on dummy), Rz / Rz_r as rppd 1 um wide (7.5 / 3.66 um long: 2.0 / 1.0 kOhm), end dummies on the rails
+    rp = lambda a, b_, l: ('rppd', (a, b_, '0'), (('w', 1e-06), ('l', l), ('m', 1.0), ('b', 0.0)))
+    edit(c, ('C', ('0', 'dummy'), (('value', 2e-12),)), nmos_key('0', 'dummy', '0', '0', 8.75, 5, 4))
+    edit(c, ('R', ('cz', 'o1'), (('value', 2000.0),)), rp('o1', 'cz', 7.5e-06))
+    edit(c, ('R', ('cz_r', 'o1_r'), (('value', 1000.0),)), rp('o1_r', 'cz_r', 3.66e-06))
+    c[nmos_key('0', '0', '0', '0', 2.5, 0.13, 2)] += 1
+    c[nmos_key('0', '0', '0', '0', 2, 1, 4)] += 1
+    c[nmos_key('vdd', 'vdd', 'vdd', 'vdd', 2, 0.13, 2, 'sg13_lv_pmos')] += 1
+    c[nmos_key('vdd', 'vdd', 'vdd', 'vdd', 2, 0.5, 4, 'sg13_lv_pmos')] += 1
+    return c, ['Cc_r 10 pF (cplib.py) -> 20 pF (Matt, STATUS roadmap 6, 2026-12-23)',
+               'layout: C_dum NMOS cap, Rz / Rz_r rppd, 4 end-dummy devices (2026-12-29)']
 
 
 def ref_lf():
     # no bench netlist of the whole filter: the device form of sim/lf/lf_moscap.py (XN 0 g 0 0 sg13_lv_nmos w=2u l=5u)
-    # with STATUS item 0w's finger counts, R 64 kOhm (lf_cscale.py)
+    # with STATUS item 0w's finger counts, R rppd 0.5 x 123 um (STATUS item 0t, lf_res.py)
     c = collections.Counter()
     c[nmos_key('0', 'vctrl', '0', '0', 2, 5, 6)] += 1
     c[nmos_key('0', 'vc1', '0', '0', 2, 5, 81)] += 1
-    c[('R', ('vc1', 'vctrl'), (('value', 64e3),))] += 1
+    c[('rppd', ('vctrl', 'vc1', '0'), (('w', 0.5e-6), ('l', 123e-6), ('m', 1.0), ('b', 0.0)))] += 1   # STATUS 0t (Matt)
     return c, ['hand reference (no bench of the whole filter): lf_moscap.py device form, STATUS 0w finger counts']
 
 
@@ -245,8 +288,9 @@ def ref_refbuf():
 
 
 def ref_quad():
-    top, subs = deck('build/bias/tpair_shift/tt_1.74.spice', 'MAXPAR=2 tools/osic-mac python3 sim/quad/tpair_shift.py')
-    return flatten(top, subs, keep=r'X(A|B|C|DD|D[1-4]|I[abcd])'), []
+    # Matt, 2026-12-29: TSPC flip-flops (sim/quad/tspcq.py) replace sg13g2_dfrbp_1 (the old bench: sim/quad/tpair_shift.py)
+    top, subs = deck('build/bias/tspc_quad/tt_1.74.spice', 'MAXPAR=2 tools/osic-mac python3 sim/quad/tspc_quad.py')
+    return flatten(top, subs, keep=r'X(A|B|C|DD|D1)'), []
 
 
 REFS = {'bias_ref_b': ref_bias, 'coarse_dac': ref_dac, 'fine_leg': ref_fine, 'ring_vco': ref_ring, 'pfd': ref_pfd,
@@ -300,6 +344,8 @@ MUTANTS = [   # (schematic, what, old text, new text)
     ('charge_pump', 'MPU gate upb -> up (two nets swapped on the steering pair)', None, None),
     ('tspc23', 'S4nc fingers m=4 -> m=3 (inside the divider hierarchy)', 'name=S4nc\nl=0.13u\nw=2u\nng=1\nm=4',
      'name=S4nc\nl=0.13u\nw=2u\nng=1\nm=3'),
+    ('quad_ff', 'S4nc fingers m=4 -> m=3 (inside quad_div4)', 'name=S4nc\nl=0.13u\nw=2u\nng=1\nm=4',
+     'name=S4nc\nl=0.13u\nw=2u\nng=1\nm=3'),
 ]
 
 
@@ -325,7 +371,7 @@ def mutant(sch, what, old, new):
         assert old in t, (sch, old)
         t = t.replace(old, new, 1)
     open(p, 'w').write(t)
-    top = 'divider' if sch == 'tspc23' else sch
+    top = {'tspc23': 'divider', 'quad_ff': 'quad_div4'}.get(sch, sch)
     text, probs = netlist(top + '.sch', cwd=mdir, outdir=os.path.join(B, 'xschem_mut_nl'))
     ok, n, notes, rep = check_block(top, text)
     return ok, rep

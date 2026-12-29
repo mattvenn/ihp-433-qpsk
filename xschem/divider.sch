@@ -6,9 +6,11 @@ V {}
 S {}
 E {}
 T {supplies (labelled at the cells)} 30 480 0 0 0.25 0.25 {}
-T {divider: 6-cell multi-modulus divider (64-127)} -60 -360 0 0 0.7 0.7 {}
-T {Multi-modulus feedback divider, Matt's architecture (STATUS roadmap 8). Source: sim/div/chain6lib.py chain() (sim/div/div_chain6.py).} -60 -280 0 0 0.3 0.3 {}
-T {Six /2/3 cells: N = 64 + p (64-127); cell k clocked by q(k-1), modin = mod_out(k+1) (drawn under the cells), cell 6 modin high.} -60 -254 0 0 0.3 0.3 {}
+T {divider: 6-cell multi-modulus divider (64-127)} -60 -412 0 0 0.7 0.7 {}
+T {Multi-modulus feedback divider, Matt's architecture (STATUS roadmap 8). Source: sim/div/chain6lib.py chain() (sim/div/div_chain6.py).} -60 -332 0 0 0.3 0.3 {}
+T {Six /2/3 cells: N = 64 + p (64-127); cell k clocked by q(k-1), modin = mod_out(k+1) (drawn under the cells), cell 6 modin high.} -60 -306 0 0 0.3 0.3 {}
+T {Cells 1-3 TSPC (tspc23), 4-6 standard cells (std23). Cell 3 was std23 until 2026-12-29 (Matt): on the extraction its latch} -60 -280 0 0 0.3 0.3 {}
+T {delivered mo3 to cell 2 too late at ss (N 69 ran as 68, layout/divider_notes.md).} -60 -254 0 0 0.3 0.3 {}
 T {mo1 goes to the PFD (Matt, 2026-12-25); mo6 clocks the sigma-delta through a kept sg13g2_buf_8 (verilog/rtl/sd_clkgen.v, in the} -60 -228 0 0 0.3 0.3 {}
 T {digital block). The sigma-delta is Verilog (verilog/rtl/sd_mash111.v): shown only as a block in pll_top.sch.} -60 -202 0 0 0.3 0.3 {}
 T {PENDING: a buffer between mo1 and the PFD wire (so it does not load cell 1's mod latch), STATUS roadmap 8.} -60 -176 0 0 0.3 0.3 {}
@@ -110,7 +112,7 @@ lab=vdd}
 C {devices/lab_pin.sym} 648 90 0 0 {name=p5
 sig_type=std_logic
 lab=vss}
-C {std23.sym} 1140 0 0 0 {name=x3}
+C {tspc23.sym} 1140 0 0 0 {name=x3}
 C {devices/lab_pin.sym} 1068 -90 0 0 {name=p7
 sig_type=std_logic
 lab=vdd}

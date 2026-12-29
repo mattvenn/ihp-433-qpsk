@@ -49,7 +49,7 @@ def loop_filter():
     s = new(ports)
     YS = 330
     c2, t2 = moscap(s, 'C2', 100, 140, 2, 5, 6, 'vctrl', YS)
-    r1 = Rid(s, 'R1', 420, 60, '64k')
+    r1 = R(s, 'R1', 420, 60, 'rppd', 0.5, 123)                    # Matt, STATUS 0t: rppd 0.5 x 123 um, 62.5 kOhm
     s.bus((-100, 0), (420, 0), [(60, 0)], net='vctrl')
     s.net('vctrl', (60, 0), c2.pin('G'))
     s.net('vctrl', (420, 0), r1.pin('P'))
@@ -58,11 +58,50 @@ def loop_filter():
     s.net('vc1', r1.pin('M'), c1.pin('G'))
     s.rail(YS, -100, 640, t1 + t2, 'vss', port=True)
     finish(s, 'loop_filter', 'loop_filter: second-order passive filter, MOS capacitors',
-           ['Loop filter, Matt\'s sizing (STATUS item 0w, 2026-12-26): C1 9.3 pF, C2 0.72 pF at 11.5 fF/um^2, R 64 kOhm.',
+           ['Loop filter, Matt\'s sizing (STATUS item 0w, 2026-12-26): C1 9.3 pF, C2 0.72 pF at 11.5 fF/um^2, R 64 kOhm (model).',
             'C2 (6 fingers, 63 um^2) || R + C1 (81 fingers, 810 um^2): NMOS gate on the node, source / drain / body to the CP ground.',
-            'No bench simulates this whole filter yet: the device form is sim/lf/lf_moscap.py\'s (sg13_lv_nmos 2/5 um fingers), the',
-            'topology sim/lf/lf_cscale.py\'s. PENDING: the resistor type and geometry (drawn as an ideal 64 kOhm).'],
+            'R: rppd 0.5 x 123 um, 62.5 kOhm typical (Matt, STATUS item 0t). Device forms: sim/lf/lf_moscap.py (sg13_lv_nmos 2/5 um',
+            'fingers), sim/lf/lf_res.py (rppd); whole-filter bench sim/lf/lf_block.py (schematic against layout/pex/loop_filter.spice).'],
            sym=(['vctrl'], [], [], ['vss']), ports=ports)
+
+
+RSEG = 16      # um: the one unit rppd segment of R1 and RC (layout/gen/bias_b.py, common centroid)
+
+
+def bias_layout_devices(s, YS):
+    """What the layout of bias B adds (layout/gen/bias_b.py, Claude 2026-12-29; LVS needs them in the schematic):
+    R1 = 6 and RC = 11 series rppd 0.5 x 16 um unit segments (96 and 176 um; RC was 175), 2 dummy segments on vss;
+    2 dummy NMOS 2/4 beside MN1 / MN2 (all terminals vss); PMOS 2/4 row-end dummies: 6 with every terminal on vdd,
+    2 whose drain shares a diffusion with the 13th MCPA (vb) / MCPB (vbb) finger (gate, source on vdd: off)."""
+    y0 = YS + 160
+    for k, (name, n, a, b) in enumerate((('R1', 6, 'nr', 'vss'), ('RC', 11, 'xc', 'vss'), ('RD', 2, None, None))):
+        y = y0 + k * 110
+        prev = None
+        for i in range(n):
+            # drawn right to left: pin P (on the right when horizontal) towards a, M towards b, as the bench
+            r = R(s, f'{name}_{i + 1}' if name != 'RD' else f'RD{i + 1}', 1700 - i * 170, y, 'rppd', 0.5, RSEG, rot=1)
+            p1, p2 = r.pin('P'), r.pin('M')
+            if name == 'RD':
+                s.label(p1, 'vss', right=True)
+                s.label(p2, 'vss')
+                continue
+            if prev is None:
+                s.label(p1, a, right=True)
+            else:
+                s.net(f'{name.lower()}_{i}', prev, p1)
+            prev = p2
+        if a:
+            s.label(prev, b)
+    yd = y0 + 3 * 110 + 60
+    for k, (name, kind, m, d, rail) in enumerate((('MND', 'n', 2, 'vss', 'vss'), ('MPD', 'p', 6, 'vdd', 'vdd'),
+                                                  ('MPDA', 'p', 1, 'vb', 'vdd'), ('MPDB', 'p', 1, 'vbb', 'vdd'))):
+        cx = -100 + k * 380
+        dv = (N if kind == 'n' else P)(s, name, cx, yd, 2, 4, m)
+        s.label(dv.pin('G'), rail)
+        s.label(dv.pin('S'), rail)
+        s.label(dv.pin('D'), d)
+    s.text(-260, yd + 70, 'Layout additions (layout/gen/bias_b.py): R1 / RC as 6 / 11 unit segments rppd 0.5 x 16 um (RC 176 um, '
+           'was 175), interleaved common centroid with 2 dummy segments; dummy MOS (MND beside MN1 / MN2, PMOS row-end dummies).', 0.3)
 
 
 def bias_ref_b():
@@ -81,8 +120,9 @@ def bias_ref_b():
     s.net('n2', (500, -230), (420, -230), (420, -300))             # MP2 diode
     s.bus(mp1.pin('D'), mn1.pin('D'), [(200, 30), (200, -20)], net='n1')
     s.net('n1', (200, 30), (270, 30), (270, 100))                  # MN1 diode
-    r1 = R(s, 'R1', 500, 220, 'rppd', 0.5, 96)
-    s.net('nr', mn2.pin('S'), r1.pin('P'))
+    # R1 and RC are drawn as their layout unit segments (below the vss rail, bias_layout_devices()); here only their nets
+    s.net('nr', mn2.pin('S'), (500, 200))
+    s.label((500, 200), 'nr')
     ms3 = N(s, 'MS3', 350, -100, 0.5, 0.13)
     s.net('n2', ms3.pin('D'), (350, -300))
     s.net('n1', ms3.pin('S'), (350, 100))
@@ -94,7 +134,7 @@ def bias_ref_b():
     s.net('x', (-100, -100), ms3.pin('G'))
     s.net('n1', ms2.pin('G'), (200, -20))
     vdd += [ms1.pin('S'), mp1.pin('S'), mp2.pin('S')]
-    vss += [ms2.pin('S'), mn1.pin('S'), r1.pin('M')]
+    vss += [ms2.pin('S'), mn1.pin('S')]
     # CTAT: I = VGS(MA) / RC, columns B' = zc (x 800), A' = yc (x 1100)
     mpb = P(s, 'MPB', 800, -300, 2, 4, 2, flip=1)
     mpa = P(s, 'MPA', 1100, -300, 2, 4, 2)
@@ -102,8 +142,8 @@ def bias_ref_b():
     mb = N(s, 'MB', 800, 0, 2, 0.5, 10, flip=1)
     s.bus(mpb.pin('D'), mb.pin('D'), [(800, -230), (800, -200)], net='zc')
     s.net('zc', (800, -230), (870, -230), (870, -300))             # MPB diode
-    rc = R(s, 'RC', 800, 200, 'rppd', 0.5, 175)
-    s.bus(mb.pin('S'), rc.pin('P'), [(800, 100)], net='xc')
+    s.bus(mb.pin('S'), (800, 200), [(800, 100)], net='xc')
+    s.label((800, 200), 'xc')
     ma = N(s, 'MA', 1100, 100, 2, 1, 10)
     s.net('xc', (800, 100), ma.pin('G'))
     s.bus(mpa.pin('D'), ma.pin('D'), [(1100, 0), (1100, 50)], net='yc')
@@ -120,7 +160,7 @@ def bias_ref_b():
     s.net('sc', ms6.pin('G'), (1480, -100))
     s.net('yc', ms5.pin('G'), (1100, 50))
     vdd += [mpb.pin('S'), mpa.pin('S'), ms4.pin('S')]
-    vss += [rc.pin('M'), ma.pin('S'), ms5.pin('S')]
+    vss += [ma.pin('S'), ms5.pin('S')]
     # summing copies: 13 PTAT + 12 CTAT fingers per output
     xs = {'MCPA': 1760, 'MCCA': 1960, 'MCPB': 2220, 'MCCB': 2420}
     for nm, g, m in (('MCPA', 'n2', 13), ('MCCA', 'zc', 12), ('MCPB', 'n2', 13), ('MCCB', 'zc', 12)):
@@ -143,6 +183,7 @@ def bias_ref_b():
         if txt:
             s.text(x, YS + 30, txt, 0.35)
     s.text(1700, YS + 65, 'vb -> coarse DAC MD, vbb -> MDB', 0.35)
+    bias_layout_devices(s, YS)
     finish(s, 'bias_ref_b', 'bias_ref_b: bias reference B',
            ['Bias reference B (PTAT + CTAT sum), Matt\'s sizing. Source: sim/pn/isf.py feed() = sim/dac/bias_dac_ring.py circuit(12, code)',
             '(the null at 13 PTAT + 12 CTAT fingers, STATUS roadmap 1b). Every device wider than 2 um is drawn as m fingers of 2 um.',
@@ -198,7 +239,13 @@ def coarse_dac():
     xe = 1300 + 600 * 6
     s.bus((1150, YG), (xe, YG), taps, net='vg')
     s.port((xe, YG), 'vg', right=True)
-    s.rail(YS, -60, xe, vss, 'vss', port=True)
+    # layout dummies (layout/gen/coarse_dac.py, 2026-12-29): one 2/5 um finger at each end of the 14 bit-array rows,
+    # every terminal on vss
+    dm, t = moscap(s, 'MDUM', xe + 300, 0, 2, 5, 28, 'vss', YS)
+    gx, gy = dm.pin('G')
+    s.net('vss', (gx, gy), (gx, YS))
+    vss += t + [(gx, YS)]
+    s.rail(YS, -60, xe + 430, vss, 'vss', port=True)
     s.text(-60, YS + 30, 'Diodes and filters: MD 14 units, R_f 100 kOhm + C_f 10 pF; MDB, base filter 1.5 MOhm + 10 pF; base 120 fingers', 0.35)
     s.text(1300, YS + 65, '6-bit binary DAC: unit 4 x 2/5 um (1.7 uA); bit j: MBIT 4 x 2^j fingers, gate g_j switched to vbf (b_j high, SW) '
            'or ground (bn_j high, SN)', 0.35)
@@ -208,7 +255,8 @@ def coarse_dac():
             'PENDING: base 120 fingers as simulated; Matt chose 108 pending the ring + tap + DAC layout (STATUS roadmap 2).',
             'Interface: b0..b5 and their complements bn0..bn5 from the digital block (the complement source is not designed yet).',
             'MOS capacitors CF / CBB: NMOS 10/10 um, gate on the filtered node, source / drain / body to ground. vbf (the filtered',
-            'unit-gate bias) reaches the six SW sources as a labelled bias line. ' + BODY_NOTE],
+            'unit-gate bias) reaches the six SW sources as a labelled bias line. MDUM: the layout\'s 28 end dummies (2/5 um, all on vss).',
+            BODY_NOTE],
            sym=(['vb', 'vbb'] + [f'b{j}' for j in range(6)] + [f'bn{j}' for j in range(6)], ['vg'], [], ['vss']), ports=ports)
 
 
@@ -245,16 +293,16 @@ def ring_vco():
     # clock tap
     vddb, vss = [], [cvg.pin('m')]
     cc = C(s, 'Cc', 1720, 0, '9f', rot=3)
-    p, n, g, d = _inv(s, 1900, 'B1p', 'B1n', 1, 0.5, 1, 1, 'g1', 'o1')
+    p, n, g, d = _inv(s, 1900, 'B1p', 'B1n', 1.5, 1.5, 2, 1, 'g1', 'o1')   # B1 x3 (tap sweep, 2026-12-29)
     vddb.append(p.pin('S')); vss.append(n.pin('S'))
     s.bus(cc.pin('m'), g, [(1800, 0)], net='g1')
-    rfb = R(s, 'RFB', 1960, -200, 'rhigh', 0.5, 24, rot=3)
+    rfb = R(s, 'RFB', 1960, -200, 'rhigh', 0.5, 12, rot=3)
     s.net('g1', (1800, 0), (1800, -200), rfb.pin('P'))
     s.net('o1', rfb.pin('M'), (2040, -200), (2040, 0))
     xb = {'2': 2200, '3': 2480, '4a': 2760, '4b': 3060}
     s.bus(d, (xb['2'] - 40, 0), [(2040, 0)], net='o1')
     prev = 'o1'
-    for st, wp, wn, mp, mn in (('2', 2, 2, 2, 1), ('3', 2, 2, 8, 4), ('4a', 2, 2, 9.2, 4.6), ('4b', 2, 2, 8, 4)):
+    for st, wp, wn, mp, mn in (('2', 2, 2, 2, 1), ('3', 2, 2, 8, 4), ('4a', 2.3, 2.3, 8, 4), ('4b', 2, 2, 8, 4)):
         out = {'2': 'o2', '3': 'o3', '4a': 'ck', '4b': 'ck4'}[st]
         p, n, g, d = _inv(s, xb[st], f'B{st}p', f'B{st}n', wp, wn, mp, mn, prev if st != '4b' else 'o3', out)
         vddb.append(p.pin('S')); vss.append(n.pin('S'))
@@ -272,11 +320,12 @@ def ring_vco():
     s.rail(YVB, 1650, 3200, vddb, 'vdd')
     s.rail(YS, 1300, 3200, vss, 'vss', port=True)
     s.text(150, YS + 40, '5-stage ring, NMOS 2.5/0.13, PMOS 5/0.13 um, sources on vg (current fed); Cw / Cvg: wiring estimates', 0.35)
-    s.text(1650, YS + 80, 'Clock tap: 9 fF + self-biased S1 (rhigh 0.5 x 24 um), S2, S3, S4a (x1.15) to the divider, S4b to the /4', 0.35)
+    s.text(1650, YS + 80, 'Clock tap: 9 fF + self-biased S1 (x3: 1.5 / 3 um; rhigh 0.5 x 12 um), S2, S3, S4a (x1.15) to the divider, S4b to the /4', 0.35)
     finish(s, 'ring_vco', 'ring_vco: current-fed ring oscillator + clock tap',
            ['Ring VCO and clock buffer, Matt\'s sizing. Sources: sim/div/clkbuf.py --newcell --s4 1.15 (ring as sim/bias/biaslib.py RING).',
             'Cw1-5 (2 fF per node) and Cvg (100 fF) are the benches\' wiring estimates, not devices: delete them for LVS.',
-            'B4a is the 15 % wider last inverter (Matt, 2026-12-25): 9.2 / 18.4 um, simulated as m = 4.6 / 9.2 fingers of 2 um.',
+            'B4a is the 15 % wider last inverter (Matt, 2026-12-25): 9.2 / 18.4 um as 4 / 8 fingers of 2.3 um, as laid out (2026-12-29; was m = 4.6 / 9.2 of 2 um).',
+            'B1 x3 (N 1.5, P 2 x 1.5 um; was 0.5 / 1 um) and RFB 12 um (was 24 um), 2026-12-29: on the extraction the drawn tap gave no clock at ss (sim/vco/tap_sweep.py, layout/ring_dac_notes.md).',
             'Ring layout: layout/gen/ring5.py (PMOS folded into 2 fingers there). ' + BODY_NOTE],
            sym=(['vg'], ['ck', 'ck4'], ['vdd'], ['vss']), ports=ports)
 
@@ -312,7 +361,8 @@ def _ota(s, x0, t, q, vss, vap_port):
     s.net('vdd', mo.pin('S'), (xo, -260))
     s.label((xo, -260), 'vdd')
     s.net(f'o1{t}', (x0 + 400, -60), (xj, -60), (xj, -200), mo.pin('G'))
-    rz = Rid(s, f'Rz{t}', xj + 70, -60, q['rz'], rot=3)
+    # Rz as rppd (layout, 2026-12-29): w 1 um, l from R = 260 ohm/sq * l / w + 48 ohm (ngspice, res_typ)
+    rz = R(s, f'Rz{t}', xj + 70, -60, 'rppd', 1, q['rzl'])
     cc = C(s, f'Cc{t}', xj + 170, -60, q['cc'], rot=3)
     s.net(f'o1{t}', (xj, -60), rz.pin('P'))
     s.net(f'cz{t}', rz.pin('M'), cc.pin('p'))
@@ -366,16 +416,27 @@ def charge_pump():
     s.net('vctrl', (400, 0), (250, 0))
     s.port((250, 0), 'vctrl')
     s.bus(mpud.pin('D'), mnud.pin('D'), [(700, 0)], net='dummy')
-    cd = C(s, 'Cdum', 830, 60, '2p')
+    # C_dum as an NMOS capacitor (layout, 2026-12-29): gate on dummy, drain / source / body on vss, 4 x 8.75/5 um
+    # (175 um2, about 2.0 pF at 11.5 fF/um2, the loop filter's density over Vctrl 0.34-0.93 V)
+    cd = N(s, 'Cdum', 900, 120, 8.75, 5, 4)
+    s.label(cd.pin('D'), 'vss')
     s.bus((700, 0), (960, 0), [(830, 0)], net='dummy')
-    s.net('dummy', (830, 0), cd.pin('p'))
-    vss += [mnr.pin('S'), mns.pin('S'), cd.pin('m')]
+    s.net('dummy', (830, 0), (830, 120), cd.pin('G'))
+    vss += [mnr.pin('S'), mns.pin('S'), cd.pin('S')]
+    # layout dummies (2026-12-29, docs/layout_constraints.md: a dummy at each end of the matched rows), every
+    # terminal on its rail: they are devices for LVS
+    for k, (nm_, kind, w, l, m, net) in enumerate((('MNSdum', 'n', 2, 1, 4, 'vss'), ('MNUdum', 'n', 2.5, 0.13, 2, 'vss'),
+                                                   ('MPUdum', 'p', 2, 0.13, 2, 'vdd'), ('MPSdum', 'p', 2, 0.5, 4, 'vdd'))):
+        dd = (N if kind == 'n' else P)(s, nm_, -60 + 170 * k, 560, w, l, m, body=net)
+        for pn in ('D', 'G', 'S'):
+            s.label(dd.pin(pn), net)
+    s.text(-100, 620, 'Layout dummies (one finger at each end of each matched row): all terminals on the rail', 0.3)
     s.rail(YV, -100, 780, [inr.pin('p'), mps.pin('S')], 'vdd', port=True)
     for i, p in enumerate(['up', 'upb', 'dn', 'dnb']):           # the switch drives from the PFD (labels at the gates)
         s.port((-100, -200 + 40 * i), p)
     s.text(-130, -260, 'from the PFD', 0.3)
     # dummy buffer: unity-gain OTA, holds dummy at vctrl
-    q = dict(itail='40u', isink='50u', ltl=1, mtl=20, lpin=0.45, mpin=20, mpo=25, mno=10, rz='2k', cc='2p', out='dummy')
+    q = dict(itail='40u', isink='50u', ltl=1, mtl=20, lpin=0.45, mpin=20, mpo=25, mno=10, rz='2k', rzl=7.5, cc='2p', out='dummy')
     inn, inp, out, xo = _ota(s, 1000, '', q, vss, True)
     s.net('dummy', (960, 0), (960, -150), inn)
     s.label(inp, 'vctrl', right=True)
@@ -393,7 +454,7 @@ def charge_pump():
     s.bus(mpur.pin('D'), mnur.pin('D'), [(xr, -100)], net='rep')
     s.net('yr', mnur.pin('S'), mnsr.pin('D'))
     vss.append(mnsr.pin('S'))
-    q = dict(itail='2u', isink='200u', ltl=1, mtl=10, lpin=1, mpin=10, mpo=100, mno=40, rz='1k', cc='20p', out='pb', gap=420)
+    q = dict(itail='2u', isink='200u', ltl=1, mtl=10, lpin=1, mpin=10, mpo=100, mno=40, rz='1k', rzl=3.66, cc='20p', out='pb', gap=420)
     inn, inp, out, xo = _ota(s, 2200, '_r', q, vss, False)
     s.label(inn, 'vctrl')
     s.net('rep', (xr, -100), (2700, -100), (2700, -150), inp)
@@ -409,7 +470,9 @@ def charge_pump():
             '(docs/cp_results.md). Source: sim/cp/cplib.py cpnet(replica="real") + bufnet() as run by sim/cp/cp_pfd.py.',
             'Replica amplifier Cc = 20 pF, Rz = 1 kOhm: Matt\'s choice (STATUS roadmap 6, 2026-12-23); cplib.py still holds 10 pF.',
             'PENDING: I_nref, I_tref, I_sref (and _r) are ideal current sources in the benches: their bias source is not designed.',
-            'C_dum, Cc and Cc_r are ideal capacitors (to become MOS capacitors); Rz, Rz_r ideal resistors. Fractional m as simulated.',
+            'Layout (2026-12-29, layout/charge_pump_notes.md): C_dum an NMOS capacitor, Rz / Rz_r rppd, dummies added. Cc stays an',
+            'ideal capacitor here and is a metal-finger capacitor in the layout; Cc_r stays ideal and is NOT laid out (no MOS-capacitor',
+            'option at its 0.33 V bias: Matt to decide). Fractional m as simulated (MNUr m = 2.5 is drawn as 2 fingers of 2.5 um).',
             'Labels: up / upb / dn / dnb from the PFD, vctrl (sheet pin), and the bias lines pb (replica amplifier output) and nb (MNR).',
             'Input pair bodies tied to their source t (drawn); hv PMOS bodies to vapwr, MO body to vdd. ' + BODY_NOTE],
            sym=(['up', 'upb', 'dn', 'dnb'], ['vctrl'], ['vdd', 'vapwr'], ['vss']), ports=ports)

@@ -1,0 +1,25 @@
+* ring_vco: LVS reference from the xschem netlist of xschem/ring_vco.sch (layout/gen/rdref.py)
+* left out (not devices): Cw1 n2 vss 2f; Cw2 n3 vss 2f; Cw3 n4 vss 2f; Cw4 n5 vss 2f; Cw5 n1 vss 2f; Cvg vg vss 100f; Cc n1 g1 9f
+.subckt ring_vco vg ck ck4 vdd vss
+MMP1 n2 n1 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN1 n2 n1 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP2 n3 n2 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN2 n3 n2 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP3 n4 n3 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN3 n4 n3 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP4 n5 n4 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN4 n5 n4 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MMP5 n1 n5 vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1
+MMN5 n1 n5 vg vss sg13_lv_nmos w=2.5u l=0.13u ng=1
+MB1p o1 g1 vdd vdd sg13_lv_pmos w=1.5u l=0.13u ng=1 m=2
+MB1n o1 g1 vss vss sg13_lv_nmos w=1.5u l=0.13u ng=1
+RRFB g1 o1 vss rhigh w=0.5u l=12u m=1 b=0
+MB2p o2 o1 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=2
+MB2n o2 o1 vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MB3p o3 o2 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB3n o3 o2 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+MB4ap ck o3 vdd vdd sg13_lv_pmos w=2.3u l=0.13u ng=1 m=8
+MB4an ck o3 vss vss sg13_lv_nmos w=2.3u l=0.13u ng=1 m=4
+MB4bp ck4 o3 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB4bn ck4 o3 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+.ends

@@ -1,0 +1,14 @@
+* clkbuf: LVS reference from the clock-tap devices of build/divider/xschem/ring_vco.spice (layout/gen/clkbuf.py); Cc is a metal finger capacitor (not an LVS device)
+.subckt clkbuf n1 ck ck4 vdd vss
+MB1p o1 g1 vdd vdd sg13_lv_pmos w=1u l=0.13u ng=1
+MB1n o1 g1 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1
+MB2p o2 o1 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=2
+MB2n o2 o1 vss vss sg13_lv_nmos w=2u l=0.13u ng=1
+MB3p o3 o2 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB3n o3 o2 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+MB4ap ck o3 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=9.2
+MB4an ck o3 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4.6
+MB4bp ck4 o3 vdd vdd sg13_lv_pmos w=2u l=0.13u ng=1 m=8
+MB4bn ck4 o3 vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=4
+RXRFB g1 o1 vss rhigh w=0.5u l=24u m=1 b=0
+.ends

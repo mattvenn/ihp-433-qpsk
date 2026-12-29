@@ -6,11 +6,12 @@ V {}
 S {}
 E {}
 T {5-stage ring, NMOS 2.5/0.13, PMOS 5/0.13 um, sources on vg (current fed); Cw / Cvg: wiring estimates} 150 370 0 0 0.35 0.35 {}
-T {Clock tap: 9 fF + self-biased S1 (rhigh 0.5 x 24 um), S2, S3, S4a (x1.15) to the divider, S4b to the /4} 1650 410 0 0 0.35 0.35 {}
-T {ring_vco: current-fed ring oscillator + clock tap} 90 -544 0 0 0.7 0.7 {}
-T {Ring VCO and clock buffer, Matt's sizing. Sources: sim/div/clkbuf.py --newcell --s4 1.15 (ring as sim/bias/biaslib.py RING).} 90 -464 0 0 0.3 0.3 {}
-T {Cw1-5 (2 fF per node) and Cvg (100 fF) are the benches' wiring estimates, not devices: delete them for LVS.} 90 -438 0 0 0.3 0.3 {}
-T {B4a is the 15 % wider last inverter (Matt, 2026-12-25): 9.2 / 18.4 um, simulated as m = 4.6 / 9.2 fingers of 2 um.} 90 -412 0 0 0.3 0.3 {}
+T {Clock tap: 9 fF + self-biased S1 (x3: 1.5 / 3 um; rhigh 0.5 x 12 um), S2, S3, S4a (x1.15) to the divider, S4b to the /4} 1650 410 0 0 0.35 0.35 {}
+T {ring_vco: current-fed ring oscillator + clock tap} 90 -570 0 0 0.7 0.7 {}
+T {Ring VCO and clock buffer, Matt's sizing. Sources: sim/div/clkbuf.py --newcell --s4 1.15 (ring as sim/bias/biaslib.py RING).} 90 -490 0 0 0.3 0.3 {}
+T {Cw1-5 (2 fF per node) and Cvg (100 fF) are the benches' wiring estimates, not devices: delete them for LVS.} 90 -464 0 0 0.3 0.3 {}
+T {B4a is the 15 % wider last inverter (Matt, 2026-12-25): 9.2 / 18.4 um as 4 / 8 fingers of 2.3 um, as laid out (2026-12-29; was m = 4.6 / 9.2 of 2 um).} 90 -438 0 0 0.3 0.3 {}
+T {B1 x3 (N 1.5, P 2 x 1.5 um; was 0.5 / 1 um) and RFB 12 um (was 24 um), 2026-12-29: on the extraction the drawn tap gave no clock at ss (sim/vco/tap_sweep.py, layout/ring_dac_notes.md).} 90 -412 0 0 0.3 0.3 {}
 T {Ring layout: layout/gen/ring5.py (PMOS folded into 2 fingers there). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} 90 -386 0 0 0.3 0.3 {}
 N 260 -75 260 0 {
 lab=n1}
@@ -396,15 +397,15 @@ value=9f
 m=1}
 C {sg13_lv_pmos3.sym} 1880 -75 0 0 {name=B1p
 l=0.13u
-w=1u
+w=1.5u
 ng=1
-m=1
+m=2
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
 C {sg13_lv_nmos3.sym} 1880 75 0 0 {name=B1n
 l=0.13u
-w=0.5u
+w=1.5u
 ng=1
 m=1
 model=sg13_lv_nmos
@@ -412,7 +413,7 @@ spiceprefix=X
 body=vss}
 C {sg13g2_pr/rhigh.sym} 1960 -200 3 0 {name=RFB
 w=0.5e-6
-l=24e-6
+l=12e-6
 model=rhigh
 body=vss
 spiceprefix=X
@@ -452,17 +453,17 @@ spiceprefix=X
 body=vss}
 C {sg13_lv_pmos3.sym} 2740 -75 0 0 {name=B4ap
 l=0.13u
-w=2u
+w=2.3u
 ng=1
-m=9.2
+m=8
 model=sg13_lv_pmos
 spiceprefix=X
 body=vdd}
 C {sg13_lv_nmos3.sym} 2740 75 0 0 {name=B4an
 l=0.13u
-w=2u
+w=2.3u
 ng=1
-m=4.6
+m=4
 model=sg13_lv_nmos
 spiceprefix=X
 body=vss}
