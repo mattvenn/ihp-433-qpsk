@@ -27,12 +27,19 @@ ap.add_argument("--f", type=float, default=1.74, help="ring clock, GHz")
 ap.add_argument("--ns", default="4,5,6,7")
 ap.add_argument("--delays", default="", help="ps, extra ideal delay from mod_out2 to cell 1's modin (empty: none)")
 ap.add_argument("--latch", action="store_true", help="mod_out through the falling-edge latch (cell(modlatch=True))")
+ap.add_argument("--pex", default="", help="extracted cell instead of the schematic, e.g. layout/pex/tspc23.spice (needs --latch)")
 ap.add_argument("--analyse-only", action="store_true")
 A = ap.parse_args()
-b = build_dir("div23_chain2l" if A.latch else "div23_chain2")
+b = build_dir(("div23_chain2l" + ("_pex" if A.pex else "")) if A.latch else "div23_chain2")
 f = A.f * 1e9
 T = 1 / f
 SUB = ".subckt tspc23 ck q p modin modout vdd\n" + cell(nand3=True, modout=True, modlatch=A.latch) + ".ends tspc23\n"
+if A.pex:   # the extracted cell (ports ck p modin q modout vdd vss) behind a wrapper with the bench's port order
+    assert A.latch, "the extracted cell has the mod latch: use --latch"
+    SUB = (f".include {os.path.abspath(A.pex)}\n.subckt tspc23w ck q p modin modout vdd\nXp ck p modin q modout vdd 0 tspc23\n"
+           ".ends tspc23w\n")
+CELL = "tspc23w" if A.pex else "tspc23"
+IC = (".ic v(q1)=0 v(X1.xp.hold)=0 v(q2)=0 v(X2.xp.hold)=0" if A.pex else ".ic v(X1.q)=0 v(X1.hold)=0 v(X2.q)=0 v(X2.hold)=0")
 
 
 # the extra delay: cell 2's mod_out (mo2, loaded like cell 1's H1 modin devices) -> ideal delay -> mo2d (50 ps edges) -> cell 1
@@ -58,12 +65,12 @@ Vdd vdd 0 {v}
 Vp0 p0 0 {v * p0}
 Vp1 p1 0 {v * p1}
 Vck ck 0 PULSE(0 {v} 0.1n 80p 80p {T/2-80e-12} {T})
-X1 ck q1 p0 {"mo2" if dly is None else "mo2d"} mo1 vdd tspc23
+X1 ck q1 p0 {"mo2" if dly is None else "mo2d"} mo1 vdd {CELL}
 {ex}
-X2 q1 q2 p1 vdd mo2 vdd tspc23
+X2 q1 q2 p1 vdd mo2 vdd {CELL}
 Cq2 q2 0 20f
 Cm1 mo1 0 5f
-.ic v(X1.q)=0 v(X1.hold)=0 v(X2.q)=0 v(X2.hold)=0
+{IC}
 .control
 tran 1p {NCYC*T + 0.1e-9} 0 2p
 wrdata {name}.txt v(ck) v(q1) v(q2) v({"mo2" if dly is None else "mo2d"})

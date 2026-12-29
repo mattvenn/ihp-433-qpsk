@@ -2,7 +2,7 @@
 """Look at a running sim/pll/lock.py run (Claude, 2026-12-27): reads the live raw file that tools/ng_live.py writes
 (run lock.py with NG_LIVE=10e-12) and prints lock.py's table so far (per reference edge: div - ref, ring MHz, Vctrl),
 plus the vbbf drift guard; --png draws Vctrl and the phase error so far.
-    tools/osic-mac python3 sim/pll/lock_peek.py lock_tt [--png build/peek_tt.png]
+    tools/osic-mac python3 sim/pll/lock_peek.py lock_tt [--png build/peek_tt.png] [--pex]
 """
 import argparse, os, sys
 import numpy as np
@@ -11,16 +11,18 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 from rawlive import read_live  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--png"); ap.add_argument("--vdd", type=float)
+ap.add_argument("--pex", action="store_true", help="a lock.py --pex run (build/pll_pex/<tag>/)")
 ap.add_argument("--every", type=int, default=5, help="print every Nth reference edge")
 A = ap.parse_args()
-raw = os.path.join(REPO, "build", "bias", f"pll_lock_{A.tag}", f"lock_{A.tag}.live.raw")
+raw = (os.path.join(REPO, "build", "pll_pex", A.tag, f"lock_{A.tag}.live.raw") if A.pex else
+       os.path.join(REPO, "build", "bias", f"pll_lock_{A.tag}", f"lock_{A.tag}.live.raw"))
 t, v = read_live(raw)
 vdd = A.vdd or float(np.percentile(v["v(ref)"], 99.5))
 def rise(y):
     s = y > vdd / 2; i = np.where(~s[:-1] & s[1:])[0]
     return t[i] + (vdd / 2 - y[i]) / (y[i + 1] - y[i]) * (t[i + 1] - t[i])
 rc, rm, rr = rise(v["v(ck)"]), rise(v["v(mo1)"]), rise(v["v(ref)"])
-vc = v["v(vctrl)"]; bb = v.get("v(xdac.vbbf)")
+vc = v["v(vctrl)"]; bb = v.get("v(xdac.vbbf)", v.get("v(xrd.vbbf)"))
 print(f"{A.tag}: {t[-1]*1e9:.1f} ns simulated so far ({len(t)} points)")
 if bb is not None:
     print(f"guard: xdac.vbbf {bb[0]:.5f} -> {bb[-1]:.5f} V, drift {(bb[-1]-bb[0])*1e3:+.2f} mV")

@@ -37,9 +37,10 @@ ap.add_argument("--analyse-only", action="store_true")
 ap.add_argument("--nand3", action="store_true", help="H1 as NAND(q, p, modin): '/3' = p 1, modin 1; '/2' = p 0, modin 1")
 ap.add_argument("--modout", action="store_true", help="with --nand3: add mod_out = AND(d, modin) (and2_1) and the wider NOR")
 ap.add_argument("--latch", action="store_true", help="with --modout: mod_out through the falling-edge latch")
+ap.add_argument("--pex", default="", help="extracted cell instead of the schematic, e.g. layout/pex/tspc23.spice (needs --latch)")
 ap.add_argument("--save", default="", help="extra nodes to write, comma separated (e.g. d,a,bb,x)")
 A = ap.parse_args()
-b = build_dir("div23_tspc3l" if A.latch else "div23_tspc3m" if A.modout else "div23_tspc3" if A.nand3 else "div23_tspc")
+b = build_dir(("div23_tspc3l" + ("_pex" if A.pex else "")) if A.latch else "div23_tspc3m" if A.modout else "div23_tspc3" if A.nand3 else "div23_tspc")
 if A.modout:
     A.save = ",".join(x for x in ["modout"] + A.save.split(",") if x)
 COND = [(c,) + CASES[c] if c in CASES and "@" not in c else None for c in A.corners.split(",")]
@@ -50,7 +51,17 @@ STD = "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice"
 # mod_out's load: the faster cell's H1 modin devices (NMOS 3 x 2 um, PMOS 2 x 4 um gates)
 LOAD = (f".include {STD}\n" + "".join(f"XLn{i} 0 modout 0 0 sg13_lv_nmos w=2u l=0.13u ng=1 m=1\n" for i in range(3))
         + "".join(f"XLp{i} vdd modout vdd vdd sg13_lv_pmos w=4u l=0.13u ng=1 m=1\n" for i in range(2)))
-EXTRA = "".join(f" v({n})" for n in A.save.split(",") if n)
+if A.pex:
+    assert A.latch, "the extracted cell is cell(nand3, modout, modlatch): use --nand3 --modout --latch"
+    PEXF = os.path.abspath(A.pex)
+H = "xc." if A.pex else ""   # internal nodes inside the extracted cell
+EXTRA = "".join(f" v({n if n in ('modout', 'q', 'ck') else H + n})" for n in A.save.split(",") if n)
+
+
+def dut():
+    if A.pex:
+        return f".include {PEXF}\nXc ck p modin q modout vdd 0 tspc23\n"
+    return cell(nand3=A.nand3, modout=A.modout, modlatch=A.latch)
 
 
 def deck(c, v, t, f, ctl, name):
@@ -61,12 +72,12 @@ def deck(c, v, t, f, ctl, name):
 Vdd vdd 0 {v}
 {f"Vp p 0 {v * ctl}{chr(10)}Vm modin 0 {v}" if A.nand3 else f"Vctl ctl 0 {v * ctl}"}
 Vck ck 0 PULSE(0 {v} 0.1n 80p 80p {T/2-80e-12} {T})
-{cell(nand3=A.nand3, modout=A.modout, modlatch=A.latch)}Cq q 0 20f
+{dut()}Cq q 0 20f
 {LOAD if A.modout else ""}
-.ic v(q)=0 v(hold)=0
+.ic v(q)=0 v({H}hold)=0
 .control
 tran 1p {NCYC*T + 0.1e-9} 0 2p
-wrdata {name}.txt v(ck) v(q) v(hold) i(Vck){EXTRA}
+wrdata {name}.txt v(ck) v(q) v({H}hold) i(Vck){EXTRA}
 .endc
 .end
 """

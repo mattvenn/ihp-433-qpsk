@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Clock buffer from the ring to the divider (Matt's sizing, 2026-12-22). Netlist and bench by Claude.
 
-Tap: ring node n1 -> Cc 9 fF -> S1 (NMOS 0.5 / PMOS 1 um), self-biased at its trip point by an rhigh feedback
-resistor (0.5 x 24 um, about 76 kOhm: high-pass corner near 174 MHz with about 12 fF) -> S2 (2 / 4) -> S3 (8 / 16)
+Tap: ring node n1 -> Cc 9 fF -> S1 (NMOS 1.5 / PMOS 2 x 1.5 um since 2026-12-29, the ring_vco.sch values; 0.5 / 1 um
+with --oldtap), self-biased at its trip point by an rhigh feedback resistor (0.5 x 12 um; 0.5 x 24 um with --oldtap) -> S2 (2 / 4) -> S3 (8 / 16)
 -> two branches, each its own S4 (8 / 16): S4a drives Matt's TSPC /2/3 cell (8 clock gates, about 100 fF), S4b a
 placeholder 50 fF for the TX /4 (not designed yet). Four inversions: ck has the ring's polarity. All L = 0.13 um.
 
@@ -36,6 +36,8 @@ ap.add_argument("--analyse-only", action="store_true")
 ap.add_argument("--tag", default="")
 ap.add_argument("--newcell", action="store_true", help="the 2026-12-24 cell: 3-input H1, mod_out AND + falling-edge latch (2 more clocked PMOS)")
 ap.add_argument("--s4", type=float, default=1.0, help="width scale of S4a (the inverter into the divider), e.g. 1.15")
+ap.add_argument("--oldtap", action="store_true", help="the 2026-12-22 tap (B1 0.5 / 1 um, RFB 24 um); default: the ring_vco.sch tap (B1 1.5 / 2 x 1.5 um, RFB 12 um)")
+ap.add_argument("--pex", default="", help="extracted clock buffer and cell: comma pair, e.g. layout/pex/clkbuf.spice,layout/pex/tspc23.spice (needs --newcell)")
 A = ap.parse_args()
 COND = []
 for tok in A.corners.split(","):
@@ -44,7 +46,7 @@ CURR = {}
 for c, v, t in COND:
     CURR[(c, v, t)] = (tuple(float(x) * 1e-6 for x in A.currents.split(",")) if A.currents else OLDI[c])
 F_TGT, TS, L = 1.74e9, 40e-9, 0.13
-b = build_dir("clkbuf" + A.tag)
+b = build_dir("clkbuf" + A.tag + ("_pex" if A.pex else ""))
 
 RING = """.subckt rinv in out vdd vg
 XMN out in vg  0   sg13_lv_nmos w=2.5u l=0.13u ng=1
@@ -63,7 +65,12 @@ def inv(name, i, o, wn, wp):
     return nm(name + "n", o, i, "0", wn, L) + pm(name + "p", o, i, "vdd", wp, L)
 
 
-BUF = ("Cc n1 g1 9f\n" + res("RFB", "g1", "o1", "rhigh", 0.5, 24) + inv("B1", "g1", "o1", 0.5, 1)
+if A.oldtap:   # the 2026-12-22 tap: B1 0.5 / 1 um, RFB 0.5 x 24 um
+    B1 = res("RFB", "g1", "o1", "rhigh", 0.5, 24) + inv("B1", "g1", "o1", 0.5, 1)
+else:          # the tap as on xschem/ring_vco.sch since 2026-12-29 (ring agent's sweep): B1 x3, RFB 12 um
+    B1 = (res("RFB", "g1", "o1", "rhigh", 0.5, 12) + nm("B1n", "o1", "g1", "0", 1.5, L)
+          + pm("B1p", "o1", "g1", "vdd", 1.5, L, m=2))
+BUF = ("Cc n1 g1 9f\n" + B1
        + inv("B2", "o1", "o2", 2, 4) + inv("B3", "o2", "o3", 8, 16)
        + inv("B4a", "o3", "ck", 8 * A.s4, 16 * A.s4) + inv("B4b", "o3", "ck4", 8, 16) + "C4 ck4 0 50f\n")
 
@@ -76,6 +83,12 @@ def deck(k, i0, mode, name):
         cl = cell() + f"Vctl ctl 0 {v if mode == 'd3' else 0}\n"
     load = "" if mode == "ring" else BUF + cl + "Cq q 0 20f\n"
     sv = "v(n1) v(vg)" + ("" if mode == "ring" else " v(g1) v(ck) v(q)")
+    if A.pex and mode != "ring":   # extracted buffer (Cc and RFB inside) and extracted cell
+        assert A.newcell, "the extracted cell is the 2026-12-24 one: use --newcell"
+        pb, pc = (os.path.abspath(x) for x in A.pex.split(","))
+        load = (f".include {pb}\n.include {pc}\nXcb n1 ck ck4 vdd 0 clkbuf\nC4 ck4 0 50f\n"
+                f"Xc ck p modin q modout vdd 0 tspc23\nVp p 0 {v if mode == 'd3' else 0}\nVm modin 0 {v}\nCmo modout 0 5f\nCq q 0 20f\n")
+        sv = "v(n1) v(vg) v(xcb.g1) v(ck) v(q)"
     return f"""* clock buffer bench {c} {i0*1e6:.0f} uA {mode}
 .lib cornerMOSlv.lib mos_{c}
 .lib cornerRES.lib res_typ
