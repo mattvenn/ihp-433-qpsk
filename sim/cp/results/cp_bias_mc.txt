@@ -1,0 +1,7 @@
+Charge-pump bias chain mismatch, tt 27 C, 1.2 V, MNS drain 0.3 V, 200 chips per row (sim/cp/cp_bias_mc.py, 2026-12-30)
+gates: n2 0.6651 V, zc 0.6358 V (bias B nominal); every finger its own instance
+| MNR fingers | bias B fingers | MNS / MNR | wire current (nominal) | I_cp nominal | I_cp sigma | 3 sigma | duplicates |
+|---|---|---|---|---|---|---|---|
+| 2 | 2 + 2 | 40 | 4.00 uA | 159.9 uA | 3.35 % | 10.04 % | none |
+| 4 | 4 + 4 | 20 | 7.99 uA | 159.9 uA | 2.45 % | 7.34 % | none |
+| 8 | 8 + 8 | 10 | 15.99 uA | 159.9 uA | 1.73 % | 5.20 % | none |

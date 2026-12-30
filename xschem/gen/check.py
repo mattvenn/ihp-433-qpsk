@@ -181,10 +181,16 @@ def ref_bias():
         nodes = [a] + [f'{name}_{i}' for i in range(1, n)] + ['0']
         top += [f'XSEG{name}{i} {nodes[i]} {nodes[i + 1]} 0 rppd w=0.5e-6 l=16e-6' for i in range(n)]
     top += [f'XSEGD{i} 0 0 0 rppd w=0.5e-6 l=16e-6' for i in range(2)]
-    top += ['XMND 0 0 0 0 sg13_lv_nmos w=2u l=4u ng=1 m=2', 'XMPD vdd vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=6',
+    top += ['XMND 0 0 0 0 sg13_lv_nmos w=2u l=4u ng=1 m=2', 'XMPD vdd vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=8',   # 5 PMOS rows since the relayout of 2026-12-30
             'XMPDA vb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=1', 'XMPDB vbb vdd vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=1']
     keep = r'X(MN1|MN2|MP1|MP2|MS[1-6]|MA|MB|MPB|MPA|MCP[AB]|MCC[AB]|SEG\w+|MND|MPD|MPDA|MPDB)'
-    return flatten(top, subs, keep=keep), ['R1 / RC split into 6 / 11 rppd 16 um segments (RC 176 um) + layout dummies']
+    c = flatten(top, subs, keep=keep)
+    # the charge pump's two outputs (Matt, 2026-12-30): from the charge-pump bench (sim/cp/cplib.py biasnet(), subckt
+    # cpbiasb in the cp_pfd deck), whose other bias B devices are this same core
+    top2, subs2 = deck(*CP_DECK)
+    c += flatten(subs2['cpbiasb'][1], subs2, keep=r'XMC[PC][IH]')
+    return c, ['R1 / RC split into 6 / 11 rppd 16 um segments (RC 176 um) + layout dummies',
+               '+ icp_ref (9 + 9) and hv_ref (8 + 8) outputs from the charge-pump bench (cplib.py biasnet)']
 
 
 def ref_dac():
@@ -246,14 +252,16 @@ def ref_pfd():
     return flatten(top, subs, keep=keep), []
 
 
-CP_DECK = ('build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice',      # the charge pump's reference (Cc_r 10 pF there)
-           'MAXPAR=2 tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 2 --drv nov --corners full --tag nov_pvt')
+# the charge pump's reference since 2026-12-30: cplib.py with Matt's real bias (bias B outputs, MNR 8, MNS 68 + 8 + 16,
+# MNSr 17 + 2 + 4 with the trim switches, MHR and the hv sinks, mirrors 2/4 um; Cc_r 30 pF), code 2. The old ideal-source deck was
+# build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice (Cc_r 10 pF).
+CP_DECK = ('build/bias/cp_pfd_realbias/tt_0.60_+0.spice',
+           'MAXPAR=1 tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov --dts 0 --corners tt --vctrl 0.6 --tag realbias')
 
 
 def ref_cp():
     top, subs = deck(*CP_DECK)
     c = flatten(top, subs, keep=r'I_\w+|XM\w+|Rz\w*|Cc\w*|Cdum')
-    edit(c, ('C', ('cz_r', 'pb'), (('value', 1e-11),)), ('C', ('cz_r', 'pb'), (('value', 2e-11),)))
     # intended layout changes (layout/gen/charge_pump.py, 2026-12-29): C_dum as an NMOS capacitor (4 x 8.75/5 um,
     # gate on dummy), Rz / Rz_r as rppd 1 um wide (7.5 / 3.66 um long: 2.0 / 1.0 kOhm), end dummies on the rails
     rp = lambda a, b_, l: ('rppd', (a, b_, '0'), (('w', 1e-06), ('l', l), ('m', 1.0), ('b', 0.0)))
@@ -261,10 +269,11 @@ def ref_cp():
     edit(c, ('R', ('cz', 'o1'), (('value', 2000.0),)), rp('o1', 'cz', 7.5e-06))
     edit(c, ('R', ('cz_r', 'o1_r'), (('value', 1000.0),)), rp('o1_r', 'cz_r', 3.66e-06))
     c[nmos_key('0', '0', '0', '0', 2.5, 0.13, 2)] += 1
-    c[nmos_key('0', '0', '0', '0', 2, 1, 4)] += 1
+    c[nmos_key('0', '0', '0', '0', 2, 4, 10)] += 1    # MNSdum: 2/4 um since the 4 um mirrors, 10 since the relayout (2026-12-30)
+    c[nmos_key('0', '0', '0', '0', 2, 4, 15, 'sg13_hv_nmos')] += 1   # MHdum: the hv mirror array's dummies (relayout 2026-12-30)
     c[nmos_key('vdd', 'vdd', 'vdd', 'vdd', 2, 0.13, 2, 'sg13_lv_pmos')] += 1
     c[nmos_key('vdd', 'vdd', 'vdd', 'vdd', 2, 0.5, 4, 'sg13_lv_pmos')] += 1
-    return c, ['Cc_r 10 pF (cplib.py) -> 20 pF (Matt, STATUS roadmap 6, 2026-12-23)',
+    return c, ['real bias (cplib.py bias "real", Matt 2026-12-30)',
                'layout: C_dum NMOS cap, Rz / Rz_r rppd, 4 end-dummy devices (2026-12-29)']
 
 

@@ -19,11 +19,12 @@ nowait: depth 24
 smtbmc yices
 
 [script]
-prove: read -formal -DFORMAL sd_xfer.v
-direct: read -formal -DFORMAL -DMUTANT_DIRECT sd_xfer.v
-nowait: read -formal -DFORMAL -DMUTANT_NOWAIT sd_xfer.v
+prove: read -formal -DFORMAL pll_cg.v sd_xfer.v
+direct: read -formal -DFORMAL -DMUTANT_DIRECT pll_cg.v sd_xfer.v
+nowait: read -formal -DFORMAL -DMUTANT_NOWAIT pll_cg.v sd_xfer.v
 prep -top sd_xfer
 clk2fflogic
 
 [files]
+../rtl/pll_cg.v
 ../rtl/sd_xfer.v

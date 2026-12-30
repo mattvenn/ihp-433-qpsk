@@ -38,11 +38,11 @@ def tran(p):
                 f'echo "C{k}_ $&q $&st"\n' for k in range(len(SEQ)))
     return f"""* tran
 {HEAD}Vc vctrl 0 0.93
-{bufnet(p)}Vup up 0 {pwl(0, V, wu)}
+{bufnet(p, bias="ideal")}Vup up 0 {pwl(0, V, wu)}
 Vupb upb 0 {pwl(V, 0, wu)}
 Vdn dn 0 {pwl(0, V, wd)}
 Vdnb dnb 0 {pwl(V, 0, wd)}
-{cpnet(None, replica="real")}.nodeset v(pb)={V-0.5}
+{cpnet(dict(bias="ideal"), replica="real")}.nodeset v(pb)={V-0.5}
 .options method=gear reltol=1e-4 abstol=1e-13 chgtol=1e-17
 .control
 tran 5p {len(SEQ)*T+5e-9} 0 10p
@@ -59,7 +59,7 @@ Csw dummy 0 50f
 Lb dummy fb 1G
 Cb fb acs 1
 Vac acs 0 dc 0 ac 1
-{bufnet(p, inn='fb')}.control
+{bufnet(p, inn='fb', bias="ideal")}.control
 ac dec 40 1e3 1e10
 let t = -v(dummy)/v(fb)
 wrdata {n}.dat mag(t) ph(t)

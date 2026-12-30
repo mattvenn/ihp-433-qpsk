@@ -1,6 +1,89 @@
-# Charge pump: layout notes (v2, swapped in 2026-12-30)
+# Charge pump: layout notes (v3: the bias from bias B, 2026-12-30)
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
+
+## v3: the bias from bias B (Claude, 2026-12-30)
+
+Re-laid out by Claude (Anthropic's AI model, in Claude Code) after Matt's schematic change of the same day
+(`docs/cp_results.md` Result 8): the ideal current sources are gone, icp_ref and hv_ref come from bias B, every
+mirror finger is 2/4 µm, MNS and MNSr carry the 2-bit trim (icp_trim0 / icp_trim1). A first cut for Matt to review,
+like 2026-12-29: the choices are listed below. Old GDS, reference and extraction: `build/relayout_bias/old/`.
+
+| | v2 (ideal sources) | **v3** |
+|---|---|---|
+| Outline | 246.82 × 57.84 µm = 14 276 µm² | **282.79 × 100.56 µm = 28 437 µm²** (+99 %) |
+| Ports | up upb dn dnb vctrl vdd vapwr vss nb tb tb_r sb sb_r cz_r pb | up upb dn dnb vctrl vdd vapwr vss **icp_ref hv_ref icp_trim0 icp_trim1** cz_r pb |
+| KLayout DRC (no density, `--mp=2`) | 0 | 0 |
+| magic DRC; antenna (magic on a flattened copy, KLayout `--antenna_only`) | - | 0; 0 and pass |
+| KLayout LVS | match | match, 0 warnings, 0 errors |
+| Mutation tests | `size`, `swap`: FAIL | `size` (MPUr 3 → 4 fingers): FAIL; new `trim` (one MNSr2 finger's source tsr0 → tsr1): FAIL (as they should) |
+| magic C-only extraction | 828 devices, 3.09 pF | 861 devices, 294 C, 4.31 pF; no "shorted" |
+
+Schematic changes made for the layout (`xschem/gen/analog.py`, `xschem/gen/check.py`; `check.py --no-mutants` ALL
+PASS): MNSdum m 4 → 10 (the lv array's row-end dummies); new MHdum, hv NMOS 2/4 µm m 15, all terminals on vss (the hv
+array's row-end dummies).
+
+### Floorplan
+- **lv mirror array** (MNR 8, MNS 68 + 8 + 16, MNSr 17 + 2 + 4 fingers, all 2/4 µm): 5 rows at the bottom left,
+  x 1.9-138.4 µm, y 3.5-47.3 µm, rows A B C B A. Each row is mirror-symmetric about one vertical axis, and rows 1 / 5 and 2 / 4 are
+  the same, so every device's centroid is at the array centre. MNSr's odd finger is the centre unit of row C. An
+  MNSdum finger at each row end.
+- **trim switches** (MSW0 4, MSW1 8, MSWr0 1, MSWr1 2 fingers, 2/0.13 µm) in their own row above the array, at the
+  left end under the switch rows.
+- **hv mirror array** (MHR 8, MS 25, MS_r 100, MTS 20, MTS_r 1 fingers, 2/4 µm hv): 7 rows above the amplifier
+  column (above ho2), x 150.2-282.4 µm, y 44.8-102.1 µm, rows 1 2 3 4 3 2 1, each mirror-symmetric, MHdum at the
+  row ends.
+- The amplifier rows sit at the bottom right (y 3.5-43.5 µm) beside the lv array. The switch rows, PMOS source rows,
+  C_dum, Cc and Rz / Rz_r keep v2's arrangement (switch rows left-aligned), moved up above the lv array.
+- Ports: vctrl, icp_ref, hv_ref, icp_trim0, icp_trim1, pb, cz_r on Metal4 at the top edge.
+
+### Extracted nets (fF)
+| net | v2 | v3 | note |
+|---|---|---|---|
+| rep | 41.3 | 69.7 | icp_ref's Metal3 runs beside it (20.9 fF) |
+| vctrl | 69.6 | 74.9 | |
+| pb | 171.0 | 355.3 | the hv array above the amplifiers: pb to dummy 37.9, to tb 15.3, to hv_ref 12.0 fF |
+| y / yr | 60.7 / 16.2 | 146.6 / 106.8 | the lv array; y to yr only 2.3 fF (a vss track between their tracks) |
+| icp_ref / hv_ref | - | 440.6 / 478.5 | the diodes' gate lines across the arrays (no ac signal) |
+| cz_r | 5.2 | 10.0 | |
+
+**A trial that made it worse.** Keeping other nets' Metal3 off the rows beside each gate track (and moving
+icp_ref's pin over the core) took rep from 69.7 to 45.6 fF, but the replica loop's phase margin fell from 60.1° to
+53.8° (ss 1.16 V 20 °C, extracted cc_r; f_u 9.4 → 11.2 MHz). The extra capacitance on rep lowers the loop's unity-gain
+frequency more than it moves the pole. Reverted; the vss track between y and yr (y to yr 57.3 → 2.3 fF) is kept and
+changes no bench result. Not checked further: why rep's capacitance helps is the AI's reading of f_u, not a pole
+analysis.
+
+### Choices for Matt to review
+1. The lv array: rows A B C B A with each row mirrored (above), MNSr's odd finger at the centre. The trim groups are
+   spread over all five rows like the base devices.
+2. Dummies: an MNSdum finger at each lv row end (10), an MHdum at each hv row end (15). None at the trim-switch row
+   (switches, not matched), none in the PMOS rows beyond v2's.
+3. The hv array above the amplifier column: pb and dummy (MS, MS_r into the output stage) stay short; tb / tb_r
+   (MTS, MTS_r into the tails, at the bottom of the column) run up to the array's height, up to about 60 µm.
+4. MTS_r is one finger: it sits beside the axis in row 4, with an MS finger and an MHdum completing the centre group,
+   so its centroid is one finger pitch off the array centre.
+5. No guard rings added (each row keeps its tap strip, as v2); the hv array's nearest corner is about 12 µm from the
+   lv array's.
+6. Area doubled (+14 161 µm²): 123 lv and 154 hv fingers of 2/4 µm. Empty space (`docs/img/layout_charge_pump.png`):
+   the bottom right of the amplifier column (about x 220-282 µm, y 20-44 µm), above Cc (x 98-150 µm, y 70-100 µm),
+   and between C_dum and Cc. Parked (too early to optimise).
+7. rep's coupling to icp_ref (above): kept because it helps the margin; a fixed metal capacitor on rep would do the
+   same without the coupling, if Matt prefers.
+
+### Run commands (wall times on the Mac)
+```
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py                      # 10 s: layout/charge_pump.gds, layout/ref/charge_pump.spice
+tools/osic-mac build/cp_layout/drc.sh layout/charge_pump.gds charge_pump build/relayout_bias/drc_charge_pump      # about 40 s
+tools/osic-mac layout/lvs.sh layout/charge_pump.gds layout/ref/charge_pump.spice charge_pump build/relayout_bias/lvs_charge_pump
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py -rd mut=trim -rd out=build/relayout_bias/cp_mut.gds -rd refout=build/relayout_bias/cp_mut_ref.spice   # or mut=size; LVS must FAIL
+tools/osic-mac layout/gen/pfdcp_pex.sh layout/charge_pump.gds charge_pump layout/ref/charge_pump.spice layout/pex/charge_pump.spice
+tools/osic-mac python3 sim/cp/cp_bias_pex.py                                # 1 min: sim/cp/results/cp_bias_pex.txt
+tools/osic-mac python3 sim/cp/cp_bias_startup.py --pex                      # 1 min: sim/cp/results/cp_bias_startup_pex.txt
+```
+Benches on this extraction: `docs/cp_results.md` Result 8, "Layout".
+
+## v2 (2026-12-30)
 
 
 Layout v2 by Claude (Anthropic's AI model, in Claude Code), 2026-12-30, after Matt's review of the first cut

@@ -2,7 +2,7 @@
 """Full PLL lock, transistor level (Claude, 2026-12-26): every analog block from the xschem netlist
 (build/xschem/pll_top.spice, written by xschem/gen/check.py) with the sigma-delta RTL in ngspice (d_cosim, as
 sim/div/div_chain6_cosim.py). Coarse code fixed by --code (calibration not written); Vctrl starts at --vctrl0 (Matt's
-calibration hold point 0.64 V); loop-filter R = rppd 0.5 x 123 um (Matt). Ideal: the charge-pump bias sources, the DAC's
+calibration hold point 0.64 V); loop-filter R = rppd 0.5 x 123 um (Matt). Charge-pump bias from bias B since 2026-12-30 (I_cp trim tied to code 2). Ideal: the DAC's
 complementary bit levels, the supplies (1.2 V, 3.3 V VAPWR), the 25 MHz reference (0.5 ns edges). mo1 -> 2 x inv_1 -> PFD
 (the pending mo1 buffer). N = 69.4272. PFD latches cleared at t = 0 (as sim/cp/cp_pfd.py); the reference's
 first edge is placed near the divider's first edge (--tref0); the sigma-delta leaves reset after --reset-divs divisions.
@@ -10,7 +10,9 @@ vg starts at --vg0 (its running value, from sim/pll/open_loop.py) and the DAC's 
 (sim/pll/dacstart.py): without this, vg's first-nanosecond step kicks the DAC base's 13 us filter and the ring drifts
 (night 3, 2026-12-27). The drift of xdac.vbbf over the run is printed as a guard.
 --pex (2026-12-29): every block from its magic C-only extraction (layout/pex/, joined by sim/pll/pexnet.py with ideal
-wires on the same nets; the charge pump's bias sources and Cc_r stay ideal as in the sheet); build/pll_pex/<tag>/.
+wires on the same nets; Cc_r is the extracted cc_r cell, or the sheet's ideal 30 pF with --ccr ideal); build/pll_pex/<tag>/.
+Since the relayout of 2026-12-30 (Claude) the charge pump and bias B extractions carry the real bias (icp_ref / hv_ref
+from bias B, icp_trim0 / 1 tied to code 2 as the sheet); no ideal bias sources are left.
 Checked by sim/pll/pex_check.py. --deck-only <file>: write the deck and stop (no ngspice; DAC start values dummy).
 
     MAXPAR=1 tools/osic-mac python3 sim/pll/lock.py --tstop 200e-9 --code 16 --vg0 0.257 [--corner ss --vdd 1.16 --temp 40] [--tag x] [--out f] [--pex]
@@ -40,6 +42,7 @@ ap.add_argument("--reset-divs", type=float, default=1, help="divisions with the 
 ap.add_argument("--x3hold", type=float, default=0, help="start value of divider cell 3's TSPC hold node, in VDD (0 or 1)")
 ap.add_argument("--hold", type=float, default=None, help="hold Vctrl at --vctrl0 through a switch until this time (s); default 36 ns with --pex, none without. Stops a stray divider pulse before the first reference edge pumping Vctrl to a rail (2026-12-29)")
 ap.add_argument("--pex", action="store_true", help="the extracted blocks (layout/pex/, sim/pll/pexnet.py)")
+ap.add_argument("--ccr", default="pex", choices=["pex", "ideal"], help="with --pex: Cc_r as the extracted cc_r cell (default, 2026-12-30) or the sheet's ideal 30 pF")
 ap.add_argument("--pex-keep", default="", help="with --pex: extracted cells to keep as schematic sheets (tests), e.g. divider")
 ap.add_argument("--klu", action="store_true", help="ngspice's KLU solver (.options klu) in place of Sparse")
 ap.add_argument("--deck-only", default="", help="write the deck to this file and stop (no ngspice)")
@@ -108,10 +111,10 @@ head = f""".lib cornerMOSlv.lib mos_{A.corner}
 vg0 = A.vg0 if A.vg0 is not None else vg_guess(A.code)
 SCH_INST = [("xref", "ref_in ref vdd 0", "ref_buf"),
             ("xpfd", "ref mo1buf up upb dn dnb vdd 0", "pfd"),
-            ("xcp", "up upb dn dnb vctrl vdd vapwr 0", "charge_pump"),
+            ("xcp", "up upb dn dnb 0 vdd icp_ref hv_ref vctrl vdd vapwr 0", "charge_pump"),   # trim code 2 (2026-12-30)
             ("xlf", "vctrl 0", "loop_filter"),
             ("xfine", "vctrl vg vdd 0", "fine_leg"),
-            ("xbias", "vdd 0 vb vbb", "bias_ref_b"),
+            ("xbias", "vdd 0 vb vbb icp_ref hv_ref", "bias_ref_b"),
             ("xdac", f"vb vbb {' '.join(bitn(j) for j in range(6))} {' '.join(bitb(j) for j in range(6))} vg 0", "coarse_dac"),
             ("xvco", "vg ck ck4 vdd 0", "ring_vco"),
             ("xdiv", "ck p0 p1 p2 p3 p4 p5 mo1 mo6 q6 vdd 0", "divider"),
@@ -130,7 +133,7 @@ if not A.pex:
         vbf0, vbbf0 = dac_start(run, b, subs, head, v, A.code, A.vctrl0, vg0)
 else:
     psubs, plines, PINFO = pexnet.assemble([(i, n.split(), c) for i, n, c in SCH_INST], top,
-                                           keep=[k for k in A.pex_keep.split(",") if k], sch_subs=subs)
+                                           keep=[k for k in A.pex_keep.split(",") if k], sch_subs=subs, ccr=A.ccr)
     subs = psubs
     blocks = plines + "\n" + GLUE
     INTERNAL = {n: "xpc." + p for p, n in PINFO["net"]["pfd_cp"].items() if p not in PINFO["cells"]["pfd_cp"]["ports"]}

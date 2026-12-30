@@ -22,12 +22,12 @@ hand-drawn.
 
 | Block | Schematic | What it is | Drawn from (bench) | Status |
 |---|---|---|---|---|
-| Bias reference B | [`bias_ref_b.sch`](bias_ref_b.sch) | PTAT + CTAT sum (proportional / complementary to absolute temperature): constant-gm core, VGS/rppd core, start-up circuits, 13 + 12 finger copies into vb and vbb | `sim/pn/isf.py` `feed()` (= `sim/dac/bias_dac_ring.py`) | matches the bench |
+| Bias reference B | [`bias_ref_b.sch`](bias_ref_b.sch) | PTAT + CTAT sum (proportional / complementary to absolute temperature): constant-gm core, VGS/rppd core, start-up circuits, 13 + 12 finger copies into vb and vbb, 9 + 9 into icp_ref and 8 + 8 into hv_ref (charge pump, 2026-12-30) | `sim/pn/isf.py` `feed()` (= `sim/dac/bias_dac_ring.py`) | matches the bench |
 | Coarse DAC | [`coarse_dac.sch`](coarse_dac.sch) | 6-bit binary current DAC (digital-to-analogue converter) into vg, diode-connected inputs, RC filters, the 120-finger base leg, NMOS gate switches | `sim/pn/isf.py --rbl 462 --cbbm 10`; switches from `sim/dac/vbf_settling.py` | matches; **base 120 fingers drawn, 108 pending the layout** |
 | Fine leg | [`fine_leg.sch`](fine_leg.sch) | Vctrl to current into vg (V-to-I, PMOS 10:1, NMOS 1:1) | `sim/fine/fine_leg_full.py`, as in `sim/pn/isf.py` | matches |
 | Ring VCO | [`ring_vco.sch`](ring_vco.sch) | 5-stage current-fed ring oscillator (voltage-controlled oscillator), clock tap S1-S4a to the divider, S4b to the ÷4 | `sim/div/clkbuf.py --newcell --s4 1.15` | matches; Cw / Cvg are wiring estimates |
 | PFD | [`pfd.sch`](pfd.sch) | phase-frequency detector: standard-cell latch PFD + non-overlap switch drivers | `sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov` | matches |
-| Charge pump | [`charge_pump.sch`](charge_pump.sch) | current-steering charge pump (CP), replica, dummy buffer, replica amplifier (3.3 V hv devices) | `sim/cp/cplib.py` `cpnet(replica="real")` + `bufnet()` | matches with Cc_r = 20 pF (STATUS); bias currents are ideal sources |
+| Charge pump | [`charge_pump.sch`](charge_pump.sch) | current-steering charge pump (CP), replica, dummy buffer, replica amplifier (3.3 V hv devices) | `sim/cp/cplib.py` `cpnet(replica="real")` + `bufnet()` | matches; bias from bias B's icp_ref / hv_ref (2026-12-30), I_cp trim icp_trim[1:0] on MNS (68 + 8 + 16) and MNSr (17 + 2 + 4), Matt's option B |
 | Loop filter | [`loop_filter.sch`](loop_filter.sch) | C2 ∥ (R + C1), MOS capacitors | no bench of the whole filter: STATUS item 0w + `sim/lf/lf_moscap.py` device form | matches a hand-written reference; resistor type pending |
 | TSPC ÷2/3 cell | [`tspc23.sch`](tspc23.sch) | true single-phase clock divide-by-2/3 cell, divider cells 1-2 | `sim/div/tspclib.py` `cell(nand3, modout, modlatch)` | checked inside the divider |
 | Standard-cell ÷2/3 cell | [`std23.sch`](std23.sch) | the same logic in IHP standard cells, divider cells 3-6 | `sim/div/chain6lib.py` | checked inside the divider |
@@ -123,7 +123,7 @@ switches: the on-switch drops a little.
 **Fig. 6.** PFD: 60 devices (standard cells and switch-driver MOS).
 ![pfd](../docs/img/xschem/pfd.png)
 
-**Fig. 7.** Charge pump: 39 devices. 204.08 µA up current at Vctrl 0.6 V, as in the bench.
+**Fig. 7.** Charge pump: 47 devices. 196.70 µA up and 196.67 µA down current at Vctrl 0.6 V, trim code 2, as in the bench.
 ![charge_pump](../docs/img/xschem/charge_pump.png)
 
 **Fig. 8.** Loop filter: 3 devices.

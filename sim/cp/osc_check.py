@@ -19,6 +19,8 @@ ap.add_argument("--p", default="", help="charge-pump overrides")
 ap.add_argument("--rep", default="", help="replica-amplifier overrides")
 ap.add_argument("--buf", default="", help="buffer overrides")
 ap.add_argument("--only-ac", action="store_true")
+ap.add_argument("--bias", default="real", choices=["real", "ideal"], help="schematic decks: cplib bias (real: Matt's "
+                "bias B outputs and mirrors, 2026-12-30; ideal: the old ideal current sources)")
 ap.add_argument("--corner", default="tt")
 ap.add_argument("--vdd", type=float, default=1.2)
 ap.add_argument("--vctrl", type=float, default=0.6)
@@ -40,6 +42,7 @@ if A.pex:
 kv = lambda s: {k: float(v) for k, v in (x.split("=") for x in s.split(",") if x)}
 PO, RO, BO = kv(A.p), kv(A.rep), kv(A.buf)
 PO["repamp"] = dict(P["repamp"], **RO)
+PO["bias"] = A.bias
 b = build_dir("osc_check" + (f"_{A.tag}" if A.tag else ""))
 v, vc, T, TR, TRST = A.vdd, A.vctrl, 40e-9, 30e-12, 200e-12
 pul = lambda lo, hi: f"PULSE({lo} {hi} 1n {TR} {TR} {TRST - TR} {T})"
@@ -52,7 +55,7 @@ decks = []
 if not A.only_ac:
     for name, rep, buf in (("repideal_bufreal", "ideal", "real"), ("repreal_bufideal", "real", "ideal")):
         decks.append((name, f"""* which oscillates
-{HEAD}{"Edum dummy 0 vctrl 0 1" if buf == "ideal" else bufnet(BO)}
+{HEAD}{"Edum dummy 0 vctrl 0 1" if buf == "ideal" else bufnet(BO, bias=A.bias)}
 Vup up 0 {pul(0, v)}
 Vupb upb 0 {pul(v, 0)}
 Vdn dn 0 {pul(0, v)}
@@ -97,7 +100,7 @@ wrdata repac.dat mag(t) ph(t)
 """))
 else:
     if A.pex:
-        net = pexnet(path=A.pexfile or None, break_mi2=True, cc_r=(open(A.ccr_pex).read() + "Xccr cz_r pb 0 cc_r") if A.ccr_pex else
+        net = pexnet(path=A.pexfile or None, break_mi2=True, rep=RO, buf=BO, cp=kv(A.p), cc_r=(open(A.ccr_pex).read() + "Xccr cz_r pb 0 cc_r") if A.ccr_pex else
                      (lambda w, l, m: f"XCcr cz_r pb cz_r 0 sg13_lv_nmos w={w}u l={l}u ng=1 m={int(m)}")(*A.ccr_mos.split(","))
                      if A.ccr_mos else P["repamp"]["cc"] if "cc" not in RO else RO["cc"]).replace(
             " xg charge_pump", " xg rep charge_pump").replace(".subckt charge_pump ", ".subckt charge_pump_b ", 1)
@@ -107,7 +110,7 @@ else:
     assert " xg " in net
     for run_, vac, iac in (("V", 1, 0), ("I", 0, 1)):
         decks.append((f"rep{run_}", f"""* replica loop gain, Middlebrook {run_} injection
-{HEAD}{bufnet(BO) if A.bufreal and not A.pex else "" if A.pex else "Edum dummy 0 vctrl 0 1"}
+{HEAD}{bufnet(BO, bias=A.bias) if A.bufreal and not A.pex else "" if A.pex else "Edum dummy 0 vctrl 0 1"}
 Vup up 0 0
 Vupb upb 0 {v}
 Vdn dn 0 0

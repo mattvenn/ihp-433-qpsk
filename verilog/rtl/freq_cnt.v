@@ -24,12 +24,30 @@
 // and saturates at 0xFFFF instead of wrapping (reachable only above about 50 MHz at the longest gate); ack = gs[2].
 // The count is f_cnt x gate time within +-1 (the synchroniser delays the gate's two edges alike), for inputs above
 // about 4 MHz (ARM must cover the reset release, 2 cnt_clk edges, in ARM - 1 cycles).
+//
+// Clock gating (2026-12-30, Claude, at Matt's request):
+// - Project side: every flip-flop but the ack synchroniser changes only on start, while busy, or in the one cycle
+//   after a measurement when cnt_off rises (below), so they are clocked through an integrated clock gate
+//   (pll_cg.v) only then. The ack synchroniser stays on clk.
+// - Counter side: idle, it is held in reset but mod1 still clocks its 21 flip-flops and their clock tree. cnt_off
+//   selects a tied-off input of the clock mux (cnt_clkmux.v), so cnt_clk stops. Like src_q, cnt_off changes only
+//   while the counter side is held in reset: it falls with src_q (IDLE to ARM, run rises a cycle later) and rises one
+//   cycle after run has fallen. So a runt pulse from the mux can't upset a count, and the counter side sees the
+//   same clock edges as without it whenever it is out of reset (formal: a_src).
+// CG = 0: no gate, cnt_off = 0 (the ungated reference for the equivalence checks).
 `default_nettype none
+// the formal checks below are this module's own; the clock-gating miter (CG_EQUIV) leaves them out
+`ifdef FORMAL
+`ifndef CG_EQUIV
+`define FCNT_FORMAL
+`endif
+`endif
 
 module freq_cnt #(
     parameter GATE_BASE = 8,           // gate = 2^(gate_sel + GATE_BASE) clk cycles: 256 .. 32768
     parameter ARM       = 16,          // cycles from start to the gate (>= 3)
-    parameter TIMEOUT   = 64           // cycles to wait for the counter side after the gate
+    parameter TIMEOUT   = 64,          // cycles to wait for the counter side after the gate
+    parameter CG        = 1            // 1: clock-gated, 0: always clocked (reference)
 ) (
     input  wire        clk,            // project clock
     input  wire        rst_n,          // chip reset, asynchronous, active low
@@ -37,6 +55,7 @@ module freq_cnt #(
     input  wire [2:0]  gate_sel,
     input  wire        src_sel,
     output reg         src_q,          // to the clock mux (cnt_clkmux.v); changes only while the counter is in reset
+    output wire        cnt_off,        // to the clock mux: 1 = tied-off input (no counted clock); same rule
     output wire        busy,
     output reg         done,
     output reg  [15:0] result,
@@ -69,13 +88,25 @@ module freq_cnt #(
     wire        tmo = (state == S_WAIT) && (timer == 16'd0);
 `endif
 
-    always @(posedge clk or negedge rst_n) begin
+    // ack synchroniser: on clk
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) {ack_s2, ack_s1} <= 2'b00;
+        else        {ack_s2, ack_s1} <= {ack_s1, ack};
+
+    // everything else changes only on start, while busy, or while cnt_off is still to rise (off_q low in IDLE)
+    reg  off_q;
+    wire gclk;
+    pll_cg #(.ON(CG)) u_cg (.clk(clk), .en(start | busy | !off_q), .gclk(gclk));
+    assign cnt_off = CG ? off_q : 1'b0;
+
+    always @(posedge gclk or negedge rst_n) begin
         if (!rst_n) begin
-            state <= IDLE; timer <= 16'd0; gsel <= 3'd0; src_q <= 1'b0;
+            state <= IDLE; timer <= 16'd0; gsel <= 3'd0; src_q <= 1'b0; off_q <= 1'b1;
             gate <= 1'b0; run <= 1'b0; seen <= 1'b0; done <= 1'b0; result <= 16'd0;
-            ack_s1 <= 1'b0; ack_s2 <= 1'b0; pend <= 1'b0;
+            pend <= 1'b0;
         end else begin
-            {ack_s2, ack_s1} <= {ack_s1, ack};
+            // counted clock off one cycle after run has fallen (no new measurement starting)
+            if (state == IDLE && !run && !start && !pend) off_q <= 1'b1;
 `ifdef MUTANT_CNT_SRCLIVE
             src_q <= src_sel;                                 // deliberate bug: the source follows the register live
 `endif
@@ -89,12 +120,18 @@ module freq_cnt #(
             case (state)
                 IDLE: if (start || pend) begin
                     state <= S_ARM; timer <= ARM - 1; gsel <= gate_sel; pend <= 1'b0;
+`ifndef MUTANT_CNT_OFFLATE
+                    off_q <= 1'b0;                            // counted clock on, with src_q
+`endif
 `ifndef MUTANT_CNT_SRCLIVE
                     src_q <= src_sel;
 `endif
                     done <= 1'b0; seen <= 1'b0;
                 end
                 S_ARM: begin
+`ifdef MUTANT_CNT_OFFLATE
+                    off_q <= 1'b0;                            // deliberate bug: clock on as the reset releases
+`endif
                     run <= 1'b1;                              // one cycle after src_q changed
                     if (timer == 16'd0) begin state <= S_GATE; gate <= 1'b1; timer <= gate_len - 16'd1; end
                     else timer <= timer - 16'd1;
@@ -141,7 +178,7 @@ module freq_cnt #(
         end
     endfunction
 
-`ifdef FORMAL
+`ifdef FCNT_FORMAL
     // A sample of gate taken while gate has changed since the previous cnt_clk edge may resolve either way, and each
     // flip-flop that samples it independently (meta is a free value each step).
     (* anyseq *) reg [18:0] meta;
@@ -156,7 +193,7 @@ module freq_cnt #(
         else         {gs, cnt} <= st_n;
     assign ack = gs[2];
 
-`ifdef FORMAL
+`ifdef FCNT_FORMAL
     always @(posedge cnt_clk or negedge crst_n)
         if (!crst_n) g_last <= 1'b0;
         else         g_last <= gate;
@@ -191,13 +228,16 @@ module freq_cnt #(
         // 3. result changes only as a measurement ends (busy falls); while done shows, it is still
         a_res:    assert ($stable(result) || ($past(busy) && !busy));
         // 4. the clock mux's select changes only while the counter side is held in reset
-        a_src:    assert ($stable(src_q) || (!run && !crst_n && sdr == 2'b00));
+        a_src:    assert ($stable({src_q, cnt_off}) || (!run && !crst_n && sdr == 2'b00));
+        // 4b. the counted clock is on whenever the counter side is out of reset
+        a_on:     assert (!run || !cnt_off);
         // 5. no count when idle: the counter side is in reset
         a_idle:   assert (busy || $past(busy) || (cnt == 16'd0 && !gs[2]));
 `ifndef NO_HELPERS
         // helpers for induction (left out of the mutant runs, so each fails on a property above)
         h_idle:   assert (state != IDLE || !run);
         h_pend:   assert (!pend || (state == IDLE && !gate && !done));
+        h_off:    assert (!((state != IDLE) || pend) || !off_q);      // counted clock on through a measurement
         h_run:    assert (!(state == S_GATE || state == S_WAIT) || run);
         h_gate:   assert (gate == (state == S_GATE));
         h_rst:    assert (crst_n || (gs == 3'd0 && cnt == 16'd0 && !g_last));

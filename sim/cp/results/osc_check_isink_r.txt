@@ -1,0 +1,24 @@
+Replica loop phase margin against its output-stage current I_sref_r (Claude, 2026-12-30, for Matt's charge-pump bias)
+extracted charge pump v2 + extracted cc_r (strip10), osc_check.py --pex --only-ac --ccr-pex layout/pex/cc_r.spice --rep isink=<I>
+(the --rep / --buf overrides reach the extracted deck since 2026-12-30: cplib.pexnet rep= / buf=)
+
+| corner | I_sref_r | A0 | f_u | PM |
+|---|---|---|---|---|
+| ss 1.16 V 40 C Vctrl 0.65 | 80 uA | 85.4 dB | 10.0 MHz | 5.4 deg (4.5 deg with I_sref 20 uA too) |
+| ss 1.16 V 40 C Vctrl 0.65 | 120 uA | 81.9 dB | 8.9 MHz | 37.4 deg |
+| ss 1.16 V 40 C Vctrl 0.65 | 160 uA | 80.1 dB | 8.9 MHz | 52.9 deg |
+| ss 1.16 V 40 C Vctrl 0.65 | 200 uA | 79.0 dB | 9.4 MHz | 60.4 deg (as before) |
+| tt 1.2 V 27 C Vctrl 0.6 | 80 uA | 78.0 dB | 7.1 MHz | 44.3 deg |
+| ff 1.23 V 40 C Vctrl 0.6 | 80 uA | 72.7 dB | 4.5 MHz | 63.3 deg |
+
+With the planned bias (Matt, 2026-12-30): every current scaled by bias B's own corner tilt (per-finger current from
+bias B's schematic into an hv / lv diode: ss 40 C 1.104 / 1.118, ss 20 C 1.122 / 1.138, tt 0.993 / 1.003,
+ff 40 C 0.851 / 0.857 uA), I_cp = 180 x f (9 + 9 fingers, x10), I_sref_r 200 f, I_sref 50 f, I_tref 40 f, I_tref_r 2 f.
+(--p icp reaches the extracted deck since 2026-12-30: cplib.pexnet cp=)
+
+| corner | I_cp | I_sref_r | f_u | PM |
+|---|---|---|---|---|
+| ss 1.16 V 40 C | 201 uA | 221 uA | 11.2 MHz | 60.4 deg |
+| ss 1.16 V 20 C | 205 uA | 224 uA | 12.6 MHz | 58.1 deg (ideal 178 / 200 uA here: 57.7 deg) |
+| tt 1.2 V 27 C | 181 uA | 199 uA | 5.0 MHz | 92.8 deg |
+| ff 1.23 V 40 C | 154 uA | 170 uA | 2.5 MHz | 92.1 deg |

@@ -1,6 +1,6 @@
 * bias_b: LVS reference from build/xschem/bias_ref_b.spice (xschem sheet bias_ref_b)
 * not compared (every terminal on one net, dropped by the extraction): XRD1 XRD2 XMND XMPD
-.subckt bias_b vdd vss vb vbb
+.subckt bias_b vdd vss vb vbb icp_ref hv_ref
 MMP1 n1 n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
 MMP2 n2 n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=2
 MMN1 n1 n1 vss vss sg13_lv_nmos w=2u l=4u ng=1
@@ -19,6 +19,10 @@ MMCPA vb n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=13
 MMCCA vb zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=12
 MMCPB vbb n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=13
 MMCCB vbb zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=12
+MMCPI icp_ref n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=9
+MMCCI icp_ref zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=9
+MMCPH hv_ref n2 vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=8
+MMCCH hv_ref zc vdd vdd sg13_lv_pmos w=2u l=4u ng=1 m=8
 RR1_1 nr r1_1 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
 RR1_2 r1_1 r1_2 vss rppd w=0.5e-6 l=16e-6 m=1 b=0
 RR1_3 r1_2 r1_3 vss rppd w=0.5e-6 l=16e-6 m=1 b=0

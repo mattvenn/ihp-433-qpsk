@@ -35,14 +35,14 @@ MUT = G.get("mutant", "")          # mutation test (must fail LVS): "gate" puts 
 lay = Lay("bias_b")
 
 # ---------------------------------------------------------------- columns
-SIG = ["vb", "vbb", "n2", "zc", "n1", "yc", "x", "sc", "nr", "xc"]
+SIG = ["icp_ref", "hv_ref", "vb", "vbb", "n2", "zc", "n1", "yc", "x", "sc", "nr", "xc"]
 for i, n in enumerate(SIG):
     lay.col[n] = (600 + i * 1200, COLW)
 X0 = 600 + len(SIG) * 1200 + 600          # devices start here
 
 # ---------------------------------------------------------------- resistors (bottom right)
 P_PITCH = 4000 + 380                       # PMOS 2/4 finger pitch (Band: L + 380)
-P_XMAX = X0 + 600 + 17 * P_PITCH + 300     # right end of the widest PMOS row (17 gates); asserted below
+P_XMAX = X0 + 600 + 22 * P_PITCH + 300     # right end of the widest PMOS row (22 gates, the middle row); asserted below
 RL, RPITCH = 16.0, 1400
 ORDER = "D" + "BABBABAB" + "B" + "BABABBAB" + "D"
 assert ORDER.count("A") == 6 and ORDER.count("B") == 11
@@ -210,21 +210,31 @@ n1 = Band(lay, X0 + 600, y_n1, [dmy, m2, m2, m1, m2, m2, dmy], ["vssL", "nr", "n
           out=True)   # matched: no metal above Metal1 over the gates (Matt, 2026-12-29)
 
 # ---------------------------------------------------------------- PMOS rows
-# 4 rows x 7 two-finger units sharing a drain; A = (MCPA, MCCA) on vb, B = (MCPB, MCCB) on vbb; the core mirror
-# units in the middle column; one row-end dummy each side (gate on vdd); the 13th MCPA / MCPB finger at a row end.
-PROWS = [("ABA", "n1", "ABA", None), ("BAB", "n2", "BAB", "vb"), ("BAB", "zc", "BAB", "vbb"), ("ABA", "yc", "ABA", None)]
+# 5 rows x 9 two-finger units sharing a drain (relayout 2026-12-30, Claude: bias B's two new outputs). A = (MCPA, MCCA)
+# on vb, B = (MCPB, MCCB) on vbb, I = (MCPI, MCCI) on icp_ref, H = (MCPH, MCCH) on hv_ref. The core mirror units in the
+# middle column (n1, n2, zc, yc, bottom to top) and one I unit at the centre of the middle row (I has 9 pairs). Rows 1 / 5
+# and 2 / 4 are point images of each other about the centre unit and row 3 is mirror-symmetric, so A, B, I and H each
+# have their centroid at the array centre. One row-end dummy each side (gate on vdd); the 13th MCPA / MCPB finger at
+# the two ends of the middle row (beside its dummy), so the other rows start one finger pitch further right.
+PROWS = [("ABHA", "n1", "BIAB", ()), ("IABH", "n2", "HABI", ()), ("IABH", None, "HBAI", ("vb", "vbb")),
+         ("IBAH", "zc", "HBAI", ()), ("BAIB", "yc", "AHBA", ())]
 CORE_G = {"n1": "n2", "n2": "n2", "zc": "zc", "yc": "zc"}   # core unit drain -> gate net
+UNIT_D = {"A": "vb", "B": "vbb", "I": "icp_ref", "H": "hv_ref"}
+_cnt = {u: sum(r[0].count(u) + r[2].count(u) for r in PROWS) + sum(1 for r in PROWS if r[1] is None and u == "I")
+        for u in "ABIH"}
+assert _cnt == {"A": 12, "B": 12, "I": 9, "H": 8}, _cnt
 
 
 def prow(left, core, right, single):
     diff, gates = ["vdd"], []
-    if single == "vb":                         # left end: dummy (vdd | vb), then MCPA (vb | vdd)
+    if "vb" in single:                         # left end: dummy (vdd | vb), then MCPA (vb | vdd)
         gates += [("rail", "T"), ("n2", "T")]
         diff += ["vb", "vdd"]
     else:
         gates += [("rail", "T")]
         diff += ["vdd"]
-    units = [(u, c < 3) for c, u in enumerate(left)] + [("core", None)] + [(u, False) for u in right]
+    units = ([(u, True) for u in left] + ([("core", None)] if core else [("I", True)])
+             + [(u, False) for u in right])
     for u, lft in units:
         if u == "core":
             g = CORE_G[core]
@@ -232,11 +242,11 @@ def prow(left, core, right, single):
             gates += [(g, side), (g, side)]
             diff += [core, "vdd"]
         else:
-            d = "vb" if u == "A" else "vbb"
+            d = UNIT_D[u]
             pc = [("n2", "T"), ("zc", "B")]
             gates += pc if lft else pc[::-1]
             diff += [d, "vdd"]
-    if single == "vbb":                        # right end: MCPB (vdd | vbb), dummy (vbb | vdd)
+    if "vbb" in single:                        # right end: MCPB (vdd | vbb), dummy (vbb | vdd)
         gates += [("n2", "T"), ("rail", "T")]
         diff += ["vbb", "vdd"]
     else:
@@ -249,7 +259,8 @@ assert max(x_small2, n0.xmax, n1.xmax) + 200 + 1000 <= SPX - 600, "NMOS stack ru
 pb = []
 y_p = max(n1.top, y_res_top) + 2000
 for left, core, right, single in PROWS:
-    b = Band(lay, X0 + 600, y_p, [prow(left, core, right, single)], ["vdd", "vb", "vbb", core], tap="n", rail_net="vdd",
+    b = Band(lay, X0 + 600 + (0 if single else P_PITCH), y_p, [prow(left, core, right, single)],
+             ["vdd", "vb", "vbb", "icp_ref", "hv_ref"] + ([core] if core else []), tap="n", rail_net="vdd",
              out=True)   # matched: no metal above Metal1 over the gates (Matt, 2026-12-29)
     pb.append(b)
     y_p = b.top + 900
@@ -288,7 +299,7 @@ lay.finish_routes(local=LOCAL)
 
 # pins: vb, vbb columns run to the top edge; vdd, vss straps over the full height
 ybot = 0
-for n in ("vb", "vbb"):
+for n in ("icp_ref", "hv_ref", "vb", "vbb"):
     x1, y1, x2, y2 = lay.cols_drawn[n]
     lay.box(M4, x1, y1, x2, y_top)
     lay.label(M4, n, x1, y_top - 1000, x2, y_top)

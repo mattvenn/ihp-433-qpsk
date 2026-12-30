@@ -1,0 +1,27 @@
+SLACK slow  sd flop->flop setup       27.616
+SLACK slow  sd flop->flop hold         0.586
+SLACK slow  p[5:0] max delay 7.0       6.115
+SLACK slow  p[5:0] min delay 0         0.850
+SLACK slow  clk flop->flop setup      32.619
+SLACK slow  clk flop->flop hold        0.636
+SLACK slow  cnt flop->flop setup      32.252
+SLACK slow  cnt flop->flop hold        0.636
+SLACK slow  sd_clk slew at a flop      0.045 (ns, not a slack)
+SLACK typ   sd flop->flop setup       30.873
+SLACK typ   sd flop->flop hold         0.269
+SLACK typ   p[5:0] max delay 7.0       6.412
+SLACK typ   p[5:0] min delay 0         0.561
+SLACK typ   clk flop->flop setup      35.238
+SLACK typ   clk flop->flop hold        0.305
+SLACK typ   cnt flop->flop setup      33.922
+SLACK typ   cnt flop->flop hold        0.305
+SLACK typ   sd_clk slew at a flop      0.030 (ns, not a slack)
+SLACK fast  sd flop->flop setup       32.804
+SLACK fast  sd flop->flop hold         0.091
+SLACK fast  p[5:0] max delay 7.0       6.588
+SLACK fast  p[5:0] min delay 0         0.394
+SLACK fast  clk flop->flop setup      36.758
+SLACK fast  clk flop->flop hold        0.122
+SLACK fast  cnt flop->flop setup      34.869
+SLACK fast  cnt flop->flop hold        0.121
+SLACK fast  sd_clk slew at a flop      0.021 (ns, not a slack)

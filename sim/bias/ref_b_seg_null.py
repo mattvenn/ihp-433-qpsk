@@ -53,8 +53,8 @@ def block(kind):
         t = re.sub(r"^\*\*\.subckt", ".subckt", t, flags=re.M)
         t = re.sub(r"^\*\*\.ends", ".ends", t, flags=re.M)
         t = re.sub(r"^\.end\s*$", "", t, flags=re.M)
-        return t + "\nXb vdd 0 vb vbb bias_ref_b\n"
-    return open(os.path.join(REPO, "layout/pex/bias_b.spice")).read() + "\nXb vdd 0 vb vbb bias_b\n"
+        return t + "\nXb vdd 0 vb vbb bicp bhv bias_ref_b\n"   # charge-pump outputs (2026-12-30) left open
+    return open(os.path.join(REPO, "layout/pex/bias_b.spice")).read() + "\nXb vdd 0 vb vbb bicp bhv bias_b\n"   # outputs open (relayout 2026-12-30)
 
 
 def body(kind, ac):

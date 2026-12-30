@@ -1,0 +1,155 @@
+Charge pump with Matt's real bias (decided 2026-12-30), schematic level. Implemented and checked by Claude, 2026-12-30;
+updated the same day to Matt's trim option B, then to his 4 um mirrors (every mirror finger 2/4 um, was 2/1).
+Bench: sim/cp/cplib.py bias "real" (the default now): bias B (subckt cpbiasb: the sheet's core with R1 / RC as 6 / 11
+rppd 16 um segments, DAC diodes as vb / vbb loads) with two more outputs, icp_ref 9 PTAT + 9 CTAT and hv_ref 8 + 8
+fingers (2/4 um lv PMOS); MNR 8 x 2/4 um; MNS 68 + 8 (icp_trim0) + 16 (icp_trim1) fingers of 2/4 um and MNSr 17 + 2 + 4 on the
+same bits (option B: MNSr is exactly MNS / 4 at every code, x0.85 / 0.95 / 1.05 / 1.15 of 80 fingers), each group
+switched at its sources by an lv NMOS 2/0.13 um switch, 1 switch finger per 2 sink fingers (MSW0 / MSW1 4 / 8,
+MSWr0 / MSWr1 1 / 2); hv diode MHR 8 x 2/4 um; hv sinks (all 2/4 um) MS 25, MS_r 100, MTS 20 (out of MTR), MTS_r 1 (out of MTR_r).
+Ideal sources I_nref, I_tref, I_sref, I_tref_r, I_sref_r and the diodes MSR, MSR_r removed. Sheets:
+xschem/bias_ref_b.sch, charge_pump.sch, pll_top.sch (trim tied to code 2: icp_trim1 = vdd, icp_trim0 = vss).
+
+0. Mirror lengths 1 -> 4 um (Matt, 2026-12-30). Problem: channel-length modulation, the sinks' V_DS differs from their
+   diodes' (MNS's y about 0.53 V against MNR's 0.31 V; the hv tails at 2.5-2.6 V against MHR's 0.73 V). Fix: MNR, MNS
+   (+ groups), MNSr (+ groups), MHR, MS, MS_r, MTS, MTS_r from 2/1 to 2/4 um, same finger counts; trim switches,
+   MTR / MTR_r unchanged; layout dummy MNSdum 2/4 um too. Before / after, code 2 (mirror ratio = current against the
+   diode's current x finger ratio; 1 = ideal):
+
+| | L = 1 um (option B) | L = 4 um |
+|---|---|---|
+| I_cp, tt 1.2 V 27 C | 215.8 uA (x1.139 of icp_ref x 84 / 8) | 196.7 uA (x1.039) |
+| I_cp, ss 1.16 V 20 C | 226.8 uA (x1.056) | 216.2 uA (x1.008) |
+| I_cp, ff 1.23 V 40 C | 196.2 uA (x1.211) | 172.6 uA (x1.066) |
+| tails MT / MT_r against hv_ref x 20 / 8 and x 1 / 8, tt | 1.194 / 1.239 | 1.032 / 1.053 |
+| same, ss 1.16 V 20 C / ff 1.23 V 40 C | 1.168 / 1.213; 1.224 / 1.271 | 1.027 / 1.046; 1.039 / 1.061 |
+| MS / MS_r, tt | 1.056 / 1.006 | 1.007 / 0.997 |
+| hv_ref, tt / ss 1.16 V 20 C / ss 1.16 V 40 C | 15.88 / 17.94 / 17.64 uA | 15.75 / 17.36 / 17.15 uA (-0.8 / -3.2 / -2.8 %) |
+| icp_ref, tt | 18.04 uA | 18.02 uA |
+| UP / DN mismatch, every code and corner | < 0.05 % | < 0.05 % |
+| replica phase margin ss 1.16 V 20 / 40 C, tt, ff 1.23 V 40 C | 57.7 / 57.8 / 77.2 / 78.9 deg | 50.5 / 51.0 / 63.5 / 66.0 deg |
+| cp_pfd tt: Q, t_up / t_dn, x / y jump | -1.38 fC, 314 / 312 ps, 16 / 30 mV | -1.13 fC, 312 / 312 ps, 17 / 30 mV |
+
+   - The error falls to about a quarter or less at every corner, as expected. What is left (I_cp +0.8 to +6.6 %, tails
+     +2.7 to +6.1 %) still follows the V_DS difference: largest at ff, where MNR's V_GS is lowest (0.32 V).
+   - Cost 1, hv_ref headroom: MHR's V_GS rises to 0.94-0.95 V at ss 1.16 V, so bias B's hv_ref fingers keep V_SD 0.21-
+     0.22 V. By the PSP model's vdss the CTAT finger MCCH is out of saturation there (-0.017 V at 40 C, -0.024 V at
+     20 C; MCPH +0.013 / +0.017 V); hv_ref loses 2.8-3.2 %. At ss 1.2 V: MCCH +0.015 V, -1.7 %. MS, MS_r and the tails
+     follow hv_ref down. OPEN for Matt.
+   - Cost 2, replica loop phase margin: worst 50.5 deg (ss 1.16 V 20 C), down from 57.7. A split run (Claude,
+     build/scratch_cpbias/pm_split.py, ss 1.16 V 20 C) puts it on the lv side: hv at 1 um with lv at 4 um gives
+     47.9 deg, lv at 1 um with hv at 4 um gives 60.2 deg. The AI's guess, not checked: the longer MNSr raises the
+     impedance at the replica's rep node, so its pole moves down. OPEN for Matt.
+   - y disturbance at switching (cp_pfd's y jump: settled y minus its minimum over the cycle) is 30 mV, the same as
+     with 1 um: the extra gate area sits on icp_ref, not on y; y sees the drain side, which keeps its width.
+
+1. Sheet against bench: tools/osic-mac python3 xschem/gen/check.py -> ALL PASS (bias_ref_b 45 devices, charge_pump 47
+   devices match; the 4 mutants DIFFER). tools/osic-mac python3 xschem/gen/sim_check.py cp -> identical: UP 196.699 uA,
+   DN 196.672 uA (code 2), pb 0.779381 V, icp_ref 0.370959 V, hv_ref 0.880546 V (tt 27 C, Vctrl 0.6 V). cppex / dacpex
+   break as expected (old layout ports).
+
+2. Operating point, Vctrl 0.6 V, VAPWR 3.3 V, resistors typical: sim/cp/results/cp_bias_real_op.txt
+   (tools/osic-mac python3 sim/cp/cp_bias_real.py, 42 op decks, about 15 s). Currents in uA, L = 4 um.
+
+| corner | ideal (80 fingers) I_UP / I_DN | real I_UP = I_DN, code 0 / 1 / 2 / 3 | replica code 2 | MS / MT / MS_r / MT_r | icp_ref | hv_ref |
+|---|---|---|---|---|---|---|
+| tt 1.20 V 27 C | 204.5 / 204.4 | 160.2 / 178.4 / 196.7 / 214.9 | 49.2 | 49.5 / 40.6 / 196.3 / 2.07 | 18.02 | 15.75 |
+| ss 1.20 V 27 C | 195.6 / 195.6 | 177.5 / 197.7 / 217.8 / 237.9 | 54.4 | 55.5 / 45.3 / 219.5 / 2.31 | 20.43 | 17.66 |
+| ss 1.16 V 40 C | 193.6 / 193.6 | 173.6 / 193.3 / 213.0 / 232.6 | 53.2 | 53.8 / 44.0 / 213.0 / 2.24 | 20.07 | 17.15 |
+| ss 1.16 V 20 C | 192.0 / 192.0 | 176.2 / 196.2 / 216.2 / 236.0 | 54.0 | 54.5 / 44.6 / 215.5 / 2.27 | 20.43 | 17.36 |
+| ff 1.20 V 27 C | 212.4 / 212.4 | 142.3 / 158.6 / 174.9 / 191.1 | 43.7 | 43.3 / 35.7 / 171.7 / 1.82 | 15.65 | 13.73 |
+| ff 1.23 V 40 C | 213.7 / 213.7 | 140.3 / 156.5 / 172.6 / 188.7 | 43.1 | 42.7 / 35.2 / 169.6 / 1.80 | 15.41 | 13.54 |
+
+   - UP and DN match at every code and corner (|DN / UP - 1| under 0.05 %).
+   - I_cp against icp_ref x MNS fingers / 8, codes 0-3: tt 1.045-1.037, ss 1.16 V 1.005-1.017, ff 1.062-1.071.
+     Trim ratios against code 2: 0.813-0.815 / 0.907-0.908 / 1 / 1.092-1.093 (finger ratios 0.810 / 0.905 / 1 / 1.095).
+   - Switch drop at code 3: 1.32-1.87 mV (worst ss 1.16 V 40 C); MSWr0 / MSWr1 carry 1/4 of the current through 1/4 of
+     the fingers, so the same drop by construction.
+   - Headroom, code 3, DN on, Vctrl 0.34 and 0.93 V (margin = V_DS - vdss, PSP model): MNS's y 0.317-0.668 V, margin
+     +0.125 V worst (ss 1.16 V 40 C, Vctrl 0.34), +0.153 V at ff 1.23 V 40 C; MNSr's yr the same within 2 mV. icp_ref
+     fingers MCPI: V_SD 0.74-0.91 V, margin +0.54 V or more. hv_ref fingers: see 0.
+   - Ratings: lv devices at most VDD (1.16 / 1.2 / 1.23 V) between any two terminals; hv at most 2.705 V (MTS_r, ff
+     1.23 V 40 C), under 3.3 V. Logs clean.
+
+3. Replica loop phase margin, schematic, Middlebrook break at MI2_r, ideal dummy buffer, code 2:
+   tools/osic-mac python3 sim/cp/osc_check.py --only-ac --corner C --vdd V --temp T --vctrl VC --bias real|ideal
+
+| corner | Vctrl | real bias, L = 4 um: A0 / f_u / PM | L = 1 um | ideal sources (schematic) |
+|---|---|---|---|---|
+| ss 1.16 V 20 C | 0.65 | 88.9 dB / 18.8 MHz / 50.5 deg | 57.7 deg | 55.7 deg |
+| ss 1.16 V 40 C | 0.65 | 87.7 dB / 15.8 MHz / 51.0 deg | 57.8 deg | 57.8 deg |
+| tt 1.20 V 27 C | 0.60 | 83.7 dB / 11.9 MHz / 63.5 deg | 77.2 deg | 82.5 deg |
+| ff 1.23 V 40 C | 0.60 | 79.4 dB / 7.5 MHz / 66.0 deg | 78.9 deg | 86.6 deg |
+
+4. Latch PFD + charge pump, tt, Vctrl 0.6 V, dt = 0, code 2 (sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov
+   --dts 0 --corners tt --vctrl 0.6 --tag realbias; sim/cp/results/cp_pfd_realbias.json; about 50 s):
+   Q -1.13 fC (ideal sources, cp_pfd_rinv0.json: -1.13 fC); t_up / t_dn 312 / 312 ps (311 / 313); gates cross 0.01 /
+   1.16-1.18 V; R bar low 209 ps (211); skew on / off -14.5 / -2.3 ps (same); x / y jump 17 / 30 mV.
+
+5. sim/cp/icp_trim.py (MNR now 2/4 um; instance line for the new ports, outputs left open): I_cp = 10 x I(MNR) =
+   180.2 uA at tt, typical resistors, 27 C (180.4 with 2/1); every corner within 0.3 uA; frequencies, Kvco and loop gain
+   unchanged; fit residual -5.8 .. +10.8 %, so the trim settings in icp_trim.txt stand. Note: the model takes I_cp as
+   10 x I(MNR); the real chain adds the mirror ratio of 2 (x1.008-1.066 over the corners now, x1.056-1.211 before).
+
+6. Start-up from 0 V, VDD and VAPWR ramped together in 10 us and 1 ms (sim/cp/cp_bias_startup.py ->
+   sim/cp/results/cp_bias_startup.txt, docs/img/cp_bias_startup.png; 5 s): tt 1.2 V 27 C, ss 1.16 V 20 C and 40 C:
+   everything ends within 0.00 % / 0.0 mV of the operating point. Logs clean.
+
+7. Benches fixed for bias_ref_b's two new ports (Xb ... vb vbb bicp bhv, outputs left open) and run once each (before
+   the 4 um change; they do not use the mirrors): icp_trim.py, cp_bias_mc.py, ref_b_corners.py --block sch,
+   ref_b_seg_null.py; buf_sweep.py, buf_verify.py and buf_check.py pass bias="ideal" to bufnet / cpnet.
+
+8. Why the replica loop lost phase margin with the 4 um mirrors (Claude, 2026-12-30, diagnosis only; scripts
+   build/scratch_cpbias/pm_diag.py -> pm_diag.txt, pm_split.py; hv mirrors 4 um in every case; Middlebrook break at
+   MI2_r as osc_check; node R / C from an AC current into each node with the loop opened by an L / C break):
+
+| case | ss 1.16 V 20 C: A0 / f_u / PM | tt: A0 / f_u / PM | R at rep, ss / tt | C at rep (1 MHz), ss / tt | rep pole, ss / tt | r_o MNSr base, ss / tt |
+|---|---|---|---|---|---|---|
+| lv 1 um | 86.3 dB / 16.8 MHz / 60.2 deg | 78.6 dB / 8.4 MHz / 78.0 deg | 134.5 / 61.2 kOhm | 57 / 103 fF | 22 / 25 MHz | 38 / 42 kOhm |
+| lv 4 um (as drawn) | 88.9 / 18.8 / 50.5 | 83.7 / 11.9 / 63.5 | 187 / 118 | 58 / 106 | 16 / 16 | 94 / 109 |
+| lv 4 um, MNSr alone 1 um (own 1 um diode, same current) | 86.3 / 16.8 / 59.0 | 78.6 / 8.4 / 77.3 | 135 / 61 | 57 / 103 | 22 / 25 | 38 / 42 |
+| lv 1 um, MNSr alone 4 um (own 4 um diode, same current) | 88.9 / 17.8 / 51.4 | 83.7 / 11.2 / 59.9 | 187 / 118 | 58 / 107 | 14 / 13 | 94 / 109 |
+
+   - It is MNSr's r_o alone: swapping only MNSr's length (current held by an ideal copy of MNR's current) moves the
+     phase margin the whole way; MNS / MNR's length does nothing to it. The hypothesis holds.
+   - rep, xr and yr (the replica stack: MPSr, MPUr, MNUr, MNSr) share one pole. r_o of MNSr goes 38 -> 94 kOhm (ss),
+     the resistance at rep 134.5 -> 187 kOhm (ss, +39 %) and 61 -> 118 kOhm (tt, +92 %); the capacitance at rep does
+     not change (57 / 103 fF). The pole falls 22 -> 16 MHz (ss) and 25 -> 16 MHz (tt), and the same higher resistance
+     raises the gain from pb to rep (A0 +2.6 / +5.1 dB), so f_u rises 16.8 -> 18.8 / 8.4 -> 11.9 MHz towards it.
+   - The other nodes do not move: o1_r (dominant, about 1.6 kHz, 4.5-5.5 MOhm with Cc_r), pb (about 1 kOhm closed
+     around MO_r by Cc_r), o1a_r (mirror, about 21-23 MHz), t_r (65-70 MHz).
+   - Rational fits of T(s) (3 zeros / 5 poles, 6-16 % worst error) agree: the second pole goes 7.9 -> 5.3 MHz with
+     its zero 8.2 -> 6.0 MHz (ss), and 15.5 -> 4.1 / 20.5 MHz (tt); taken as a check only.
+   - Without the ideal copy (MNSr 1 um straight on icp_ref) the replica current goes 54 -> 123 uA, so that run is not a
+     clean test (PM 78.6 deg at ss).
+
+   What-ifs, lv 4 um, one change each (osc_check --rep ..., or pm_split.py for lmir), information for Matt:
+
+| change | ss 1.16 V 20 C PM | tt PM | cost / note |
+|---|---|---|---|
+| none (as drawn) | 50.5 deg | 63.5 deg | |
+| Cc_r 20 -> 30 pF | 63.6 | 77.3 | +10 pF of MOS capacitor (about +50 % of Cc_r's area); slower replica (f_u 16.8 MHz ss) |
+| Cc_r 20 -> 40 pF | 71.8 | 87.3 | +20 pF |
+| Rz_r 1 -> 2 kOhm | 52.2 | 69.7 | the gain flattens near 1 above 20 MHz (f_u jumps to 37.6 / 25 MHz): not a clean fix |
+| Cc_r 30 pF + Rz_r 2 kOhm | 54.9 | 73.6 | same flattening |
+| MS_r 200 -> 300 uA | 56.1 | 68.6 | +100 uA from VAPWR (+0.33 mW) |
+| MTS_r tail 2 -> 4 uA | 46.8 | 58.4 | worse (more first-stage gm, higher f_u) |
+| all lv mirrors 2 um | 55.4 | 70.8 | mirror error not measured at 2 um (between the 1 um and 4 um rows) |
+| all lv mirrors 1.5 um | 56.8 | 73.4 | same |
+   Not tried: lowering the resistance at rep on purpose (a resistor or a diode load across the stack costs replica
+   accuracy), or a smaller MPSr / MNSr scale. A0 above is the loop gain at 1 kHz (o1_r's pole sits at about 1.6 kHz).
+
+9. Cc_r 20 -> 30 pF (Matt, 2026-12-30), Rz_r 1 kOhm, everything else as drawn with the 4 um mirrors (cplib P repamp
+   cc, xschem charge_pump.sch Cc_r 30p). check.py ALL PASS, mutants DIFFER; sim_check cp identical (UP 196.699, DN
+   196.672 uA: the DC point does not depend on Cc_r).
+
+| corner | Vctrl | Cc_r 20 pF: A0 / f_u / PM | Cc_r 30 pF: A0 / f_u / PM |
+|---|---|---|---|
+| ss 1.16 V 20 C | 0.65 | 88.9 dB / 18.8 MHz / 50.5 deg | 85.3 dB / 16.8 MHz / 63.6 deg |
+| ss 1.16 V 40 C | 0.65 | 87.7 dB / 15.8 MHz / 51.0 deg | 84.2 dB / 14.1 MHz / 64.5 deg |
+| tt 1.20 V 27 C | 0.60 | 83.7 dB / 11.9 MHz / 63.5 deg | 80.2 dB / 10.0 MHz / 77.3 deg |
+| ff 1.23 V 40 C | 0.60 | 79.4 dB / 7.5 MHz / 66.0 deg | 75.9 dB / 5.6 MHz / 77.6 deg |
+   (A0 is the gain at 1 kHz, above o1_r's pole, so it falls with Cc_r.) Worst 63.6 deg, above the 57.7 deg of the 1 um
+   mirrors with 20 pF. cp_pfd realbias at tt: Q -1.13 fC, t_up / t_dn 312 / 312 ps, x / y jump 17 / 30 mV (unchanged).
+   Start-up (tt, ss 1.16 V 20 / 40 C, 10 us and 1 ms ramps): all end at the operating point (0.00 %), logs clean.
+   Layout: the cc_r cell (layout/, 20 pF) needs 30 pF at the relayout; until then the extracted runs that use it
+   (osc_check --ccr-pex / --ccr-mos, lock.py's pex path) model 20 pF and are stale.

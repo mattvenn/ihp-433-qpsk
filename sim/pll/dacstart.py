@@ -27,7 +27,7 @@ Vdd vdd 0 {vdd}
 Vc vctrl 0 {vctrl}
 Vvg vg 0 {vg}
 xfine vctrl vg vdd 0 fine_leg
-xbias vdd 0 vb vbb bias_ref_b
+xbias vdd 0 vb vbb icp_ref hv_ref bias_ref_b
 xdac vb vbb {bn} {bb} vg 0 coarse_dac
 .control
 op

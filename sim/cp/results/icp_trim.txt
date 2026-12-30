@@ -1,0 +1,23 @@
+Loop gain against a start-up frequency reading (sim/cp/icp_trim.py, 2026-12-30): code 29, Vctrl held 0.64 V, 27 C, 1.2 V; I_cp = 9 + 9 bias B fingers into MNR (8), x10; Kvco = fine-leg gm x ring MHz/uA (ss 5.80 / tt 6.15 / ff 6.55)
+| MOS | resistors | ring at the fixed code | f / f(tt, typ) | I_cp | fine gm | Kvco | loop gain / tt typ |
+|---|---|---|---|---|---|---|---|
+| ss | res_bcs | 2152 MHz | 1.091 | 248.8 uA | 7.42 uA/V | 43.1 MHz/V | 1.372 |
+| ss | res_typ | 1939 MHz | 0.983 | 204.3 uA | 6.74 uA/V | 39.1 MHz/V | 1.024 |
+| ss | res_wcs | 1720 MHz | 0.872 | 169.4 uA | 6.11 uA/V | 35.5 MHz/V | 0.769 |
+| tt | res_bcs | 2239 MHz | 1.135 | 220.5 uA | 7.75 uA/V | 47.6 MHz/V | 1.346 |
+| tt | res_typ | 1972 MHz | 1.000 | 180.2 uA | 7.04 uA/V | 43.3 MHz/V | 1.000 |
+| tt | res_wcs | 1743 MHz | 0.884 | 148.7 uA | 6.39 uA/V | 39.3 MHz/V | 0.749 |
+| ff | res_bcs | 2264 MHz | 1.148 | 192.7 uA | 8.11 uA/V | 53.1 MHz/V | 1.312 |
+| ff | res_typ | 1984 MHz | 1.006 | 156.4 uA | 7.39 uA/V | 48.4 MHz/V | 0.970 |
+| ff | res_wcs | 1744 MHz | 0.885 | 128.2 uA | 6.71 uA/V | 44.0 MHz/V | 0.722 |
+fit: loop gain = (f / f_tt)^2.33 x 1.011; residual -5.8 .. +10.8 % (what a trim chosen from the reading leaves, before trim steps and mismatch)
+
+Trim from the reading (geometric settings over the predicted range, the nearest chosen per chip; before mismatch):
+no trim 0.72 .. 1.37; 2 bits (x0.72 0.89 1.10 1.36) -> 0.86 .. 1.22 (-14 / +22 %); 3 bits (x0.72 .. 1.36 in 8 steps)
+-> 0.92 .. 1.08 (+-8 %). The residual of the prediction (-6 .. +11 %) is mostly the MOS corner at the low-resistor end.
+
+Correction (2026-12-30, later): the loop filter's R is rppd too (0.5 um wide: res_bcs 53.2, typ 62.6, res_wcs 73.1 kOhm
+for the same geometry, -15 / +17 %), and near crossover the bandwidth goes as I_cp x R_lf x Kvco, so it partly cancels.
+Bandwidth (phase margin 60.0 deg at every corner) with R_lf at the same corner: untrimmed 0.84 .. 1.17 MHz;
+BW ~ f^1.08, residual -3.9 .. +5.9 %; trim 1 bit 0.85 .. 1.16, 2 bits (x0.86 0.95 1.05 1.16) 0.93 .. 1.11,
+3 bits (x0.86 .. 1.16) 0.95 .. 1.06 MHz. Mismatch (about +-5 % 3 sigma in I_cp) comes on top.

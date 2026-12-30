@@ -1,0 +1,20 @@
+main         Q per cycle (pC): clk 10.54, mod6 6.95, cnta 1.24, sum 18.73; I avg 468 uA; peak (5 ps) 46.7 mA
+             harmonics aligned (uA): 460, 903, 442, 876; random phases, median: 299, 636, 284, 602
+cg           Q per cycle (pC): clk 2.04, mod6 7.09, cnta 0.00, sum 9.13; I avg 228 uA; peak (5 ps) 16.6 mA
+             harmonics aligned (uA): 268, 444, 252, 418; random phases, median: 254, 361, 238, 332
+wrote sim/supply/results/dig_charge_hard_main.npz
+cg           Q per cycle (pC): clk 2.04, mod6 7.09, cnta 0.00, sum 9.13; I avg 228 uA; peak (5 ps) 16.6 mA
+             harmonics aligned (uA): 268, 444, 252, 418; random phases, median: 254, 361, 238, 332
+cg           Q per cycle (pC): clk 2.04, mod6 7.09, cnta 0.00, sum 9.13; I avg 228 uA; peak (5 ps) 16.6 mA
+             harmonics aligned (uA): 268, 444, 252, 418; random phases, median: 254, 361, 238, 332
+wrote sim/supply/results/dig_charge_hard_cg.npz
+leancts      Q per cycle (pC): clk 7.03, mod6 6.87, cnta 0.71, sum 14.61; I avg 365 uA; peak (5 ps) 31.2 mA
+             harmonics aligned (uA): 446, 710, 429, 682; random phases, median: 300, 492, 285, 458
+cg_leancts   Q per cycle (pC): clk 0.96, mod6 6.96, cnta 0.00, sum 7.92; I avg 198 uA; peak (5 ps) 13.4 mA
+             harmonics aligned (uA): 267, 384, 252, 358; random phases, median: 254, 342, 238, 315
+wrote sim/supply/results/dig_charge_hard_leancts.npz
+cg_leancts   Q per cycle (pC): clk 0.96, mod6 6.96, cnta 0.00, sum 7.92; I avg 198 uA; peak (5 ps) 13.4 mA
+             harmonics aligned (uA): 267, 384, 252, 358; random phases, median: 254, 342, 238, 315
+cg_leancts   Q per cycle (pC): clk 0.96, mod6 6.96, cnta 0.00, sum 7.92; I avg 198 uA; peak (5 ps) 13.4 mA
+             harmonics aligned (uA): 267, 384, 252, 358; random phases, median: 254, 342, 238, 315
+wrote sim/supply/results/dig_charge_hard_cg_leancts.npz

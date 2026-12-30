@@ -15,14 +15,14 @@ proc to_cells {lib} {
 
 # 1. the counter alone (its clock mux cell included)
 read_liberty -lib $lib
-read_verilog -sv verilog/rtl/freq_cnt.v verilog/rtl/cnt_clkmux.v
+read_verilog -sv verilog/rtl/freq_cnt.v verilog/rtl/cnt_clkmux.v verilog/rtl/pll_cg.v
 set f [open build/sta/cnt_top.v w]
 puts $f {module cnt_top (input clk, rst_n, start, input [2:0] gate_sel, input src_sel, mod1, cnt_in_b,
                 output busy, done, output [15:0] result);
-    wire src_q, cnt_clk;
+    wire src_q, cnt_off, cnt_clk;
     freq_cnt u_cnt (.clk(clk), .rst_n(rst_n), .start(start), .gate_sel(gate_sel), .src_sel(src_sel), .src_q(src_q),
-                    .busy(busy), .done(done), .result(result), .cnt_clk(cnt_clk));
-    cnt_clkmux u_mux (.a0(mod1), .a1(cnt_in_b), .s(src_q), .x(cnt_clk));
+                    .cnt_off(cnt_off), .busy(busy), .done(done), .result(result), .cnt_clk(cnt_clk));
+    cnt_clkmux u_mux (.a0(mod1), .a1(cnt_in_b), .s(src_q), .off(cnt_off), .x(cnt_clk));
 endmodule}
 close $f
 read_verilog -sv build/sta/cnt_top.v
@@ -34,7 +34,7 @@ tee -o build/sta/syn_cnt_stat.txt stat -liberty $lib
 # 2. the whole digital part, flat
 design -reset
 read_liberty -lib $lib
-read_verilog -sv verilog/rtl/spi/reclocking.sv verilog/rtl/spi/synchronizer.sv verilog/rtl/spi/rising_edge_detector.sv verilog/rtl/spi/falling_edge_detector.sv verilog/rtl/spi/spi_reg.sv verilog/rtl/pll_regs.v verilog/rtl/sd_xfer.v verilog/rtl/sd_mash111.v verilog/rtl/sd_clkgen.v verilog/rtl/freq_cnt.v verilog/rtl/cnt_clkmux.v verilog/rtl/pll_digital.v
+read_verilog -sv verilog/rtl/spi/reclocking.sv verilog/rtl/spi/synchronizer.sv verilog/rtl/spi/rising_edge_detector.sv verilog/rtl/spi/falling_edge_detector.sv verilog/rtl/spi/spi_reg.sv verilog/rtl/pll_regs.v verilog/rtl/sd_xfer.v verilog/rtl/sd_mash111.v verilog/rtl/sd_clkgen.v verilog/rtl/freq_cnt.v verilog/rtl/cnt_clkmux.v verilog/rtl/pll_cg.v verilog/rtl/pll_digital.v
 hierarchy -check -top pll_digital
 synth -top pll_digital -flatten
 to_cells $lib

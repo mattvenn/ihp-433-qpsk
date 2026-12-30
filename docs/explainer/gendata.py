@@ -208,6 +208,9 @@ IMAGES = {
     'sch_quad_ff': 'docs/img/xschem/quad_ff.png',
     'sch_pll_top': 'docs/img/xschem/pll_top.png',
     'sch_ref_buf': 'docs/img/xschem/ref_buf.png',
+    'sch_pfd': 'docs/img/xschem/pfd.png',
+    'pexlock_summary': 'docs/img/pexlock_summary.png',
+    'pexlock_ring_pn': 'docs/img/pexlock_ring_pn.png',
 }
 
 
@@ -241,7 +244,7 @@ def picture(rel, width=1100, keep=False):
         return {'b': base64.b64encode(raw).decode(), 'w': w, 'h': h, 'm': 'image/png'}
 
 
-# ------------------------------------------------------------------ block layouts (first cuts by AI, 2026-12-29)
+# ------------------------------------------------------------------ block layouts (by AI: first cuts 2026-12-29, five relaid out 2026-12-30, cc_r 2026-12-30)
 def layouts():
     """Each block's bounding box (µm) and its top-down render, from docs/img/gen_block_layouts.py (run in the container)."""
     p = path('docs/img/layout_blocks.json')

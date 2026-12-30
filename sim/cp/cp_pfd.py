@@ -88,15 +88,15 @@ NODE = lambda n: XP.get(n, n)
 
 
 def pex_dut():
-    """The extracted PFD + charge pump and what the layout leaves outside (ideal current sources, Cc_r)."""
+    """The extracted PFD + charge pump and what the layout leaves outside (bias B as the schematic bench, the trim bits, Cc_r)."""
     if A.pex == "sep":
         s = open(os.path.join(PEXDIR, "pfd.spice")).read()
         s += "Xpfd ref div up upb dn dnb vdd 0 pfd\n.ic v(xpfd.lqu)=0 v(xpfd.lqbu)=1.2 v(xpfd.lqd)=0 v(xpfd.lqbd)=1.2\n"
         return s + pexnet()
     s = ".lib cornerRES.lib res_typ\n" + float_ties(open(os.path.join(PEXDIR, "pfd_cp.spice")).read())
-    s += "Xpc ref div vctrl vdd vapwr 0 nb tb sb tb_r sb_r cz_r pb pfd_cp\n"
+    s += "Xpc ref div vctrl vdd vapwr 0 icp_ref hv_ref icp_trim0 icp_trim1 cz_r pb pfd_cp\n"   # relayout 2026-12-30: real bias
     s += ".ic v(xpc.lqu)=0 v(xpc.lqbu)=1.2 v(xpc.lqd)=0 v(xpc.lqbd)=1.2\n"
-    tail = pexnet().split("Xcp ", 1)[1].split("\n", 1)[1]          # the ideal sources and Cc_r
+    tail = pexnet().split("Xcp ", 1)[1].split("\n", 1)[1]          # bias B (bench copy), the trim (code 2) and Cc_r
     return s + tail
 
 

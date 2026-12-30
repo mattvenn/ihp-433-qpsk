@@ -21,13 +21,16 @@ from pfdcp_lib import Block, G   # noqa: E402
 import pfd as P                   # noqa: E402
 import charge_pump as CP          # noqa: E402
 
-REF_PORTS = ['ref', 'div', 'vctrl', 'vdd', 'vapwr', 'vss', 'nb', 'tb', 'sb', 'tb_r', 'sb_r', 'cz_r', 'pb']
+REF_PORTS = ['ref', 'div', 'vctrl', 'vdd', 'vapwr', 'vss', 'icp_ref', 'hv_ref', 'icp_trim0', 'icp_trim1', 'cz_r', 'pb']
 
 
 def build(b):
-    # charge pump: its switch rows' middle (gate rows dn 55 / up 77 for j0 = 8) level with the PFD's reset row
+    # charge pump: its switch rows' middle (between the dn and up gate rows) level with the PFD's reset row; the rows'
+    # heights do not depend on x, so a dry run of the charge pump in a scratch block gives them (2026-12-30: the
+    # switch rows moved up above the lv mirror array)
     j0 = 8
-    jc = j0 + 58
+    Rs = CP.build_cp(Block('scratch'), i0=4, j0=j0, ports=False)
+    jc = (Rs['nsw']['gj']['dn'] + Rs['psw']['gj']['up']) // 2
     info = P.build_pfd(b, i0=4, jaxis=jc, ports=False)
     icp = info['box'][2] + 12
     R = CP.build_cp(b, i0=icp, j0=j0, ports='noswitch')
@@ -40,7 +43,7 @@ def write_ref(path):
     cp = open('layout/ref/charge_pump.spice').read()
     top = (f".subckt pfd_cp {' '.join(REF_PORTS)}\n"
            "Xpfd ref div up upb dn dnb vdd vss pfd\n"
-           "Xcp up upb dn dnb vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb charge_pump\n.ends\n")
+           "Xcp up upb dn dnb vctrl vdd vapwr vss icp_ref hv_ref icp_trim0 icp_trim1 cz_r pb charge_pump\n.ends\n")
     hdr = "* pfd_cp: LVS reference = layout/ref/pfd.spice + layout/ref/charge_pump.spice + this top cell\n"
     open(path, 'w').write(hdr + re.sub(r"(?m)^\.end\s*$", "", pf) + "\n" + re.sub(r"(?m)^\.end\s*$", "", cp)
                           + "\n" + top + ".end\n")

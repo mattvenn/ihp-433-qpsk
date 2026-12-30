@@ -40,11 +40,11 @@ def tran(p, c, v, vc):
     wu, wd = ([TRST + max(s * d, 0) * 1e-9 for d in SEQ] for s in (1, -1))
     m = "".join(f'meas tran q integ i(Vc) from={k*T+4e-9} to={(k+1)*T+4e-9}\necho "C{k}_ $&q"\n' for k in range(len(SEQ)))
     return f"""* tran
-{head(c, v, vc)}{bufnet(p)}Vup up 0 {pwl(0, v, wu)}
+{head(c, v, vc)}{bufnet(p, bias="ideal")}Vup up 0 {pwl(0, v, wu)}
 Vupb upb 0 {pwl(v, 0, wu)}
 Vdn dn 0 {pwl(0, v, wd)}
 Vdnb dnb 0 {pwl(v, 0, wd)}
-{cpnet(None, replica="real")}.nodeset v(pb)={v-0.5}
+{cpnet(dict(bias="ideal"), replica="real")}.nodeset v(pb)={v-0.5}
 .options method=gear reltol=1e-4 abstol=1e-13 chgtol=1e-17
 .control
 tran 5p {len(SEQ)*T+5e-9} 0 10p
@@ -60,7 +60,7 @@ Csw dummy 0 50f
 Lb dummy fb 1G
 Cb fb acs 1
 Vac acs 0 dc 0 ac 1
-{bufnet(p, inn='fb')}.control
+{bufnet(p, inn='fb', bias="ideal")}.control
 ac dec 40 1e3 1e10
 let t = -v(dummy)/v(fb)
 wrdata {n}.dat mag(t) ph(t)

@@ -1,0 +1,14 @@
+On-resistance of Tiny Tapeout's VDPWR power gate on IHP SG13CMOS5L: the switch PMOS of tt_pg_1v5_hp_2 (W 4462.5 /
+L 0.13 um, 595 fingers) and tt_pg_1v5_ll_2 (3922.5 / 0.2 um, 523 fingers), sizes from the schematics on the
+tt-multiplexer branch dev-ihp-sg13cmos5l (pg/ihp-sg13cmos5l/*/xschem). Device only: the gate's own metal is not
+included. Gate at 0 V, source at VDD, 3 mA drawn from the drain (the PLL's order of current). Written by Claude (2026-12-30).
+    tools/osic-mac python3 sim/supply/pg_ron.py > sim/supply/results/pg_ron.txt
+
+
+gate   corner         R on (ohm)
+hp_2   ss 1.16 V 40 C        0.562
+hp_2   tt 1.20 V 27 C        0.455
+hp_2   ff 1.23 V 20 C        0.352
+ll_2   ss 1.16 V 40 C        0.957
+ll_2   tt 1.20 V 27 C        0.819
+ll_2   ff 1.23 V 20 C        0.691

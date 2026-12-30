@@ -8,7 +8,8 @@ cell it instantiates, read in that deck; schematic sheets get the label of the e
 (element name, pin). Checks:
   1. every top-level net joins the same set of labels in both decks (no port floating, no two nets merged, nothing
      moved), apart from the nets the extraction makes internal (the PFD-to-switch wires inside pfd_cp);
-  2. the extraction's extra ports (the charge pump's bias and Cc_r nodes) carry exactly the sheet's ideal parts, with
+  2. the extraction's extra ports (the charge pump's Cc_r nodes; its bias sources until 2026-12-30) carry exactly the sheet's ideal parts (Cc_r
+     as the extracted cc_r cell since 2026-12-30: its instance is checked, then compared as the ideal part), with
      the same names, values and pins, and those parts' other pins on the nets the sheet puts them on;
   3. device lines per extracted cell equal those in layout/pex/<cell>.spice, capacitors too;
   4. no two subckt names alike in the deck and the standard-cell library (ngspice ignores case);
@@ -104,6 +105,19 @@ def body_nodes(body):
 
 def check(sch_txt, pex_txt):
     errs, rep = [], []
+    # Cc_r as the extracted cell cc_r (2026-12-30): check its instance, then compare it as the sheet's ideal Cc_r
+    xl = [ln for ln in pex_txt.splitlines() if ln.startswith("Xccr ")]
+    if xl:
+        t = xl[0].split()
+        ports = re.search(r"^\.subckt pex_cc_r (.*)$", pex_txt, re.M).group(1).split()
+        pin = dict(zip(ports, t[1:-1]))
+        if ports != ["cz_r", "pb", "vss"] or t[-1] != "pex_cc_r" or len(t) != 5:
+            errs.append(f"Xccr: ports {ports}, line {t}")
+        elif pin["vss"] != "0":
+            errs.append(f"Xccr: vss pin on {pin['vss']}, not 0")
+        val = re.search(r"^Cc_r\s+\S+\s+\S+\s+(\S+)", re.search(r"^\.subckt charge_pump\b.*?^\.ends", sch_txt, re.M | re.S).group(0), re.M).group(1)
+        pex_txt = pex_txt.replace(xl[0], f"Cc_r {pin.get('cz_r')} {pin.get('pb')} {val}", 1)
+        rep.append(f"Cc_r: the extracted cc_r cell ({xl[0]}), compared as Cc_r {pin.get('cz_r')} {pin.get('pb')} {val}")
     ss, st, _ = parse(sch_txt)
     ps, pt, pnames = parse(pex_txt)
     S, Si = netmap(ss, st)
@@ -124,6 +138,8 @@ def check(sch_txt, pex_txt):
             sheet_ports.setdefault(g, set()).update(ss[sheet]["ports"])
     ideal_names = set()
     for g, pc in pex_cells.items():
+        if g == "cc_r":    # stands in for the sheet's Cc_r, checked above
+            continue
         for p in ps[pc]["ports"]:
             if p in sheet_ports.get(g, set()):
                 continue
@@ -238,13 +254,27 @@ def mutants(pex_txt):
     out.append(("ring_dac: ck and ck4 swapped", sub(lambda s: s.startswith("xrd "), lambda s: swap(s, "ck", "ck4"))))
     out.append(("pfd_cp: ref and div swapped", sub(lambda s: s.startswith("xpc "), lambda s: swap(s, "ref", "mo1buf"))))
     out.append(("bias_b: vb and vbb swapped", sub(lambda s: s.startswith("xbias "), lambda s: swap(s, "vb", "vbb"))))
-    out.append(("pfd_cp: tb and sb swapped", sub(lambda s: s.startswith("xpc "), lambda s: swap(s, "cp_tb", "cp_sb"))))
+    # since the relayout of 2026-12-30 the charge pump's bias comes from bias B (icp_ref, hv_ref) and its trim bits are
+    # ports (tied to code 2 at the top: icp_trim0 on 0, icp_trim1 on vdd)
+    out.append(("pfd_cp: icp_ref and hv_ref swapped", sub(lambda s: s.startswith("xpc "), lambda s: swap(s, "icp_ref", "hv_ref"))))
+    out.append(("bias_b: icp_ref and hv_ref swapped", sub(lambda s: s.startswith("xbias "), lambda s: swap(s, "icp_ref", "hv_ref"))))
+    pc = re.search(r"^\.subckt pex_pfd_cp (.*)$", pex_txt, re.M).group(1).split()
+    def swap_ports(ln, a, b_):
+        t = ln.split(); i, j = 1 + pc.index(a), 1 + pc.index(b_); t[i], t[j] = t[j], t[i]; return " ".join(t)
+    out.append(("pfd_cp: icp_trim0 and icp_trim1 swapped (trim code 2 -> 1)",
+                sub(lambda s: s.startswith("xpc "), lambda s: swap_ports(s, "icp_trim0", "icp_trim1"))))
     out.append(("loop_filter: vctrl on its own net (floating)", sub(lambda s: s.startswith("xlf "), lambda s: s.replace(" vctrl ", " vctrl_x ", 1))))
     out.append(("fine_leg: vg merged into vctrl", sub(lambda s: s.startswith("xfine "), lambda s: s.replace(" vg ", " vctrl ", 1))))
     out.append(("ring_dac: port order of the subckt line (vb, vbb) swapped",
                 sub(lambda s: s.startswith(".subckt pex_ring_dac"), lambda s: swap(s, "vb", "vbb"))))
     out.append(("divider: p4 and p5 swapped", sub(lambda s: s.startswith("xdiv "), lambda s: swap(s, "p4", "p5"))))
-    out.append(("Cc_r moved to cz_r-vss", sub(lambda s: s.startswith("Cc_r "), lambda s: s.replace(" cp_pb ", " 0 "))))
+    if any(ln.startswith("Xccr ") for ln in L):
+        out.append(("cc_r: pb pin moved to vss", sub(lambda s: s.startswith("Xccr "), lambda s: s.replace(" cp_pb ", " 0 "))))
+        out.append(("cc_r: cz_r and pb swapped", sub(lambda s: s.startswith("Xccr "), lambda s: swap(s, "cp_cz_r", "cp_pb"))))
+        out.append(("cc_r: vss pin on cp_pb", sub(lambda s: s.startswith("Xccr "), lambda s: s.replace(" 0 pex_cc_r", " cp_pb pex_cc_r"))))
+        out.append(("cc_r: one device line removed", sub(lambda s: s.startswith("X1 cz_r pb cz_r vss"), lambda s: "* " + s)))
+    else:
+        out.append(("Cc_r moved to cz_r-vss", sub(lambda s: s.startswith("Cc_r "), lambda s: s.replace(" cp_pb ", " 0 "))))
     out.append(("ring_dac: one device line removed", sub(lambda s: re.match(r"X\d+ vg vbbf vss vss sg13_lv_nmos", s) is not None, lambda s: "* " + s)))
     return out
 

@@ -1,0 +1,77 @@
+Ripple on the ring oscillator's supply from our own switching blocks, through a lumped model of the power delivery
+network (PDN), and the spurs it makes at the 433.92 MHz carrier. Written by Claude (2026-12-30).
+
+PDN parameters (per rail unless stated):
+  R_REG         0.02       board regulator output resistance at 25-100 MHz, behind its decoupling (assumed)
+  C_BULK        1e-05      board bulk capacitor (assumed)
+  C_BOARD       1e-07      board ceramic at the chip (assumed); ESR 20 mOhm, ESL 0.5 nH
+  L_PKG         1e-09      board trace + bond wires per rail: 2 pads in parallel of about 1.5 nH each, + 0.25 nH trace (assumed; QFN)
+  R_PKG         0.05       bond wires per rail, 2 in parallel (assumed)
+  R_CHIP        0.3        chip-level grid from the pads to our tile per rail: 30 um TopMetal1 core ring + 12 um stripes, 18 mOhm/sq (estimate)
+  C_CHIP        1e-09      VDPWR-VGND capacitance of the whole chip before the gates: TT controller, muxes, fill (assumed; unpowered projects are behind their gates)
+  R_GATE        0.455      tt_pg_1v5_hp_2 switch PMOS, tt 1.2 V 27 C (sim/supply/results/pg_ron.txt); ll_2: 0.82
+  R_GATE_M      0.05       the gate's own metal (assumed)
+  R_TM1         0.08       TopMetal1 stripes over the project to the crossing nearest the blocks per rail: about 4 stripes 12 um wide, 18 mOhm/sq, half the 404 um width
+  C_PROJ        2e-11      our project's own VDD-VSS capacitance at the shared point: cell and device junctions (estimate)
+  R_SHARED      0.5        case a: shared Metal4 strap per rail from the TopMetal1 crossing to the branch (2.4-5 um strap, 88 mOhm/sq, 15-30 um)
+  R_RING_TRUNK  1          the ring's own trunk per rail (Metal4, about 30 um of 2.4 um)
+  R_DIG_TRUNK   1          the digital's own trunk per rail
+
+Source current harmonics (uA, amplitude):
+  source                         25 MHz     50 MHz     75 MHz    100 MHz
+  digital (aligned edges)         254.5      513.9      237.8      474.6
+  digital (median phases)         185.7      353.8      180.8      321.7
+  divider                          21.5       26.4       29.5       33.2
+  pfd                              51.4       57.1       51.1       56.3
+  ref_buf                           0.4        2.3        0.4        2.3
+  all, worst (magnitudes)         327.8      599.7      318.7      566.4
+  all, typical (rss)              193.9      359.4      190.2      328.3
+  (the transistor blocks are taken at the same point as the digital in every case: in b-d they keep their own
+   straps too, so their share crosses only the shared impedance)
+
+DC loop resistance regulator -> stripes: 1.39 ohm with these values; TT's figure (0.1 V at 20 mA) is 5 ohm: the '5 ohm' rows set R_CHIP = 2.11 ohm per rail.
+
+Shared impedance |Z| (ohm) and ripple at the ring (uV, amplitude), worst / typical source sum:
+  case                                        |Z| 25    |Z| 50    |Z| 75   |Z| 100            V 25 MHz          V 50 MHz          V 75 MHz         V 100 MHz
+  a shared strap pair                          2.467     2.847     3.869     5.174        809 /    478     1707 /   1023     1233 /    736     2931 /   1699
+  b separate straps / ring trunk               1.475     1.882     2.897     4.210        484 /    286     1129 /    676      923 /    551     2385 /   1382
+  c b + 100 pF at the ring                     1.474     1.878     2.884     4.178        483 /    286     1126 /    675      919 /    548     2366 /   1371
+  c b + 1 nF at the ring                       1.407     1.593     2.108     2.622        461 /    273      956 /    573      672 /    401     1485 /    861
+  d b + digital RC feed 100 ohm, 200 pF        0.439     0.290     0.300     0.327        220 /    116      311 /    157      306 /    179      542 /    295
+  d b + digital RC feed 200 ohm, 300 pF        0.154     0.099     0.101     0.111        147 /     87      212 /    124      259 /    172      439 /    278
+  b b, project clock gated (idle regs)         1.475     1.882     2.897     4.210        375 /    264      679 /    474      734 /    503     1429 /    962
+  a a, TT's 5 ohm PDN figure                   5.187     4.016     3.204     2.701       1700 /   1006     2408 /   1443     1021 /    609     1530 /    887
+  b b, TT's 5 ohm PDN figure                   4.278     3.223     2.466     1.973       1403 /    829     1933 /   1158      786 /    469     1117 /    648
+  d d 200 ohm 300 pF, TT's 5 ohm figure        0.447     0.169     0.086     0.052        427 /    253      363 /    212      220 /    146      206 /    130
+
+Spurs at the carrier (dBc), worst / typical, and the margin to the ETSI limit at +5 dBm (dB, the tighter side: -36 dBm, or -54 dBm where carrier +/- f falls in a broadcast band):
+  limits: +/-25 MHz: -36, -36 dBm (lower, upper), +/-50 MHz: -36, -54 dBm (lower, upper), +/-75 MHz: -36, -54 dBm (lower, upper), +/-100 MHz: -36, -54 dBm (lower, upper)
+  case                                            25 MHz dBc        50 MHz dBc        75 MHz dBc       100 MHz dBc    margin 25   margin 50   margin 75  margin 100
+  a shared strap pair                         -52.8 /  -57.4    -52.3 /  -56.8    -58.7 /  -63.2    -53.7 /  -58.4         11.8        -6.7        -0.3        -5.3
+  b separate straps / ring trunk              -57.3 /  -61.8    -55.9 /  -60.4    -61.2 /  -65.7    -55.5 /  -60.2         16.3        -3.1         2.2        -3.5
+  c b + 100 pF at the ring                    -57.3 /  -61.8    -56.0 /  -60.4    -61.2 /  -65.7    -55.5 /  -60.3         16.3        -3.0         2.2        -3.5
+  c b + 1 nF at the ring                      -57.7 /  -62.3    -57.4 /  -61.8    -64.0 /  -68.5    -59.6 /  -64.3         16.7        -1.6         5.0         0.6
+  d b + digital RC feed 100 ohm, 200 pF       -64.1 /  -69.7    -67.1 /  -73.1    -70.8 /  -75.4    -68.3 /  -73.6         23.1         8.1        11.8         9.3
+  d b + digital RC feed 200 ohm, 300 pF       -67.6 /  -72.2    -70.5 /  -75.2    -72.3 /  -75.8    -70.2 /  -74.1         26.6        11.5        13.3        11.2
+  b b, project clock gated (idle regs)        -59.5 /  -62.5    -60.3 /  -63.5    -63.2 /  -66.5    -59.9 /  -63.4         18.5         1.3         4.2         0.9
+  a a, TT's 5 ohm PDN figure                  -46.4 /  -50.9    -49.4 /  -53.8    -60.3 /  -64.8    -59.3 /  -64.1          5.4        -9.6         1.3         0.3
+  b b, TT's 5 ohm PDN figure                  -48.0 /  -52.6    -51.3 /  -55.7    -62.6 /  -67.1    -62.0 /  -66.8          7.0        -7.7         3.6         3.0
+  d d 200 ohm 300 pF, TT's 5 ohm figure       -58.4 /  -62.9    -65.8 /  -70.5    -73.7 /  -77.2    -76.7 /  -80.7         17.4         6.8        14.7        17.7
+
+Sensitivity (case b, 25 MHz and 50 MHz worst-case ripple, uV), one parameter at a time:
+  R_GATE   0.35      ->    450 /   1069     0.96      ->    647 /   1419    (base 484 / 1129)
+  R_CHIP   0.1       ->    351 /    887     1         ->    913 /   1684    (base 484 / 1129)
+  C_CHIP   2e-10     ->    470 /    974     5e-09     ->    493 /    845    (base 484 / 1129)
+  L_PKG    5e-10     ->    464 /    941     3e-09     ->    632 /   3262    (base 484 / 1129)
+  R_PKG    0.02      ->    464 /   1094     0.2       ->    581 /   1289    (base 484 / 1129)
+  C_PROJ   5e-12     ->    483 /   1125     5e-10     ->    490 /   1191    (base 484 / 1129)
+
+Ripple allowed at the ring for 10 dB of margin to the limit at +5 dBm (uV), and the rejection a ring regulator from
+VAPWR would need against case b's worst-case VDPWR ripple if it were fed from VDPWR, or against VAPWR's own
+ripple (not modelled: the TX driver's 12 mA) if fed from VAPWR:
+    25 MHz: limit -36 dBm -> -51 dBc ->     996 uV allowed; case b gives    484 uV (met, 6.3 dB spare)
+    50 MHz: limit -54 dBm -> -69 dBc ->     251 uV allowed; case b gives   1129 uV (needs 13.1 dB)
+    75 MHz: limit -54 dBm -> -69 dBc ->     376 uV allowed; case b gives    923 uV (needs 7.8 dB)
+   100 MHz: limit -54 dBm -> -69 dBc ->     502 uV allowed; case b gives   2385 uV (needs 13.5 dB)
+
+Figure: docs/img/supply_ripple.png

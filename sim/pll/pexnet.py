@@ -6,8 +6,11 @@ Cells (schematic sheet -> extracted cell):
     ref_buf -> ref_buf          pfd + charge_pump -> pfd_cp      loop_filter -> loop_filter   fine_leg -> fine_leg
     bias_ref_b -> bias_b        ring_vco + coarse_dac -> ring_dac quad_div4 -> quad_div4      divider -> divider
 Ports are joined by name (each extraction's own .subckt order is read from the file). What the layouts leave outside
-stays ideal at the top level, taken from the schematic sheet: the charge pump's five bias current sources (I_nref,
-I_tref, I_sref, I_tref_r, I_sref_r) and its replica compensation capacitor Cc_r (20 pF, not laid out).
+stays outside the extracted cells, taken from the schematic sheet: the charge pump's replica compensation capacitor
+Cc_r, its own extracted cell cc_r (layout/pex/cc_r.spice, NMOS 360 x 10/2 um for 30 pF since the relayout of
+2026-12-30, ports cz_r pb vss) by default, or the sheet's ideal 30 pF (assemble(ccr='ideal')). Since that relayout the
+charge pump takes its bias from bias B (icp_ref, hv_ref: ports of both extractions) and its trim bits icp_trim0 / 1
+are ports; the five ideal bias sources are gone.
 Each extracted subckt is renamed pex_<cell> (no clash with the schematic names or the standard cells); every node
 that only capacitors touch (magic's resistor bodies, wells) is tied to vss through 1 TOhm so the operating point is
 not singular (as sim/cp/cplib.py float_ties).
@@ -97,9 +100,10 @@ def sch_ideal_parts(sch_netlist, sheet="charge_pump"):
     return out
 
 
-def assemble(sch_inst, sch_netlist, keep=(), sch_subs=""):
+def assemble(sch_inst, sch_netlist, keep=(), sch_subs="", ccr="pex"):
     """sch_inst: the lock bench's schematic instances [(inst, [nets], sheet)] for the sheets in SCH2PEX.
     keep: extracted cells to leave as their schematic sheets (for tests; sch_subs = the schematic subckts).
+    ccr: 'pex' puts the extracted cc_r cell in place of the sheet's ideal Cc_r; 'ideal' keeps the sheet's ideal capacitor (30 pF since 2026-12-30).
     Returns (subckt text, instance + ideal-part lines, info dict)."""
     assert all(len(CELLS[k]) == 1 for k in keep), "only single-sheet cells can be kept"
     use = [c for c in CELLS if c not in keep]
@@ -134,7 +138,18 @@ def assemble(sch_inst, sch_netlist, keep=(), sch_subs=""):
         lines.append(f"{INST[c]} {' '.join(nets)} pex_{c}")
     extra = [p for c, p in ideal]
     assert all(c == "pfd_cp" for c, p in ideal), f"unexpected extra ports {ideal}"
+    ccr_cell = None
     for name, nodes, val in (sch_ideal_parts(sch_netlist) if "pfd_cp" in use else []):
+        if name == "Cc_r" and ccr == "pex":
+            ccr_cell = load_cell("cc_r")
+            cp = dict(zip(nodes, ("cz_r", "pb")))          # sheet: Cc_r cz_r pb 30p
+            assert sorted(cp.values()) == ["cz_r", "pb"], f"Cc_r nodes {nodes}"
+            by = {v: k for k, v in cp.items()}
+            pn = {"cz_r": IDEAL_PREFIX + by["cz_r"] if by["cz_r"] in extra else net["pfd_cp"][by["cz_r"]],
+                  "pb": IDEAL_PREFIX + by["pb"] if by["pb"] in extra else net["pfd_cp"][by["pb"]],
+                  "vss": net["pfd_cp"]["vss"]}
+            lines.append(f"Xccr {' '.join(pn[p] for p in ccr_cell['ports'])} pex_cc_r")
+            continue
         nn = []
         for n in nodes:
             if n in extra:
@@ -145,10 +160,13 @@ def assemble(sch_inst, sch_netlist, keep=(), sch_subs=""):
                 raise ValueError(f"{name}: node {n} neither a cell port nor a sheet port")
         lines.append(f"{name} {' '.join(nn)} {val}")
     used = {IDEAL_PREFIX + p for p in extra}
-    tied = {n for ln in lines if ln[0] in "IC" for n in ln.split()[1:3]}
+    tied = {n for ln in lines if ln[0] in "IC" or ln.startswith("Xccr ") for n in ln.split()[1:3]}
     assert used <= tied, f"extra ports with nothing on them: {sorted(used - tied)}"
-    subs = "\n".join(cells[c]["text"] for c in use) + ("\n" + sch_subs if keep else "")
-    info = dict(cells=cells, ideal=ideal, net=net)
+    subs = "\n".join(cells[c]["text"] for c in use) + ("\n" + ccr_cell["text"] if ccr_cell else "") \
+        + ("\n" + sch_subs if keep else "")
+    if ccr_cell:
+        cells = dict(cells, cc_r=ccr_cell)
+    info = dict(cells=cells, ideal=ideal, net=net, ccr=ccr if ccr_cell else "ideal")
     return subs, "\n".join(lines), info
 
 
@@ -182,7 +200,7 @@ Vdd vdd 0 {vdd}
 Vc vctrl 0 {vctrl}
 Vvg vg 0 {vg}
 xfine vctrl vg vdd 0 pex_fine_leg
-xbias vdd 0 vb vbb pex_bias_b
+xbias vdd 0 vb vbb icp_ref hv_ref pex_bias_b
 xrd vg ck ck4 vdd 0 vb vbb {bn} {bb} pex_ring_dac
 .control
 op
@@ -192,7 +210,7 @@ echo "DACSTART $&v(xrd.vbf) $&v(xrd.vbbf) $&i(vvg)"
 """
     # port order check: the instance above assumes these extracted port lists
     assert subckt_ports(subs, "pex_ring_dac") == "vg ck ck4 vdd vss vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5".split()
-    assert subckt_ports(subs, "pex_bias_b") == "vdd vss vb vbb".split()
+    assert subckt_ports(subs, "pex_bias_b") == "vdd vss vb vbb icp_ref hv_ref".split()   # charge-pump outputs since 2026-12-30
     assert subckt_ports(subs, "pex_fine_leg") == "vctrl vg vdd vss".split()
     log = run(bdir, [(name, deck)])[name]
     m = re.search(r"DACSTART\s+(\S+)\s+(\S+)\s+(\S+)", log)

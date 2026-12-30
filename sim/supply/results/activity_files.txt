@@ -1,0 +1,19 @@
+Locked-state switching activity of pll_digital (the operating state in TX / RX), written by Claude (2026-12-30).
+
+Test: sim/supply/tb/test_power.py, test "locked": project clock 25 MHz (40 ns); mod6 once per division with the period
+set by the sigma-delta's own output, (64 + p) ring cycles of 1/1735.68 MHz; mod1 a 2-ring-cycle pulse 0.45 of a
+division after mod6; reset word (nint 69, frac 27997 = 0x6D5D), third order (CTRL = 0x00); SPI idle (CS_n high, SCK
+low, MOSI low); frequency counter idle (its counted clock mod1 still runs into the counter side's flip-flops);
+cnt_in_b = 0. Reset released at 0.5 us.
+
+Files:
+  sim/supply/locked_rtl.vcd  RTL (Verilator, sim/supply/tb/Makefile.rtl), 0 - 42.12 us, every RTL signal: register
+                             names match a synthesised / hardened netlist's flip-flop outputs. Use the window after
+                             about 2 us (reset and start-up before that).
+                             Made by: tools/osic-mac bash -c 'cd sim/supply/tb && make -f Makefile.rtl COCOTB_TEST_FILTER=locked'
+                             (the VCD comes out as sim/supply/tb/dump.vcd)
+  sim/supply/locked_gl.vcd   gate level (Icarus) of this folder's own synthesis (build/supply/pll_digital_gl.v, net
+                             names n<k>_ / instances c<k>_ renamed by sim/supply/syn_dig.tcl), 2.0 - 42.12 us; only
+                             matches that netlist. Made by: tools/osic-mac bash sim/supply/run_power.sh
+Power from these: sim/supply/results/dig_charge.txt (OpenSTA read_vcd, typical library with the double-counted
+internal_power groups removed, sim/supply/lib_nodefault.py).

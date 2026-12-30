@@ -22,10 +22,10 @@ def pll_top():
         return b
     xref = blk('xref', 'ref_buf.sym', 300, -20, {'vdd': 'vdd', 'vss': 'vss'})
     xpfd = blk('xpfd', 'pfd.sym', 700, 40, {'vdd': 'vdd', 'vss': 'vss'})
-    xcp = blk('xcp', 'charge_pump.sym', 1110, 40, {'vdd': 'vdd', 'vapwr': 'vapwr', 'vss': 'vss'})
+    xcp = blk('xcp', 'charge_pump.sym', 1062, 120, {'vdd': 'vdd', 'vapwr': 'vapwr', 'vss': 'vss'})
     xlf = blk('xlf', 'loop_filter.sym', 1360, 300, {'vss': 'vss'})
     xfine = blk('xfine', 'fine_leg.sym', 1610, -20, {'vdd': 'vdd', 'vss': 'vss'})
-    xbias = s.place('bias_ref_b.sym', 1500, 160, name='xbias')
+    xbias = s.place('bias_ref_b.sym', 1466, 200, name='xbias')
     s.label(xbias.pin('vdd'), 'vdd'); s.label(xbias.pin('vss'), 'vss')
     xdac = blk('xdac', 'coarse_dac.sym', 1800, 400, {'vss': 'vss'})
     xvco = blk('xvco', 'ring_vco.sym', 2200, 0, {'vdd': 'vdd', 'vss': 'vss'})
@@ -47,6 +47,14 @@ def pll_top():
     s.net('vg', (1900, -20), xdac.pin('vg'))
     s.net('vb', xbias.pin('vb'), xdac.pin('vb'))
     s.net('vbb', xbias.pin('vbb'), xdac.pin('vbb'))
+    # charge-pump bias from bias B (Matt, 2026-12-30): two bias lines, labelled at both ends
+    for n in ('icp_ref', 'hv_ref'):
+        s.label(xbias.pin(n), n, right=True)
+        s.label(xcp.pin(n), n)
+    # I_cp trim icp_trim[1:0]: tied to the reset value 2 (x1.05, 84 MNS fingers) until the digital block drives it
+    # (CTRL[6:5], STATUS "Charge-pump bias"): icp_trim1 to vdd, icp_trim0 to vss
+    s.label(xcp.pin('icp_trim1'), 'vdd')
+    s.label(xcp.pin('icp_trim0'), 'vss')
     for j in range(6):
         s.label(xdac.pin(f'b{j}'), f'coarse{j}')
         noconn(s, xdac.pin(f'bn{j}'))
@@ -86,4 +94,6 @@ def pll_top():
             'designed); divider q6; the counter input cnt_in_b (to be decided, Matt). The /4 taps i_p, q_p, i_n, q_n go to the transmitter\'s',
             'phase interpolator (not designed). PFD, charge pump and ref_buf share a dedicated VDPWR trunk with its own ground (STATUS item 10):',
             'drawn here as vdd / vss. pll_digital is the Verilog block (verilog/rtl/pll_digital.v: SPI, registers, sigma-delta, counter); its',
-            'ports here are a subset (ctrl, dbg_sel, cnt_ctrl and the debug outputs are not wired). The Tiny Tapeout wrapper is not drawn.'])
+            'ports here are a subset (ctrl, dbg_sel, cnt_ctrl and the debug outputs are not wired). The Tiny Tapeout wrapper is not drawn.',
+            'The charge pump\'s I_cp trim is tied to its reset code 2 (icp_trim1 = vdd, icp_trim0 = vss) until pll_digital drives CTRL[6:5];',
+            'icp_ref and hv_ref (bias B to the charge pump) are labelled bias lines.'])

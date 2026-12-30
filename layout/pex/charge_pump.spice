@@ -1,1085 +1,1158 @@
 * charge_pump: magic 8.3.642 (ihp-sg13g2 tech) C-only extraction of charge_pump.gds (cthresh 0); ports in charge_pump.spice order, substrate = VSS
-.subckt charge_pump up upb dn dnb vctrl vdd vapwr vss nb tb sb tb_r sb_r cz_r pb
-X0 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+.subckt charge_pump up upb dn dnb vctrl vdd vapwr vss icp_ref hv_ref icp_trim0 icp_trim1 cz_r pb
+X0 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
 X1 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X2 rep vdd yr vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X3 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X2 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.24377n ps=1.72989m w=2u l=0.13u
+X3 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
 X4 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X5 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X6 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X7 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X8 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X9 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X10 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X11 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X12 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X13 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X14 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X15 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X16 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X17 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X18 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X19 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.37024n ps=2.33337m w=2u l=1u
-X20 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X21 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X22 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X23 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X24 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X25 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X26 vdd o1_r pb vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
-X27 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X28 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X29 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X30 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X31 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X32 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X33 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X34 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X35 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X36 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X37 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X38 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X39 vss nb yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X40 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X41 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X42 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X43 rep vss xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X44 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X45 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X46 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X47 vss sb dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X48 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X49 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X50 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
-X51 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X52 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X53 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X54 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X55 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X56 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X57 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X58 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X59 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X60 dummy sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X61 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X62 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X63 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X64 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X65 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X66 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X67 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X68 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X69 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X70 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X71 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X72 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X73 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X74 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X75 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X76 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X77 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X78 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X79 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X80 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X81 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.24377n ps=1.72989m w=2u l=0.13u
-X82 vss sb sb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X83 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X5 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X6 vapwr tb t vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X7 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X8 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X9 dummy hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X10 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X11 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X12 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X13 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X14 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X15 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X16 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X17 vdd o1_r pb vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
+X18 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X19 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X20 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X21 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X22 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X23 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X24 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X25 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X26 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X27 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X28 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X29 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.9936n ps=5.39709m w=2u l=4u
+X30 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X31 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X32 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X33 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X34 ts1 icp_trim1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X35 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X36 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X37 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X38 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X39 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X40 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X41 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X42 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X43 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X44 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X45 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X46 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X47 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X48 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X49 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X50 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X51 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X52 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X53 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X54 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X55 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X56 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X57 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X58 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X59 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X60 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X61 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X62 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X63 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X64 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X65 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X66 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X67 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X68 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X69 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X70 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X71 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X72 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X73 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X74 tsr1 icp_trim1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X75 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X76 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X77 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X78 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X79 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X80 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X81 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X82 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X83 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
 X84 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X85 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X86 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X87 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X88 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X89 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X90 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X91 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
-X92 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X93 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X94 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X95 vss sb sb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X96 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X97 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X98 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X99 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X100 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X101 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X102 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X103 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X104 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X105 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X85 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X86 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X87 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X88 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X89 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X90 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X91 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X92 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X93 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X94 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
+X95 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X96 dummy hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X97 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X98 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X99 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X100 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X101 vss hv_ref dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X102 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X103 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X104 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X105 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
 X106 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X107 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X108 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X109 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X110 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X111 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
-X112 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X113 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X114 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X115 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X116 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X117 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X118 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X119 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X120 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X121 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X122 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X123 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X124 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X125 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X126 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X127 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X128 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X129 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X130 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X131 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X132 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X133 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X134 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X135 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X136 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X137 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X138 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X139 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X140 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X141 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X142 vss nb yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X143 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X144 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X145 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X146 t vctrl o1 t sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
-X147 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X148 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X149 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X150 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X151 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X152 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X153 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X154 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X155 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X156 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X157 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X158 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X159 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X160 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X161 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X162 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X163 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X164 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X165 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X166 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X167 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X168 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X169 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
-X170 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X171 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X172 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X173 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X174 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X175 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X176 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X177 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
-X178 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X179 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X180 sb sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X181 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X182 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X183 vss vss vss vss sg13_lv_nmos ad=0.85p pd=5.68u as=0 ps=0 w=2.5u l=0.13u
-X184 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X185 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X186 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X187 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X188 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X189 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X190 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X191 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X192 vss sb sb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X193 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X194 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X195 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X196 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X197 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X198 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X199 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X200 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X201 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X202 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X203 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X204 yr vdd rep vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X205 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X206 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X207 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X208 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X209 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X210 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X211 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X212 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X213 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X214 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X215 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X216 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X217 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X218 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X219 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X220 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X221 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X222 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X223 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X224 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X225 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X226 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X227 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X228 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X229 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X230 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X231 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X232 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X233 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X234 vss dummy vss vss sg13_lv_nmos ad=2.975p pd=18.18u as=0 ps=0 w=8.75u l=5u
-X235 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X236 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X237 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X238 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X239 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X240 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X241 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X242 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X243 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X244 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X245 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X246 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X247 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X248 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X107 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X108 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X109 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X110 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
+X111 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X112 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X113 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X114 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X115 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X116 vss hv_ref dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X117 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X118 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X119 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X120 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X121 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X122 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X123 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X124 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X125 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X126 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X127 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X128 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X129 vss icp_trim1 tsr1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X130 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X131 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X132 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X133 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X134 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X135 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X136 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X137 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X138 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X139 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X140 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X141 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
+X142 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
+X143 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X144 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
+X145 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X146 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X147 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X148 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X149 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X150 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X151 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X152 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X153 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X154 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X155 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X156 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X157 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X158 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X159 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X160 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X161 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X162 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X163 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X164 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X165 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X166 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X167 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X168 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X169 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X170 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X171 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X172 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X173 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X174 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X175 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X176 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X177 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X178 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X179 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X180 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X181 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X182 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X183 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X184 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X185 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X186 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X187 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X188 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X189 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
+X190 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X191 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X192 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X193 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X194 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X195 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X196 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X197 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X198 vss vss vss vss sg13_lv_nmos ad=0.85p pd=5.68u as=0 ps=0 w=2.5u l=0.13u
+X199 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X200 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X201 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X202 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X203 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X204 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
+X205 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X206 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X207 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X208 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X209 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X210 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X211 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X212 vss icp_trim0 ts0 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X213 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X214 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X215 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X216 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X217 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X218 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X219 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X220 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X221 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X222 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X223 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X224 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X225 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X226 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X227 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X228 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X229 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X230 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X231 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X232 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X233 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X234 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X235 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X236 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X237 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X238 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X239 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X240 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X241 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X242 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X243 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X244 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X245 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X246 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X247 ts1 icp_trim1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X248 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
 X249 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X250 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X251 rep vss xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X252 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X253 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X254 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X255 dummy sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X256 dummy o1 vdd vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
-X257 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X258 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X259 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X260 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X261 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X262 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X263 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X264 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X265 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X266 vss sb sb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X267 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X268 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X269 vss sb sb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X270 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X271 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X272 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X273 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X274 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X275 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X276 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X277 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X278 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X279 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X280 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X281 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X282 sb sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X283 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X284 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X285 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X286 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X287 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=1u
-X288 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X289 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X250 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X251 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X252 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X253 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X254 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X255 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X256 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X257 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X258 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
+X259 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X260 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X261 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X262 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X263 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X264 rep vdd yr vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X265 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X266 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X267 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X268 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X269 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X270 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X271 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X272 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X273 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X274 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X275 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X276 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X277 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X278 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X279 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X280 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X281 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X282 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.13u
+X283 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X284 rep vss xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X285 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X286 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X287 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X288 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
+X289 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
 X290 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X291 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X292 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X293 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X294 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X295 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X296 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X291 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X292 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X293 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X294 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X295 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X296 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
 X297 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X298 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X299 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X300 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X301 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X302 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X303 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X304 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X305 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X306 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X307 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X308 t dummy o1a t sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
-X309 vss o1a_r o1_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
-X310 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X311 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X312 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X313 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X314 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X315 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X316 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X317 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X318 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X319 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X320 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X321 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X322 vdd o1_r pb vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
-X323 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X324 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X325 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X326 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X327 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X328 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X329 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X330 vss vss vss vss sg13_lv_nmos ad=0.85p pd=5.68u as=0 ps=0 w=2.5u l=0.13u
-X331 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X332 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X333 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X334 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X335 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X336 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X337 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X338 vss o1a o1 vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
-X339 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X340 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X341 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X342 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X343 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X344 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X345 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X346 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X347 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X348 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X349 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X350 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X351 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X352 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X353 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X354 dummy sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X355 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X356 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X357 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X358 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X359 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X360 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
-X361 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X362 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X363 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X364 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X365 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X366 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X367 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X368 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X369 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X370 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X371 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X372 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X373 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X374 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X375 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X376 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X377 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X378 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X379 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X380 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X381 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X382 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X383 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X384 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X385 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X386 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X387 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X388 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X389 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X390 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
-X391 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X392 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X393 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X394 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X395 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X396 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X298 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X299 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X300 vss icp_trim1 ts1 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X301 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X302 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X303 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X304 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X305 vss icp_trim1 ts1 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X306 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X307 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X308 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X309 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X310 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X311 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X312 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X313 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X314 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X315 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X316 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X317 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X318 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X319 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X320 vdd o1_r pb vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
+X321 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X322 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X323 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X324 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X325 dummy hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X326 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X327 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X328 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X329 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X330 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X331 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X332 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X333 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X334 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X335 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X336 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X337 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X338 xr vss rep vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X339 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X340 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X341 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X342 vss o1a o1a vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X343 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X344 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X345 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X346 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X347 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X348 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X349 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X350 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X351 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X352 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X353 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
+X354 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X355 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X356 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X357 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X358 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X359 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X360 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X361 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X362 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X363 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X364 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X365 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X366 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X367 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X368 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X369 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X370 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X371 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X372 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X373 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X374 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X375 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X376 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X377 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X378 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X379 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X380 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X381 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X382 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X383 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X384 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X385 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X386 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X387 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X388 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X389 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X390 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X391 t dummy o1a t sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
+X392 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X393 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X394 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X395 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X396 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
 X397 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X398 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X399 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X400 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X401 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=1u
-X402 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X403 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X404 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X405 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X406 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X407 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X408 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
-X409 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X410 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X411 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X412 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X413 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X414 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X415 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X416 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X417 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X418 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X419 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X420 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X421 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X422 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X423 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X424 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X425 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
-X426 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X427 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X428 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X429 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X430 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X431 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X432 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X433 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X434 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X435 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X436 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X437 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X438 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X398 tsr0 icp_trim0 vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=0.13u
+X399 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X400 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X401 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X402 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X403 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X404 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X405 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X406 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X407 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X408 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X409 yr icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X410 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X411 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X412 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X413 tb_r hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X414 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X415 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X416 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X417 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X418 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X419 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X420 vss hv_ref dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X421 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X422 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X423 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X424 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X425 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X426 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X427 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X428 yr icp_ref tsr0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X429 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X430 dummy hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X431 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X432 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X433 vss hv_ref dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X434 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X435 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X436 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X437 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X438 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
 X439 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X440 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X441 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X442 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X443 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X444 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X445 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X446 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X447 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
-X448 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X449 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X450 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X451 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X452 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X453 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X454 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X455 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X456 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X457 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X458 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X459 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X460 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X461 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X462 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X463 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X464 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X465 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X466 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X467 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X468 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X469 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X470 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X471 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X472 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X473 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X474 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X475 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X476 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X477 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X478 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X479 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X480 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X481 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X482 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X483 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X484 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X485 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X486 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X487 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X488 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X489 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X490 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X491 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
-X492 dummy sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X493 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X494 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X495 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X496 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X497 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X498 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X499 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X500 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X501 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X502 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X503 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X504 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X505 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X506 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X507 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X508 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X440 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X441 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X442 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X443 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X444 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X445 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X446 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X447 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X448 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X449 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X450 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X451 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X452 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X453 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X454 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X455 vss hv_ref hv_ref vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X456 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X457 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X458 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X459 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X460 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X461 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X462 vss dummy vss vss sg13_lv_nmos ad=2.975p pd=18.18u as=0 ps=0 w=8.75u l=5u
+X463 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X464 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X465 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X466 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
+X467 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X468 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X469 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X470 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X471 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X472 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X473 yr icp_ref tsr1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X474 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X475 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X476 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X477 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X478 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X479 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X480 ts0 icp_trim0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X481 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X482 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X483 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X484 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X485 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X486 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X487 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X488 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X489 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X490 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X491 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X492 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X493 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X494 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X495 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X496 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X497 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X498 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X499 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X500 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X501 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X502 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X503 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X504 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X505 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X506 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X507 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X508 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
 X509 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X510 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X511 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
-X512 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X513 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X514 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X515 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X516 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X517 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X518 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X519 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X520 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X521 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X522 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X523 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X524 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X525 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X526 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X527 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X528 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X529 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X530 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X531 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X532 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X533 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X534 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X535 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X536 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X537 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X538 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X539 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X540 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X541 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X542 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X543 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X544 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X545 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X546 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X547 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X548 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X510 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X511 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X512 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X513 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X514 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X515 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X516 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X517 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X518 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X519 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X520 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X521 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X522 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X523 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X524 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X525 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X526 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X527 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X528 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X529 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X530 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X531 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X532 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X533 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X534 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X535 yr icp_ref tsr1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X536 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X537 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X538 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X539 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X540 yr vdd rep vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X541 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X542 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X543 dummy o1 vdd vdd sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
+X544 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X545 cz_r o1_r vss rppd l=3.66u w=1u
+X546 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X547 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X548 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
 X549 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X550 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X551 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X552 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X553 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X554 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X555 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X556 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X557 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X558 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X559 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X560 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X561 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X562 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.5u
-X563 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X564 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X565 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X566 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X567 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X568 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X569 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X570 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X571 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X572 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X573 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X574 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X575 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X576 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X577 cz_r o1_r vss rppd l=3.66u w=1u
+X550 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X551 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X552 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X553 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X554 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X555 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X556 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X557 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X558 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X559 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X560 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X561 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X562 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X563 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X564 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X565 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
+X566 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X567 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X568 ts1 icp_trim1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X569 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X570 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X571 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
+X572 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X573 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X574 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X575 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X576 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X577 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
 X578 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X579 sb sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X580 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X581 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X582 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X583 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X584 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X585 vdd pb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X586 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X587 sb sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X588 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X589 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X590 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X591 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X592 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X593 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X594 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X595 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X596 o1a_r vctrl t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X597 vss nb nb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X598 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X599 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X600 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X601 vdd pb xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X602 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X603 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X604 cz o1 vss rppd l=7.5u w=1u
-X605 vdd vdd vdd vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=0.13u
-X606 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X607 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X608 vapwr tb tb vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X609 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X610 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X611 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X612 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X613 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X614 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X615 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X616 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X617 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X618 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X579 ts1 icp_trim1 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X580 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X581 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X582 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X583 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X584 cz o1 vss rppd l=7.5u w=1u
+X585 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X586 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X587 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X588 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X589 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X590 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X591 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X592 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X593 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X594 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X595 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X596 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
+X597 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X598 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X599 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X600 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X601 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X602 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X603 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X604 dummy up x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X605 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X606 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X607 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X608 vapwr tb_r t_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X609 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X610 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X611 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X612 rep vss xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X613 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X614 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X615 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X616 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X617 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X618 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
 X619 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X620 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X621 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X622 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X623 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X624 vapwr tb t vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X625 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X626 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X627 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X628 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X629 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X630 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X631 vctrl upb x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X632 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X633 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X634 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X635 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X636 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X637 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X638 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X639 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X640 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X641 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X642 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X643 vss sb_r sb_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X644 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X645 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X646 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X647 vss sb_r sb_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X648 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X649 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X650 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X651 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X652 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X620 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X621 yr icp_ref tsr0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X622 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X623 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X624 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X625 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X626 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X627 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X628 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X629 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X630 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X631 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X632 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X633 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X634 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X635 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X636 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X637 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X638 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X639 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X640 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X641 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X642 vctrl dn y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X643 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X644 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X645 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X646 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X647 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X648 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X649 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X650 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X651 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X652 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
 X653 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
 X654 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X655 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X656 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X657 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X658 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X659 vss sb_r pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X660 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X661 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X662 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X663 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X664 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X665 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X666 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X667 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X668 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X669 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X670 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X671 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X672 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
-X673 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X674 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X675 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X676 xr vss rep vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X677 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X678 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X679 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X680 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X681 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X682 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X683 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X684 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X685 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X686 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
-X687 vss sb dummy vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X688 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X689 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X690 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X691 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X692 vss nb nb vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X693 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X694 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X695 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X696 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
-X697 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X698 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X699 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X700 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X701 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X702 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X703 vss sb dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X704 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X705 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X706 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X655 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X656 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X657 vss dummy vss vss sg13_lv_nmos ad=1.6625p pd=9.13u as=0 ps=0 w=8.75u l=5u
+X658 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X659 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X660 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X661 t_r vctrl o1a_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X662 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X663 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X664 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X665 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X666 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X667 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X668 vss vss vss vss sg13_lv_nmos ad=0.85p pd=5.68u as=0 ps=0 w=2.5u l=0.13u
+X669 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X670 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X671 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X672 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X673 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X674 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X675 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X676 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X677 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X678 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X679 dummy dnb y vss sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.13u
+X680 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X681 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X682 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X683 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X684 t_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X685 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X686 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X687 t_r rep o1_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X688 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X689 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X690 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X691 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X692 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X693 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X694 yr icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X695 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X696 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X697 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X698 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X699 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X700 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X701 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X702 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X703 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X704 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X705 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X706 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
 X707 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X708 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X709 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X710 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X711 t_r rep o1_r t_r sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X712 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X713 vss o1a o1a vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
-X714 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X715 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X716 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X717 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X718 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X719 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X720 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X721 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X722 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X723 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
-X724 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X725 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X726 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X727 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X728 sb sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X729 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X730 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X731 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X732 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X733 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X734 vdd pb xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
-X735 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X736 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X737 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X738 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X739 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X740 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X741 vss nb y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X742 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X743 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X744 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X745 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X746 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X747 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X748 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X749 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X750 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
-X751 vss sb_r pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
-X752 pb sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X753 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X754 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=1u
-X755 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X756 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X708 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X709 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X710 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X711 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X712 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X713 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X714 hv_ref hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X715 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X716 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X717 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X718 yr icp_ref tsr1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X719 yr icp_ref tsr1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X720 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X721 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X722 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X723 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X724 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X725 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X726 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X727 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X728 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X729 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X730 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X731 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X732 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X733 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X734 vss icp_ref y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X735 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X736 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X737 y icp_ref ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X738 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X739 vss icp_trim0 ts0 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X740 vss o1a_r o1_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X741 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X742 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X743 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X744 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X745 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X746 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X747 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X748 vdd pb xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X749 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X750 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X751 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X752 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X753 vss hv_ref hv_ref vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X754 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X755 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X756 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
 X757 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X758 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X759 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
-X760 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X761 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=2u
-X762 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X763 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X764 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X765 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X766 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X767 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X768 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X769 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X770 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X771 vss nb yr vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X772 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X773 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X774 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X775 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X776 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X777 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X778 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X779 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X780 vss o1a_r o1a_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X781 vss sb dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X782 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X783 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X784 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X785 yr nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X786 vss sb_r pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X787 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X788 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X789 dummy sb vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X790 vctrl upb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
-X791 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X792 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X793 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X794 vss sb dummy vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X795 o1_r rep t_r t_r sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X796 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X797 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X798 dummy up x vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
-X799 vss o1a o1a vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X800 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X801 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X802 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X803 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X804 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X805 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X806 o1_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X807 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X808 vss nb y vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X809 sb_r sb_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X810 nb nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X811 y nb vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X812 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
-X813 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X814 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X815 y dn vctrl vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
-X816 vapwr tb t vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X817 vss sb_r sb_r vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X818 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
-X819 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X820 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-X821 o1 o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
-X822 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X823 xr pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X824 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X825 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X826 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
-X827 vss nb nb vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
-C0 o1a_r tb 0.01459f
-C1 sb dummy 2.81457f
-C2 vapwr pb 0.25047f
-C3 o1a sb_r 0.03954f
-C4 pb cz_r 0.08192f
-C5 sb rep 0.02455f
-C6 y vdd 1.63679f
-C7 y nb 6.88953f
-C8 up xr 0.00934f
-C9 o1_r cz 0.15058f
-C10 vdd xr 6.72224f
-C11 dnb up 0
-C12 vapwr t_r 1.69419f
-C13 dnb vdd 0.32605f
-C14 vctrl o1 3.21049f
-C15 cz dummy 2.03158p
-C16 o1_r o1a_r 5.60138f
-C17 dnb nb 0.00146f
-C18 vctrl up 0.0387f
-C19 vctrl vdd 7.15686f
-C20 cz rep 2.05824f
-C21 sb pb 0.36048f
-C22 vctrl nb 0.34143f
-C23 tb_r vapwr 13.1176f
-C24 o1a_r rep 0.01195f
-C25 t tb 1.93272f
-C26 tb_r cz_r 0
-C27 a_27836_9120# cz_r 0.04121f
-C28 vapwr o1a 0.65503f
-C29 vctrl sb_r 0.08796f
-C30 cz pb 0.78134f
-C31 vdd o1 7.73671f
-C32 nb o1 0.06437f
-C33 vdd up 1.94647f
-C34 y x 0.0074f
-C35 pb o1a_r 0.32043f
-C36 o1_r t 0.12707f
-C37 vdd nb 0.48985f
-C38 x xr 7.79055f
-C39 sb tb_r 0.01481f
-C40 x dnb 0.00286f
-C41 o1 sb_r 0.47697f
-C42 o1_r a_28508_9120# 0.0533f
-C43 t dummy 6.4139f
-C44 sb o1a 0.04477f
-C45 t rep 2.21789f
-C46 vdd sb_r 0.55225f
-C47 vctrl x 5.74806f
-C48 dummy a_28508_9120# 0
-C49 t_r o1a_r 5.11629f
-C50 nb sb_r 0
-C51 o1_r tb 0.07049f
-C52 vctrl vapwr 0.48444f
-C53 a_27836_9120# cz 0.01197f
-C54 dummy tb 0.1511f
-C55 vctrl cz_r 0.02773f
-C56 cz o1a 0.00584f
-C57 tb_r o1a_r 0.23365f
-C58 tb rep 0.02914f
-C59 t pb 3.37852f
-C60 o1a o1a_r 0.00994f
-C61 x up 0.43105f
-C62 pb a_28508_9120# 0.02801f
-C63 upb dummy 0.01464f
-C64 x vdd 62.7321f
-C65 vapwr o1 1.10051f
-C66 o1_r dummy 0.00118f
-C67 sb vctrl 0.06555f
-C68 upb dn 0
-C69 cz_r o1 0
-C70 upb rep 0.0151f
-C71 vdd vapwr 2.65898f
-C72 vapwr nb 0.00855f
-C73 t t_r 0.0675f
-C74 pb tb 0.18041f
-C75 o1_r rep 0.888f
-C76 vdd cz_r 0.6965f
-C77 yr dummy 0.1583f
-C78 cz_r nb 2.50471f
-C79 dn dummy 0.04653f
-C80 dummy rep 4.09059f
-C81 yr dn 0.01037f
-C82 yr rep 0.7738f
-C83 vapwr sb_r 0.46351f
-C84 dn rep 0.05171f
-C85 tb_r t 0.01036f
-C86 vctrl cz 0.16654f
-C87 upb pb 0.00621f
-C88 sb o1 0.18147f
-C89 t_r tb 0.01419f
-C90 cz_r sb_r 0
-C91 o1_r pb 6.36875f
-C92 t o1a 6.15669f
-C93 sb vdd 0.68621f
-C94 vctrl o1a_r 0.83908f
-C95 a_27836_9120# a_28508_9120# 0.01833f
-C96 sb nb 0
-C97 pb dummy 0.03829f
-C98 tb_r tb 0.00999f
-C99 pb rep 0.07896f
-C100 cz o1 0.00476f
-C101 o1_r t_r 2.44609f
-C102 sb sb_r 0.64611f
-C103 o1a tb 0.01464f
-C104 cz vdd 0.14665f
-C105 o1a_r o1 0.00681f
-C106 cz nb 0.07017f
+X758 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X759 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X760 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X761 x upb vctrl vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X762 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X763 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X764 vss o1a o1 vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X765 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X766 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X767 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X768 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X769 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X770 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X771 y dnb dummy vss sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.13u
+X772 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X773 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X774 y icp_ref vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X775 dummy hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X776 vss hv_ref pb vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X777 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X778 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X779 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X780 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X781 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X782 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X783 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X784 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X785 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X786 vss o1a_r o1_r vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X787 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X788 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X789 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X790 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X791 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X792 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X793 t vctrl o1 t sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.45u
+X794 vss vss vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X795 o1a_r o1a_r vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X796 pb hv_ref vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=4u
+X797 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X798 t_r rep o1_r t_r sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X799 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X800 t tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
+X801 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.5u
+X802 ts0 icp_trim0 vss vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.13u
+X803 vss icp_ref y vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X804 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X805 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X806 vss o1a o1 vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=2u
+X807 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X808 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X809 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X810 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X811 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X812 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X813 o1a o1a vss vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=2u
+X814 dummy o1 vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X815 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X816 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X817 o1 vctrl t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=0.45u
+X818 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X819 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X820 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X821 vss icp_ref yr vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X822 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X823 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X824 icp_ref icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X825 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.68p ps=4.68u w=2u l=1u
+X826 o1a dummy t t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X827 vdd o1_r pb vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X828 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X829 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X830 y icp_ref vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X831 pb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=4u
+X832 vapwr tb tb vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X833 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X834 vss icp_trim1 ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.13u
+X835 vapwr tb_r tb_r vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X836 vdd pb xr vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X837 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X838 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X839 vss icp_trim1 ts1 vss sg13_lv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+X840 y icp_ref ts1 vss sg13_lv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X841 tb tb vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X842 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X843 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X844 vss hv_ref pb vss sg13_hv_nmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=4u
+X845 vss vss vss vss sg13_lv_nmos ad=0.68p pd=4.68u as=0 ps=0 w=2u l=4u
+X846 tb_r tb_r vapwr vapwr sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=1u
+X847 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X848 vdd pb x vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X849 vapwr tb tb vapwr sg13_hv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=1u
+X850 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X851 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X852 tb hv_ref vss vss sg13_hv_nmos ad=0.68p pd=4.68u as=0.68p ps=4.68u w=2u l=4u
+X853 t vctrl o1 t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X854 vdd o1 dummy vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X855 pb o1_r vdd vdd sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X856 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X857 vdd pb xr vdd sg13_lv_pmos ad=0.68p pd=4.68u as=0.38p ps=2.38u w=2u l=0.5u
+X858 t dummy o1a t sg13_hv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.45u
+X859 x pb vdd vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.5u
+X860 x up dummy vdd sg13_lv_pmos ad=0.38p pd=2.38u as=0.38p ps=2.38u w=2u l=0.13u
+C0 dummy o1 2.52779f
+C1 a_28412_14880# cz_r 0.04121f
+C2 pb t 0.4397f
+C3 o1_r tb 0.5624f
+C4 o1 cz 0.03837f
+C5 rep ts0 0
+C6 y x 0.0074f
+C7 o1a_r t_r 5.11953f
+C8 vdd x 62.7321f
+C9 upb up 3.73795f
+C10 yr dn 0.01037f
+C11 rep xr 0.8568f
+C12 pb vctrl 0.06602f
+C13 icp_trim1 ts1 0.29033f
+C14 vapwr tb 28.718f
+C15 tsr0 dn 0
+C16 vdd tb 0.60617f
+C17 tb_r tb 0.10755f
+C18 vctrl hv_ref 0.00361f
+C19 x up 0.43298f
+C20 icp_trim1 icp_ref 0.03013f
+C21 rep t_r 6.69877f
+C22 y dnb 0.18952f
+C23 dummy o1a 1.20478f
+C24 tsr1 yr 1.48356f
+C25 dummy rep 1.08918f
+C26 vdd dnb 0.32605f
+C27 vctrl xr 3.77472f
+C28 vapwr icp_trim1 0.13327f
+C29 vctrl a_29084_14880# 0.03049f
+C30 t t_r 0.06505f
+C31 pb cz_r 0.09664f
+C32 y icp_trim1 0.0379f
+C33 tsr0 yr 6.06247f
+C34 tsr0 tsr1 11.0529f
+C35 dummy t 6.37519f
+C36 vdd icp_trim1 0.347f
+C37 o1 tb 0.1179f
+C38 rep icp_trim0 0.02923f
+C39 hv_ref cz_r 0.02819f
+C40 rep upb 0
+C41 xr dn 0
+C42 vctrl t_r 5.12338f
+C43 icp_ref ts1 34.0231f
+C44 dummy vctrl 13.5884f
+C45 a_29084_14880# a_28412_14880# 0.01833f
+C46 dnb up 0
+C47 icp_ref o1_r 4.55093f
+C48 o1a_r tb 0.06349f
+C49 vctrl cz 0.31727f
+C50 a_29084_14880# cz_r 0.01577f
+C51 ts0 yr 15.5329f
+C52 y ts1 1.84678f
+C53 tsr1 ts0 0.05648f
+C54 vapwr o1_r 0.97838f
+C55 vdd ts1 3.85842f
+C56 tsr0 ts0 0.04887f
+C57 vctrl icp_trim0 0.04949f
+C58 vdd o1_r 33.3974f
+C59 x rep 0.13884f
+C60 tb_r o1_r 0.51037f
+C61 vctrl upb 0.33181f
+C62 dummy dn 0.04653f
+C63 vapwr icp_ref 0.01102f
+C64 y icp_ref 16.6384f
+C65 a_28412_14880# cz 0.01402f
+C66 vdd icp_ref 0.19449f
+C67 tb o1a 0.2847f
+C68 pb hv_ref 12.0052f
+C69 cz_r cz 0.06314f
+C70 rep tb 0.03005f
+C71 icp_trim0 dn 0
+C72 vdd vapwr 4.09506f
+C73 tb_r vapwr 12.9299f
+C74 vdd y 0.45014f
+C75 upb dn 0
+C76 t tb 1.79486f
+C77 x vctrl 5.74273f
+C78 icp_trim0 cz_r 4.01172f
+C79 pb xr 2.68021f
+C80 dummy yr 0.0275f
+C81 vdd tb_r 0.09337f
+C82 o1 o1_r 1.19147f
+C83 pb a_29084_14880# 0
+C84 rep dnb 0.03362f
+C85 tsr0 dummy 0
+C86 icp_trim1 rep 0.0546f
+C87 icp_ref o1 0.04065f
+C88 o1a_r o1_r 5.34209f
+C89 vctrl tb 0.11585f
+C90 icp_trim0 yr 0.03234f
+C91 tsr1 icp_trim0 0.0154f
+C92 x dn 0.00262f
+C93 vapwr o1 1.03451f
+C94 pb t_r 0.85612f
+C95 tsr0 icp_trim0 0.03744f
+C96 vdd up 1.94647f
+C97 pb dummy 37.9018f
+C98 vdd o1 8.2248f
+C99 pb cz 0.38881f
+C100 vctrl dnb 0.03409f
+C101 vapwr o1a_r 0.3341f
+C102 dummy ts0 0.0064f
+C103 dummy hv_ref 5.11085f
+C104 icp_trim1 vctrl 0.05875f
+C105 pb icp_trim0 0.03007f
+C106 rep ts1 0
 C107 vdd o1a_r 0
-C108 o1_r tb_r 0.38167f
-C109 t_r rep 6.71929f
-C110 vapwr cz_r 0.03903f
-C111 o1_r a_27836_9120# 0.07688f
-C112 cz sb_r 0.00452f
-C113 vctrl t 6.54493f
-C114 tb_r rep 0.06286f
-C115 vctrl a_28508_9120# 0.00148f
-C116 o1a_r sb_r 0.13907f
-C117 o1a dummy 5.53859f
-C118 pb t_r 0.85699f
-C119 o1a rep 0
-C120 sb vapwr 0.74515f
-C121 vctrl tb 0.16341f
-C122 sb cz_r 0
-C123 upb xr 0
-C124 t o1 6.38848f
-C125 upb dnb 0
-C126 tb_r pb 0.01411f
-C127 y dummy 2.67164f
-C128 vdd t 0.59937f
-C129 x cz 0.00402f
-C130 a_28508_9120# o1 0.04994f
-C131 a_27836_9120# pb 0.00556f
-C132 y yr 5.75903f
-C133 t nb 0.0214f
-C134 y dn 0.37506f
-C135 dummy xr 0.30231f
-C136 y rep 0.07648f
-C137 upb vctrl 0.33181f
-C138 cz vapwr 0.01416f
-C139 vdd a_28508_9120# 0.04991f
-C140 nb a_28508_9120# 0.04172f
-C141 o1_r vctrl 0.51172f
-C142 dnb dummy 0.37195f
-C143 dn xr 0
-C144 xr rep 0.88491f
-C145 tb o1 0.20663f
-C146 cz cz_r 0.04449f
-C147 yr dnb 0
-C148 vapwr o1a_r 0.31337f
-C149 t sb_r 0.17407f
-C150 dn dnb 3.11159f
-C151 dnb rep 0.03367f
-C152 tb_r t_r 1.8767f
-C153 vctrl dummy 8.01664f
-C154 vdd tb 0.50181f
-C155 yr vctrl 0.04327f
-C156 nb tb 0
-C157 dn vctrl 0.38579f
-C158 vctrl rep 16.2334f
-C159 upb up 3.73795f
-C160 o1_r o1 0.09272f
-C161 pb xr 2.68021f
-C162 upb vdd 2.25629f
-C163 tb sb_r 0.24807f
-C164 o1_r vdd 33.5185f
-C165 dummy o1 1.88225f
-C166 o1_r nb 0.15636f
-C167 dummy up 0.5099f
-C168 vctrl pb 0.22812f
-C169 o1 rep 0.06847f
-C170 vdd dummy 9.54371f
-C171 yr vdd 0.03488f
-C172 dummy nb 3.48156f
-C173 dn up 0
-C174 up rep 0.16005f
-C175 yr nb 1.92744f
-C176 dn vdd 0.21796f
-C177 vapwr t 4.06296f
-C178 vdd rep 0.57741f
-C179 dn nb 0.00155f
-C180 o1_r sb_r 0.25043f
-C181 nb rep 0.02567f
-C182 vctrl t_r 5.12338f
-C183 dummy sb_r 0.06896f
-C184 cz_r a_28508_9120# 0.00363f
-C185 pb o1 0.38089f
-C186 sb_r rep 0.02621f
-C187 vapwr tb 28.7492f
-C188 pb up 0.00745f
-C189 vdd pb 0.11817p
-C190 cz_r tb 0.02244f
-C191 pb nb 0.12252f
-C192 sb t 0.14036f
-C193 upb x 0.35115f
-C194 a_27836_9120# vctrl 0.00148f
-C195 vctrl o1a 0.02388f
-C196 t_r o1 0.00907f
-C197 pb sb_r 3.93559f
-C198 o1_r vapwr 0.96863f
-C199 vdd t_r 0.18569f
-C200 y xr 0.00285f
-C201 x dummy 4.31961f
-C202 o1_r cz_r 0.40983f
-C203 sb tb 0.97331f
-C204 y dnb 0.18952f
-C205 dn x 0.00262f
-C206 x rep 0.21126f
-C207 cz t 0.00822f
-C208 vapwr dummy 0.73054f
-C209 dnb xr 0
-C210 y vctrl 2.6754f
-C211 vapwr rep 0.18413f
-C212 tb_r vdd 0.56891f
-C213 cz a_28508_9120# 0.04537f
-C214 o1a o1 2.07621f
-C215 t o1a_r 0.00186f
-C216 a_27836_9120# vdd 0.02429f
-C217 vctrl xr 3.77453f
-C218 vdd o1a 0.36614f
-C219 vctrl dnb 0.03409f
-C220 o1a nb 4.37862f
-C221 cz tb 0.00452f
-C222 o1_r sb 0.07374f
-C223 x pb 10.3339f
-C224 tb_r sb_r 0.04012f
-C225 nb vss 0.14889p
-C226 sb vss 15.9341f
-C227 sb_r vss 62.6625f
-C228 dn vss 1.43263f
-C229 dnb vss 2.50624f
-C230 tb_r vss 6.06945f
-C231 tb vss 3.55347f
-C232 upb vss 2.15995f
-C233 up vss 0.36822f
-C234 vctrl vss 7.35093f
-C235 cz_r vss 1.29002f
-C236 pb vss 22.3638f
-C237 vapwr vss 1.41549f
-C238 vdd vss 11.9349f
-C239 yr vss 7.53936f
-C240 y vss 40.4496f
-C241 o1a_r vss 25.6309f
-C242 o1a vss 28.1005f
-C243 rep vss 5.79864f
-C244 dummy vss 76.4307f
-C245 o1 vss 6.10823f
-C246 a_28508_9120# vss 1.28826f $ **FLOATING
-C247 a_27836_9120# vss 0.62134f $ **FLOATING
-C248 xr vss 3.91731f
-C249 x vss 11.7532f
-C250 cz vss 31.8351f
-C251 o1_r vss 8.81635f
-C252 t_r vss 2.60766f
-C253 t vss 1.39213f
+C108 pb upb 0.00621f
+C109 tb_r o1a_r 0.35301f
+C110 rep o1_r 0.97525f
+C111 dnb dn 3.11159f
+C112 dummy xr 0.3043f
+C113 icp_trim0 ts0 0.16718f
+C114 hv_ref icp_trim0 0.07306f
+C115 t o1_r 0.12636f
+C116 a_29084_14880# cz 0.05022f
+C117 icp_trim1 dn 0
+C118 icp_ref rep 20.9088f
+C119 vapwr o1a 1.06878f
+C120 vapwr rep 0.17907f
+C121 icp_trim1 cz_r 0.05685f
+C122 pb x 10.3363f
+C123 vctrl ts1 0.0013f
+C124 y rep 0.32398f
+C125 upb xr 0
+C126 vdd o1a 0.36772f
+C127 o1a_r o1 0.00681f
+C128 vctrl o1_r 0.23807f
+C129 vdd rep 0.77233f
+C130 vapwr t 4.14878f
+C131 tb_r rep 0.08152f
+C132 dnb yr 0
+C133 dummy cz 2.03181p
+C134 vdd t 0.65243f
+C135 tb_r t 0.01036f
+C136 icp_trim1 yr 0.02836f
+C137 icp_ref vctrl 3.29082f
+C138 tsr1 icp_trim1 0.07982f
+C139 pb tb 15.2688f
+C140 dummy icp_trim0 2.46275f
+C141 vapwr vctrl 0.29237f
+C142 tsr0 icp_trim1 0
+C143 x xr 7.79055f
+C144 y vctrl 2.72009f
+C145 o1_r a_28412_14880# 0.04798f
+C146 dummy upb 0.0262f
+C147 icp_trim0 cz 0.80671f
+C148 hv_ref tb 18.2946f
+C149 rep up 0.02982f
+C150 vdd vctrl 7.17567f
+C151 o1 o1a 2.1474f
+C152 o1_r cz_r 0.00969f
+C153 rep o1 0.11312f
+C154 icp_ref a_28412_14880# 0.00563f
+C155 pb icp_trim1 0.13073f
+C156 t o1 4.7427f
+C157 icp_ref cz_r 2.73623f
+C158 ts1 yr 10.2088f
+C159 y dn 0.37506f
+C160 tsr1 ts1 0.08079f
+C161 o1a_r o1a 0.00994f
+C162 rep o1a_r 0.01195f
+C163 x dummy 4.35512f
+C164 vdd dn 0.21796f
+C165 vapwr cz_r 0.05356f
+C166 icp_trim1 ts0 0
+C167 vdd a_28412_14880# 0.00582f
+C168 tsr0 ts1 0.41742f
+C169 icp_trim1 hv_ref 0.69025f
+C170 vctrl up 0.03966f
+C171 t o1a_r 0.00289f
+C172 dnb xr 0
+C173 vdd cz_r 0.08649f
+C174 vctrl o1 1.28509f
+C175 icp_ref yr 3.39187f
+C176 tsr1 icp_ref 0.56168f
+C177 tb t_r 0.15864f
+C178 x icp_trim0 0
+C179 dummy tb 25.7828f
+C180 x upb 0.35115f
+C181 tsr0 icp_ref 0.32965f
+C182 y yr 2.30783f
+C183 tsr1 y 0.88551f
+C184 pb o1_r 6.27176f
+C185 vctrl o1a_r 0.83908f
+C186 vdd yr 0.03488f
+C187 up dn 0
+C188 rep o1a 0
+C189 vdd tsr1 0.01374f
+C190 tsr0 y 1.59864f
+C191 ts1 ts0 15.2803f
+C192 dummy dnb 0.37195f
+C193 vdd tsr0 0.14074f
+C194 t o1a 6.00796f
+C195 pb icp_ref 0.03289f
+C196 rep t 2.26936f
+C197 hv_ref o1_r 0.05296f
+C198 icp_trim1 dummy 0.13374f
+C199 pb vapwr 0.31962f
+C200 icp_trim1 cz 0.0157f
+C201 dnb icp_trim0 0
+C202 icp_ref ts0 3.91048f
+C203 icp_ref hv_ref 0.02244f
+C204 pb vdd 0.1183p
+C205 a_29084_14880# o1_r 0.0105f
+C206 dnb upb 0
+C207 pb tb_r 0.09731f
+C208 vctrl o1a 0.03402f
+C209 rep vctrl 10.7542f
+C210 icp_trim1 icp_trim0 26.1142f
+C211 vapwr hv_ref 0.41321f
+C212 y ts0 1.0877f
+C213 vdd ts0 0.12984f
+C214 t vctrl 6.61302f
+C215 vdd hv_ref 0.27593f
+C216 icp_ref a_29084_14880# 0.05314f
+C217 tb_r hv_ref 0.81671f
+C218 dummy ts1 0.00946f
+C219 o1_r t_r 2.41364f
+C220 y xr 0.00285f
+C221 dummy o1_r 0.3039f
+C222 x dnb 0.00286f
+C223 rep dn 0.05202f
+C224 pb up 0.00745f
+C225 vdd xr 6.72224f
+C226 vdd a_29084_14880# 0.03072f
+C227 o1_r cz 0.06153f
+C228 pb o1 0.03165f
+C229 icp_trim1 x 0.00534f
+C230 icp_trim0 ts1 0.0569f
+C231 icp_ref dummy 5.66153f
+C232 vapwr t_r 1.72075f
+C233 icp_ref cz 0.07457f
+C234 vapwr dummy 1.35498f
+C235 pb o1a_r 0.00109f
+C236 y dummy 3.06081f
+C237 vdd t_r 0.18569f
+C238 tb_r t_r 1.9047f
+C239 vdd dummy 9.49921f
+C240 vctrl dn 0.38579f
+C241 rep yr 0.79905f
+C242 tsr1 rep 0.13224f
+C243 up xr 0.00934f
+C244 icp_ref icp_trim0 0.02266f
+C245 tb_r dummy 0.96634f
+C246 vctrl a_28412_14880# 0.02396f
+C247 vdd cz 0.38513f
+C248 a_29084_14880# o1 0.0448f
+C249 tsr0 rep 0
+C250 vapwr icp_trim0 0.08683f
+C251 vctrl cz_r 0.02478f
+C252 y icp_trim0 0.0326f
+C253 icp_trim1 dnb 0
+C254 vdd icp_trim0 0.23327f
+C255 vdd upb 2.25629f
+C256 pb rep 0.07929f
+C257 o1 t_r 0.00907f
+C258 dummy up 0.62292f
+C259 vctrl yr 0.04407f
+C260 icp_ref vss 0.34414p
+C261 icp_trim1 vss 10.5304f
+C262 icp_trim0 vss 7.90729f
+C263 dn vss 1.43255f
+C264 dnb vss 2.50669f
+C265 vctrl vss 11.8915f
+C266 upb vss 2.15995f
+C267 up vss 0.37807f
+C268 cz_r vss 2.75031f
+C269 pb vss 0.14996p
+C270 hv_ref vss 0.44071p
+C271 vapwr vss 5.5898f
+C272 vdd vss 21.4423f
+C273 o1a_r vss 25.145f
+C274 o1a vss 26.9571f
+C275 tsr1 vss 6.65089f
+C276 tsr0 vss 3.85924f
+C277 ts1 vss 23.6749f
+C278 ts0 vss 7.99405f
+C279 yr vss 66.8462f
+C280 y vss 0.11506p
+C281 tb_r vss 4.57947f
+C282 rep vss 23.2926f
+C283 o1 vss 7.32102f
+C284 a_29084_14880# vss 1.31205f $ **FLOATING
+C285 o1_r vss 7.99686f
+C286 a_28412_14880# vss 0.62134f $ **FLOATING
+C287 cz vss 31.8506f
+C288 xr vss 3.91736f
+C289 x vss 11.7845f
+C290 dummy vss 87.4455f
+C291 tb vss 26.9918f
+C292 t_r vss 2.61163f
+C293 t vss 1.60903f
 .ends

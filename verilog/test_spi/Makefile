@@ -10,7 +10,7 @@ R = $(PWD)/../rtl
 VERILOG_SOURCES = $(R)/spi/reclocking.sv $(R)/spi/synchronizer.sv $(R)/spi/rising_edge_detector.sv \
   $(R)/spi/falling_edge_detector.sv $(R)/spi/spi_reg.sv $(R)/pll_regs.v $(R)/sd_xfer.v $(R)/sd_mash111.v \
   $(R)/sd_clkgen.v $(PWD)/../sim/sg13g2_buf_8_beh.v $(R)/freq_cnt.v $(R)/cnt_clkmux.v \
-  $(PWD)/../sim/sg13g2_mux2_1_beh.v $(R)/pll_digital.v
+  $(PWD)/../sim/sg13g2_mux4_1_beh.v $(R)/pll_cg.v $(R)/pll_digital.v
 COCOTB_TOPLEVEL = pll_digital
 COCOTB_TEST_MODULES = test_spi,test_cnt
 export PYTHONPATH := $(PWD)/../../model:$(PYTHONPATH)

@@ -6,6 +6,64 @@ First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt
 2026-12-30 after Matt's review (v3, see "Matt's review and v3"). Generator `layout/gen/bias_b.py` (helpers and routing
 scheme in `layout/gen/biaslay.py`), cell `bias_b`, `layout/bias_b.gds`.
 
+## v4: the charge pump's outputs icp_ref and hv_ref (Claude, 2026-12-30)
+
+Re-laid out by Claude (Anthropic's AI model, in Claude Code) after Matt's schematic change of the same day
+(`docs/cp_results.md` Result 8): bias B gets two more outputs of 2/4 µm PMOS finger pairs, icp_ref (9 PTAT + 9 CTAT
+fingers, about 18 µA, to the charge pump's MNR) and hv_ref (8 + 8, about 16 µA, to MHR). A first cut for Matt to
+review. Old GDS and extraction: `build/relayout_bias/old/`.
+
+| | v3 | **v4** |
+|---|---|---|
+| Outline | 94.56 × 55.25 µm = 5 224 µm² | **118.86 × 66.19 µm = 7 867 µm²** (+51 %) |
+| Ports | vdd vss vb vbb | vdd vss vb vbb **icp_ref hv_ref** |
+| KLayout DRC (no density, `--mp=2`); magic DRC | 0 | 0; 0 |
+| antenna (magic, flattened; KLayout) | not checked | 0; pass |
+| KLayout LVS (`layout/gen/bias_lvs.sh`, segments one by one) | match | match, no property errors |
+| Mutation test | | `mutant=gate`: FAIL (as it should) |
+| Metal over the matched gates (`bias_gatecheck.py`) | 0 µm² on 73 gates | **0 µm² on each of 109 L = 4 µm gates** |
+| magic extraction | 120 devices | 156 devices (rc deck), 293 C in the C-only deck; `biaspex.py` moved 79 caps off the 19 resistor bodies |
+
+Schematic change for the layout (`xschem/gen/analog.py`, `xschem/gen/check.py`): MPD (PMOS dummies, all terminals on
+vdd) m 6 → 8, for the wider rows' ends. `check.py --no-mutants`: bias_ref_b MATCH, 45 devices.
+
+### PMOS array (5 rows × 9 two-finger units; A = (MCPA, MCCA) on vb, B = (MCPB, MCCB) on vbb, I on icp_ref, H on hv_ref)
+| row | columns 0-3 | col 4 (centre) | columns 5-8 | ends |
+|---|---|---|---|---|
+| P4 (top) | B A I B | MPA (yc) | A H B A | dummies |
+| P3 | I B A H | MPB (zc, diode) | H B A I | dummies |
+| P2 (middle) | I A B H | I | H B A I | 13th MCPA (left), 13th MCPB (right) |
+| P1 | I A B H | MP2 (n2, diode) | H A B I | dummies |
+| P0 | A B H A | MP1 (n1) | B I A B | dummies |
+
+- A and B 12 units each, I 9, H 8: the centroid of each of the four groups is at the array centre (checked by
+  coordinates: every group sums to 0 in x and y). The ninth icp_ref unit is the array's centre cell.
+- The core devices stay in the centre column as v3 (MP1 / MP2 / MPB / MPA), one row further apart.
+- Routing as v3: no metal over the matched gates; the two new outputs are horizontal Metal3 tracks in the rows'
+  channels (track order vdd, vb, vbb, icp_ref, hv_ref) and vertical Metal4 columns in the left channel up to pins
+  at the top edge, beside vb and vbb.
+
+### Benches, schematic against extraction (v4)
+- `ref_b_corners.py --ctat 12 --block pex --tag _pex_v4` (`sim/bias/results/ref_b_corners_pex_v4.txt`): every current and tempco equal to v3's extraction to
+  0.01-0.02 µA and 6 ppm/°C (e.g. tt 1.14 V 24.51 against 24.52 µA); start-up reaches the operating point in all 12
+  cases; logs clean. The new outputs are left open in this bench.
+- `sim_check.py dacpex`: 193.63 µA into vg against 193.629 (schematic); vb / vbb identical to 1 µV.
+- `sim_check.py cppex` (`cppex_bias`: extracted bias B into the extracted charge pump): I_UP 196.812 against
+  196.699 µA (schematic), icp_ref 0.370959 V and hv_ref 0.880547 V against 0.370959 / 0.880546 V.
+- `sim/cp/cp_bias_pex.py`: icp_ref and hv_ref currents identical to the schematic (to 1 nA) at 4 corners × 4 codes.
+- `ref_b_seg_null.py 12` (ring temperature null, `sim/bias/results/ref_b_seg_null_v4.txt`, 1.5 min): ring drift
+  20 → 40 °C with the v4 extraction **ss +1.82, tt +1.45, ff −3.21 MHz** (v3 extraction +1.69 / +1.33 / −3.28;
+  schematic now +1.66 / +1.27 / −3.43); logs clean. The null moves by at most 0.16 MHz. icp_ref / hv_ref are open in
+  this bench.
+
+### Choices for Matt to review
+1. The 5-row PMOS array above (the I and H groups spread over every row and both halves).
+2. The two 13th fingers at the middle row's ends, now about 48 µm off centre (v3: about 35 µm).
+3. Two more MPD dummies (m 8) for the row ends.
+4. icp_ref and hv_ref leave at the top-left corner beside vb / vbb. Both carry DC only, but they run to the charge
+   pump's MNR / MHR gates at the top level, which is not floorplanned yet: their length and shielding is open.
+5. Area +2 643 µm²: the width follows the middle row (22 gates), the height the fifth row. Parked.
+
 ## Matt's review and v3 (2026-12-30)
 - **Matt (2026-12-29):** "about 40 % empty. Move the resistor array from the bottom left to the bottom right, into
   the empty space there, and shrink the block. Keep the matching (resistor interleave, PMOS array, no metal above
@@ -184,6 +242,7 @@ node rc_7 / rc_8), recovered by source stepping; those points agree with the tra
 too small".
 
 ## Not done
+- v4: Monte Carlo of the new outputs (with `sim/cp/cp_bias_mc.py`'s chain) on the layout's arrangement.
 - Monte Carlo (`sim/bias/ref_b_mc.py`): too long for this pass.
 - Antenna and density not checked.
 - v3: `xschem/gen/sim_check.py dacpex` (bias B + fine leg extracted) not rerun; the fine leg is being re-laid out at the same time.

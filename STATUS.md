@@ -20,9 +20,53 @@ with its run command in `docs/verification.md`.
   at ss extracted. All DRC / LVS / mutation / extraction clean; block results unchanged (`layout/*_notes.md`).
 - **PFD reset (Matt): no reset-delay inverters (`--rinv 0`)**; extracted tt reset pulse 504 → 409 ps (schematic 311,
   the cells' own parasitics 361); static charge −0.85 fC, turn-off skew −5.6 ps (left: about 0.5 fC).
+- **Order (Matt, 2026-12-30): the floorplan comes after the TX and RX are designed** (Cc_r placement, the vctrl pin, the
+  debug pins and the DAC base all wait for it).
+- **Digital supply ripple (2026-12-30, agents; `sim/supply/results/summary.txt`, `verilog/harden/results.md`):** locked
+  state, the hardened macro draws 469 µA, 18.8 pC per 40 ns cycle (synthesis alone 8.2 pC: the clock trees are 286 of
+  563 µW; the PDK liberty double-counts flop internal power in OpenSTA and OpenROAD, fixed copy `lib_nodefault.py`).
+  ±25 MHz spurs pass (−36 dBm); the +50 MHz spur (484 MHz) fails by 3-7 dB if ETSI's −54 dBm broadcast-band limit
+  applies (to confirm). **Matt: clock-gate the idle registers, as the FSK radio** (`tx_cg`, its four integrated clock
+  gates: SPI / registers while CS is low + 2 cycles; IHP cell `sg13g2_lgcp_1`).
+  **Clock gating done (agent, `verilog/harden/results.md` Results 6-8):** locked 563 → 275 µW, 18.8 → 9.2 pC per cycle
+  (7.1 pC of it the sigma-delta); outputs identical cycle for cycle (`verilog/test_cg`, 132 k cycles), all tests /
+  formal / STA pass. +50 MHz spur still −2.0 dB in case b (separate straps); only the digital RC feed (case d) passes
+  everywhere. Matt to decide: exact SPI enable vs CS + 2, buf_2 / buf_4 tree, gate the idle sigma-delta registers,
+  and the remaining 50 MHz fix.
+  **ETSI EN 300 220-1 V3: −54 dBm (100 kHz) in 470-694 MHz** in operation (−36 dBm elsewhere below 1 GHz; TI SWRA670 and
+  a V2-V3 summary; V3 table itself still to read): carrier +50 / 75 / 100 MHz falls in it. **Board filter (Matt,
+  2026-12-30): a passive LC only, no SAW**, so the chip itself must meet −54 dBm at +50 / 75 / 100 MHz (a low-pass gives
+  a few dB there at most). To do: add the band and those offsets to `model/pn_mask.py` (reference spurs too).
 - **SPI map decided** (`docs/spi_registers.md`): `CTRL[0]` second-order switch (built, tested, proved), counter start
   restarts, write-1-to-clear, debug: 5 dedicated uo pins, analog Vctrl / vg / bias B.
-- Still ideal: the charge pump's five bias sources (deferred).
+- **Charge-pump bias (Matt, 2026-12-30), started:** I_cp (= I_nref, the only source of the five that sets the loop:
+  bandwidth in proportion, phase margin flat, `build/coach/icp`) from **a third output on bias B, 8 PTAT + 8 CTAT
+  fingers (2/4 µm), sending about 16 µA down a wire into a local NMOS diode MNR of 8 fingers (2/1 µm) beside the
+  charge pump; MNS (80) mirrors it ×10**. The mix keeps bias B's corner cancelling; its deliberate ring-matching drift
+  is 1.5 % over 20-40 °C. Mismatch of the chain (`sim/cp/cp_bias_mc.py`, 200 chips, tt): σ 1.7 % (8 fingers) against
+  2.5 % (4) and 3.4 % (2); with rppd's ±10 % the bandwidth stays within about ±15 % of 1 MHz. Fingers give 1.0 µA
+  (I_cp 160 µA): **9 + 9 fingers (about 180 µA)**. **3.3 V side (Matt, option A):** a second bias B output, 8 + 8
+  fingers (16 µA), into a new hv NMOS diode (8 × 2/1 µm, 2 µA a finger): MS 25 (50 µA), MS_r 100 (200 µA), and hv
+  NMOS sinks of 20 (40 µA) and 1 (2 µA) out of MTR / MTR_r; MSR, MSR_r and the five ideal sources removed; reference
+  current 470 → about 64 µA. Replica phase margin with bias B's corner tilt: 58.1° worst (ss 1.16 V 20 °C), 92° tt / ff
+  (`sim/cp/results/osc_check_isink_r.txt`; 80 µA in MS_r would give 5°). **Loop-gain spread found (2026-12-30):** I_cp
+  (bias B, about R^−1.3) and the fine leg's gm (R^−0.6) fall with rppd, the loop filter's R (rppd) rises: bandwidth
+  0.84-1.17 MHz over 9 MOS × resistor corners, phase margin 60° (`sim/cp/results/loop_gain_corners.txt`,
+  `icp_trim.txt`). **Matt: a 2-bit I_cp trim** (MNS finger groups, ×0.86 / 0.95 / 1.05 / 1.16), set by firmware from
+  one start-up counter reading of the ring at a fixed code with Vctrl held (bandwidth ≈ f^1.08, residual −4 / +6 %):
+  0.93-1.11 MHz before mismatch; `CTRL[6:5]`, reset 2 (×1.05). Chip + RP2350 only, no bench gear (Matt). **Trim on both
+  sinks (Matt, option B):** MNS 68 + 8 + 16, MNSr 17 + 2 + 4 on the same bits (exactly ¼): UP / DN match < 0.05 % at
+  every code (×0.85 / 0.95 / 1.05 / 1.15). **Mirror lengths (Matt, option 2): MNR / MNS / MNSr and MHR / MS / MS_r / MTS
+  / MTS_r to L = 4 µm** (2 µm fingers): channel-length modulation made the sinks run high (tails +17 / +21 %, I_cp +14 %);
+  about 2 200 µm² of gate in all. Result (`sim/cp/results/cp_bias_real.txt`): I_cp ×1.14 → ×1.04 of its ratio at tt
+  (196.7 µA at code 2), tails ×1.19-1.24 → ×1.03-1.05; hv_ref −3 % at ss 1.16 V (CTAT finger 17-24 mV out of
+  saturation). Cost: replica phase margin 57.7 → 50.5° worst (ss): MNSr's r_o (38 → 94 kΩ) pulls the replica stack's pole
+  22 → 16 MHz. **Fix (Matt): Cc_r 20 → 30 pF** (63.6° ss / 77.3° tt). **Relaid out (agent, first cut, choices for
+  Matt in the notes):** charge_pump 28 437 µm² (was 14 276), pfd_cp 32 851, bias_b 7 867, cc_r 12 011; DRC / antenna /
+  LVS clean with mutants; extracted I_cp matches to 0.06 %, UP / DN < 0.02 %; replica PM 60.1° worst but its f_u falls
+  to 2.8 MHz at ff with the extracted cc_r (5.6 schematic): watch in the lock run. pex_check PASS 15 / 15. Lock run
+  proposed (about 11 h at tt), not started. Next: schematic, then the charge
+  pump and bias B relayout.
 - **DAC base finger count** (codes moved up about 6 on the full extraction, now tt 30 / ff 29 / ss 35): **Matt: revisit at
   the final floorplan**, when the wiring is final (it would move again before then).
 

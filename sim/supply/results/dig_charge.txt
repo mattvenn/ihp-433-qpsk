@@ -1,0 +1,62 @@
+Supply current of pll_digital per operating mode, split by clock domain and clock edge, with the charge per edge,
+its time profile and the current's harmonics at 25 MHz. Written by Claude (2026-12-30).
+
+1. Power from OpenSTA per clock domain (typical library, 1.20 V, 25 C, 5 fF wire per net; uW)
+mode       domain flop clock data/logic      sum
+locked     clk         104.1        0.6    104.8
+locked     mod6         47.2       98.9    146.1
+locked     mod1         11.4        3.0     14.4
+locked     all                             265.3   (OpenSTA total 265.3)
+spi_write  clk         104.5        7.0    111.5
+spi_write  mod6         47.2       98.8    145.9
+spi_write  mod1         11.4        3.0     14.4
+spi_write  all                             271.8   (OpenSTA total 271.8)
+counting   clk         104.6       13.3    117.9
+counting   mod6         47.2       98.9    146.1
+counting   mod1         11.4        5.4     16.8
+counting   all                             280.8   (OpenSTA total 280.8)
+
+2. Clock trees added by hand (not in the netlist; charge C x VDD at each rising edge; uW)
+   clk     46.8 uW  (1.30 pF)
+   mod6     3.6 uW  (0.10 pF)
+   mod1     1.1 uW  (0.03 pF)
+
+3. Supply current and charge per 40 ns cycle, per mode (cells + trees)
+mode          P uW  I avg uA Q/cycle pC
+locked       316.8     264.0      10.56
+spi_write    323.3     269.4      10.78
+counting     332.3     276.9      11.08
+
+4. Locked mode (the operating state): charge per edge and its pulse
+edge          Q pC start ns width ns  peak mA
+clk rise     3.296     0.00     0.30    21.97
+clk fall     1.736     0.00     0.30    11.57
+clk rise     0.021     0.00     0.50     0.08
+mod6 rise    0.907     0.00     0.30     6.04
+mod6 fall    0.787     0.00     0.30     5.24
+mod6 rise    3.298     0.15     2.85     2.31
+mod1 rise    0.226     0.00     0.30     1.51
+mod1 fall    0.190     0.00     0.30     1.27
+mod1 rise    0.099     0.00     0.50     0.40
+sum         10.559   (I avg 264.0 uA)
+
+5. Locked mode: harmonics of the digital's supply current (A peak of each sine, uA)
+case                                 25 MHz   50 MHz   75 MHz  100 MHz  peak mA
+all edges aligned (worst)             254.5    513.9    237.8    474.6    29.81
+random phases, median                 185.7    353.8    180.8    321.7
+random phases, 90th percentile        245.2    488.1    239.1    462.3
+bound 2 x I avg                       527.9
+
+6. Sigma-delta switching per division (locked, 1000 divisions of the VCD): 185 net toggles on average, cycle-to-cycle spread 8 % rms.
+   On its data charge (3.30 pC) that is 0.25 pC rms per division: noise spread over all frequencies, not a line (the 25 MHz lines come from the mean charge).
+
+7. Locked mode against the phase of mod6 to the project clock's rising edge (uA, amplitude):
+   25 MHz:   85.2 (at 18.5 ns) to  243.8 (at 38.5 ns)
+   50 MHz:   15.6 (at 29.5 ns) to  510.1 (at 39.5 ns)
+
+8. What-if, project clock gated off the idle registers (6 synchroniser flops left, 0.05 pF of tree): I avg 142.4 uA (5.70 pC a cycle);
+   harmonics aligned: 180.6, 275.1, 172.4, 247.5 uA (25 / 50 / 75 / 100 MHz)
+
+Notes: OpenSTA 3.1.0 with the PDK's liberty as shipped gives about 2 x these numbers (locked 0.49 mW from the cells
+alone, against 0.25 mW): it adds each pin's unconditional internal_power group to the matching state's (see
+lib_nodefault.py); the numbers here use the library with that group removed. Leakage is under 0.3 uW in every mode.

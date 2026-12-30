@@ -30,3 +30,8 @@ verilog/formal/sd_xfer_*/
 verilog/formal/sd_xfer/
 verilog/formal/freq_cnt_*/
 verilog/formal/freq_cnt/
+verilog/formal/cg_equiv/
+verilog/formal/cg_equiv_*/
+verilog/test_cg/sim_build/
+verilog/test_cg/results.xml
+verilog/test_cg/make.log

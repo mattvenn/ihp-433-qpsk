@@ -8,21 +8,27 @@ template="name=x1"
 V {}
 S {}
 E {}
-L 4 -80 -50 80 -50 {}
-L 4 -80 50 80 50 {}
-L 4 -80 -50 -80 50 {}
-L 4 80 -50 80 50 {}
-L 7 -100 -20 -80 -20 {}
-B 5 -102.5 -22.5 -97.5 -17.5 {name=vdd dir=inout sim_pinnumber=1}
-T {vdd} -75 -26 0 0 0.2 0.2 {}
-L 7 -100 20 -80 20 {}
-B 5 -102.5 17.5 -97.5 22.5 {name=vss dir=inout sim_pinnumber=2}
-T {vss} -75 14 0 0 0.2 0.2 {}
-L 7 80 -20 100 -20 {}
-B 5 97.5 -22.5 102.5 -17.5 {name=vb dir=inout sim_pinnumber=3}
-T {vb} 75 -26 0 1 0.2 0.2 {}
-L 7 80 20 100 20 {}
-B 5 97.5 17.5 102.5 22.5 {name=vbb dir=inout sim_pinnumber=4}
-T {vbb} 75 14 0 1 0.2 0.2 {}
+L 4 -114 -90 114 -90 {}
+L 4 -114 90 114 90 {}
+L 4 -114 -90 -114 90 {}
+L 4 114 -90 114 90 {}
+L 7 -134 -60 -114 -60 {}
+B 5 -136.5 -62.5 -131.5 -57.5 {name=vdd dir=inout sim_pinnumber=1}
+T {vdd} -109 -66 0 0 0.2 0.2 {}
+L 7 -134 -20 -114 -20 {}
+B 5 -136.5 -22.5 -131.5 -17.5 {name=vss dir=inout sim_pinnumber=2}
+T {vss} -109 -26 0 0 0.2 0.2 {}
+L 7 114 -60 134 -60 {}
+B 5 131.5 -62.5 136.5 -57.5 {name=vb dir=inout sim_pinnumber=3}
+T {vb} 109 -66 0 1 0.2 0.2 {}
+L 7 114 -20 134 -20 {}
+B 5 131.5 -22.5 136.5 -17.5 {name=vbb dir=inout sim_pinnumber=4}
+T {vbb} 109 -26 0 1 0.2 0.2 {}
+L 7 114 20 134 20 {}
+B 5 131.5 17.5 136.5 22.5 {name=icp_ref dir=inout sim_pinnumber=5}
+T {icp_ref} 109 14 0 1 0.2 0.2 {}
+L 7 114 60 134 60 {}
+B 5 131.5 57.5 136.5 62.5 {name=hv_ref dir=inout sim_pinnumber=6}
+T {hv_ref} 109 54 0 1 0.2 0.2 {}
 T {@symname} -40 -6 0 0 0.3 0.3 {}
-T {@name} 50 -70 0 0 0.2 0.2 {}
+T {@name} 84 -110 0 0 0.2 0.2 {}

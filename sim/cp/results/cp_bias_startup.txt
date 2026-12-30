@@ -1,0 +1,14 @@
+Start-up of bias B + the charge pump with Matt's real bias (Claude, 2026-12-30).
+
+| case | ramp | icp_ref | hv_ref | replica | MS | MS_r | pb | dummy | worst difference from op | ok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tt 1.20 V 27 C | op | 18.02 uA | 15.75 uA | 49.17 uA | 48.79 uA | 196.33 uA | 0.779 V | 0.596 V | - | - |
+| tt 1.20 V 27 C | fast 10 us, end 60 us | 18.02 uA | 15.75 uA | 49.17 uA | 48.79 uA | 196.33 uA | 0.779 V | 0.596 V | 0.00 % / 0.0 mV | yes |
+| tt 1.20 V 27 C | slow 1000 us, end 1200 us | 18.02 uA | 15.75 uA | 49.17 uA | 48.79 uA | 196.33 uA | 0.779 V | 0.596 V | 0.00 % / 0.0 mV | yes |
+| ss 1.16 V 20 C | op | 20.43 uA | 17.36 uA | 54.03 uA | 53.70 uA | 215.46 uA | 0.682 V | 0.593 V | - | - |
+| ss 1.16 V 20 C | fast 10 us, end 60 us | 20.43 uA | 17.36 uA | 54.03 uA | 53.70 uA | 215.46 uA | 0.682 V | 0.593 V | 0.00 % / 0.0 mV | yes |
+| ss 1.16 V 20 C | slow 1000 us, end 1200 us | 20.43 uA | 17.36 uA | 54.03 uA | 53.70 uA | 215.46 uA | 0.682 V | 0.593 V | 0.00 % / 0.0 mV | yes |
+| ss 1.16 V 40 C | op | 20.07 uA | 17.15 uA | 53.23 uA | 53.06 uA | 212.97 uA | 0.693 V | 0.593 V | - | - |
+| ss 1.16 V 40 C | fast 10 us, end 60 us | 20.07 uA | 17.15 uA | 53.23 uA | 53.06 uA | 212.97 uA | 0.693 V | 0.593 V | 0.00 % / 0.0 mV | yes |
+| ss 1.16 V 40 C | slow 1000 us, end 1200 us | 20.07 uA | 17.15 uA | 53.23 uA | 53.06 uA | 212.97 uA | 0.693 V | 0.593 V | 0.00 % / 0.0 mV | yes |
+log problems: none

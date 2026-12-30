@@ -1,9 +1,11 @@
 """Render each block's first-cut layout, top down, for the explainer's Layout view (docs/img/layout_<cell>.png), and
 write their bounding boxes to docs/img/layout_blocks.json (gendata.py reads both; the host has no KLayout).
 
-The layouts are the AI's first cuts of 2026-12-29 (layout/*.gds, layout/*_notes.md); nothing is floorplanned yet.
+The layouts are the AI's first cuts of 2026-12-29, five of them relaid out after Matt's review on 2026-12-30, plus cc_r
+(layout/*.gds, layout/*_notes.md); nothing is floorplanned yet.
 Colours are the PDK's own layer properties (sg13g2.lyp) on a dark background; fill and the boundary layers are hidden.
     tools/osic-mac python3 docs/img/gen_block_layouts.py        # about 10 s, KLayout only (no simulation)
+    tools/osic-mac python3 docs/img/gen_block_layouts.py charge_pump pfd_cp bias_b cc_r    # only these cells
 """
 import json
 import os
@@ -16,9 +18,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'docs', 'img')
 LYP = os.path.join(os.environ.get('PDK_ROOT', '/foss/pdks'), 'ihp-sg13g2/libs.tech/klayout/tech/sg13g2.lyp')
 # the blocks on the functional diagram, and the parts of the combined cells (pfd_cp = pfd + charge_pump,
-# ring_dac = ring_vco + coarse_dac); clkbuf.gds is superseded (layout/divider_notes.md); ring5.gds is the core inside ring_vco
+# ring_dac = ring_vco + coarse_dac; cc_r, the replica amplifier's compensation capacitor, is its own cell beside the charge pump); clkbuf.gds is superseded (layout/divider_notes.md); ring5.gds is the core inside ring_vco
 CELLS = ['ref_buf', 'pfd', 'charge_pump', 'pfd_cp', 'loop_filter', 'divider', 'tspc23', 'std23', 'bias_b', 'coarse_dac',
-         'fine_leg', 'ring_vco', 'ring_dac', 'quad_div4']
+         'fine_leg', 'ring_vco', 'ring_dac', 'quad_div4', 'cc_r']
 NOIMG = {'pfd_cp', 'ring_dac'}   # the combined cells: size only (the page links them to the 3D viewer)
 LONG = 640           # pixels along the longer side: rendered at the size embedded (a PNG of the PDK hatching stays small; resampled, it does not)
 BG = '#090612'       # the explainer's background
@@ -58,8 +60,12 @@ def render(name, image=True):
     return out
 
 
-info = {}
+import sys  # noqa: E402
+ONLY = sys.argv[1:]      # cell names: re-render only these, keep the other entries of layout_blocks.json (2026-12-30)
+info = json.load(open(os.path.join(OUT, 'layout_blocks.json'))) if ONLY else {}
 for n in CELLS:
+    if ONLY and n not in ONLY:
+        continue
     if not os.path.exists(os.path.join(ROOT, 'layout', n + '.gds')):
         print('missing', n)
         continue

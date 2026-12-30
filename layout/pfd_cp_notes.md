@@ -1,6 +1,42 @@
-# PFD + charge pump (pfd_cp): layout notes (v2: no reset delay, charge pump v2)
+# PFD + charge pump (pfd_cp): layout notes (v3: charge pump with the bias from bias B)
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
+
+## v3: the charge pump with the bias from bias B (Claude, 2026-12-30)
+
+Rebuilt by Claude (Anthropic's AI model, in Claude Code) with the charge pump v3 (`layout/charge_pump_notes.md`); the
+PFD is unchanged. A first cut for Matt to review.
+
+| | v2 | **v3** |
+|---|---|---|
+| Area | 290.72 × 57.84 µm = 16 815 µm² | **326.68 × 100.56 µm = 32 851 µm²** |
+| Ports | ref div vctrl vdd vapwr vss nb tb tb_r sb sb_r cz_r pb | ref div vctrl vdd vapwr vss **icp_ref hv_ref icp_trim0 icp_trim1** cz_r pb |
+| KLayout DRC (no density, `--mp=2`); magic DRC | 0 | 0; 0 |
+| antenna (magic, flattened; KLayout) | - | 0; pass |
+| KLayout LVS | match | match, 0 warnings, 0 errors |
+| Mutation test | | `trim` (one MNSr2 finger's source tsr0 → tsr1): FAIL (as it should) |
+| magic C-only extraction | 994 devices, 918 C | 1 027 devices, 958 C, 4.47 pF; no "shorted" |
+
+- The PFD's axis follows the switch rows' gate rows (taken from a scratch build of the charge pump), so it sits
+  where it did relative to them. Routed gate wires: up 2.9 µm Metal2 + 21.6 µm Metal3, upb 3.8 + 22.6, dn 2.4 + 23.0,
+  dnb 2.4 + 19.7 µm.
+- **Choices for Matt to review:** the PFD at the left of the switch rows as v2; the cell is as tall as the charge
+  pump (100.56 µm) and the PFD 21.32 µm, so the 44 µm-wide strip above and below the PFD is empty (about 79 µm of
+  its height).
+
+**Bench** (`cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov --dts 0 --corners tt --vctrl 0.6`, real bias,
+trim code 2, Cc_r 30 pF ideal):
+
+| | schematic (`--tag realbias`) | extracted pfd_cp v3 (`--pex comb --relax`) | extracted v2 (ideal sources) |
+|---|---|---|---|
+| static charge | −1.13 fC | **−1.21 fC** | −0.85 fC |
+| reset pulse UP / DN | 312 / 312 ps | **407 / 405 ps** | 409 / 405 ps |
+| y jump at switching | 30 mV | 19.6 mV | - |
+| turn-off skew | −2.3 ps | −5.7 ps | −5.6 ps |
+
+Without `--relax` the extracted run stopped at 121.05 ns of 122 ns ("timestep too small" on the trim source
+vtrim1), after the measurements; with `--relax` (chgtol 1e-16, rshunt 1e14) the log is clean and the numbers agree to
+0.03 fC. The reset pulse is set by the PFD's extraction (+95 ps, as v2), not by the charge pump.
 
 Layout by Claude (Anthropic's AI model, in Claude Code): first cut 2026-12-29; the phase-frequency detector (PFD)
 re-laid out 2026-12-30 after Matt's review; v2 the same day, with the PFD's reset delay removed (Matt's schematic

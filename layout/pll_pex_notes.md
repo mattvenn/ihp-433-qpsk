@@ -22,10 +22,10 @@ Assembled and run by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, 
 | Extracted cell (instance) | Covers the sheets | Ports, extraction order → top-level net |
 |---|---|---|
 | `ref_buf` (xref) | ref_buf | in → ref_in, out → ref, vdd, vss → 0 |
-| `pfd_cp` (xpc) | pfd + charge_pump | ref → ref, div → mo1buf, vctrl, vdd, vapwr, vss → 0, nb tb sb tb_r sb_r cz_r pb → cp_nb … cp_pb (ideal parts, below) |
+| `pfd_cp` (xpc) | pfd + charge_pump | ref → ref, div → mo1buf, vctrl, vdd, vapwr, vss → 0, icp_ref, hv_ref, icp_trim0 → 0, icp_trim1 → vdd (trim code 2), cz_r pb → cp_cz_r cp_pb (Cc_r, below); until 2026-12-30: nb tb sb tb_r sb_r to the ideal bias sources |
 | `loop_filter` (xlf) | loop_filter | vctrl, vss → 0 |
 | `fine_leg` (xfine) | fine_leg | vctrl, vg, vdd, vss → 0 |
-| `bias_b` (xbias) | bias_ref_b | vdd, vss → 0, vb, vbb |
+| `bias_b` (xbias) | bias_ref_b | vdd, vss → 0, vb, vbb, icp_ref, hv_ref (since 2026-12-30) |
 | `ring_dac` (xrd) | ring_vco + coarse_dac | vg, ck, ck4, vdd, vss → 0, vb, vbb, b0..b5, bn0..bn5 (code bits on vdd / 0) |
 | `quad_div4` (xquad) | quad_div4 | ck → ck4, ta tb tc td → ti tq tib tqb, vdd, vss → 0 |
 | `divider` (xdiv) | divider | ck, p0..p5, mo1, mo6, q6, vdd, vss → 0 (the new extraction with ck as an input, no tap) |
@@ -38,10 +38,11 @@ Assembled and run by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, 
   netlist), Cq6 20 fF, the sigma-delta RTL (d_cosim) and its bridges, the supplies and the reference source.
 
 ## Not extracted, or left ideal
-- **The charge pump's five bias current sources** (I_nref 178 µA, I_tref 40 µA, I_sref 50 µA, I_tref_r 2 µA,
-  I_sref_r 200 µA) and **Cc_r 20 pF** (the replica amplifier's compensation; laid out since 2026-12-30 as its own
-  cell, `layout/cc_r.gds` / `layout/pex/cc_r.spice`, 240 × 10 / 2 µm NMOS, `layout/cc_r_notes.md`, but this deck
-  still uses the ideal 20 pF). Values and pins are copied from the charge_pump sheet in `build/xschem/pll_top.spice`.
+- ~~The charge pump's five bias current sources~~: gone since the relayout of 2026-12-30 (Claude): the charge pump
+  takes icp_ref / hv_ref from the extracted bias B, as the sheet does.
+- **Cc_r** (the replica amplifier's compensation): since 2026-12-30 the deck uses its extracted cell (`Xccr cp_cz_r
+  cp_pb 0 pex_cc_r`, `layout/pex/cc_r.spice`, 360 × 10 / 2 µm NMOS since 2026-12-30 (was 240), `layout/cc_r_notes.md`) in place of the sheet's
+  ideal 20 pF; `lock.py --pex --ccr ideal` puts the ideal capacitor back. No lock run with the cell yet.
 - The ring sheet's estimated wire capacitors (Cw1-5 2 fF, Cvg 100 fF) are not in the extraction: they were
   stand-ins for the wiring that the extraction now has. Cc (9 fF) is a drawn comb in ring_dac; the charge pump's
   Cc (2 pF) is a drawn metal-finger capacitor in pfd_cp.
@@ -82,8 +83,30 @@ label of the extracted cell that covers them. Result: **PASS** (`build/pll_pex/p
 
 Mutations (each must fail, and each does): ring_dac ck / ck4 swapped; pfd_cp ref / div swapped; bias_b vb / vbb
 swapped; pfd_cp tb / sb swapped (ideal sources on the wrong nodes); divider p4 / p5 swapped; loop_filter vctrl on its
-own net (floating port); fine_leg vg merged into vctrl; ring_dac's `.subckt` port order changed (vb / vbb); Cc_r
-moved to vss; one ring_dac device line removed.
+own net (floating port); fine_leg vg merged into vctrl; ring_dac's `.subckt` port order changed (vb / vbb); one
+ring_dac device line removed; with the cc_r cell (2026-12-30): its pb pin moved to vss, cz_r / pb swapped, its vss pin
+on pb, one of its device lines removed (with `--ccr ideal`: Cc_r moved to vss). PASS and 13 / 13 mutants fail
+(10 / 10 with `--ccr ideal`), 2026-12-30.
+
+## After the relayout of the charge pump, bias B and cc_r (Claude, 2026-12-30)
+- The sheets gained icp_ref / hv_ref (bias B to the charge pump) and icp_trim0 / 1 on 2026-12-30; the new
+  extractions have them (`layout/charge_pump_notes.md`, `layout/bias_b_notes.md`, `layout/cc_r_notes.md`), so
+  `lock.py --pex` builds again. `pexnet.dac_start` passes the six bias_b ports.
+- `pex_check.py --mutate`: **PASS**, 41 top-level nets in each deck; pfd_cp 1 027 / 958 / 0, bias_b 156 / 293 / 0,
+  cc_r 360 / 3 / 0 (devices / C / R, equal to the files). **15 / 15 mutants fail.** The old mutant "pfd_cp tb / sb
+  swapped" is replaced by three: icp_ref / hv_ref swapped on pfd_cp, the same on bias_b, and icp_trim0 / 1 swapped on
+  pfd_cp (code 2 → 1). `--mutate --ccr ideal`: PASS, 12 / 12 fail.
+- **Lock run, proposed, not run.** `tools/longrun pexlock_tt tools/osic-mac python3 sim/pll/lock.py --pex ...` with
+  the night-4 arguments at tt, 3 µs: about 11 h alone at 13.4 s/ns (see "Wall-time estimate" below), 15-20 h for
+  tt / ss / ff together; the new extractions add about 190 devices (cc_r +120, pfd_cp +33, bias_b +36) to about
+  3 100, so expect about the same, a little more. Overnight or big-machine work (`docs/big_machine_queue.md`), and it needs the codes checked first
+  (tt 30). Checklist for that run:
+  - the hold switch: run `pex_check.py` with the same `--hold` as the lock run (see "Found on the way");
+  - logs: "singular", "timestep too small", "Transient op started";
+  - lock time and final Vctrl against the schematic run at the same code;
+  - **ff: watch UP / DN tracking during acquisition** (replica loop f_u 5.6 MHz at ff in the schematic, 2.8 MHz with
+    the extracted charge pump and cc_r, `layout/cc_r_notes.md`): `v(xpc.rep)` against vctrl;
+  - icp_ref / hv_ref steady while UP / DN switch (`v(icp_ref)`, `v(hv_ref)` at the top level).
 
 ## Smoke run: tt 1.2 V 27 °C, code 24, `--vg0 0.2805`, 200 ns (the night-4 arguments)
 **Which divider:** the run (13:22-14:07) used the first ck-input divider extraction (13:03, 3087 C). The divider agent

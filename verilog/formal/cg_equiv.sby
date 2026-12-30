@@ -1,0 +1,50 @@
+# Bounded formal equivalence of the clock-gated pll_digital against the ungated one (verilog/formal/cg_equiv.v),
+# every input free, four free-running clocks of any phase and ratio, asynchronous resets at any time.
+# Written by Claude (2026-12-30).
+#   tools/osic-mac bash -c 'cd verilog/formal && sby -f cg_equiv.sby'
+# CG_EQUIV leaves out the submodules' own formal blocks (their assumptions and free metastability choices).
+# Flip-flops without an asynchronous reset (the sigma-delta's, reset synchronously by mod6, and o2_s) start at 0 in
+# both copies (setundef -init); every other flip-flop is reset at step 0.
+# The counter's gate is shortened (GATE_BASE 0, ARM 3, TIMEOUT 4) so whole measurements fit in the bound.
+# Tasks: bmc must PASS (no difference within the depth); the mutant cg_eof (the SPI gate shuts as CS_n rises) must
+# FAIL. Bound: 40 steps = 20 project-clock cycles (each cycle takes 2 steps; the solver time grows to over a minute a
+# step by step 50). That covers resets, frame starts and ends, frames cut after up to about 7 bits, SCK with CS_n
+# high and random pin wiggling, but not a whole 16-bit frame (about 35 cycles), so not a register write or a counter
+# run: those are covered by the cocotb comparison (verilog/test_cg/), which also kills cg_go and cg_shadow.
+[tasks]
+bmc
+cg_eof
+
+[options]
+multiclock on
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+bmc:       read -formal -DFORMAL -DCG_EQUIV                     reclocking.sv synchronizer.sv rising_edge_detector.sv falling_edge_detector.sv spi_reg.sv pll_regs.v sd_xfer.v sd_mash111.v sd_clkgen.v sg13g2_buf_8_beh.v freq_cnt.v cnt_clkmux.v sg13g2_mux4_1_beh.v pll_cg.v pll_digital.v cg_equiv.v
+cg_eof:    read -formal -DFORMAL -DCG_EQUIV -DMUTANT_CG_EOF     reclocking.sv synchronizer.sv rising_edge_detector.sv falling_edge_detector.sv spi_reg.sv pll_regs.v sd_xfer.v sd_mash111.v sd_clkgen.v sg13g2_buf_8_beh.v freq_cnt.v cnt_clkmux.v sg13g2_mux4_1_beh.v pll_cg.v pll_digital.v cg_equiv.v
+chparam -set GATE_BASE 0 -set ARM 3 -set TIMEOUT 4 freq_cnt
+prep -top cg_equiv
+setundef -zero -init
+clk2fflogic
+
+[files]
+../rtl/spi/reclocking.sv
+../rtl/spi/synchronizer.sv
+../rtl/spi/rising_edge_detector.sv
+../rtl/spi/falling_edge_detector.sv
+../rtl/spi/spi_reg.sv
+../rtl/pll_regs.v
+../rtl/sd_xfer.v
+../rtl/sd_mash111.v
+../rtl/sd_clkgen.v
+../sim/sg13g2_buf_8_beh.v
+../rtl/freq_cnt.v
+../rtl/cnt_clkmux.v
+../sim/sg13g2_mux4_1_beh.v
+../rtl/pll_cg.v
+../rtl/pll_digital.v
+cg_equiv.v

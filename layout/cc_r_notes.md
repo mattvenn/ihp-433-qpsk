@@ -25,6 +25,46 @@ first cut left in `build/cp_relayout/`). For benches: `osc_check.py --ccr-mos 10
 | magic C-only extraction | `layout/pex/cc_r.spice`, 240 devices, 848 fF of wiring capacitance (cz_r 271, pb 779, vss 647 fF per port node), no "shorted"; 240 "device missing 1 terminal" notes, one per finger (source and drain are both cz_r: expected for a MOS capacitor) |
 | Replica loop with it (charge pump v2 extraction, ss 1.16 V 40 °C Vctrl 0.65 V) | **PM (phase margin) 60.4° with strip10**; 55.7°, f_u 10.0 MHz with 5 µm strip; 59.1° with Cc_r as one 5 µm ideal device line (`sim/cp/results/osc_check_cp_v2.txt`) |
 
+## v2: 30 pF (Claude, 2026-12-30)
+
+Matt raised Cc_r from 20 to 30 pF on 2026-12-30 (`docs/cp_results.md` Result 8, "Cc_r to 30 pF": the replica loop
+lost margin with the 4 µm mirrors). Re-laid out by Claude (Anthropic's AI model, in Claude Code) with the same unit
+and finger as strip10; a first cut for Matt to review.
+
+| | v1 (strip10, 20 pF) | **v2 (strip30, 30 pF)** |
+|---|---|---|
+| Device | 240 × 10 / 2 µm, 4 800 µm² of gate | **360 × 10 / 2 µm, 7 200 µm²** (about 30 pF at ss, pb 0.68-0.69 V) |
+| Shape (rows × units × fingers) | 3 × 4 × 20 | **4 × 5 × 18** (`-rd shape=strip30`, the new default) |
+| Outline | 193.74 × 41.48 µm = 8 036 µm² | **218.70 × 54.92 µm = 12 011 µm²** |
+| KLayout DRC (no density, `--mp=2`); magic DRC | 0 | 0; 0 |
+| antenna (magic, flattened; KLayout) | not checked | 0; pass |
+| KLayout LVS | match | match, 0 warnings, 0 errors |
+| Mutation test | | `swap` (one unit's gate on vss): FAIL (as it should) |
+| magic C-only extraction | 240 devices; cz_r 271, pb 779, vss 647 fF | 360 devices; **cz_r 406, pb 1 168, vss 971 fF**; no "shorted" |
+
+The schematic note (`xschem/gen/analog.py`) now says 360 × 10 / 2 µm.
+
+**Replica loop** (`osc_check.py`, A0 / f_u / phase margin; the charge pump v3 extraction, `layout/charge_pump_notes.md`):
+
+| corner | schematic, Cc_r 30 pF | extracted charge pump + **extracted cc_r** | extracted charge pump + ideal 30 pF |
+|---|---|---|---|
+| ss 1.16 V 20 °C, Vctrl 0.65 V | 85.3 dB / 16.8 MHz / 63.6° | 79.8 dB / 9.4 MHz / **60.1°** | 85.3 dB / 10.6 MHz / 56.0° |
+| ss 1.16 V 40 °C, Vctrl 0.65 V | 84.2 / 14.1 / 64.5° | 78.7 / 7.9 / **63.0°** | 84.2 / 9.4 / 54.9° |
+| tt 1.2 V 27 °C, Vctrl 0.6 V | 80.2 / 10.0 / 77.3° | 74.0 / 5.0 / **77.2°** | 80.0 / 6.7 / 61.6° |
+| ff 1.23 V 40 °C, Vctrl 0.6 V | 75.9 / 5.6 / 77.6° | 68.3 / 2.8 / **79.1°** | 75.8 / 4.5 / 61.8° |
+
+- With the extracted cell the worst margin is 60.1° (ss 1.16 V 20 °C), 3.5° under the schematic. The ideal 30 pF on
+  the extracted charge pump gives less (56.0°): the cell's MOS capacitor and wiring add to the compensation and lower
+  A0 by 5.5-7.6 dB (the AI's reading, from f_u and A0; not analysed further).
+- f_u at ff falls to 2.8 MHz with the extracted cell (5.6 MHz schematic): the replica loop is slower at ff, which the
+  lock run should watch (UP / DN tracking during acquisition).
+
+**Choices for Matt to review:** the 4 × 5 × 18 shape (218.70 µm wide, close to the charge pump's 282.79 µm, pins at
+the bottom edge facing its top-edge cz_r / pb ports); no dummies (one device, a capacitor); 10 µm fingers as Matt
+chose for v1. Where it sits is open until the floorplan.
+
+## v1 (strip10, 20 pF)
+
 ## Layout
 - Rows of 20-finger units, each finger 5 / 2 µm (the schematic's W and L). Every source / drain strip goes down to
   a cz_r Metal3 track below its row, the gates are joined by a poly bar above the row and taken up to a pb Metal3

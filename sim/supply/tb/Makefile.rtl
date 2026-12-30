@@ -1,0 +1,17 @@
+# RTL (Verilator) run of the same locked-state test, for an activity file with RTL net names (register outputs keep
+# their names through synthesis, so a hardened netlist's read_vcd can match them). Written by Claude (2026-12-30).
+#   cd sim/supply/tb && make -f Makefile.rtl COCOTB_TEST_FILTER=locked
+SIM = verilator
+TOPLEVEL_LANG = verilog
+R = $(PWD)/../../../verilog/rtl
+VERILOG_SOURCES = $(R)/spi/reclocking.sv $(R)/spi/synchronizer.sv $(R)/spi/rising_edge_detector.sv \
+  $(R)/spi/falling_edge_detector.sv $(R)/spi/spi_reg.sv $(R)/pll_regs.v $(R)/sd_xfer.v $(R)/sd_mash111.v \
+  $(R)/sd_clkgen.v $(PWD)/../../../verilog/sim/sg13g2_buf_8_beh.v $(R)/freq_cnt.v $(R)/cnt_clkmux.v \
+  $(PWD)/../../../verilog/sim/sg13g2_mux2_1_beh.v $(R)/pll_digital.v
+COCOTB_TOPLEVEL = pll_digital
+COCOTB_TEST_MODULES = test_power
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_HDL_TIMEUNIT = 1ns
+EXTRA_ARGS += --timing -Wno-fatal --trace --trace-structs
+SIM_BUILD = sim_build_rtl
+include $(shell cocotb-config --makefiles)/Makefile.sim

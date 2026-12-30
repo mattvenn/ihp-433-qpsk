@@ -1,0 +1,28 @@
+{
+  "DESIGN_NAME": "pll_digital",
+  "VERILOG_FILES": [
+    "dir::../../verilog/rtl/spi/reclocking.sv",
+    "dir::../../verilog/rtl/spi/synchronizer.sv",
+    "dir::../../verilog/rtl/spi/rising_edge_detector.sv",
+    "dir::../../verilog/rtl/spi/falling_edge_detector.sv",
+    "dir::../../verilog/rtl/spi/spi_reg.sv",
+    "dir::../../verilog/rtl/pll_regs.v",
+    "dir::../../verilog/rtl/sd_xfer.v",
+    "dir::../../verilog/rtl/sd_mash111.v",
+    "dir::../../verilog/rtl/sd_clkgen.v",
+    "dir::../../verilog/rtl/freq_cnt.v",
+    "dir::../../verilog/rtl/cnt_clkmux.v",
+    "dir::../../verilog/rtl/pll_cg.v",
+    "dir::../../verilog/rtl/pll_digital.v"
+  ],
+  "CLOCK_PORT": ["clk", "mod6", "mod1", "cnt_in_b"],
+  "CLOCK_PERIOD": 40,
+  "PNR_SDC_FILE": "dir::../../verilog/harden/pll_digital.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../../verilog/harden/pll_digital.sdc",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [0, 0, 250, 250],
+  "PDN_MULTILAYER": false,
+  "PDN_VERTICAL_LAYER": "Metal4",
+  "PDN_HORIZONTAL_LAYER": "Metal3",
+  "RT_MAX_LAYER": "Metal4"
+}

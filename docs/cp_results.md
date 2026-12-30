@@ -320,6 +320,130 @@ same on-time and is not in this. The PFD's own timing jitter (latch, AND / OR, t
 **Fig. 8.** Phase noise at the carrier with the simulated pump (pfd_cp, orange): 0.22° rms of 4.00° (top); each
 source's rms against loop bandwidth (bottom).
 
+## Result 8: the bias from bias B, no ideal sources (Matt's design, 2026-12-30)
+
+Implemented in the schematic and simulated by Claude (the AI) on 2026-12-30; the design choices are Matt's.
+
+**Problem.** Every bias current of the pump came from an ideal source: I_nref 178 µA, I_tref 40 µA, I_sref 50 µA,
+I_tref_r 2 µA and I_sref_r 200 µA (470 µA in all, fed 1:1).
+
+**Fix (Matt).**
+- Bias B gets two more outputs of 2/4 µm lv PMOS fingers: icp_ref (9 PTAT (proportional to absolute temperature) + 9
+  CTAT (complementary) fingers, about 18 µA) and hv_ref (8 + 8, about 16 µA).
+- icp_ref feeds the lv NMOS diode MNR (8 × 2/4 µm, see "Lengths to 4 µm" below). MNS is split for a 2-bit I_cp trim: a base of 68 fingers plus groups
+  of 8 (icp_trim0) and 16 (icp_trim1), so 68 / 76 / 84 / 92 fingers at codes 0-3 (×0.85 / 0.95 / 1.05 / 1.15 of 80).
+- The replica sink MNSr is trimmed on the same bits: 17 + 2 + 4 fingers, exactly MNS / 4 at every code (Matt's option
+  B, chosen after a first version with MNSr fixed at 20 left UP and DN mismatched by −13.5 to +11.4 %).
+- Each group's sources go to ground through an lv NMOS switch, 2/0.13 µm, 1 switch finger per 2 sink fingers: 4 and 8
+  on MNS, 1 and 2 on MNSr (the AI's sizing: 1.5-2.0 mV drop at code 3).
+- hv_ref feeds the hv NMOS diode MHR (8 × 2/4 µm, about 2 µA a finger). MS (25 fingers), MS_r (100) and two new hv
+  sinks of 20 and 1 fingers, which pull the tail references out of MTR and MTR_r, mirror it. MSR and MSR_r are gone.
+- At the top level the trim is tied to its reset code 2 (×1.05): icp_trim1 to VDD, icp_trim0 to VSS.
+- The reference current falls from 470 µA to about 34 µA.
+
+**Evidence.** The sheets match the bench device by device (`xschem/gen/check.py`). The bench and the sheet give
+identical currents in the same deck (`sim_check.py cp`: UP 196.699 µA, DN 196.672 µA at tt, Vctrl 0.6 V, code 2).
+
+**Table VII.** Operating point at Vctrl 0.6 V, VAPWR 3.3 V, resistors typical, mirrors 4 µm long
+(`sim/cp/results/cp_bias_real_op.txt`). The ideal sources give I_UP = I_DN = 204.5 µA at tt.
+
+| corner | I_cp (UP = DN) at codes 0 / 1 / 2 / 3 | I_DN / I_UP − 1 | icp_ref |
+|---|---|---|---|
+| tt 1.2 V 27 °C | 160.2 / 178.4 / 196.7 / 214.9 µA | < 0.05 % | 18.02 µA |
+| ss 1.16 V 20 °C | 176.2 / 196.2 / 216.2 / 236.0 µA | < 0.05 % | 20.43 µA |
+| ss 1.16 V 40 °C | 173.6 / 193.3 / 213.0 / 232.6 µA | < 0.05 % | 20.07 µA |
+| ff 1.23 V 40 °C | 140.3 / 156.5 / 172.6 / 188.7 µA | < 0.05 % | 15.41 µA |
+
+- **UP and DN match at every code.** I_UP is 4 × the replica's current, and the replica sink now scales with MNS.
+- **Trim steps** against code 2 are 0.81 / 0.91 / 1 / 1.09 (finger ratios 0.81 / 0.90 / 1 / 1.10).
+- **hv mirrors.** At tt MS carries 49.5 µA and MS_r 196.3 µA; the tails carry 40.6 µA and 2.07 µA.
+- **Headroom.** MNS's drain y keeps at least 0.125 V above the model's saturation voltage over Vctrl 0.34-0.93 V (worst
+  ss 1.16 V 40 °C, Vctrl 0.34 V); the replica's yr the same.
+- **Ratings.** The lv devices see at most VDD between any two terminals. The hv devices see at most 2.71 V.
+- **Replica loop.** Phase margin 63.6° worst (ss 1.16 V 20 °C) with Cc_r 30 pF; 64.5° at ss 1.16 V 40 °C, 77.3° at
+  tt, 77.6° at ff 1.23 V 40 °C. See "Cc_r to 30 pF" below.
+- **PFD + pump at tt** (`cp_pfd.py ... --tag realbias`). Static charge −1.13 fC, the same as with the ideal sources
+  (−3.46 fC with MNSr fixed at 20). Reset 312 / 312 ps.
+- **Start-up.** VDD and VAPWR ramped from 0 V in 10 µs and in 1 ms, at tt, ss 1.16 V 20 °C and 40 °C. Every current
+  ends within 0.01 % of its operating point (`sim/cp/results/cp_bias_startup.txt`).
+
+![Start-up of bias B and the charge pump](img/cp_bias_startup.png)
+
+**Fig. 9.** Bias B's two outputs, the replica current and MS_r while VDD and VAPWR ramp in 10 µs: the currents start at
+VDD ≈ 0.5 V and reach 18.04 µA (icp_ref, tt) and 20.45 µA (ss 1.16 V 20 °C) at the end of the ramp.
+
+**Lengths to 4 µm (Matt, 2026-12-30).**
+- *Problem.* With 2/1 µm fingers the mirrors' outputs sat at a different V_DS from their diodes: MNS's drain y at about
+  0.53 V against MNR's 0.31 V, the hv tails at 2.5-2.6 V against MHR's 0.73 V. Channel-length modulation made I_cp
+  14 % high at tt (215.8 against 189.4 µA from icp_ref × 84 / 8) and 21 % high at ff; the tails ran +19 / +24 % at tt.
+- *Fix.* Every mirror finger 2/4 µm, same counts: MNR, MNS and its groups, MNSr and its groups (lv), MHR, MS, MS_r,
+  MTS, MTS_r (hv). The trim switches and MTR / MTR_r are unchanged.
+- *Evidence* (code 2; mirror ratio = output current against the diode's current × the finger ratio):
+
+| | 2/1 µm | 2/4 µm |
+|---|---|---|
+| I_cp, tt / ss 1.16 V 20 °C / ff 1.23 V 40 °C | 215.8 / 226.8 / 196.2 µA (×1.139 / 1.056 / 1.211) | 196.7 / 216.2 / 172.6 µA (×1.039 / 1.008 / 1.066) |
+| tails MT / MT_r, tt | ×1.194 / 1.239 | ×1.032 / 1.053 |
+| hv_ref, ss 1.16 V 20 °C | 17.94 µA | 17.36 µA (−3.2 %) |
+| replica phase margin, worst (ss 1.16 V 20 °C) | 57.7° | 50.5° |
+| static charge, tt | −1.38 fC | −1.13 fC |
+
+  - The mirror error drops to a quarter or less at every corner. The y disturbance at switching stays 30 mV: the extra
+    gate area hangs on icp_ref, not on y.
+  - Cost, as Matt expected: MHR's V_GS rises to 0.94-0.95 V at ss 1.16 V, leaving bias B's hv_ref fingers 0.21-0.22 V.
+    The CTAT finger is then 17-24 mV below the model's saturation voltage and hv_ref loses about 3 %.
+  - Cost not expected: the replica loop's phase margin drops by 7° at ss and 14° at tt. A split run puts it on the lv
+    side (lv 4 µm with hv 1 µm: 47.9°; lv 1 µm with hv 4 µm: 60.2°, ss 1.16 V 20 °C). The AI's unchecked guess is that
+    the longer MNSr raises the impedance at the replica's rep node and lowers its pole. Open for Matt.
+
+**Cc_r to 30 pF (Matt, 2026-12-30).**
+- *Problem.* With the 4 µm mirrors the replica loop's phase margin fell to 50.5° (ss 1.16 V 20 °C). The AI's
+  diagnosis (`sim/cp/results/cp_bias_real.txt` item 8): MNSr's longer channel raises its output resistance from 38 to
+  94 kΩ, so the resistance at `rep` rises 39 % (ss) to 92 % (tt) at the same capacitance. The replica stack's pole falls
+  from 22 to 16 MHz, and the extra gain lifts the unity-gain frequency towards it. Swapping MNSr's length alone, at the
+  same current, moves the whole loss.
+- *Fix.* The replica amplifier's compensation capacitor Cc_r from 20 to 30 pF; Rz_r stays 1 kΩ.
+- *Evidence.*
+
+| corner | phase margin, Cc_r 20 pF | Cc_r 30 pF | f_u at 30 pF |
+|---|---|---|---|
+| ss 1.16 V 20 °C | 50.5° | 63.6° | 16.8 MHz |
+| ss 1.16 V 40 °C | 51.0° | 64.5° | 14.1 MHz |
+| tt 1.2 V 27 °C | 63.5° | 77.3° | 10.0 MHz |
+| ff 1.23 V 40 °C | 66.0° | 77.6° | 5.6 MHz |
+
+  The operating point, the static charge (−1.13 fC) and the start-up do not change. The cc_r layout cell is 30 pF
+  since the relayout (below).
+
+**Layout (first cut by Claude, the AI, 2026-12-30; the choices are listed for Matt in `layout/charge_pump_notes.md`,
+`layout/bias_b_notes.md`, `layout/cc_r_notes.md`).**
+- *What changed.* The charge pump's mirrors are two common-centroid arrays of 2/4 µm fingers (lv: MNR, MNS, MNSr and
+  the trim groups, 5 rows; hv: MHR, MS, MS_r, MTS, MTS_r, 7 rows), with a dummy at each row end. Bias B's two new
+  outputs are spread through its PMOS array, now 5 rows. cc_r is 360 × 10/2 µm for 30 pF.
+- *Area.* charge_pump 14 276 → 28 437 µm², bias_b 5 224 → 7 867 µm², cc_r 8 036 → 12 011 µm² (pfd_cp 16 815 →
+  32 851 µm²). Information only, nothing compacted yet.
+- *Checks.* KLayout and magic DRC 0, antenna 0, LVS match with a mutant that fails, for every cell.
+- *Evidence, extracted against schematic.*
+
+| bench | schematic | extracted |
+|---|---|---|
+| I_cp at tt code 2 (`sim/cp/cp_bias_pex.py`, bias B and charge pump both extracted) | 196.70 µA | 196.81 µA |
+| I_DN / I_UP − 1, 4 corners × codes 0-3 | −0.018 to +0.007 % | the same to 0.001 % |
+| icp_ref / hv_ref currents, every corner and code | | identical to 1 nA |
+| replica loop phase margin, ss 1.16 V 20 °C / 40 °C / tt / ff 1.23 V 40 °C (`osc_check.py --pex --ccr-pex`) | 63.6 / 64.5 / 77.3 / 77.6° | **60.1** / 63.0 / 77.2 / 79.1° |
+| replica loop f_u, same corners | 16.8 / 14.1 / 10.0 / 5.6 MHz | 9.4 / 7.9 / 5.0 / 2.8 MHz |
+| PFD + pump at tt (`cp_pfd.py --pex comb --relax`): static charge, reset UP / DN | −1.13 fC, 312 / 312 ps | −1.21 fC, 407 / 405 ps |
+| start-up at tt, VDD and VAPWR ramps 10 µs and 1 ms (`cp_bias_startup.py --pex`) | ends at the operating point | ends at the operating point (0.00 %) |
+| ring temperature null, 20 → 40 °C at ss / tt / ff (`sim/bias/ref_b_seg_null.py`) | +1.66 / +1.27 / −3.43 MHz | +1.82 / +1.45 / −3.21 MHz |
+
+  The worst phase margin is 3.5° lower on the layout and f_u halves: the cc_r cell's MOS capacitor and wiring lower
+  the replica amplifier's gain by 5.5-7.6 dB (the AI's reading). The longer reset pulse comes from the PFD's
+  extraction, as before the relayout (409 / 405 ps).
+
+**Limits at the time of writing.** No Monte Carlo of the new mirrors on the layout's arrangement and no lock run on
+the extracted PLL (proposed in `layout/pll_pex_notes.md`: about 11 h at tt). The blocks are not floorplanned, so the
+icp_ref / hv_ref wires from bias B to the charge pump are ideal.
+
 ## Power
 
 **Table VI.** Supply current, tt, Vctrl 0.6 V, idle (`cp_power.txt`).
@@ -342,4 +466,4 @@ largest real cost.
   it) would help.
 - Power: scale the bias references; the replica amplifier's output stage.
 - C_dum and C_pb as MOS capacitors; VAPWR ripple from the TX into the amplifiers (an RC on their supply).
-- Temperature (20-40 °C), the fixed bias currents from bias B instead of ideal sources.
+- Temperature (20-40 °C). The bias currents now come from bias B (Result 8); the trim is decided (option B); the tail mirrors' +17-21 % is open.

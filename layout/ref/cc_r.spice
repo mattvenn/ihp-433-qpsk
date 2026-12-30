@@ -1,4 +1,4 @@
-* cc_r: LVS reference (layout/gen/cc_r.py): NMOS capacitor, gate pb, S/D cz_r, body vss, 240 fingers of 10 / 2 um
+* cc_r: LVS reference (layout/gen/cc_r.py): NMOS capacitor, gate pb, S/D cz_r, body vss, 360 fingers of 10 / 2 um
 .subckt cc_r cz_r pb vss
-MCcr cz_r pb cz_r vss sg13_lv_nmos W=2400.0000u L=2.0000u
+MCcr cz_r pb cz_r vss sg13_lv_nmos W=3600.0000u L=2.0000u
 .ends

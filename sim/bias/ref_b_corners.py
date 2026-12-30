@@ -63,7 +63,8 @@ if A.block != "bench":
         cell = "bias_b"
     A.tag = A.tag or "_" + A.block
     AC = 12
-    body = src + f"\nXb vdd 0 o o2 {cell}\nVo o 0 {VOUT}\nVo2 o2 0 {VOUT}\n"
+    extra = " bicp bhv"     # the charge-pump outputs (2026-12-30; in the extraction too since its relayout), left open
+    body = src + f"\nXb vdd 0 o o2{extra} {cell}\nVo o 0 {VOUT}\nVo2 o2 0 {VOUT}\n"
     XN, SCN = "xb.x", "xb.sc"
 
 decks = []

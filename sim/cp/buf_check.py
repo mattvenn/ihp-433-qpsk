@@ -25,7 +25,7 @@ Vdd vdd 0 {v}
 Vap vapwr 0 {VAP[v]}
 Vc vctrl 0 0.6
 Cdum dummy 0 2p
-{bufnet()}.control
+{bufnet(bias="ideal")}.control
 dc Vc 0.2 1.1 0.01
 let err = v(dummy) - v(vctrl)
 wrdata dc_{c}_{v}.dat err
@@ -48,7 +48,7 @@ Csw dummy 0 50f
 Lb dummy fb 1G
 Cb fb acs 1
 Vac acs 0 dc 0 ac 1
-{bufnet(inn='fb')}.control
+{bufnet(inn='fb', bias="ideal")}.control
 ac dec 40 1e3 1e10
 let t = -v(dummy)/v(fb)
 wrdata ac_{cd*1e12:g}_{vc}.dat mag(t) ph(t)

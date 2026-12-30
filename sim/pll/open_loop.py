@@ -41,7 +41,7 @@ def deck(code, vc, name, vg0, vbf0, vbbf0, tstop):
 Vdd vdd 0 {A.vdd}
 Vc vctrl 0 {vc}
 xfine vctrl vg vdd 0 fine_leg
-xbias vdd 0 vb vbb bias_ref_b
+xbias vdd 0 vb vbb icp_ref hv_ref bias_ref_b
 xdac vb vbb {' '.join(bn(j) for j in range(6))} {' '.join(bb(j) for j in range(6))} vg 0 coarse_dac
 xvco vg ck ck4 vdd 0 ring_vco
 xdiv ck {pb} mo1 mo6 q6 vdd 0 divider

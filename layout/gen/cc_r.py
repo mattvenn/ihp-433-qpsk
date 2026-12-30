@@ -21,16 +21,18 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pfdcp_lib import Block, Unit, fet_row, strap, G  # noqa: E402
 
-SHAPES = {'strip': (6, 4), 'square': (12, 2),       # rows, 20-finger units per row (24 units = 480 fingers)
-          'strip10': (3, 4), 'square10': (6, 2)}    # the same with 10 um fingers (fw=10: 240 fingers, same W and L)
-SHAPE = globals().get('shape', 'strip10')         # Matt, 2026-12-30: 10 um fingers (240 x 10 / 2 um)
-FW = float(globals().get('fw', 10 if SHAPE.endswith('10') else 5))
-L, NFU = 2, 20
+SHAPES = {'strip': (6, 4, 20), 'square': (12, 2, 20),     # rows, units per row, fingers per unit (480 fingers, 20 pF)
+          'strip10': (3, 4, 20), 'square10': (6, 2, 20),  # the same with 10 um fingers (fw=10: 240 fingers, 20 pF)
+          'strip30': (4, 5, 18)}                          # 30 pF (Matt, 2026-12-30): 360 x 10 / 2 um (relayout, Claude)
+SHAPE = globals().get('shape', 'strip30')         # Matt, 2026-12-30: Cc_r 30 pF, 10 um fingers (360 x 10 / 2 um)
+FW = float(globals().get('fw', 10 if SHAPE.endswith(('10', '30')) else 5))
+L = 2
+NFU = SHAPES[SHAPE][2]
 MUT = globals().get('mut', '')                     # LVS mutation test: 'size' (one unit 21 fingers), 'swap' (one unit's gate on vss)
 
 
 def build(b, shape='strip', i0=4, j0=4):
-    nrow, upr = SHAPES[shape]
+    nrow, upr, _ = SHAPES[shape]
     x0 = i0 * G
     j = j0 + 1
     rows = []

@@ -215,19 +215,22 @@ def case_dacpex_rd():
                                 ('vb', vx[3], vp[3], 'V'), ('vbb', vx[4], vp[4], 'V')])
 
 def case_cp():
-    """Charge pump DC, tt, 1.2 V, Vctrl 0.6 V: UP current (UP on, DN off) and DN current into Vctrl."""
-    d = open(os.path.join(REPO, 'build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice')).read()
-    lines = [ln for ln in d.splitlines() if not ln.startswith('.ic')]
-    head = '\n'.join(lines[:8]) + '\n'      # title, 2 libs, include, temp, Vdd, Vap, Vc
-    cpl = '\n'.join(ln for ln in lines if re.match(r'(I_\w+|XM\w+|Rz\w*|Cc\w*|Cdum)\s', ln)) + '\n'
+    """Charge pump DC, tt, 27 C, 1.2 V, VAPWR 3.3 V, Vctrl 0.6 V: UP current (UP on, DN off) and DN current into Vctrl.
+    Since 2026-12-30 (Matt's real bias): the bench is sim/cp/cplib.py bufnet() + cpnet(replica="real") with bias B's
+    bench copy (cpbiasb, trim code 2); the xschem side is the bias_ref_b and charge_pump sheets (trim tied to code 2,
+    bias B's vb / vbb loaded by the DAC's two diodes as in the bench). Bias B's RC is 176 um in the sheet (175 in the
+    bench), so the two differ by a few 0.1 %."""
+    sys.path.insert(0, os.path.join(REPO, 'sim', 'cp'))
+    from cplib import cpnet, bufnet, LIBS
+    head = LIBS.format(c='tt') + '.temp 27\nVdd vdd 0 1.2\nVap vapwr 0 3.3\nVc vctrl 0 0.6\n'
     ctl = """Vup up 0 1.2
 Vupb upb 0 0
 Vdn dn 0 0
 Vdnb dnb 0 1.2
-.nodeset v(pb)=0.64
+.nodeset v(pb)=0.7
 .control
 op
-echo "CPUP $&i(Vc)"
+echo "CPUP $&i(Vc) $&v(icp_ref) $&v(hv_ref)"
 alter Vup dc=0
 alter Vupb dc=1.2
 alter Vdn dc=1.2
@@ -237,32 +240,34 @@ echo "CPDN $&i(Vc) $&v(pb)"
 .endc
 .end
 """
-    bench = head + cpl + ctl
-    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('charge_pump') + inst('Xcp', 'charge_pump', vss='0')
-          + ctl.replace('v(pb)', 'v(xcp.pb)'))     # the sheet's Rz / Rz_r are rppd (layout, 2026-12-29)
+    bench = head + bufnet() + cpnet(replica='real') + ctl
+    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('bias_ref_b', 'charge_pump') + inst('Xbias', 'bias_ref_b', vss='0')
+          + 'XMD vb vb 0 0 sg13_lv_nmos w=2u l=5u ng=1 m=56\nXMDB vbb vbb 0 0 sg13_lv_nmos w=2u l=2u ng=1 m=18\n'
+          + inst('Xcp', 'charge_pump', vss='0', icp_trim0='0', icp_trim1='vdd') + ctl.replace('v(pb)', 'v(xcp.pb)'))
     (lb, bb), (lx, bx) = run2([('cp_bench', bench), ('cp_xschem', xs)])
-    vb = [-grab(lb, 'CPUP')[0]] + grab(lb, 'CPDN')
-    vx = [-grab(lx, 'CPUP')[0]] + grab(lx, 'CPDN')
+    vb = grab(lb, 'CPUP') + grab(lb, 'CPDN')
+    vx = grab(lx, 'CPUP') + grab(lx, 'CPDN')
     R['cp'] = (bb + bx, [('|UP current| at Vctrl 0.6 V', abs(vb[0]) * 1e6, abs(vx[0]) * 1e6, 'uA'),
-                         ('|DN current| at Vctrl 0.6 V', abs(vb[1]) * 1e6, abs(vx[1]) * 1e6, 'uA'), ('pb (DN state)', vb[2], vx[2], 'V')])
+                         ('|DN current| at Vctrl 0.6 V (trim code 2)', abs(vb[3]) * 1e6, abs(vx[3]) * 1e6, 'uA'),
+                         ('pb (DN state)', vb[4], vx[4], 'V'), ('icp_ref', vb[1], vx[1], 'V'), ('hv_ref', vb[2], vx[2], 'V')])
 
 
 def case_cppex():
-    """case_cp, the xschem sheet against the layout extraction (layout/pex/charge_pump.spice, layout/gen/charge_pump.py,
-    Claude 2026-12-29) with the ideal current sources and Cc_r outside it (sim/cp/cplib.py pexnet)."""
+    """case_cp, the xschem sheets against the layout extraction of the charge pump (layout/pex/charge_pump.spice,
+    layout/gen/charge_pump.py; relaid out 2026-12-30 with the real bias, Claude) with bias B's sheet feeding both, the
+    trim at code 2 and Cc_r outside it (sim/cp/cplib.py pexnet(bias='none')); and a third deck with bias B's extraction
+    as well (layout/pex/bias_b.spice, pexnet(bias='pex'))."""
     sys.path.insert(0, os.path.join(REPO, 'sim', 'cp'))
-    from cplib import pexnet
-    d = open(os.path.join(REPO, 'build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice')).read()
-    lines = [ln for ln in d.splitlines() if not ln.startswith('.ic')]
-    head = '\n'.join(lines[:8]) + '\n'
+    from cplib import pexnet, LIBS, DAC_DIODES
+    head = LIBS.format(c='tt') + '.temp 27\nVdd vdd 0 1.2\nVap vapwr 0 3.3\nVc vctrl 0 0.6\n'
     ctl = """Vup up 0 1.2
 Vupb upb 0 0
 Vdn dn 0 0
 Vdnb dnb 0 1.2
-.nodeset v(pb)=0.64
+.nodeset v(pb)=0.7
 .control
 op
-echo "CPUP $&i(Vc)"
+echo "CPUP $&i(Vc) $&v(icp_ref) $&v(hv_ref)"
 alter Vup dc=0
 alter Vupb dc=1.2
 alter Vdn dc=1.2
@@ -272,15 +277,21 @@ echo "CPDN $&i(Vc) $&v(pb)"
 .endc
 .end
 """
-    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('charge_pump') + inst('Xcp', 'charge_pump', vss='0')
-          + ctl.replace('v(pb)', 'v(xcp.pb)'))     # the sheet's Rz / Rz_r are rppd (layout, 2026-12-29)
-    px = head + pexnet() + ctl
+    xs = (head + '.lib cornerRES.lib res_typ\n' + subckts('bias_ref_b', 'charge_pump') + inst('Xbias', 'bias_ref_b', vss='0')
+          + DAC_DIODES + inst('Xcp', 'charge_pump', vss='0', icp_trim0='0', icp_trim1='vdd') + ctl.replace('v(pb)', 'v(xcp.pb)'))
+    px = (head + subckts('bias_ref_b') + inst('Xbias', 'bias_ref_b', vss='0') + DAC_DIODES + pexnet(bias='none', trim=2)
+          + ctl)
+    pa = head + pexnet(bias='pex', trim=2) + ctl
     (lx, bx), (lp, bp) = run2([('cp_xschem', xs), ('cp_pex', px)])
-    vx = [-grab(lx, 'CPUP')[0]] + grab(lx, 'CPDN')
-    vp = [-grab(lp, 'CPUP')[0]] + grab(lp, 'CPDN')
-    R['cppex'] = (bx + bp, [('|UP current| at Vctrl 0.6 V xschem | pex', abs(vx[0]) * 1e6, abs(vp[0]) * 1e6, 'uA'),
-                            ('|DN current| at Vctrl 0.6 V xschem | pex', abs(vx[1]) * 1e6, abs(vp[1]) * 1e6, 'uA'),
-                            ('pb (DN state) xschem | pex', vx[2], vp[2], 'V')])
+    (la, ba), = run2([('cp_pexall', pa)])
+    v = [[abs(grab(lg, 'CPUP')[0]), abs(grab(lg, 'CPDN')[0]), grab(lg, 'CPDN')[1], grab(lg, 'CPUP')[1], grab(lg, 'CPUP')[2]]
+         for lg in (lx, lp, la)]
+    names = ['|UP current| at Vctrl 0.6 V, code 2', '|DN current|', 'pb (DN state)', 'icp_ref', 'hv_ref']
+    units = ['uA', 'uA', 'V', 'V', 'V']
+    sc = [1e6, 1e6, 1, 1, 1]
+    R['cppex'] = (bx + bp, [(f'{n} xschem | pex', v[0][k] * sc[k], v[1][k] * sc[k], units[k]) for k, n in enumerate(names)])
+    R['cppex_bias'] = (bx + ba, [(f'{n} xschem | pex (+ bias B pex)', v[0][k] * sc[k], v[2][k] * sc[k], units[k])
+                                 for k, n in enumerate(names)])
 
 
 def case_quad():
@@ -335,14 +346,16 @@ CASES = {'cppex': case_cppex, 'ringpex': case_ringpex, 'dacpex_rd': case_dacpex_
 def main():
     names = sys.argv[1:] or list(CASES)
     for n in names:
+        before = set(R)
         CASES[n]()
-        bad, rows = R[n]
-        print(f'{n}: ' + ('log clean' if not bad else 'LOG PROBLEMS: ' + ', '.join(bad)), flush=True)
-        for lab, b, x, u in rows:
-            if isinstance(b, str):
-                print(f'   {lab:48s} bench {b}   xschem {x}')
-            else:
-                print(f'   {lab:48s} bench {b:12.6g}   xschem {x:12.6g} {u}')
+        for k in [n] + sorted(set(R) - before - {n}):      # a case may add more result sets (cppex: cppex_bias)
+            bad, rows = R[k]
+            print(f'{k}: ' + ('log clean' if not bad else 'LOG PROBLEMS: ' + ', '.join(bad)), flush=True)
+            for lab, b, x, u in rows:
+                if isinstance(b, str):
+                    print(f'   {lab:48s} bench {b}   xschem {x}')
+                else:
+                    print(f'   {lab:48s} bench {b:12.6g}   xschem {x:12.6g} {u}')
 
 
 if __name__ == '__main__':

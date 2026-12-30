@@ -6,10 +6,16 @@
 // a sticky bit), 0xF SCRATCH read / write.
 // A write to NINT (0x2) or FRAC_L_GO (0x3) raises go for one cycle: sd_xfer.v then copies {nint, frac} into the
 // sigma-delta's clock domain in one go, so a change that crosses a whole number can't tear.
+//
+// Clock gate (2026-12-30, Claude, at Matt's request: verilog/rtl/pll_cg.v): every flip-flop here changes only on a
+// write (wr), on the cycle after a strobe (go, cnt_start fall back to 0) or on a status event, so the bank is
+// clocked only then: two project-clock cycles per write frame, none in lock. CG = 0: always clocked (the ungated
+// reference for the equivalence checks).
 `default_nettype none
 
 module pll_regs #(
-    parameter [7:0] ID = 8'hA1          // design 0xA, version 1
+    parameter [7:0] ID = 8'hA1,         // design 0xA, version 1
+    parameter       CG = 1              // 1: clock-gated (the design), 0: always clocked (reference)
 ) (
     input  wire        clk,
     input  wire        rst_n,           // asynchronous, active low
@@ -54,7 +60,16 @@ module pll_regs #(
 
     wire [7:0] status = {cnt_done, cnt_busy, n_range, pending, cal_done, cal_busy, lock_lost, lock};
 
-    always @(posedge clk or negedge rst_n) begin
+    // nothing below changes unless one of these is 1 (the events are tied off until the lock detector exists)
+`ifdef MUTANT_CG_GO
+    wire en = wr | cnt_start | lock_lost_evt | n_range_evt;        // deliberate bug: go is never cleared in time
+`else
+    wire en = wr | go | cnt_start | lock_lost_evt | n_range_evt;
+`endif
+    wire gclk;
+    pll_cg #(.ON(CG)) u_cg (.clk(clk), .en(en), .gclk(gclk));
+
+    always @(posedge gclk or negedge rst_n) begin
         if (!rst_n) begin
             r_frac_l  <= 8'h5D;          // 0x6D5D = 27997: N = 69.4272, 433.92 MHz from 25 MHz
             r_frac_h  <= 8'h6D;

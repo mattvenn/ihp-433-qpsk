@@ -18,6 +18,12 @@
 // y = c1 + (1 - z^-1) c2, in -1 .. +2. The c3 terms are a second difference of whatever sequence enters them, so they
 // telescope whatever o2 does (even if it changes mid-run): the average stays frac / 2^W exactly (a_sum covers it).
 `default_nettype none
+// the formal checks below are this module's own; the clock-gating miter (CG_EQUIV) leaves them out
+`ifdef FORMAL
+`ifndef CG_EQUIV
+`define SDM_FORMAL
+`endif
+`endif
 
 module sd_mash111 #(
     parameter W = 16
@@ -67,7 +73,7 @@ module sd_mash111 #(
         end
     end
 
-`ifdef FORMAL
+`ifdef SDM_FORMAL
     // Reset in the first cycle only; nint and frac free every cycle (nint within its legal range).
     reg init = 1'b1;
     always @(posedge clk) init <= 1'b0;

@@ -11,9 +11,22 @@
 // Resets: rst_n (chip reset, asynchronous) resets both sides to the reset word (69, 27997). div_rst holds only the
 // sigma-delta's accumulators in reset (sd_rst_n, through a 2-flip-flop reset synchroniser on the mod6 side), so
 // words can still be loaded while it is held.
+//
+// Clock gate (2026-12-30, Claude, at Matt's request: verilog/rtl/pll_cg.v): x, req and deferred change only when go
+// or deferred is 1, so they are clocked only then (none in lock). The ack synchroniser stays on clk. CG = 0: always
+// clocked (the ungated reference for the equivalence checks). The sigma-delta side is not gated (see
+// verilog/harden/results.md: nint_m / frac_m are idle in lock too, a possible later saving).
 `default_nettype none
+// the formal checks below are this module's own; the clock-gating miter (CG_EQUIV) leaves them out
+`ifdef FORMAL
+`ifndef CG_EQUIV
+`define SDX_FORMAL
+`endif
+`endif
 
-module sd_xfer (
+module sd_xfer #(
+    parameter CG = 1                   // 1: clock-gated project side, 0: always clocked (reference)
+) (
     input  wire        clk,            // project clock
     input  wire        rst_n,          // chip reset, asynchronous, active low
     input  wire [15:0] frac,           // holding registers
@@ -36,12 +49,19 @@ module sd_xfer (
     wire       busy = req ^ ack_s2;
     assign pending = busy | deferred;
 
-    always @(posedge clk or negedge rst_n) begin
+    // ack synchroniser: on clk
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) {ack_s2, ack_s1} <= 2'b00;
+        else        {ack_s2, ack_s1} <= {ack_s1, ack_s3};
+
+    wire clk_x;
+    pll_cg #(.ON(CG)) u_cg (.clk(clk), .en(go | deferred), .gclk(clk_x));
+
+    always @(posedge clk_x or negedge rst_n) begin
         if (!rst_n) begin
             x <= {NINT0, FRAC0};
-            req <= 1'b0; deferred <= 1'b0; ack_s1 <= 1'b0; ack_s2 <= 1'b0;
+            req <= 1'b0; deferred <= 1'b0;
         end else begin
-            {ack_s2, ack_s1} <= {ack_s1, ack_s3};
 `ifdef MUTANT_NOWAIT
             if (go || deferred) begin       // deliberate bug: overwrites x while the other side may be reading it
 `else
@@ -78,7 +98,7 @@ module sd_xfer (
         if (!sdr_n) sdr <= 2'b00;
         else        sdr <= {sdr[0], 1'b1};
     assign sd_rst_n = sdr[1];
-`ifdef FORMAL
+`ifdef SDX_FORMAL
     // Two free-running clocks with any phase and ratio (sby multiclock), chip reset in the first step.
     // div_rst, go, nint and frac are free inputs.
     reg init = 1'b1;

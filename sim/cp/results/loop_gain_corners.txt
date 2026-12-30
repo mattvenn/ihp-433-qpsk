@@ -1,0 +1,14 @@
+Loop gain across corners with the planned charge-pump bias (Claude, 2026-12-30; quick operating points, not a script yet:
+decks in build/coach/hv/). Loop gain ~ I_cp x Kvco, Kvco = fine-leg gm x ring MHz/uA at 1.74 GHz.
+
+MOS corners (resistors typical): ring MHz/uA ss 5.80 / tt 6.15 / ff 6.55 (sim/vco/results/ring_vco_pex_relayout.txt);
+fine-leg gm (Kvco / 6.5) ss 6.15 (vg 0.15) / tt 7.05 / ff 7.38 uA/V (sim/fine/results/fine_leg_full_layout_compact.txt);
+Kvco ss 35.7 / tt 43.3 / ff 48.4 MHz/V; I_cp (9 + 9 fingers x 10, bias B's corner tilt) ss 201-205 / tt 181 / ff 154 uA.
+Loop gain against tt: ss 0.92, ff 0.95 (the two tilts cancel).
+
+Resistor corners (tt MOS, 27 C, 1.2 V): 9 + 9 bias B fingers into MNR: res_typ 18.04, res_bcs 22.08 (+22 %),
+res_wcs 14.88 uA (-17.5 %); fine-leg gm at 2 uA out: 7.04 / 7.75 (+10 %) / 6.39 (-9 %) uA/V; the ring has no resistor
+(the calibration sets its current). Loop gain: res_bcs 1.35, res_wcs 0.75: the two move together.
+
+Bandwidth / phase margin from the gain factor (C1 9.3 pF, C2 0.72 pF, R 64 kOhm, 1 MHz at x1): x0.65 0.69 MHz 58.3 deg;
+x0.75 0.78 MHz 59.2; x1.35 1.30 MHz 59.1; x1.40 1.34 MHz 58.9. The loop filter's own R (rppd) corner is not included.

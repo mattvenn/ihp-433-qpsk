@@ -1,0 +1,8 @@
+Start-up of bias B + the charge pump with Matt's real bias (Claude, 2026-12-30).
+
+| case | ramp | icp_ref | hv_ref | -I(VAPWR) | (hv_ref) | (icp_ref) | pb | dummy | worst difference from op | ok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tt 1.20 V 27 C | op | 18.02 uA | 15.75 uA | -85.32 uA | 15.75 uA | 18.02 uA | 0.779 V | 0.596 V | - | - |
+| tt 1.20 V 27 C | fast 10 us, end 60 us | 18.02 uA | 15.75 uA | -85.32 uA | 15.75 uA | 18.02 uA | 0.779 V | 0.596 V | 0.00 % / 0.0 mV | yes |
+| tt 1.20 V 27 C | slow 1000 us, end 1200 us | 18.02 uA | 15.75 uA | -85.32 uA | 15.75 uA | 18.02 uA | 0.779 V | 0.596 V | 0.00 % / 0.0 mV | yes |
+log problems: none

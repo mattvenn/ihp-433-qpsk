@@ -1,0 +1,50 @@
+25 MHz supply ripple on the ring's 1.2 V rail (VDPWR) from our own switching blocks: summary, 2026-12-30.
+Analysis and scripts by Claude (AI), at Matt's request and following his method. Typical corner (tt, 1.2 V, 25-27 C).
+Every number below is in sim/supply/results/*.txt; commands in docs/verification.md.
+
+Operating state (TX or RX, locked): project clock 25 MHz into every flip-flop on it (191, all clocked although idle:
+register bank, SPI, the counter's control side, the crossing's project side), the sigma-delta (MASH 1-1-1 on mod6,
+frac 27997), the counter's 21 counter-side flip-flops (clocked by mod1 even when idle), the divider, PFD, reference
+buffer and ÷4. Not active: frequency counter measuring, calibration, SPI traffic (side cases only). Not designed yet,
+so not included: lock detector, the TX modulator's logic (symbol-rate logic at 25 k symbols/s: small, its edges
+synchronous to the project clock would add to the same 25 MHz lines), the RX blocks.
+
+1. Current (dig_charge.txt, blocks_iq.txt)
+   pll_digital, locked:        264 uA average (317 uW), 10.6 pC per 40 ns cycle
+     project-clock flops idle  104 uW + their clock tree 47 uW (1.3 pF, estimated: no clock tree synthesised yet)
+     sigma-delta domain        146 uW (47 clock pins, 99 data) + 4 uW sd_clk wire
+     counter side on mod1       14 uW + 1 uW
+   side cases: SPI writing 269 uA, counter counting 277 uA (the clocks dominate, not the data)
+   divider (extracted, N 69)   775 uA, but only 21.5 uA at 25 MHz (its current is mostly at 1.74 GHz and 870 MHz)
+   PFD + switch drivers         29 uA, 51 uA at 25 MHz; reference buffer 1.2 uA; ÷4 534 uA, no 25 MHz line
+   Charge per edge (locked): project clock rise 3.3 pC (peak about 22 mA in 0.3 ns), fall 1.7 pC; mod6 rise 0.9 pC +
+   the sigma-delta's 3.3 pC data burst over 0.15-3 ns (peak about 2.3 mA); mod6 fall 0.8 pC; mod1 0.2 + 0.2 pC.
+   Harmonics of the digital's current: 25 MHz 254 uA, 50 MHz 514 uA with all edges aligned (worst); 85-244 uA and
+   16-510 uA depending on mod6's phase to the project clock; the sigma-delta's switching varies 8 % rms per division.
+
+2. PDN (pdn_ripple.txt): lumped, both rails folded into one loop. The shared impedance at 25 MHz is resistive:
+   power gate 0.455 ohm (tt_pg_1v5_hp_2, pg_ron.txt; ll_2 0.82) + chip grid 2 x 0.3 ohm (estimate) + package
+   2 x (0.05 ohm + 1 nH) + TopMetal1 stripes 2 x 0.08 ohm. On-chip decap cannot shunt it at 25 MHz (1 ohm needs
+   >> 6 nF). Tiny Tapeout's own figure (0.1 V at 20 mA = 5 ohm) is 3.6 x the model's 1.39 ohm DC.
+
+3. Ripple at the ring and spurs at the carrier, +5 dBm, worst-case source sum (typical in the .txt):
+   case                                25 MHz: uV, dBc, margin     +50 MHz (483.9 MHz, -54 dBm band): uV, dBc, margin
+   a shared strap pair                 809, -52.8, +11.8 dB        1707, -52.3, -6.7 dB
+   b own ring straps / trunk           484, -57.3, +16.3 dB        1129, -55.9, -3.1 dB
+   c b + 1 nF at the ring              461, -57.7, +16.7 dB         956, -57.4, -1.6 dB
+   d b + digital RC 200 ohm, 300 pF    147, -67.6, +26.6 dB         212, -70.5, +11.5 dB
+   b, project clock gated (idle regs)  375, -59.5, +18.5 dB         679, -60.3, +1.3 dB
+   b with TT's 5 ohm figure           1403, -48.0,  +7.0 dB        1933, -51.3, -7.7 dB
+   The +-25 MHz requirement (-36 dBm) is met in every case. The tighter limit is ETSI's -54 dBm in the 470-694
+   (or -862) MHz broadcast band, which holds carrier + 50, + 75 and + 100 MHz: to confirm against the version of
+   EN 300 220-1 that applies. With it, only the digital RC feed (case d) gives margin at every harmonic.
+
+4. Dominant unknowns: the chip-level grid resistance (R_CHIP; TT's 5 ohm figure against the 1.4 ohm estimate moves the
+   25 MHz ripple 3 x), the package inductance at 50-100 MHz (it resonates with the chip's capacitance near 100 MHz:
+   3 nH gives 3.3 mV at 50 MHz), and the phase of mod6 to the project clock (the 50 MHz line moves 30 x with it).
+   The digital's own power is good to about 1.5 x (no clock tree, no wires, no glitches; OpenSTA with the PDK
+   liberty double-counts internal power by 2 x: removed here).
+
+5. A regulator for the ring would need, against case b, 13 dB of rejection at 50 MHz and 100 MHz (8 dB at 75) for
+   10 dB of margin; from VAPWR it also inherits VAPWR's own ripple (the TX driver's 12 mA: at the symbol rate, inside
+   the loop; at the carrier and its harmonics, outside the 25 MHz comb) and the shared VGND remains.
