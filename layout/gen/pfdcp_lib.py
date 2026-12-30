@@ -475,6 +475,8 @@ def fet_row(b, x0, j0, segs, sd_tracks, g_tracks, gap=None, tap=True, label=True
     i1, i2 = int(x0 // G), int(-(-x2 // G))
     for net, j in list(sj.items()) + list(gj.items()):
         xs_ = xcon.get((net, j))
+        if not xs_ and net.startswith('_'):
+            continue                # a placeholder (shifts the next tracks up a row to line up with another row)
         if trim and xs_:
             a, c = int(min(xs_) // G), int(-(-max(xs_) // G))
             if c - a < 2:

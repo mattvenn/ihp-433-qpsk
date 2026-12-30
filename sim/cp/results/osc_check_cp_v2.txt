@@ -1,0 +1,41 @@
+Replica-loop gain on the v2 charge-pump extraction (build/cp_relayout/charge_pump_pex.spice: C_dum, Cc, Rz / Rz_r moved
+into the gap, Matt's review 2026-12-29), Cc_r as the NMOS capacitor W 5 um L 2 um m 480 (gate pb, S/D cz_r, body 0):
+(a) the ideal device line (--ccr-mos 5,2,480), (b) the extracted cc_r cell (--ccr-pex, build/cp_relayout/cc_r_pex.spice,
+strip shape, its wiring and the source / drain junction included). Old = the first-cut layout with (a),
+sim/cp/results/osc_check_ccr_nmos.txt. Claude, 2026-12-30. Logs clean (no 'singular', no 'timestep too small').
+    tools/osic-mac python3 sim/cp/osc_check.py --pex --pexfile build/cp_relayout/charge_pump_pex.spice --corner ss --vdd 1.16 --vctrl 0.65 --temp 40 --ccr-mos 5,2,480
+    tools/osic-mac python3 sim/cp/osc_check.py --pex --pexfile build/cp_relayout/charge_pump_pex.spice --corner ss --vdd 1.16 --vctrl 0.65 --temp 40 --ccr-pex build/cp_relayout/cc_r_pex.spice
+
+== tt 1.2 V Vctrl 0.6 (27 C)
+old layout, (a): A0 72.9 dB, f_u 5.3 MHz, PM 91.4 deg
+v2, (a) NMOS line: A0 72.9 dB, f_u 5.3 MHz, PM 90.8 deg
+v2, (b) cc_r extraction: A0 72.8 dB, f_u 5.3 MHz, PM 90.3 deg
+== ss 1.16 V Vctrl 0.65 (40 C)
+old layout, (a): A0 79.8 dB, f_u 10.0 MHz, PM 58.5 deg
+v2, (a) NMOS line: A0 79.8 dB, f_u 9.4 MHz, PM 59.1 deg
+v2, (b) cc_r extraction: A0 79.8 dB, f_u 10.0 MHz, PM 55.7 deg
+== ss 1.16 V Vctrl 0.93 (40 C)
+old layout, (a): A0 70.4 dB, f_u 3.5 MHz, PM 90.5 deg
+v2, (a) NMOS line: A0 70.4 dB, f_u 3.5 MHz, PM 90.1 deg
+v2, (b) cc_r extraction: A0 70.3 dB, f_u 3.5 MHz, PM 89.9 deg
+== ss 1.16 V Vctrl 0.34 (40 C)
+old layout, (a): A0 66.7 dB, f_u 2.4 MHz, PM 94.7 deg
+v2, (a) NMOS line: A0 66.7 dB, f_u 2.4 MHz, PM 94.6 deg
+v2, (b) cc_r extraction: A0 66.6 dB, f_u 2.2 MHz, PM 94.3 deg
+== ff 1.23 V Vctrl 0.34 (20 C)
+old layout, (a): A0 65.2 dB, f_u 2.4 MHz, PM 98.8 deg
+v2, (a) NMOS line: A0 65.2 dB, f_u 2.4 MHz, PM 98.6 deg
+v2, (b) cc_r extraction: A0 65.1 dB, f_u 2.2 MHz, PM 98.2 deg
+== ff 1.23 V Vctrl 0.65 (20 C)
+old layout, (a): A0 70.1 dB, f_u 4.2 MHz, PM 95.6 deg
+v2, (a) NMOS line: A0 70.1 dB, f_u 4.2 MHz, PM 95.1 deg
+v2, (b) cc_r extraction: A0 70.0 dB, f_u 4.2 MHz, PM 94.8 deg
+== ff 1.23 V Vctrl 0.93 (20 C)
+old layout, (a): A0 72.3 dB, f_u 5.6 MHz, PM 90.3 deg
+v2, (a) NMOS line: A0 72.3 dB, f_u 5.6 MHz, PM 89.6 deg
+v2, (b) cc_r extraction: A0 72.2 dB, f_u 5.6 MHz, PM 89.0 deg
+
+Extras at ss 1.16 V Vctrl 0.65 V 40 C:
+v2, Cc_r ideal 20 pF: A0 84.4 dB, f_u 11.2 MHz, PM 47.4 deg (old layout 47.5 deg)
+v2, (b) without cc_r's pb-vss wiring capacitance (725 fF): PM 57.0 deg; without its S/D junction area (as 461 um2): PM 57.9 deg
+v2, (b) with the 10 um-finger option (shape strip10, 240 x 10 / 2 um, the same W and L): A0 79.0 dB, f_u 9.4 MHz, PM 60.4 deg

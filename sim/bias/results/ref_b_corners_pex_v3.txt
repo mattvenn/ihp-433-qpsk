@@ -1,0 +1,24 @@
+Bias B, 13 PTAT + 12 CTAT fingers into 0.5 V; resistors typical; netlist: pex
+corner   VDD  I20 uA  I30 uA  I40 uA  tempco ppm/C
+    ss  1.14   27.92   27.72   27.51          -746
+    ss  1.26   28.46   28.26   28.06          -697
+    tt  1.14   24.75   24.52   24.28          -959
+    tt  1.26   25.24   25.02   24.79          -905
+    ff  1.14   21.64   21.37   21.07         -1338
+    ff  1.26   22.10   21.83   21.54         -1272
+
+start-up from 0 V (end current vs op at 1.2 V; x / sc = start-up nodes, should be near 0):
+slow ramp 1 ms, fast 10 us; end supply [1.2] V
+corner   T   VDD  ramp  I end uA  I op uA    x V   sc V   ok
+    ss  20  1.20  fast     28.20    28.20  0.071  0.000  yes
+    ss  20  1.20  slow     28.20    28.20  0.071  0.000  yes
+    ss  40  1.20  fast     27.80    27.80  0.021  0.000  yes
+    ss  40  1.20  slow     27.80    27.80  0.021  0.000  yes
+    tt  20  1.20  fast     25.00    25.00  0.019  0.001  yes
+    tt  20  1.20  slow     25.00    25.00  0.019  0.001  yes
+    tt  40  1.20  fast     24.54    24.54  0.010  0.002  yes
+    tt  40  1.20  slow     24.54    24.54  0.010  0.002  yes
+    ff  20  1.20  fast     21.88    21.88  0.011  0.005  yes
+    ff  20  1.20  slow     21.88    21.88  0.011  0.005  yes
+    ff  40  1.20  fast     21.31    21.31  0.006  0.013  yes
+    ff  40  1.20  slow     21.31    21.31  0.006  0.013  yes

@@ -30,7 +30,7 @@ def build(ly):
     box = top.box
     d = dac.info
     ox = d["XEDGE"] - 200                          # mirrored: ring x' = ox - x; its left edge (x = -200) on the edge
-    oy = d["ytop"] + 4530 + 2500                   # ring's lowest shape (RFB, y -4530) 2.5 um over the DAC
+    oy = d["ytop"] - ring.c.bbox().bottom + 2500   # ring's lowest shape (the VSS tap's pSD) 2.5 um over the DAC
     top.inst(dac)
     top.inst(ring, ox, oy, rot=2, mirror=True)     # (x, y) -> (ox - x, oy + y)
     # vg: 3 um Metal3 strap from the DAC's vg spine into the ring's vg bus (Metal2, y -700..-300)
@@ -48,7 +48,8 @@ def build(ly):
     box(M4, xc - 700, yc - 350, xc, ytop)
     top.pin(M4, "ck", xc - 700, ytop - 600, xc, ytop)
     # resistor bodies / joints for the extraction (ring: mirrored)
-    top.bodies = list(dac.bodies) + [dict(x=ox - b["x"] - b["l"], y=oy + b["y"], l=b["l"], ends=b["ends"])
+    # mirrored body: its lower-left corner moves to the other side (horizontal: length l; vertical: width 0.5 um)
+    top.bodies = list(dac.bodies) + [dict(b, x=ox - b["x"] - (500 if b.get("vertical") else b["l"]), y=oy + b["y"])
                                       for b in ring.bodies]
     top.joint_labels = list(dac.joint_labels) + [(lay, n, ox - x, oy + y) for lay, n, x, y in ring.joint_labels]
     return top

@@ -95,20 +95,21 @@ async def longest_gate(dut):
 @cocotb.test()
 async def busy_done_and_read_while_counting(dut):
     """A first result stays readable (CNT_L, CNT_H unchanged) while a second measurement runs; STATUS shows busy, not
-    done; a start written while busy is ignored (the running gate-5 measurement finishes with its own gate)."""
+    done; a start written while busy restarts (Matt 2026-12-30): the gate-5 measurement on source 0 is abandoned and a
+    gate-2 one on source 1 runs instead, finishing within the gate-2 time with source 1's count."""
     await setup(dut)
     await clocks(dut)
     r1 = await measure(dut, 0, 0)
     check(r1, 0, T_MOD1, "first")
-    await wr(dut, 0x7, START | SRC_B | 5)                         # gate 5: 8192 cycles, 328 us
+    await wr(dut, 0x7, START | 5)                                 # gate 5 on source 0: 8192 cycles, 328 us
     assert await status(dut) == (True, False), "busy, not done, while counting"
     for _ in range(3):
         assert await result(dut) == r1, "result changed while counting"
-    await wr(dut, 0x7, START | SRC_B | 0)                         # ignored: already busy
-    assert await status(dut) == (True, False)
-    await wait_done(dut, 5)
+    await wr(dut, 0x7, START | SRC_B | 2)                         # restart: gate 2 on source 1 (41 us)
+    assert await status(dut) == (True, False), "busy, not done, after the restart"
+    await wait_done(dut, 2)                                       # within the gate-2 time, not gate 5's
     r2 = await result(dut)
-    check(r2, 5, T_B, "second")
+    check(r2, 2, T_B, "restarted")
     assert await result(dut) == r2, "result held after done"
     assert await status(dut) == (False, True)
 

@@ -1,20 +1,21 @@
-# Ring VCO and coarse DAC: layout notes (first cut)
+# Ring VCO and coarse DAC: layout notes (first cut, tidied after Matt's review)
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
 
-First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review. Three cells, all from
-generators (no hand-drawn GDS), Metal1-Metal4 only:
+First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review; tidied by Claude
+2026-12-30 after Matt's review (RFB inside the ring's outline, the DAC's vertical gaps closed: see "Relayout after
+Matt's review" below). Three cells, all from generators (no hand-drawn GDS), Metal1-Metal4 only:
 
 | Cell | Generator | Size | Contents |
 |---|---|---|---|
-| `ring_vco` | `layout/gen/ring_vco.py` | 30.67 × 12.44 µm = 382 µm² (B1 × 3, 2026-12-29; was 375) | 5-stage ring (the `ring5.py` core, geometry unchanged) + Cc + clock tap B1-B4b + RFB |
-| `coarse_dac` | `layout/gen/coarse_dac.py` | 146.72 × 160.03 µm = 23,480 µm² | bit array, base, MD / MDB, switches, RF / CF, RB / CBB, 28 dummies |
-| `ring_dac` | `layout/gen/ring_dac.py` | 147.03 × 174.97 µm = 25,726 µm² | the two, wired on vg and vss (20 % of the 2 × 2 VAPWR template) |
+| `ring_vco` | `layout/gen/ring_vco.py` | 37.12 × 9.64 µm = 358 µm² (2026-12-30; was 30.67 × 12.44 = 382 with RFB below the outline) | 5-stage ring (the `ring5.py` core, geometry unchanged) + Cc + RFB + clock tap B1-B4b |
+| `coarse_dac` | `layout/gen/coarse_dac.py` | 146.72 × 146.28 µm = 21,461 µm² (2026-12-30; was 146.72 × 160.03 = 23,480) | bit array, base, MD / MDB, switches, RF / CF, RB / CBB, 28 dummies |
+| `ring_dac` | `layout/gen/ring_dac.py` | 147.03 × 158.41 µm = 23,292 µm² (2026-12-30; was 147.03 × 174.97 = 25,726) | the two, wired on vg and vss (18 % of the 2 × 2 VAPWR template) |
 
 Shared helpers: `layout/gen/rdlib.py` (cells, via arrays, pins), `rdref.py` (LVS references from the xschem
 netlists), `rd_pex.sh` (magic C-only extraction), `rd_pexbody.py` (resistor-body caps, below).
 
-## Results
+## Results (first cut, 2026-12-29; the 2026-12-30 relayout's are under "Relayout after Matt's review")
 
 | Check | ring_vco | coarse_dac | ring_dac |
 |---|---|---|---|
@@ -78,6 +79,107 @@ values would be cleaner still.
 tap; the comparison that is about the layout is sch against pex.) The extraction is about 1 MHz per 20 °C less
 temperature-sensitive than the sheet, inside the 3-3.4 MHz mismatch spread of the null.
 
+## Relayout after Matt's review (2026-12-30)
+
+Done by Claude. The schematic is unchanged; the DAC's always-on base stays at 120 fingers (Matt, 2026-12-30: the
+base count is revisited at the final floorplan). Old and new renders: `build/ringdac_relayout/old_<cell>.png` (the
+git HEAD GDS) and `new_<cell>.png`; the old extractions are kept in `build/ringdac_relayout/old_pex/`.
+
+**ring_vco.** Matt: "fine, except the resistor hanging off the bottom: bring it inside the rectangular outline
+(otherwise awkward to floorplan). Re-check the tap (full swing, duty) on the extraction after." Caution passed on:
+keep RFB away from the ring nodes n1-n5 or shield it.
+- RFB is now 5 vertical rhigh segments of 0.5 × 2.4 µm in series (a meander, joints alternately at the top and the
+  bottom), in a column between the Cc comb and B1, in the strip between the vss tap and the n-well. 2 × 6 µm
+  segments do not fit vertically there (EXTBlock must stay 0.31 µm from the tap's and the PMOS's pSD: 3.99 µm of
+  room against 4.22 µm for a 3 µm segment, so 4 × 3 µm does not fit either).
+- g1 joins at the bottom of the first segment, straight into the comb's right spine (Metal1); o1 leaves the top of
+  the last one on Metal3 to B1's output pad. The comb's g1 spine (Metal1-3, the full comb height) stands between
+  the ring's n1 fingers and the resistor; the ring core (n2-n5) is at least 2.5 µm away, on the other side of
+  the comb. Extracted
+  coupling from the resistor to any ring node: 1.1 aF (n1 to the first joint), 4 aF of body cap; 0 to n2-n5.
+- Cost: the cell is 6.45 µm wider (B1-B4a move right) and 2.80 µm lower: 30.67 × 12.44 = 382 µm² → 37.12 × 9.64 =
+  358 µm², now a plain rectangle. Node caps: g1 12.10 → 12.06 fF, o1 3.27 → 2.53 fF (the long Metal3 risers to the
+  old resistor are gone); n1-n5, o2, o3, ck, ck4, vg unchanged to 0.02 fF.
+
+**coarse_dac.** Matt: "looks good; too much vertical space wasted between the 3 vertical blocks: tighten it up
+(keep the common centroid; the growth room for a base row is a floorplan reservation, not empty space inside the
+cell)." Caution passed on: check what the gaps carry (vss spine, vg) before tightening, and keep the IR-drop result.
+- What the gaps carried: only vertical runs (the vg spine and the 2 µm Metal2 vss spine at the right edge, the
+  vbbf / vbb Metal4 risers left of the base array, the g0-g5 / vb / vbf Metal3 spines at the left). The gap under
+  the base array came from starting it over the resistor stack (35.7 µm tall) although it lies right of it; the gap
+  over it came from the switch column (6 × 3.6 µm, over the resistor stack) pushing the bit array up.
+- Now the base array starts 1.5 µm over the capacitor rows and the bit array 1.5 µm over the base array (it still
+  clears the resistor stack). The switches stay over the resistor stack at the left edge, beside the bit array's
+  lower rows; their g_j outputs reach the spines on Metal4 (the bit array's Metal2 gate lines start at their spines
+  and run right, so a Metal2 crossing would short them). The spines, the vg spine and the vss spine are simply
+  13.75 µm shorter.
+- Common centroid, row structure, MD, dummies and the bit map are unchanged (the generator prints the same map).
+- 146.72 × 160.03 = 23,480 µm² → 146.72 × 146.28 = 21,461 µm² (−8.6 %). ring_dac: 147.03 × 174.97 = 25,726 µm² →
+  147.03 × 158.41 = 23,292 µm² (−9.5 %; 18 % of the 2 × 2 VAPWR template).
+
+**Checks** (all on the new layouts; DRC with `MP=1`, the Mac being shared)
+
+| Check | ring_vco | coarse_dac | ring_dac |
+|---|---|---|---|
+| KLayout DRC (no density) | 0 violations, 34 s | 0 violations, 43 s | 0 violations, 46 s |
+| KLayout LVS | match, 0 errors (RFB extracted as one rhigh, l = 12 µm) | match, 0 errors | match, 0 errors |
+| Mutation (generator copies in `build/ringdac_relayout/mut/`) | RFB segments 2.4 → 2.6 µm: FAIL (l = 13 µm); one meander joint left out: FAIL (9.6 + 2.4 µm, two resistors) | switch 0's Metal4 output on the g1 spine: FAIL (g0 off the array, g1 16 µm wide); one bit-5 finger's gate moved to bit 4: FAIL | (same cells) |
+| magic C-only extraction | 62 devices, 109 C, no "shorted" | 530 devices, 412 C, no "shorted" | 592 devices, 536 C, no "shorted" |
+| magic R+C extraction (`rd_pexrc.sh`) | 309 R, no "shorted" | 3426 R, no "shorted" | 1980 R, no "shorted" |
+
+All five resistor bodies of the ring were found by `rd_pexbody.py` (vertical bodies: the generator's sidecar now
+marks them, and `ring_dac.py` mirrors them by their 0.5 µm width, not their length).
+
+**Ring, ideal current feed** (`TAG=_relayout MAXPAR=1 tools/osic-mac python3 sim/vco/ring_pex.py --cell ring_vco
+--only pex --curr 190,250`, `sim/vco/results/ring_vco_pex_relayout.txt`, 2 min 55 s; only the extraction was rerun,
+on 190-250 µA, the sheet's runs read from their earlier files; ck / ck4 unloaded, 27 °C):
+
+| corner | I for 1.74 GHz, sheet / old pex / new pex | vg, sheet / old / new | ck duty, sheet / old / new | ck rise / fall, old → new |
+|---|---|---|---|---|
+| ss 1.14 V | 232.7 / 231.8 / 231.7 µA | 0.139 / 0.141 / 0.141 V | 48.62 / 47.95 / 48.03 % | 34.1 / 30.6 → 34.0 / 30.4 ps |
+| ss 1.16 V | 233.1 / 232.3 / 232.1 µA | 0.157 / 0.159 / 0.159 V | 48.73 / 48.16 / 48.22 % | 32.9 / 29.4 → 32.8 / 29.2 ps |
+| tt 1.2 V | 219.1 / 218.8 / 218.6 µA | 0.274 / 0.275 / 0.275 V | 49.05 / 48.86 / 48.87 % | 26.7 / 23.5 → 26.6 / 23.5 ps |
+| ff 1.26 V | 204.7 / 204.9 / 204.7 µA | 0.410 / 0.411 / 0.411 V | 49.35 / 49.31 / 49.32 % | 21.2 / 19.0 → 21.1 / 19.0 ps |
+
+Frequency against current is unchanged to 0.2 µA (MHz/µA at 1.74 GHz: 5.80 / 5.80 / 6.14 / 6.54, old 5.80 / 5.80 /
+6.14 / 6.53); vg headroom at ss 1.14 V is the same 0.141 V.
+
+**Tap with the real load** (`CORNERS=ss114,tt120,ff126 MAXPAR=1 tools/osic-mac python3 sim/vco/tap_sweep.py relayout
+'[{"corner":"ss114","par":1.5}]'`, `sim/vco/results/tap_sweep_relayout.txt`, 4 min 19 s; ck into the divider's
+TSPC ÷2, ck4 into the TSPC ÷4, as `tap_sweep_final.txt`; ss 1.16 V not rerun):
+
+| corner | ck pp, old → new | ÷2 | ck duty, old → new | ck4 duty, old → new | ÷4 | I for 1.74 GHz, old → new |
+|---|---|---|---|---|---|---|
+| ss 1.14 V 40 °C | 1.257 → 1.257 V | yes | 47.54 → 47.66 % | 47.78 → 47.90 % | yes | 231.4 → 231.2 µA |
+| ss 1.14 V, par 1.5 | 1.260 → 1.259 V | yes | 46.12 → 46.57 % | 46.23 → 46.73 % | yes | 231.7 → 231.6 µA |
+| tt 1.2 V 27 °C | 1.280 → 1.280 V | yes | 48.68 → 48.69 % | 48.97 → 48.98 % | yes | 219.0 → 218.8 µA |
+| ff 1.26 V 27 °C | 1.322 → 1.322 V | yes | 49.18 → 49.19 % | 49.47 → 49.48 % | yes | 205.0 → 204.7 µA |
+
+Full swing and both dividers at every corner; duty the same or slightly better (0.45 % at ss with +50 % g1 / o1
+parasitics, from o1's smaller wiring cap).
+
+**DAC** (`TAG=_relayout MAXPAR=1 tools/osic-mac python3 sim/dac/coarse_dac.py --pex`, then `coarse_dac_irdrop.py`;
+`sim/dac/results/coarse_dac_pex_relayout.txt`, `coarse_dac_irdrop_relayout.txt`; 62 s + 31 s, logs clean):
+- Code steps, sch / pex / rc at ss / tt / ff and vg 0.15 / 0.3 V: the C-only extraction gives the same numbers as
+  before to 0.001 LSB; on the R+C one every bit weight moved by at most 0.012 LSB from the old R+C result, and
+  the 31 → 32 step by at most 0.0007 LSB (worst: ff, vg 0.15 V, −0.0092 LSB; was −0.0098).
+- IR drop, vg 0.3 V, full scale: MD mean (min-max) 0.529 (0.038-0.951) mV, was 0.529 (0.038-0.960); bit mean − MD
+  mean b0..b5 −0.031 −0.005 +0.015 +0.008 +0.006 +0.005 mV (was −0.028 −0.009 +0.014 +0.008 +0.006 +0.005);
+  MBASE / MDB 1.146 / 1.152 mV (was 1.176 / 1.182: the shorter vss spine); bottom-left pin only, MD 4.83 mV (was
+  4.98).
+- Weights against the sheet: largest change rcbl, b5 at full scale, vg 0.15 V: −0.054 LSB (was −0.055); at vg
+  0.3 V −0.021 (was −0.038); rc b5 alone +0.030 LSB at vg 0.3 V (was +0.017). All within 0.06 LSB, below the
+  0.1 LSB threshold: the IR-drop result holds.
+- **Bench fix:** `coarse_dac_irdrop.py` gave each resistor on the bare vss port node to the nearest vss pin; with
+  the DAC now 146 µm tall the bottom bus's far end (145.7, 2.0 µm) came out nearer the top pin than the
+  bottom-left one, so "rcbl" lost every resistor (48 µA, a division by zero). It now compares y only (the pins are
+  at the bottom and the top), which gives the old extraction the same assignment as before.
+
+**Not rerun** (to keep within the shared Mac's budget, about 9 min of simulation here): `bias_dac_ring.py --pex`
+(10-12 min, the DAC + ring with bias B), `sim_check.py ringpex dacpex_rd`, the tap at ss 1.16 V, and the full
+current sweep of the sheet. Given the node caps above, none is expected to move by more than the 0.1 % seen here.
+`docs/img/layout_ring_vco.png` / `layout_coarse_dac.png` (`docs/img/gen_block_layouts.py`) still show the first cut.
+
 ## Layout choices for Matt to review (not in docs/layout_constraints.md)
 
 Ring VCO
@@ -92,7 +194,8 @@ Ring VCO
   ck4 goes up on Metal4 to the top edge). B4a's input o3 runs on Metal3 under B4b.
 - **B4a's 9.2 / 18.4 µm is drawn as 4 / 8 fingers of 2.3 µm.** The sheet now says the same (Matt, 2026-12-29:
   keep the layout, change the schematic; was m = 4.6 / 9.2 of 2 µm): see "B4a: sheet changed to the layout" below.
-- RFB (rhigh 0.5 × 12 µm since the tap fix; was 24 µm) as 2 × 6 µm in series (LVS adds them: l = 12) under the vss rail.
+- RFB (rhigh 0.5 × 12 µm since the tap fix; was 24 µm) as **5 vertical 2.4 µm segments in series** (LVS adds them:
+  l = 12) between the Cc comb and B1, inside the cell (2026-12-30; was 2 × 6 µm hanging below the vss rail).
 - B1n was 0.5 µm with one contact per strip; at 1.5 µm (tap fix) it has room for more (the pcell's contacts).
 
 Coarse DAC
@@ -119,7 +222,9 @@ Coarse DAC
   and bottom (the y edges are symmetric for every bit; a dummy row each side would cost about 1,800 µm²).
 - Base (MBASE 120 + MDB 18, 2/2 µm): the same row structure, 3 rows of 23 pairs, MDB in the 3 middle pairs of each
   row, no dummies (no matching need). **Base kept at 120 fingers** as the sheet (Matt's 108 is pending).
-- Switches SW / SN: one 2-finger diffusion per bit (vbf | g_j | vss), in a column at the left with its own p+ tap.
+- Switches SW / SN: one 2-finger diffusion per bit (vbf | g_j | vss), in a column at the left with its own p+ tap,
+  over the resistor stack and beside the bit array's lower rows; each g_j reaches its Metal3 spine on Metal4
+  (2026-12-30; was Metal2 below the bit array).
 - RB 462 µm as 21 × 22 µm rhigh segments and RF 31 µm as 2 × 15.5 µm, stacked bottom left (LVS adds series
   segments; the sheet keeps one resistor each). Each segment has its own two contact heads: the extraction has 21 ×
   the heads of one 462 µm resistor (a fraction of a percent of 1.5 MΩ).
@@ -134,7 +239,7 @@ ring_dac
 - The ring is mirrored in x and sits on top of the DAC with its core over the DAC's vg spine at the right edge: vg
   is a 3 µm Metal3 strap about 7 µm long into the ring's vg bus; the DAC's vss spine runs on into the ring's vss rail.
   The tap lies over the DAC's top rows; ck is brought to the top edge on Metal4 next to ck4.
-- The cell's top-left corner beside the ring (about 117 × 15 µm) is empty: room for the divider's first cell next to
+- The cell's top-left corner beside the ring (about 110 × 12 µm since 2026-12-30; was 117 × 15 µm) is empty: room for the divider's first cell next to
   ck, or the floorplan can reshape the DAC. Area left as information (too early to optimise).
 - The tap's internal nets are labelled tap_g1, tap_o1.. in ring_dac (the DAC has its own g1).
 
@@ -342,6 +447,10 @@ tools/osic-mac layout/lvs.sh layout/<cell>.gds layout/ref/<cell>.spice <cell> bu
 tools/osic-mac layout/gen/rd_pex.sh <cell>                  # layout/pex/<cell>.spice (C only)
 tools/osic-mac layout/gen/rd_pexrc.sh <cell>                # layout/pex/<cell>_rc.spice (R+C)
 tools/osic-mac python3 sim/dac/coarse_dac_irdrop.py         # vss IR drop, sim/dac/results/coarse_dac_irdrop.txt
+# 2026-12-30 relayout: TAG=<suffix> names the results files (..._relayout.txt) so earlier ones stay
+TAG=_relayout MAXPAR=1 tools/osic-mac python3 sim/vco/ring_pex.py --cell ring_vco --only pex --curr 190,250
+CORNERS=ss114,tt120,ff126 MAXPAR=1 tools/osic-mac python3 sim/vco/tap_sweep.py relayout '[{"corner":"ss114","par":1.5}]'
+TAG=_relayout MAXPAR=1 tools/osic-mac python3 sim/dac/coarse_dac.py --pex   # then coarse_dac_irdrop.py with the same TAG
 MAXPAR=4 tools/osic-mac python3 sim/vco/tap_sweep.py ss      # tap sweep at ss 1.14 V 40 C (also: corners '<json>', final '<json>')
 MAXPAR=2 tools/osic-mac python3 sim/vco/ring_pex.py --cell ring_vco [--before <old sheet copy>]
 tools/osic-mac python3 sim/dac/coarse_dac.py --pex

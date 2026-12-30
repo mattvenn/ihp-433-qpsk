@@ -24,7 +24,7 @@ module pll_regs #(
     output reg         go,
     input  wire        pending,
     // control outputs
-    output wire [7:0]  ctrl,            // [3] div_rst, [4] cp_off; [2:0] reserved for sd_en / sd_order (to confirm)
+    output wire [7:0]  ctrl,            // [0] sd_o2 (1 = second-order MASH), [3] div_rst, [4] cp_off; [2:1], [7:5] spare (Matt 2026-12-30)
     output wire [7:0]  coarse,          // [5:0] code, [6] cal_man, [7] cal_go
     output wire [7:0]  dbg_sel,
     output wire [7:0]  cnt_ctrl,        // [2:0] gate, [4] source; [3] (start) always reads 0
@@ -59,7 +59,7 @@ module pll_regs #(
             r_frac_l  <= 8'h5D;          // 0x6D5D = 27997: N = 69.4272, 433.92 MHz from 25 MHz
             r_frac_h  <= 8'h6D;
             r_nint    <= 8'd69;
-            r_ctrl    <= 8'h07;
+            r_ctrl    <= 8'h00;
             r_coarse  <= 8'd32;          // mid-range code, automatic calibration (to confirm)
             r_dbg     <= 8'h00;
             r_cnt     <= 8'h00;

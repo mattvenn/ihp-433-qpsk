@@ -310,18 +310,6 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M1819.1 1189.65L1851.33 1189.65"/>
 <path class="l4" d="M1878.96 1217.28L1901.99 1217.28"/>
 <path class="l4" style="fill:none;" d="M1851.33 1244.91 A27.6298 27.6298 0 0 0 1851.33 1189.65"/>
-<path class="l4" d="M2012.51 1198.86L2012.51 1235.7"/>
-<path class="l4" d="M2012.51 1198.86L2049.35 1217.28"/>
-<path class="l4" d="M2012.51 1235.7L2049.35 1217.28"/>
-<path class="l4" d="M2058.55 1217.28L2067.76 1217.28"/>
-<path class="l4" d="M1994.09 1217.28L2012.51 1217.28"/>
-<circle class="l4" cx="2053.95" cy="1217.28" r="4.60497" style="fill:none;" />
-<path class="l4" d="M2178.28 1198.86L2178.28 1235.7"/>
-<path class="l4" d="M2178.28 1198.86L2215.12 1217.28"/>
-<path class="l4" d="M2178.28 1235.7L2215.12 1217.28"/>
-<path class="l4" d="M2224.33 1217.28L2233.54 1217.28"/>
-<path class="l4" d="M2159.86 1217.28L2178.28 1217.28"/>
-<circle class="l4" cx="2219.73" cy="1217.28" r="4.60497" style="fill:none;" />
 <path class="l4" d="M2344.06 1198.86L2371.69 1198.86"/>
 <path class="l4" d="M2344.06 1235.7L2371.69 1235.7"/>
 <path class="l4" d="M2371.69 1189.65L2371.69 1244.91"/>
@@ -661,10 +649,6 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M1789.16 1196.56L1793.77 1196.56L1793.77 1201.16L1789.16 1201.16L1789.16 1196.56z"/>
 <path class="l5" d="M1789.16 1233.4L1793.77 1233.4L1793.77 1238L1789.16 1238L1789.16 1233.4z"/>
 <path class="l5" d="M1899.68 1214.98L1904.29 1214.98L1904.29 1219.58L1899.68 1219.58L1899.68 1214.98z"/>
-<path class="l5" d="M1991.78 1214.98L1996.39 1214.98L1996.39 1219.58L1991.78 1219.58L1991.78 1214.98z"/>
-<path class="l5" d="M2065.46 1214.98L2070.07 1214.98L2070.07 1219.58L2065.46 1219.58L2065.46 1214.98z"/>
-<path class="l5" d="M2157.56 1214.98L2162.17 1214.98L2162.17 1219.58L2157.56 1219.58L2157.56 1214.98z"/>
-<path class="l5" d="M2231.24 1214.98L2235.85 1214.98L2235.85 1219.58L2231.24 1219.58L2231.24 1214.98z"/>
 <path class="l5" d="M2341.76 1196.56L2346.37 1196.56L2346.37 1201.16L2341.76 1201.16L2341.76 1196.56z"/>
 <path class="l5" d="M2341.76 1233.4L2346.37 1233.4L2346.37 1238L2341.76 1238L2341.76 1233.4z"/>
 <path class="l5" d="M2452.28 1214.98L2456.88 1214.98L2456.88 1219.58L2452.28 1219.58L2452.28 1214.98z"/>
@@ -815,8 +799,6 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M2186.34 847.732L2188.65 847.732L2188.65 850.034L2186.34 850.034L2186.34 847.732z"/>
 <path class="l5" d="M2186.34 1584.53L2188.65 1584.53L2188.65 1586.83L2186.34 1586.83L2186.34 1584.53z"/>
 <path class="l5" d="M2112.66 1151.66L2114.97 1151.66L2114.97 1153.96L2112.66 1153.96L2112.66 1151.66z"/>
-<path class="l5" d="M2112.66 1216.13L2114.97 1216.13L2114.97 1218.43L2112.66 1218.43L2112.66 1216.13z"/>
-<path class="l5" d="M2260.02 1216.13L2262.32 1216.13L2262.32 1218.43L2260.02 1218.43L2260.02 1216.13z"/>
 <path class="l5" d="M1882.42 1308.23L1884.72 1308.23L1884.72 1310.53L1882.42 1310.53L1882.42 1308.23z"/>
 <path class="l5" d="M3061.29 451.705L3063.59 451.705L3063.59 454.007L3061.29 454.007L3061.29 451.705z"/>
 <path class="l5" d="M3033.66 516.174L3035.96 516.174L3035.96 518.477L3033.66 518.477L3033.66 516.174z"/>
@@ -949,14 +931,6 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(1796.07, 1194.66)" >A</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(1796.07, 1231.5)" >B</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(1890.38, 1213.08)" >X</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(1998.69, 1213.08)" >A</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2057.31, 1213.08)" >Y</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2033.23, 1239.79)" >xrdl0</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2024.02, 1202.95)" >sg13g2_inv_1</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2164.47, 1213.08)" >A</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2223.09, 1213.08)" >Y</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2199.01, 1239.79)" >xrdl1</text>
-<text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2189.8, 1202.95)" >sg13g2_inv_1</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2372.84, 1221.37)" >xrn</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2376.3, 1184.53)" >sg13g2_nand2_1</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.57833" transform="translate(2348.67, 1194.66)" >A</text>
@@ -1237,8 +1211,6 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2169.19, 844.641)" >qu</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2169.19, 1581.44)" >qd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2094.51, 1148.57)" >rst</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2086.51, 1213.04)" >rdl0</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2233.87, 1213.04)" >rdl1</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(1856.26, 1305.14)" >rstb</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(3033.13, 448.614)" >u_tg</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.9307" transform="translate(2994.51, 513.084)" >up_d0</text>
@@ -1329,13 +1301,11 @@ text {font-family: Sans-Serif;}
 <path class="l1" d="M1736.21 1235.7L1736.21 1585.68"/>
 <path class="l1" d="M1736.21 1235.7L1791.47 1235.7"/>
 <path class="l1" d="M1901.99 1217.28L1920.41 1217.28"/>
-<path class="l1" d="M1920.41 1217.28L1994.09 1217.28"/>
+<path class="l1" d="M1920.41 1217.28L2288.8 1217.28"/>
 <path class="l1" d="M1920.41 1152.81L1920.41 1217.28"/>
 <path class="l1" d="M1920.41 1152.81L2307.22 1152.81"/>
 <path class="l1" d="M2307.22 1152.81L2307.22 1198.86"/>
 <path class="l1" d="M2307.22 1198.86L2344.06 1198.86"/>
-<path class="l1" d="M2067.76 1217.28L2159.86 1217.28"/>
-<path class="l1" d="M2233.54 1217.28L2288.8 1217.28"/>
 <path class="l1" d="M2288.8 1217.28L2288.8 1235.7"/>
 <path class="l1" d="M2288.8 1235.7L2344.06 1235.7"/>
 <path class="l1" d="M2454.58 1217.28L2491.42 1217.28"/>
@@ -1646,12 +1616,12 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="11.9729" transform="translate(133.679, 1182.1)" >standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(115.26, 532.545)" >UP side: ref edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(115.26, 1858.78)" >DN side (mirrored): the same from div; qdb drives a dummy AND</text>
-<text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(1809.89, 1370.65)" >Reset: rstb = NAND(rst, rst through 2 inv_1), back to both latches</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(1809.89, 1370.65)" >Reset: rstb = NAND(rst, rst), back to both latches (no reset delay, Matt 2026-12-30)</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(2638.78, 293.087)" >UP drivers (PMOS switch gates): qu -&gt; transmission gate / inverter; AND delays the turn-off edge; taper 2/4 then 7/15 um</text>
 <text fill="#222222"  xml:space="preserve" font-size="16.7621" transform="translate(2638.78, 2135.07)" >DN drivers (NMOS switch gates): qd -&gt; transmission gate / inverter; OR delays the turn-off edge; taper 2/4 then 7/15 um</text>
 <text fill="#222222"  xml:space="preserve" font-size="33.5241" transform="translate(60, 83.5848)" >pfd: latch PFD + make-before-break switch drivers</text>
 <text fill="#222222"  xml:space="preserve" font-size="14.3675" transform="translate(60, 139.87)" >Phase-frequency detector (PFD), Matt's latch PFD and non-overlap driver (docs/cp_results.md Result 6).</text>
-<text fill="#222222"  xml:space="preserve" font-size="14.3675" transform="translate(60, 163.816)" >Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;</text>
+<text fill="#222222"  xml:space="preserve" font-size="14.3675" transform="translate(60, 163.816)" >Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;</text>
 <text fill="#222222"  xml:space="preserve" font-size="14.3675" transform="translate(60, 187.762)" >the reference reaches ref through ref_buf.sch, the divider through mo1). Taper last stage 7 / 15 um is simulated as m = 3.5 / 7.5 fingers of 2 um.</text>
 <text fill="#222222"  xml:space="preserve" font-size="14.3675" transform="translate(60, 211.707)" >Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).</text>
 </svg>

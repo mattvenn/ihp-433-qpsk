@@ -6,12 +6,17 @@ model), 2026-12-29, for Matt to review. Helpers and routing scheme: layout/gen/b
 writes layout/bias_b.gds and layout/ref/bias_b.spice (LVS reference from build/xschem/bias_ref_b.spice; run
 tools/osic-mac python3 xschem/gen/check.py --no-mutants first so the netlist is current).
 
-Floorplan, bottom to top (x: signal-column channel | devices | vdd, vss straps):
-  resistors  R1 (6 x rppd 0.5 x 16 um) and RC (11 x 0.5 x 16 um) interleaved, common centroid, a dummy at each end:
-             D [B A B B A B A B] B [B A B A B B A B] D   (A = R1, B = RC)
-  small      start-up NMOS MS2, MS5 (2 x 2/0.13), MS3, MS6 (0.5/0.13)
-  N0         MA (10 x 2/1) and MB (10 x 2/0.5)
-  N1         MN1 : MN2 (1 : 4, 2/4 um fingers) as D M2 M2 M1 M2 M2 D, one island per finger at a constant pitch
+Floorplan (v3, 2026-12-30, after Matt's review: resistors moved from the bottom left to the bottom right, beside
+the NMOS stack, block shrunk). x: signal-column channel | devices | vdd, vss straps; bottom to top:
+  lower section, side by side:
+    left (NMOS stack)  small start-up NMOS MS2, MS5 (2 x 2/0.13), MS3, MS6 (0.5/0.13)
+                       N0  MA (10 x 2/1) and MB (10 x 2/0.5)
+                       N1  MN1 : MN2 (1 : 4, 2/4 um fingers) as D M2 M2 M1 M2 M2 D, one island per finger
+    vss spine          a vertical Metal4 vss column between the stack and the resistors (the stack's vss lands on it,
+                       so no vss track crosses the resistors); joined to the vss strap by the resistors' bottom vss track
+    right (resistors)  R1 (6 x rppd 0.5 x 16 um) and RC (11 x 0.5 x 16 um) interleaved, common centroid, a dummy at
+                       each end: D [B A B B A B A B] B [B A B A B B A B] D   (A = R1, B = RC); right edge flush with
+                       the PMOS array's; nr and xc leave on bottom tracks that run under the stack to the left channel
   P0..P3     PMOS 2/4 um fingers (core mirrors MP1 MP2 MPB MPA + summing copies), 4 rows, see PROWS
   top        MS1, MS4 (PMOS 0.15/40 start-up pull-ups)
 """
@@ -35,13 +40,18 @@ for i, n in enumerate(SIG):
     lay.col[n] = (600 + i * 1200, COLW)
 X0 = 600 + len(SIG) * 1200 + 600          # devices start here
 
-# ---------------------------------------------------------------- resistors
+# ---------------------------------------------------------------- resistors (bottom right)
+P_PITCH = 4000 + 380                       # PMOS 2/4 finger pitch (Band: L + 380)
+P_XMAX = X0 + 600 + 17 * P_PITCH + 300     # right end of the widest PMOS row (17 gates); asserted below
 RL, RPITCH = 16.0, 1400
 ORDER = "D" + "BABBABAB" + "B" + "BABABBAB" + "D"
 assert ORDER.count("A") == 6 and ORDER.count("B") == 11
 Y_R = 4000                                 # resistor body bottom
 L_ = int(RL * 1000)
-xs = [X0 + 400 + i * RPITCH for i in range(len(ORDER))]
+XRES = P_XMAX - 400 - (len(ORDER) - 1) * RPITCH - 900   # so that x_r2 (rail right end) = P_XMAX
+SPX = XRES - 1400                          # vss spine (Metal4) between the NMOS stack and the resistors
+lay.col["vssL"] = (SPX, 1200)
+xs = [XRES + 400 + i * RPITCH for i in range(len(ORDER))]
 for x in xs:
     lay.rppd(0.5, RL, x, Y_R)
 cx = [x + 250 for x in xs]
@@ -81,6 +91,8 @@ def assign(side):
             iv[net][0] = -1e9
         if net == "vss":
             iv[net][1] = 1e9
+            if side == "B":
+                iv[net][0] = min(iv[net][0], SPX)     # the bottom vss track also runs left to the spine
     tracks = []
     out = {}
     for net, (a, b) in sorted(iv.items(), key=lambda kv: kv[1][0]):
@@ -96,6 +108,11 @@ def assign(side):
 
 
 tb, tt = assign("B"), assign("T")
+Y_VSSB = yb_head - 650 - tb["vss"] * 510   # bottom vss track: joins the spine to the vss strap
+lay.track("vss", SPX, Y_VSSB)
+lay.cuts((49, 0), SPX, Y_VSSB)            # via3 onto the spine
+lay.colpts.setdefault("vssL", []).append(Y_VSSB)
+Y_NRXC = max(yb_head - 650 - tb[n] * 510 for n in ("nr", "xc"))   # highest track that runs under the stack
 LOCAL = [n for n in set(ends.values()) if n not in ("nr", "xc", "vss")]
 for (i, s), net in ends.items():
     if s == "T":
@@ -114,6 +131,7 @@ y_rbot = yb_head - 650 - (max(tb.values()) + 1) * 510
 y_rtop = yt_head + 650 + max(tt.values()) * 510 + 150
 # substrate taps: a p+ rail under the bottom tracks and one over the top tracks, both on vss
 x_r2 = xs[-1] + 900
+assert x_r2 == P_XMAX
 
 
 def ptap_rail(x1, x2, yc, net="vss"):
@@ -124,23 +142,26 @@ def ptap_rail(x1, x2, yc, net="vss"):
     lay.bus(net, M1, x2 - 250, yc)
 
 
-ptap_rail(X0, x_r2, y_rbot - 300)
-ptap_rail(X0, x_r2, y_rtop + 450)
-y_cur = y_rtop + 450 + 250
+ptap_rail(XRES, x_r2, y_rbot - 300)
+ptap_rail(XRES, x_r2, y_rtop + 450)
+y_res_top = y_rtop + 450 + 380             # top of the resistors' upper tap rail (p+ implant)
+# the NMOS stack starts so that its lowest Metal3 (the tap rail's via pad on the spine, y_cur + 1000) sits one track
+# pitch above the nr / xc tracks that run under it and the bottom vss track
+y_cur = max(Y_NRXC, Y_VSSB) + 510 - 1000
 
 # ---------------------------------------------------------------- small start-up NMOS (L = 0.13)
 UP = ["n2", "zc", "x", "sc", "n1", "yc"]
-DN = ["vss", "n1"]
+DN = ["vssL", "n1"]
 WS = 2000
 y_sa = y_cur + 2700                                       # activ bottom of the small devices
 up_y = {n: y_sa + WS + 1000 + i * 510 for i, n in enumerate(UP)}
 dn_y = {n: y_sa - 600 - i * 510 for i, n in enumerate(DN)}
 assert min(dn_y.values()) - 150 >= y_cur + 1250 + 180
 SMALL = [  # name, w per finger, ng, d, g, s
-    ("MS2", 2.0, 2, "x", "n1", "vss"),
+    ("MS2", 2.0, 2, "x", "n1", "vssL"),
     ("MS3", 0.5, 1, "n2", "x", "n1"),
-    ("MS5", 2.0, 2, "sc", "yc" if MUT != "gate" else "n1", "vss"),
-    ("MS6", 0.5, 1, "zc", "sc", "vss"),
+    ("MS5", 2.0, 2, "sc", "yc" if MUT != "gate" else "n1", "vssL"),
+    ("MS6", 0.5, 1, "zc", "sc", "vssL"),
 ]
 x = X0 + 1200
 for name, wf, ng, d, gnet, s in SMALL:
@@ -171,21 +192,21 @@ for name, wf, ng, d, gnet, s in SMALL:
     lay.land(gnet, gx, up_y[gnet])
     x = strips[-1] + 2600
 x_small2 = x
-ptap_rail(X0, x_small2, y_cur + 1000)        # tap rail under the small devices' bottom tracks
+ptap_rail(X0, x_small2, y_cur + 1000, net="vssL")        # tap rail under the small devices' bottom tracks
 y_cur = max(up_y.values()) + 150
 
 # ---------------------------------------------------------------- NMOS bands
 y_n0 = y_cur + 270 + 630
-ma = dict(kind="nmos", l=1.0 if MUT != "size" else 1.2, ng=10, diff=["vss" if j % 2 == 0 else "yc" for j in range(11)], gates=[("xc", "T")] * 10)
+ma = dict(kind="nmos", l=1.0 if MUT != "size" else 1.2, ng=10, diff=["vssL" if j % 2 == 0 else "yc" for j in range(11)], gates=[("xc", "T")] * 10)
 mb = dict(kind="nmos", l=0.5, ng=10, diff=["xc" if j % 2 == 0 else "zc" for j in range(11)], gates=[("yc", "B")] * 10,
           gap=1200)
-n0 = Band(lay, X0 + 600, y_n0, [ma, mb], ["vss", "yc", "xc", "zc"], tap="p", rail_net="vss")
+n0 = Band(lay, X0 + 600, y_n0, [ma, mb], ["vssL", "yc", "xc", "zc"], tap="p", rail_net="vssL")
 
 y_n1 = n0.top + 900
-dmy = dict(kind="nmos", l=4.0, ng=1, diff=["vss", "vss"], gates=[("rail", "T")])
+dmy = dict(kind="nmos", l=4.0, ng=1, diff=["vssL", "vssL"], gates=[("rail", "T")])
 m2 = dict(kind="nmos", l=4.0, ng=1, diff=["nr", "n2"], gates=[("n1", "T")])
-m1 = dict(kind="nmos", l=4.0, ng=1, diff=["vss", "n1"], gates=[("n1", "T")])
-n1 = Band(lay, X0 + 600, y_n1, [dmy, m2, m2, m1, m2, m2, dmy], ["vss", "nr", "n2", "n1"], gap=700, tap="p", rail_net="vss",
+m1 = dict(kind="nmos", l=4.0, ng=1, diff=["vssL", "n1"], gates=[("n1", "T")])
+n1 = Band(lay, X0 + 600, y_n1, [dmy, m2, m2, m1, m2, m2, dmy], ["vssL", "nr", "n2", "n1"], gap=700, tap="p", rail_net="vssL",
           out=True)   # matched: no metal above Metal1 over the gates (Matt, 2026-12-29)
 
 # ---------------------------------------------------------------- PMOS rows
@@ -224,8 +245,9 @@ def prow(left, core, right, single):
     return dict(kind="pmos", l=4.0, ng=len(gates), diff=diff, gates=gates)
 
 
+assert max(x_small2, n0.xmax, n1.xmax) + 200 + 1000 <= SPX - 600, "NMOS stack runs into the vss spine"
 pb = []
-y_p = n1.top + 2000
+y_p = max(n1.top, y_res_top) + 2000
 for left, core, right, single in PROWS:
     b = Band(lay, X0 + 600, y_p, [prow(left, core, right, single)], ["vdd", "vb", "vbb", core], tap="n", rail_net="vdd",
              out=True)   # matched: no metal above Metal1 over the gates (Matt, 2026-12-29)
@@ -253,6 +275,7 @@ for name, d in (("MS1", "x"), ("MS4", "sc")):
 y_top = y_ms
 
 # n-well over all PMOS (rows + MS1 / MS4)
+assert max(b.xmax for b in pb) == P_XMAX, (max(b.xmax for b in pb), P_XMAX)
 xr = max(b.xmax for b in pb) + 600
 lay.box(NW, X0 + 600 - 1200, pb[0].y0 - 1000, xr + 400, y_top - 300)
 

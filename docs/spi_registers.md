@@ -1,6 +1,6 @@
 # SPI register map (draft, 2026-12-25)
 
-Draft by Claude, from Matt's decisions of 2026-12-25. Everything marked **to confirm** still needs his decision.
+Draft by Claude, from Matt's decisions of 2026-12-25; every "to confirm" item decided by Matt on 2026-12-30.
 
 ## Interface
 - Caio Alonso's silicon-proven SPI peripheral (from `calonso88/tt07_alu_74181`; on the Tiny Tapeout silicon-proven
@@ -31,12 +31,12 @@ Draft by Claude, from Matt's decisions of 2026-12-25. Everything marked **to con
 | 0x1 | `FRAC_H` | R/W | frac[15:8] | 0x6D | holding register (0x6D5D = 27997: N = 69.4272, 433.92 MHz from 25 MHz) |
 | 0x2 | `NINT` | R/W | [6:0] nint | 69 | holding register; **a write copies {nint, frac} into the sigma-delta** |
 | 0x3 | `FRAC_L_GO` | W | frac[7:0] | - | writes `FRAC_L` and copies, for fast fine steps (one frame) |
-| 0x4 | `CTRL` | R/W | [0] `sd_en`, [2:1] `sd_order`, [3] `div_rst`, [4] `cp_off`, [7:5] spare | 0x07 | `sd_en` = 0: integer-N (p = nint − 64, no dither). `sd_order` 1-3: MASH order (**to confirm**: 2 was 5.5 dB quieter at 10 MHz). `div_rst`: holds the sigma-delta in reset. `cp_off`: charge pump off (open loop). **Built so far:** `div_rst` (holds only the accumulators; a new word can still be loaded) and the stored bits; `sd_en` / `sd_order` are not wired: frac = 0 already gives integer-N exactly (proved, `verilog/formal/sd_mash111.sby`), and other orders need another modulator (**to confirm**: drop them?) |
-| 0x5 | `COARSE` | R/W | [5:0] code, [6] `cal_man`, [7] `cal_go` | 32 (mid-range; **to confirm**) | coarse DAC code (6 bits, about 11 MHz each). `cal_man` = 1: use the written code; `cal_go`: start the automatic calibration |
-| 0x6 | `DBG_SEL` | R/W | [3:0] analog debug mux, [7:4] digital debug out | 0x00 | see "Debug" below; one analog source at a time |
-| 0x7 | `CNT_CTRL` | R/W | [2:0] `gate`, [3] `start`, [4] `src`, [7:5] spare | 0x00 | frequency counter (below): counts source 0 (mod1, the divider output) or source 1 (`cnt_in_b`, a ring-derived clock still to be decided) over 2^(gate + 8) project-clock cycles. **Built (2026-12-26, Claude):** `start` is a self-clearing strobe (reads 0; a start while busy is ignored, **to confirm**) |
+| 0x4 | `CTRL` | R/W | [0] `sd_o2`, [3] `div_rst`, [4] `cp_off`; [2:1], [7:5] spare | 0x00 | `sd_o2` = 1: second-order MASH (stage 3's carry ignored, N 68-71 at the operating point) for bench comparison; 0: third order (66-73). **Matt (2026-12-30): kept as one bit; `sd_en` dropped** (frac = 0 already gives exact integer-N, proved in `verilog/formal/sd_mash111.sby`). Third order has the better ETSI margin in the model (5.5 against 2.5 dB at +5 dBm, 200 kHz channel); second order's smaller steps may fold less noise through the charge pump. Brought into the sigma-delta's clock by 2 flip-flops; a change mid-run keeps the average exact. `div_rst`: holds the accumulators (a new word can still be loaded). `cp_off`: charge pump off (open loop) |
+| 0x5 | `COARSE` | R/W | [5:0] code, [6] `cal_man`, [7] `cal_go` | 32 for now. **Matt (2026-12-30): the middle of the final code range, chosen after the DAC's always-on base is sized at the floorplan** | coarse DAC code (6 bits, about 11 MHz each). `cal_man` = 1: use the written code; `cal_go`: start the automatic calibration |
+| 0x6 | `DBG_SEL` | R/W | [3:0] analog debug mux, [7:4] spare (kept for a digital debug mux if uo pins run short) | 0x00 | see "Debug" below; one analog source at a time |
+| 0x7 | `CNT_CTRL` | R/W | [2:0] `gate`, [3] `start`, [4] `src`, [7:5] spare | 0x00 | frequency counter (below): counts source 0 (mod1, the divider output) or source 1 (`cnt_in_b`, a ring-derived clock still to be decided) over 2^(gate + 8) project-clock cycles. `start` is a self-clearing strobe and always reads 0, so a read-modify-write of `gate` or `src` never starts or restarts a measurement; busy is `STATUS[6]`. **Matt (2026-12-30): a start while busy restarts** (the running measurement is abandoned and a new one begins with the `gate` and `src` just written; `result` keeps the last completed count) |
 | 0x8 | `ID` | R | | 0xA1 | design ID and version, to prove the SPI link before anything else |
-| 0x9 | `STATUS` | R | [0] lock, [1] lock lost (sticky), [2] cal busy, [3] cal done, [4] `pending`, [5] N out of range (sticky), [6] `cnt_busy`, [7] `cnt_done` (**to confirm**) | | the sticky bits clear by **writing 1** to them (Caio's `spi_reg` gives no read strobe, and a read lost on the wire would also lose the event); **to confirm** |
+| 0x9 | `STATUS` | R | [0] lock, [1] lock lost (sticky), [2] cal busy, [3] cal done, [4] `pending`, [5] N out of range (sticky), [6] `cnt_busy`, [7] `cnt_done` (**Matt 2026-12-30: fine for now**; lock, lock lost, N out of range and the cal bits tied to 0 until built) | | the sticky bits clear by **writing 1** to them (Caio's `spi_reg` gives no read strobe, and a read lost on the wire would also lose the event). **Matt (2026-12-30): write 1 to clear** |
 | 0xA | `CNT_L` | R | count[7:0] | 0x00 | frequency counter result, held from the end of one measurement to the end of the next |
 | 0xB | `CNT_H` | R | count[15:8] | 0x00 | |
 | 0xC | `CAL_CODE` | R | [5:0] | | the coarse code the calibration chose |
@@ -56,7 +56,7 @@ cycles, 1.31 ms) 32768. A ring at 1.6 GHz ÷ 64 = 25 MHz over gate 2 (41 µs) gi
 
 - **Use:** write `CNT_CTRL` with `start` = 1 and the gate and source in the same write; poll `STATUS` until `cnt_done`
   = 1; read `CNT_L` then `CNT_H`. `cnt_busy` is 1 from the start to the result; `cnt_done` is 1 from the result to the
-  next start (**to confirm**: STATUS[7:6]).
+  next start (STATUS[7:6], confirmed 2026-12-30).
 - **How it works:** the counter runs on the counted clock itself. The gate is a flip-flop on the project clock, passed
   into the counter's clock through 2 flip-flops. When the gate ends, the project-clock side waits until the counter's
   own copy of the gate has come back low (again through 2 flip-flops): the counter has then stopped, and its 16 bits are
@@ -66,7 +66,7 @@ cycles, 1.31 ms) 32768. A ring at 1.6 GHz ÷ 64 = 25 MHz over gate 2 (41 µs) gi
   and `CNT_H` read while a new measurement runs still give the previous result. A torn pair is possible only if a
   measurement *ends* between the two reads (start one after reading both).
 - **Source switching:** the source (`src`) and the gate length are taken at `start`; writing `CNT_CTRL` while busy
-  does not change a running measurement. Between measurements the counter side is held in reset (asynchronous),
+  without `start` does not change a running measurement; with `start` it restarts it (2026-12-30). Between measurements the counter side is held in reset (asynchronous),
   and the clock mux (one kept `sg13g2_mux2_1`) switches one project-clock cycle before that reset is released through
   a 2-flip-flop reset synchroniser. A runt pulse from the switch therefore lands on flip-flops held in reset and can't
   upset the count.
@@ -74,8 +74,8 @@ cycles, 1.31 ms) 32768. A ring at 1.6 GHz ÷ 64 = 25 MHz over gate 2 (41 µs) gi
   2 input edges within 15 project-clock cycles before the gate). It saturates at 0xFFFF instead of wrapping (reached
   only above about 50 MHz at gate 7).
 - **Stopped input** (ring not running): if the counter hasn't answered 64 cycles (2.6 µs) after the gate, the
-  measurement ends with count 0 and `cnt_done` = 1, so busy can't stick (**to confirm**: 0 rather than a separate
-  error bit). Inputs below about 4 MHz are outside the range above: they may read low, or 0.
+  measurement ends with count 0 and `cnt_done` = 1, so busy can't stick (**Matt 2026-12-30: count 0, no separate
+  error bit**). Inputs below about 4 MHz are outside the range above: they may read low, or 0.
 - **For the calibration (still to write):** the same interface inside the chip: a one-cycle `start` with `gate_sel`
   and `src_sel`, then `busy`, `done` and the 16-bit `result` (`pll_digital.v`: `cal_cnt_start`, tied to 0 for now).
 - **To decide (Matt):** what `cnt_in_b` is (a ring-derived clock of at most about 27 MHz); whether `CNT_CTRL[7:5]`
@@ -89,12 +89,21 @@ silicon.** Each item below lets one block be checked on its own:
   measures the divider output against the reference. That gives the ring frequency at every code (a coarse-DAC
   sweep), with no lock needed.
 - **The sigma-delta on its own:** `sd_en` = 0 gives integer-N (no fractional part) to separate fractional problems
-  from loop problems. `sd_order` to compare MASH orders. `N_MIN` / `N_MAX` show it stays inside 66-73.
+  from loop problems. `sd_o2` (CTRL[0]) to compare MASH orders. `N_MIN` / `N_MAX` show it stays inside 66-73.
 - **The loop:** a lock bit plus a sticky "lock lost" bit; the calibration's result in `CAL_CODE`.
-- **Signals out to pins** (`DBG_SEL[7:4]`, on uo pins, **to confirm** which): mod1 (the PFD's divider input), the reference
-  as the PFD sees it, PFD up / down, mod6 (the sigma-delta clock). All are 25 MHz pulses or slower, fine for the TT
-  output pads and a scope.
-- **Analog debug mux** (`DBG_SEL[3:0]`, to an analog pin, **to confirm** the list): Vctrl, the ring's vg, the bias
-  reference output, the charge pump replica. Keep the mux on low-impedance nodes, or behind a debug-only switch
+- **Signals out to pins (Matt, 2026-12-30): dedicated uo pins for now**: mod1 (the PFD's divider input), the reference
+  as the PFD sees it, PFD up, PFD down, mod6 (the sigma-delta clock): 5 uo pins. All are 25 MHz or slower. For a chip
+  that won't lock, up / dn are the most telling: the phase error is then many ns, so one of them is a wide pulse
+  every cycle showing which way the PFD pushes; in lock they are about 0.4-2 ns (reset pulse plus the sigma-delta's
+  dither) and the pad may smear them, but an average still shows a lasting UP / DN imbalance. **If uo pins run short
+  (TX / RX), these five are good to group** behind one pin selected by `DBG_SEL[7:4]`. To ask the Tiny Tapeout team:
+  the IHP output path's usable speed (not known here).
+- **Analog debug mux** (`DBG_SEL[3:0]`, to an analog pin). **Matt (2026-12-30): Vctrl, the ring's vg, bias B's output;
+  not the replica** (5 pF on pb or rep would pull down a replica-loop pole and could make it oscillate; rep's 37-41 fF
+  wire is already its second pole). A UP / DN mismatch shows instead as unequal up / dn pulses on the digital debug pins,
+  and in Vctrl against the simulation. `DBG_SEL[3:0]` leaves 12 more codes for the TX and RX debug nodes later. The load
+  that matters is the off state (about 5 fF per transmission gate, switch next to its node); on, a node sees about 5 pF
+  (15 pF with a scope probe) behind 1-5 kΩ, plus nA of pad leakage. The switch passes both ways, so a node can also be
+  forced from the bench (with the loop open, `CTRL.cp_off`). Keep the mux on low-impedance nodes, or behind a debug-only switch
   (mixed-signal skill: nA of pad leakage on a MΩ node is mV).
-- **Not yet decided:** a lock detector design, the calibration's algorithm, which uo pins are free.
+- **Not yet decided:** a lock detector design, the calibration's algorithm, which uo pins the five debug signals use.

@@ -243,7 +243,9 @@ if __name__ == "__main__":
     else:
         points = [(dict(BASE, **{k: v for k, v in p.items() if k != "corner"}), c)
                   for p in spec for c in ([p["corner"]] if "corner" in p else CORN)]
-        points += [(dict(BASE, par=1.0), c) for c in CORN if (BASE, c) not in points]
+        # CORNERS=ss114,tt120 (env, optional; 2026-12-30): only those corners get the automatic base point
+        keep = os.environ.get("CORNERS", "").split(",") if os.environ.get("CORNERS") else list(CORN)
+        points += [(dict(BASE, par=1.0), c) for c in CORN if (BASE, c) not in points and c in keep]
     rows = sweep(points, stage)
     ref = {r["corner"]: r for r in rows if "bad" not in r and all(r[k] == v for k, v in BASE.items())}
     L = [__doc__.split("\n")[0], f"stage {stage}; netlist {os.path.relpath(PEX, REPO)}; base = drawn tap {BASE}; "

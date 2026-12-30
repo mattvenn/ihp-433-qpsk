@@ -8,12 +8,12 @@ E {}
 T {standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss} 60 -50 0 0 0.25 0.25 {}
 T {UP side: ref edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND} 40 -760 0 0 0.35 0.35 {}
 T {DN side (mirrored): the same from div; qdb drives a dummy AND} 40 680 0 0 0.35 0.35 {}
-T {Reset: rstb = NAND(rst, rst through 2 inv_1), back to both latches} 1880 150 0 0 0.35 0.35 {}
+T {Reset: rstb = NAND(rst, rst), back to both latches (no reset delay, Matt 2026-12-30)} 1880 150 0 0 0.35 0.35 {}
 T {UP drivers (PMOS switch gates): qu -> transmission gate / inverter; AND delays the turn-off edge; taper 2/4 then 7/15 um} 2780 -1020 0 0 0.35 0.35 {}
 T {DN drivers (NMOS switch gates): qd -> transmission gate / inverter; OR delays the turn-off edge; taper 2/4 then 7/15 um} 2780 980 0 0 0.35 0.35 {}
 T {pfd: latch PFD + make-before-break switch drivers} -20 -1264 0 0 0.7 0.7 {}
 T {Phase-frequency detector (PFD), Matt's latch PFD and non-overlap driver (docs/cp_results.md Result 6).} -20 -1184 0 0 0.3 0.3 {}
-T {Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;} -20 -1158 0 0 0.3 0.3 {}
+T {Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov (the bench's two input inv_1 per clock are test conditioning, not drawn;} -20 -1158 0 0 0.3 0.3 {}
 T {the reference reaches ref through ref_buf.sch, the divider through mo1). Taper last stage 7 / 15 um is simulated as m = 3.5 / 7.5 fingers of 2 um.} -20 -1132 0 0 0.3 0.3 {}
 T {Standard cells: supplies VDD = vdd, VSS = vss as instance properties (no supply pins drawn). Bodies: NMOS to vss, PMOS to vdd unless drawn (3-terminal symbols carry the body as a property).} -20 -1106 0 0 0.3 0.3 {}
 N 40 -560 100 -560 {
@@ -154,7 +154,7 @@ N 1800 20 1860 20 {
 lab=qd}
 N 1980 0 2000 0 {
 lab=rst}
-N 2000 0 2080 0 {
+N 2000 0 2400 0 {
 lab=rst}
 N 2000 0 2000 -70 {
 lab=rst}
@@ -164,14 +164,10 @@ N 2420 -70 2420 -20 {
 lab=rst}
 N 2420 -20 2460 -20 {
 lab=rst}
-N 2160 0 2260 0 {
-lab=rdl0}
-N 2340 0 2400 0 {
-lab=rdl1}
 N 2400 0 2400 20 {
-lab=rdl1}
+lab=rst}
 N 2400 20 2460 20 {
-lab=rdl1}
+lab=rst}
 N 2580 0 2620 0 {
 lab=rstb}
 N 2620 0 2620 100 {
@@ -584,14 +580,6 @@ C {sg13g2_stdcells/sg13g2_and2_1.sym} 1920 0 0 0 {name=xand
 VDD=vdd
 VSS=vss
 prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2120 0 0 0 {name=xrdl0
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} 2300 0 0 0 {name=xrdl1
-VDD=vdd
-VSS=vss
-prefix=sg13g2_}
 C {sg13g2_stdcells/sg13g2_nand2_1.sym} 2520 0 0 0 {name=xrn
 VDD=vdd
 VSS=vss
@@ -917,72 +905,66 @@ lab=qd}
 C {devices/lab_wire.sym} 2210 -70 0 0 {name=w23
 sig_type=std_logic
 lab=rst}
-C {devices/lab_wire.sym} 2210 0 0 0 {name=w24
-sig_type=std_logic
-lab=rdl0}
-C {devices/lab_wire.sym} 2370 0 0 0 {name=w25
-sig_type=std_logic
-lab=rdl1}
-C {devices/lab_wire.sym} 1960 100 0 0 {name=w26
+C {devices/lab_wire.sym} 1960 100 0 0 {name=w24
 sig_type=std_logic
 lab=rstb}
-C {devices/lab_wire.sym} 3240 -830 0 0 {name=w27
+C {devices/lab_wire.sym} 3240 -830 0 0 {name=w25
 sig_type=std_logic
 lab=u_tg}
-C {devices/lab_wire.sym} 3210 -760 0 0 {name=w28
+C {devices/lab_wire.sym} 3210 -760 0 0 {name=w26
 sig_type=std_logic
 lab=up_d0}
-C {devices/lab_wire.sym} 3380 -760 0 0 {name=w29
+C {devices/lab_wire.sym} 3380 -760 0 0 {name=w27
 sig_type=std_logic
 lab=up_d1}
-C {devices/lab_wire.sym} 3650 -760 0 0 {name=w30
+C {devices/lab_wire.sym} 3650 -760 0 0 {name=w28
 sig_type=std_logic
 lab=up_g}
-C {devices/lab_wire.sym} 3840 -760 0 0 {name=w31
+C {devices/lab_wire.sym} 3840 -760 0 0 {name=w29
 sig_type=std_logic
 lab=up_t1}
-C {devices/lab_wire.sym} 3240 -470 0 0 {name=w32
+C {devices/lab_wire.sym} 3240 -470 0 0 {name=w30
 sig_type=std_logic
 lab=u_inv}
-C {devices/lab_wire.sym} 3210 -400 0 0 {name=w33
+C {devices/lab_wire.sym} 3210 -400 0 0 {name=w31
 sig_type=std_logic
 lab=upb_d0}
-C {devices/lab_wire.sym} 3380 -400 0 0 {name=w34
+C {devices/lab_wire.sym} 3380 -400 0 0 {name=w32
 sig_type=std_logic
 lab=upb_d1}
-C {devices/lab_wire.sym} 3650 -400 0 0 {name=w35
+C {devices/lab_wire.sym} 3650 -400 0 0 {name=w33
 sig_type=std_logic
 lab=upb_g}
-C {devices/lab_wire.sym} 3840 -400 0 0 {name=w36
+C {devices/lab_wire.sym} 3840 -400 0 0 {name=w34
 sig_type=std_logic
 lab=upb_t1}
-C {devices/lab_wire.sym} 3240 690 0 0 {name=w37
+C {devices/lab_wire.sym} 3240 690 0 0 {name=w35
 sig_type=std_logic
 lab=d_tg}
-C {devices/lab_wire.sym} 3210 760 0 0 {name=w38
+C {devices/lab_wire.sym} 3210 760 0 0 {name=w36
 sig_type=std_logic
 lab=dn_d0}
-C {devices/lab_wire.sym} 3380 760 0 0 {name=w39
+C {devices/lab_wire.sym} 3380 760 0 0 {name=w37
 sig_type=std_logic
 lab=dn_d1}
-C {devices/lab_wire.sym} 3650 760 0 0 {name=w40
+C {devices/lab_wire.sym} 3650 760 0 0 {name=w38
 sig_type=std_logic
 lab=dn_g}
-C {devices/lab_wire.sym} 3840 760 0 0 {name=w41
+C {devices/lab_wire.sym} 3840 760 0 0 {name=w39
 sig_type=std_logic
 lab=dn_t1}
-C {devices/lab_wire.sym} 3240 330 0 0 {name=w42
+C {devices/lab_wire.sym} 3240 330 0 0 {name=w40
 sig_type=std_logic
 lab=d_inv}
-C {devices/lab_wire.sym} 3210 400 0 0 {name=w43
+C {devices/lab_wire.sym} 3210 400 0 0 {name=w41
 sig_type=std_logic
 lab=dnb_d0}
-C {devices/lab_wire.sym} 3380 400 0 0 {name=w44
+C {devices/lab_wire.sym} 3380 400 0 0 {name=w42
 sig_type=std_logic
 lab=dnb_d1}
-C {devices/lab_wire.sym} 3650 400 0 0 {name=w45
+C {devices/lab_wire.sym} 3650 400 0 0 {name=w43
 sig_type=std_logic
 lab=dnb_g}
-C {devices/lab_wire.sym} 3840 400 0 0 {name=w46
+C {devices/lab_wire.sym} 3840 400 0 0 {name=w44
 sig_type=std_logic
 lab=dnb_t1}

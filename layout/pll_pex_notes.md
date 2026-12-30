@@ -39,8 +39,9 @@ Assembled and run by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, 
 
 ## Not extracted, or left ideal
 - **The charge pump's five bias current sources** (I_nref 178 µA, I_tref 40 µA, I_sref 50 µA, I_tref_r 2 µA,
-  I_sref_r 200 µA) and **Cc_r 20 pF** (the replica amplifier's compensation, not laid out: see
-  `layout/charge_pump_notes.md`). Values and pins are copied from the charge_pump sheet in `build/xschem/pll_top.spice`.
+  I_sref_r 200 µA) and **Cc_r 20 pF** (the replica amplifier's compensation; laid out since 2026-12-30 as its own
+  cell, `layout/cc_r.gds` / `layout/pex/cc_r.spice`, 240 × 10 / 2 µm NMOS, `layout/cc_r_notes.md`, but this deck
+  still uses the ideal 20 pF). Values and pins are copied from the charge_pump sheet in `build/xschem/pll_top.spice`.
 - The ring sheet's estimated wire capacitors (Cw1-5 2 fF, Cvg 100 fF) are not in the extraction: they were
   stand-ins for the wiring that the extraction now has. Cc (9 fF) is a drawn comb in ring_dac; the charge pump's
   Cc (2 pF) is a drawn metal-finger capacitor in pfd_cp.
@@ -71,6 +72,11 @@ label of the extracted cell that covers them. Result: **PASS** (`build/pll_pex/p
   88 / 7 / 0, fine_leg 15 / 32 / 0, bias_b 120 / 272 / 0, ring_dac 589 / 629 / 0, quad_div4 205 / 333 / 0, divider
   660 / 3087 / 0 (2685 devices in all). Rerun at 14:10 on the re-ordered divider (660 / 2892 / 0): PASS, all 10
   mutations fail.
+- 2026-12-30 (Claude, PFD v2 + charge pump v2): pfd_cp is now **994 / 918 / 0** (4 devices fewer: the PFD's
+  2 × inv_1 reset delay removed, Matt's decision; `layout/pfd_cp_notes.md`); the check reads the same from the file.
+  The check as a whole then said FAIL for reasons outside pfd_cp: the hold parts Vhold / Vholdc / Shold on vctrl
+  and holdc appear only in the extracted deck. `--mutate` stopped at the ring_dac mutation (its line `X5 vg vbbf
+  vss vss` is no longer in the re-extracted ring_dac). Both are left to those blocks' owners.
 - 92 subckt names (deck + standard cells), no duplicates, ignoring case.
 - Every internal node in .ic / save / wrdata exists in its cell.
 

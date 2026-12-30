@@ -1,6 +1,7 @@
 # Formal proof of the MASH-1-1-1 (verilog/rtl/sd_mash111.v): k-induction, every input free, reset in the first cycle.
 # Tasks: w8 and w16 must PASS. Mutants must FAIL: mutant (a wrong second difference in y) on a_sum, mut_range
-# (nint up to 124) on a_n, mut_reset (a1 not cleared) on a_zero / a_zinv.
+# (nint up to 124) on a_n, mut_reset (a1 not cleared) on a_zero / a_zinv, mut_o2 (o2 ignored) on a_o2.
+# o2 (second order) is a free input in every task: a_sum proves the average exact whatever it does.
 #   cd verilog/formal && sby -f sd_mash111.sby
 [tasks]
 w8
@@ -8,6 +9,7 @@ w16
 mutant
 mut_range mutant_bmc
 mut_reset mutant_bmc
+mut_o2 mutant_bmc
 
 [options]
 w8:     mode prove
@@ -28,6 +30,7 @@ w16:    read -formal sd_mash111.v
 mutant: read -formal -DMUTANT_NTF sd_mash111.v
 mut_range: read -formal -DMUTANT_RANGE sd_mash111.v
 mut_reset: read -formal -DMUTANT_RESET sd_mash111.v
+mut_o2: read -formal -DMUTANT_O2 sd_mash111.v
 w8:     chparam -set W 8 sd_mash111
 prep -top sd_mash111
 

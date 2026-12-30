@@ -13,6 +13,6 @@ module sd_top #(
 );
     wire sd_clk;
     sd_clkgen u_clkgen (.mod6(mod6), .sd_clk(sd_clk));
-    sd_mash111 #(.W(W)) u_sd (.clk(sd_clk), .rst_n(rst_n), .nint(nint), .frac(frac), .p(p));
+    sd_mash111 #(.W(W)) u_sd (.clk(sd_clk), .rst_n(rst_n), .nint(nint), .frac(frac), .o2(1'b0), .p(p));  // third order (o2: CTRL[0] in pll_digital.v)
 endmodule
 `default_nettype wire

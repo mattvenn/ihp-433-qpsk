@@ -25,12 +25,11 @@ REF_PORTS = ['ref', 'div', 'vctrl', 'vdd', 'vapwr', 'vss', 'nb', 'tb', 'sb', 'tb
 
 
 def build(b):
-    info = P.build_pfd(b, i0=4, j0=10, ports=False)
-    jc = info['jr'] + 4                                  # the reset row's middle
+    # charge pump: its switch rows' middle (gate rows dn 55 / up 77 for j0 = 8) level with the PFD's reset row
+    j0 = 8
+    jc = j0 + 58
+    info = P.build_pfd(b, i0=4, jaxis=jc, ports=False)
     icp = info['box'][2] + 12
-    # charge pump: its switch rows' middle (gate rows dn 55 / up 77 for j0 = 8) level with the PFD's middle
-    j0 = jc - 58
-    assert j0 >= 4, j0
     R = CP.build_cp(b, i0=icp, j0=j0, ports='noswitch')
     return info, R
 

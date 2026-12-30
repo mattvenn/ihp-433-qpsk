@@ -1,4 +1,5 @@
-// MASH-1-1-1 sigma-delta modulator for the fractional-N divider (third order, as model/pll_model.py assumes).
+// MASH-1-1-1 sigma-delta modulator for the fractional-N divider (third order, as model/pll_model.py assumes; o2 = 1
+// gives second order).
 // Written by Claude (2026-12-25) for Matt's PLL. W = 16 (Matt, 2026-12-25): 95 Hz steps at the carrier, against the
 // demo board's 12 MHz ±10 ppm crystal (about ±4.3 kHz at 433.92 MHz).
 //
@@ -12,6 +13,10 @@
 //
 // Stage k accumulates stage k-1's new residue in the same cycle (the classic, unpipelined MASH): the longest path is
 // three W-bit adders in series, which has a whole division (at least 36.8 ns, N = 64) between clock edges.
+//
+// o2 = 1 (CTRL[0], Matt 2026-12-30): second order (MASH-1-1) for bench comparison. Stage 3's carry is forced to 0, so
+// y = c1 + (1 - z^-1) c2, in -1 .. +2. The c3 terms are a second difference of whatever sequence enters them, so they
+// telescope whatever o2 does (even if it changes mid-run): the average stays frac / 2^W exactly (a_sum covers it).
 `default_nettype none
 
 module sd_mash111 #(
@@ -21,6 +26,7 @@ module sd_mash111 #(
     input  wire         rst_n,     // synchronous, active low
     input  wire [6:0]   nint,      // integer part of N, 67 .. 123
     input  wire [W-1:0] frac,      // fractional part of N, in units of 2^-W
+    input  wire         o2,        // 1: second order (stage 3's carry ignored); 0: third order
     output reg  [5:0]   p          // to the divider: N = 64 + p
 );
     reg [W-1:0] a1, a2, a3;        // accumulator residues
@@ -29,7 +35,11 @@ module sd_mash111 #(
     wire [W:0] s1 = {1'b0, a1} + {1'b0, frac};
     wire [W:0] s2 = {1'b0, a2} + {1'b0, s1[W-1:0]};
     wire [W:0] s3 = {1'b0, a3} + {1'b0, s2[W-1:0]};
-    wire c1 = s1[W], c2 = s2[W], c3 = s3[W];
+`ifdef MUTANT_O2
+    wire c1 = s1[W], c2 = s2[W], c3 = s3[W];               // deliberate: o2 ignored
+`else
+    wire c1 = s1[W], c2 = s2[W], c3 = s3[W] & ~o2;
+`endif
 
 `ifdef MUTANT_NTF
     wire signed [3:0] y = $signed({3'b0, c1}) + $signed({3'b0, c2}) - $signed({3'b0, c2d})   // deliberate bug:
@@ -79,6 +89,10 @@ module sd_mash111 #(
     wire signed [W+3:0] E_id = ($signed({{(W+3){1'b0}}, c2d}) <<< W) + ($signed({{(W+3){1'b0}}, c3d}) <<< W)
                              - ($signed({{(W+3){1'b0}}, c3dd}) <<< W) - $signed({4'b0, a1});
 
+    // o2 held at 1 for three edges: the output is second order, y in -1 .. +2
+    reg [2:0] o2_run;
+    always @(posedge clk) o2_run <= !rst_n ? 3'b0 : {o2_run[1:0], o2};
+
     // frac held at 0 at every edge since reset: every output is exactly nint
     reg zero_run;
     always @(posedge clk) zero_run <= !rst_n ? 1'b1 : (zero_run && frac == 0);
@@ -86,6 +100,7 @@ module sd_mash111 #(
     always @(posedge clk) if (!init && $past(rst_n)) begin
         a_sum:   assert (E == E_id);                                      // no drift
         a_range: assert ($past(y) >= -3 && $past(y) <= 4);               // MASH-1-1-1 output range
+        a_o2:    assert (!(o2_run == 3'b111) || ($past(y) >= -1 && $past(y) <= 2));   // MASH-1-1 range
         a_n:     assert ($past(p_next) >= 0 && $past(p_next) <= 63       // N in 64 .. 127 before truncation
                          && p == $past(p_next[5:0]));
         a_zero:  assert (!$past(zero_run && frac == 0) || p == $past(nint) - 7'd64);

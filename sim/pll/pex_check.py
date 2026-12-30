@@ -23,7 +23,7 @@ B = os.path.join(REPO, "build", "pll_pex")
 STD = "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice"
 COVER = {"pfd": "pfd_cp", "charge_pump": "pfd_cp", "ring_vco": "ring_dac", "coarse_dac": "ring_dac",
          "bias_ref_b": "bias_b"}
-ARGS = "--tstop 200e-9 --code 24 --vg0 0.2805".split()
+ARGS = "--tstop 200e-9 --code 24 --vg0 0.2805 --hold 36e-9".split()   # --hold in both: --pex adds it by default (2026-12-29)
 
 
 def lines_of(txt):
@@ -245,7 +245,7 @@ def mutants(pex_txt):
                 sub(lambda s: s.startswith(".subckt pex_ring_dac"), lambda s: swap(s, "vb", "vbb"))))
     out.append(("divider: p4 and p5 swapped", sub(lambda s: s.startswith("xdiv "), lambda s: swap(s, "p4", "p5"))))
     out.append(("Cc_r moved to cz_r-vss", sub(lambda s: s.startswith("Cc_r "), lambda s: s.replace(" cp_pb ", " 0 "))))
-    out.append(("ring_dac: one device line removed", sub(lambda s: s.startswith("X5 vg vbbf vss vss sg13_lv_nmos"), lambda s: "* " + s)))
+    out.append(("ring_dac: one device line removed", sub(lambda s: re.match(r"X\d+ vg vbbf vss vss sg13_lv_nmos", s) is not None, lambda s: "* " + s)))
     return out
 
 

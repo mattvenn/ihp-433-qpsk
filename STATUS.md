@@ -14,10 +14,17 @@ with its run command in `docs/verification.md`.
   No device noise in the transient; 1 MHz bins.
 - **Cc_r (Matt):** NMOS, gate on pb, W 5 / L 2 µm × 480 (20 pF at ss); phase margin 58.5° at ss, 90-99° elsewhere
   (`sim/cp/results/osc_check_ccr_nmos.txt`). To lay out.
-- **PFD reset pulse** 504 ps on the layout against 357 ps (tt): costs +3 dB mismatch spur (about −76 dBc, under the
-  −56 dBc leakage floor), +1.5 dB on the pump's noise share, 2.2 µA. **Matt: relayout the PFD** (his review plus a
-  short reset loop, UP/DN symmetry, no empty space): in progress.
+- **Relayout after Matt's review (2026-12-30, layout agents):** PFD 881 → 870 µm² (from 3 180), charge pump
+  19 963 → 14 276 µm², pfd_cp 24 728 → 16 815 µm², bias B 7 014 → 5 224, fine leg 501 → 94, ring + DAC 25 726 →
+  23 292 µm²; new cell **cc_r** (NMOS, 240 × 10/2 µm, Matt: 10 µm fingers) 193.7 × 41.5 µm, replica phase margin 60.4°
+  at ss extracted. All DRC / LVS / mutation / extraction clean; block results unchanged (`layout/*_notes.md`).
+- **PFD reset (Matt): no reset-delay inverters (`--rinv 0`)**; extracted tt reset pulse 504 → 409 ps (schematic 311,
+  the cells' own parasitics 361); static charge −0.85 fC, turn-off skew −5.6 ps (left: about 0.5 fC).
+- **SPI map decided** (`docs/spi_registers.md`): `CTRL[0]` second-order switch (built, tested, proved), counter start
+  restarts, write-1-to-clear, debug: 5 dedicated uo pins, analog Vctrl / vg / bias B.
 - Still ideal: the charge pump's five bias sources (deferred).
+- **DAC base finger count** (codes moved up about 6 on the full extraction, now tt 30 / ff 29 / ss 35): **Matt: revisit at
+  the final floorplan**, when the wiring is final (it would move again before then).
 
 ## Resume here (2026-12-22)
 **Divider (started 2026-12-22, Matt).** Input from the ring, N ≈ 69.43 (from the ÷4 output: steps 4 × longer, sigma-delta

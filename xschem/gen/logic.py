@@ -101,18 +101,16 @@ def pfd():
     YC, YQ, YA = 560, 400, 760        # chain row, latch-q row (= the inverter path), transmission-gate path
     qu, rau = _pfd_side(s, 'u', 'ref', -YC, -YQ)
     qd, rad = _pfd_side(s, 'd', 'div', YC, YQ)
-    # reset in the middle: rst = AND(qu, qd); rstb = NAND(rst, rst through 2 inv_1), back to both latches
+    # reset in the middle: rst = AND(qu, qd); rstb = NAND(rst, rst), back to both latches (Matt, 2026-12-30: the
+    # 2 x inv_1 reset delay removed, --rinv 0)
     XT = XL + 360                     # tap of qu / qd into the reset AND
     an = X(s, 'xand', 'and2_1', XT + 120, 0)
-    r0 = X(s, 'xrdl0', 'inv_1', XT + 320, 0)
-    r1 = X(s, 'xrdl1', 'inv_1', XT + 500, 0)
     rn = X(s, 'xrn', 'nand2_1', XT + 720, 0)
     s.net('qu', (XT, -YQ), (XT, -20), an.pin('A'))
     s.net('qd', (XT, YQ), (XT, 20), an.pin('B'))
-    s.bus(an.pin('X'), r0.pin('A'), [(XT + 200, 0)], net='rst')
+    s.bus(an.pin('X'), (XT + 600, 0), [(XT + 200, 0)], net='rst')
     s.net('rst', (XT + 200, 0), (XT + 200, -70), (XT + 620, -70), (XT + 620, -20), rn.pin('A'))
-    s.net('rdl0', r0.pin('Y'), r1.pin('A'))
-    s.net('rdl1', r1.pin('Y'), (XT + 600, 0), (XT + 600, 20), rn.pin('B'))
+    s.net('rst', (XT + 600, 0), (XT + 600, 20), rn.pin('B'))
     xb = XL - 140
     s.net('rstb', rn.pin('Y'), (XT + 820, 0), (XT + 820, 100), (xb, 100))
     s.bus((xb, rau[1]), (xb, rad[1]), [(xb, 100)], net='rstb')
@@ -140,12 +138,12 @@ def pfd():
     s.text(60, -50, 'standard-cell supplies (VDD / VSS properties) and the labelled vdd / vss', 0.25)
     s.text(40, -YC - 200, 'UP side: ref edge-to-pulse (ref NAND ref through 5 inv_1) into a NAND SR latch; qub drives a dummy AND', 0.35)
     s.text(40, YC + 120, 'DN side (mirrored): the same from div; qdb drives a dummy AND', 0.35)
-    s.text(XT + 80, 150, 'Reset: rstb = NAND(rst, rst through 2 inv_1), back to both latches', 0.35)
+    s.text(XT + 80, 150, 'Reset: rstb = NAND(rst, rst), back to both latches (no reset delay, Matt 2026-12-30)', 0.35)
     s.text(XQ, -YA - 260, 'UP drivers (PMOS switch gates): qu -> transmission gate / inverter; AND delays the turn-off edge; taper 2/4 then 7/15 um', 0.35)
     s.text(XQ, YA + 220, 'DN drivers (NMOS switch gates): qd -> transmission gate / inverter; OR delays the turn-off edge; taper 2/4 then 7/15 um', 0.35)
     finish(s, 'pfd', 'pfd: latch PFD + make-before-break switch drivers',
            ['Phase-frequency detector (PFD), Matt\'s latch PFD and non-overlap driver (docs/cp_results.md Result 6).',
-            'Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov (the bench\'s two input inv_1 per clock are test conditioning, not drawn;',
+            'Source: sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov (the bench\'s two input inv_1 per clock are test conditioning, not drawn;',
             'the reference reaches ref through ref_buf.sch, the divider through mo1). Taper last stage 7 / 15 um is simulated as m = 3.5 / 7.5 fingers of 2 um.',
             STD_NOTE + ' ' + BODY_NOTE],
            sym=(['ref', 'div'], ['up', 'upb', 'dn', 'dnb'], ['vdd'], ['vss']), ports=ports)

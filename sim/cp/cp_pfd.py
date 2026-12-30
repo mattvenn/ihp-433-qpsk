@@ -22,7 +22,7 @@ nodes x (PMOS source drains) and y (NMOS) jump away from their settled value, th
 
     tools/osic-mac python3 sim/cp/cp_pfd.py [--corners tt,ss,ff] [--vctrl 0.36,0.6,0.84] [--dts 0,50,-50]
                                             [--sizes '{"wn_up": 4}'] [--ndly 0] [--tag name] [--analyse-only]
-                                            [--pfd latch [--pinv 3] [--rinv 2]] [--drv nov]
+                                            [--pfd latch [--pinv 3] [--rinv 0]] [--drv nov]
 """
 import argparse
 import json
@@ -59,17 +59,17 @@ ap.add_argument("--ndly", type=int, default=0, help="sg13g2_dlygate4sd1_1 cells 
 ap.add_argument("--pfd", default="dff", choices=["dff", "latch"])
 ap.add_argument("--drv", default="simple", choices=["simple", "nov"], help="nov: non-overlap gate + 2-stage taper")
 ap.add_argument("--pinv", type=int, default=3, help="latch PFD: inverters in the set-pulse generator (odd)")
-ap.add_argument("--rinv", type=int, default=2, help="latch PFD: inverters in the reset delay (even)")
+ap.add_argument("--rinv", type=int, default=0, help="latch PFD: inverters in the reset delay (even; 0 since Matt's decision of 2026-12-30: R bar = NAND(rst, rst))")
 ap.add_argument("--tag", default="")
 ap.add_argument("--analyse-only", action="store_true")
 ap.add_argument("--relax", action="store_true", help="chgtol 1e-16 and rshunt 1e14 (the extraction's ss runs stop "
                 "with 'timestep too small' at the default 1e-17)")
 ap.add_argument("--pex", default="", choices=["", "sep", "comb"],
-                help="extracted layout (needs --pfd latch --drv nov --pinv 5 --rinv 2, the laid-out PFD): sep = "
+                help="extracted layout (needs --pfd latch --drv nov --pinv 5 --rinv 0, the laid-out PFD): sep = "
                      "layout/pex/pfd.spice + layout/pex/charge_pump.spice; comb = layout/pex/pfd_cp.spice")
 A = ap.parse_args()
 if A.pex:
-    assert A.pfd == "latch" and A.drv == "nov" and A.pinv == 5 and A.rinv == 2, "the layout is latch / nov / 5 / 2"
+    assert A.pfd == "latch" and A.drv == "nov" and A.pinv == 5 and A.rinv == 0, "the layout is latch / nov / 5 / 0"
 PEXDIR = os.path.join(HERE, "..", "..", "layout", "pex")
 DS = dict(D, **(NOV if A.drv == "nov" else {}), **json.loads(A.sizes))
 TAG = (f"_{A.tag}" if A.tag else "") + (f"_pex{A.pex}" if A.pex else "")

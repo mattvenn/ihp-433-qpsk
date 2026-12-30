@@ -6,9 +6,9 @@ folded-PMOS layout, extracted 1 % faster than the schematic), unchanged in geome
     tools/osic-mac klayout -b -r layout/gen/ring_vco.py [-rd ccl=<nm>] [-rd out=layout/ring_vco.gds]
 
 Floorplan (x left to right): ring core (5 stages, as ring5.py, nodes n1..n5) | Cc (interdigitated Metal1-3 comb,
-n1 on the left spine, g1 on the right) | B1 B2 B3 B4b B4a (inverters, PMOS row over NMOS row, one poly bar per
-stage in the gap, gate contact left of the device). RFB (rhigh 0.5 x 24 um) as two 12 um segments in series below
-the VSS rail. ck leaves at the right edge (Metal2), ck4 at the top edge (Metal4), vg / vdd / vss at the left edge
+n1 on the left spine, g1 on the right) | RFB | B1 B2 B3 B4b B4a (inverters, PMOS row over NMOS row, one poly bar per
+stage in the gap, gate contact left of the device). RFB (rhigh 0.5 x 12 um) as five vertical 2.4 um segments in
+series between the comb and B1, inside the cell (2026-12-30; was 2 x 6 um hanging below the VSS rail). ck leaves at the right edge (Metal2), ck4 at the top edge (Metal4), vg / vdd / vss at the left edge
 (Metal2). The B4a input o3 runs on Metal3 under B4b.
 """
 import os
@@ -107,7 +107,10 @@ def build(ly, name=NAME, tp=""):
                ("B2", 2.0, 1, 4.0, 2, "o1", "o2"),
               ("B3", 8.0, 4, 16.0, 8, "o2", "o3"), ("B4b", 8.0, 4, 16.0, 8, "o3", "ck4"),
               ("B4a", 9.2, 4, 18.4, 8, "o3", "ck")]
-    x0 = xr + 700
+    # RFB column (below) between the comb and B1: 5 vertical rhigh segments at RP pitch, first body at xr + 450
+    RP, RN = 1350, 5
+    rtx = [xr + 450 + RP * i for i in range(RN)]
+    x0 = rtx[-1] + 1300
     info = {}
     prev_out = None
     for nm_, wn, ngn, wp, ngp, gin, out in stages:
@@ -177,32 +180,32 @@ def build(ly, name=NAME, tp=""):
     box(M2, xd, YC - 200, XR, YC + 200)
     c.pin(M2, "ck", XR - 500, YC - 200, XR, YC + 200)
 
-    # ======== RFB: rhigh 0.5 x 12 um as 2 x 6 um in series, below the VSS rail; g1 at A's left end, o1 at B's
-    # (was 0.5 x 24 um as 2 x 12 um; halved with B1 x3 after the 2026-12-29 tap sweep)
-    lr = 6000
-    tyA, tyB = -2830, -4330
-    txA = xr + 110 + lr                       # A's left head starts at xr - 300
-    txB = txA + 1300                          # B shifted right: its left head under B1's output riser
-    for tx, ty in ((txA, tyA), (txB, tyB)):
-        c.pcell("rhigh", {"w": "0.5u", "l": f"{lr / 1000:g}u", "b": "0"}, tx, ty, rot=1)
-    # join the right heads (Metal1)
-    box(M1, txA + 150, tyA + 20, txB + 410, tyA + 480)
-    box(M1, txB + 150, tyB + 20, txB + 410, tyA + 480)
-    c.joint_labels = [(M1, tp + "rfb_m", txB + 280, tyA + 250)]
-    c.bodies = [dict(x=txA - lr, y=tyA, l=lr, ends=[tp + "g1", tp + "rfb_m"]),
-                dict(x=txB - lr, y=tyB, l=lr, ends=[tp + "rfb_m", tp + "o1"])]
-    # left heads: Metal1 pads widened outwards, via stack to Metal3 risers
-    gA = txA - lr - 410
-    box(M1, gA - 440, tyA + 20, gA + 260, tyA + 480)
-    c.via(M1, M3, gA - 440, tyA + 20, gA + 260, tyA + 480)
-    box(M3, xr - 300, tyA + 20, xr, ny0 + 100)                     # g1 riser = the comb's right spine
-    box(M3, gA - 440, tyA + 20, xr, tyA + 480)
-    gB = txB - lr - 410
-    box(M1, gB - 440, tyB + 20, gB + 260, tyB + 480)
-    c.via(M1, M3, gB - 440, tyB + 20, gB + 260, tyB + 480)
+    # ======== RFB: rhigh 0.5 x 12 um as 5 x 2.4 um in series, a vertical meander inside the cell between the comb
+    # (g1) and B1 (o1), under the gap between the n-well and the VSS tap (2026-12-30, Matt's review: no resistor
+    # hanging off the bottom). Was 2 x 6 um horizontal below the VSS rail (and 2 x 12 um before the tap sweep).
+    # The comb's g1 spine (Metal1-3, full height) stands between the ring's n1 fingers and the resistor.
+    lr, ty = 2400, -80                       # EXTBlock -690..2930: 0.38 um over the tap's pSD, 0.67 um under the PMOS pSD
+    rnet = [tp + "g1"] + [tp + f"rfb_m{i}" for i in range(1, RN)] + [tp + "o1"]
+    c.bodies, c.joint_labels = [], []
+    for i, tx in enumerate(rtx):
+        c.pcell("rhigh", {"w": "0.5u", "l": f"{lr / 1000:g}u", "b": "0"}, tx, ty)
+        c.bodies.append(dict(x=tx, y=ty, l=lr, ends=[rnet[i], rnet[i + 1]], vertical=True))
+    hb = (ty - 410, ty - 150)                # head pads (Metal1) at the bottom and the top
+    ht = (ty + lr + 150, ty + lr + 410)
+    for i in range(RN - 1):                  # joints: tops after even segments, bottoms after odd ones
+        y1, y2 = ht if i % 2 == 0 else hb
+        box(M1, rtx[i] + 20, y1, rtx[i + 1] + 480, y2)
+        c.joint_labels.append((M1, rnet[i + 1], (rtx[i] + rtx[i + 1]) // 2 + 250, (y1 + y2) // 2))
+    # g1: segment 0's bottom head along to the comb's right spine (Metal1), up into it
+    box(M1, xr - 300, hb[0], rtx[0] + 480, hb[1])
+    box(M1, xr - 300, hb[0], xr, ny0 + 100)
+    # o1: the last segment's top head (Metal1 pad widened, via stack to Metal3) -> Metal3 -> B1's output pad
     xo = info["B1"]["xd"]
-    box(M3, min(gB - 440, xo - 350), tyB + 20, max(gB + 260, xo + 350), tyB + 480)
-    box(M3, xo - 350, tyB + 20, xo + 350, YC - 360)
+    yp2 = YC - 100 - 220                     # pad top: 0.22 um under the g1 Metal2 line
+    box(M1, rtx[-1] - 100, ht[0], rtx[-1] + 600, yp2)
+    c.via(M1, M3, rtx[-1] - 100, ht[0], rtx[-1] + 600, yp2)
+    box(M3, rtx[-1] - 100, ht[0], xo + 350, yp2)
+    box(M3, xo - 350, ht[0], xo + 350, YC - 360)
     c.via(M2, M3, xo - 145, YC - 360, xo + 145, YC + 360)
 
     # ======== supplies: VSS tap + rail along the whole cell, VDD well tap + rail, one n-well

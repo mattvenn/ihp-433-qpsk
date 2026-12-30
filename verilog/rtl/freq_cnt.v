@@ -3,8 +3,12 @@
 // Written by Claude (2026-12-26). Map: docs/spi_registers.md (CNT_CTRL, CNT_L, CNT_H, STATUS[7:6]).
 //
 // For debug and, later, the coarse calibration: with the loop open (CTRL.cp_off) it measures the ring at each coarse
-// code. Interface (SPI or the calibration): pulse start for one cycle (ignored while busy); busy is 1 until the result
+// code. Interface (SPI or the calibration): pulse start for one cycle (while busy it restarts: Matt 2026-12-30); busy is 1 until the result
 // is ready; done is 1 from then until the next start; result holds the last count until the next measurement ends.
+//
+// Restart (a start while busy): the running measurement is abandoned (gate and run drop at once, so the counter side is
+// reset) and a new one begins in the next cycle as if started from IDLE (pend), so src_q still changes only while the
+// counter side is held in reset. busy stays 1 throughout; result keeps the last completed count; done stays 0.
 //
 // Project clock side, one measurement:
 //   IDLE  the counter side is held in reset (asynchronous). src_q and the gate length are taken at start.
@@ -44,10 +48,10 @@ module freq_cnt #(
     reg  [1:0]  state;
     reg  [15:0] timer;
     reg  [2:0]  gsel;
-    reg         gate, run, seen, ack_s1, ack_s2;
+    reg         gate, run, seen, ack_s1, ack_s2, pend;
     wire        ack;                   // counter side, gs[2]
     reg  [15:0] cnt;                   // counter side
-    assign busy = (state != IDLE);
+    assign busy = (state != IDLE) || pend;
 
 `ifdef MUTANT_CNT_GATE
     wire [15:0] gate_len = 16'd1 << (gsel + GATE_BASE - 1);   // deliberate bug: half the gate
@@ -69,15 +73,22 @@ module freq_cnt #(
         if (!rst_n) begin
             state <= IDLE; timer <= 16'd0; gsel <= 3'd0; src_q <= 1'b0;
             gate <= 1'b0; run <= 1'b0; seen <= 1'b0; done <= 1'b0; result <= 16'd0;
-            ack_s1 <= 1'b0; ack_s2 <= 1'b0;
+            ack_s1 <= 1'b0; ack_s2 <= 1'b0; pend <= 1'b0;
         end else begin
             {ack_s2, ack_s1} <= {ack_s1, ack};
 `ifdef MUTANT_CNT_SRCLIVE
             src_q <= src_sel;                                 // deliberate bug: the source follows the register live
 `endif
+`ifdef MUTANT_CNT_IGNORE
+            if (1'b0) begin                                   // deliberate bug: a start while busy is ignored
+`else
+            if (start && state != IDLE) begin                 // restart: abandon this measurement
+`endif
+                state <= IDLE; gate <= 1'b0; run <= 1'b0; pend <= 1'b1; done <= 1'b0;
+            end else
             case (state)
-                IDLE: if (start) begin
-                    state <= S_ARM; timer <= ARM - 1; gsel <= gate_sel;
+                IDLE: if (start || pend) begin
+                    state <= S_ARM; timer <= ARM - 1; gsel <= gate_sel; pend <= 1'b0;
 `ifndef MUTANT_CNT_SRCLIVE
                     src_q <= src_sel;
 `endif
@@ -186,6 +197,7 @@ module freq_cnt #(
 `ifndef NO_HELPERS
         // helpers for induction (left out of the mutant runs, so each fails on a property above)
         h_idle:   assert (state != IDLE || !run);
+        h_pend:   assert (!pend || (state == IDLE && !gate && !done));
         h_run:    assert (!(state == S_GATE || state == S_WAIT) || run);
         h_gate:   assert (gate == (state == S_GATE));
         h_rst:    assert (crst_n || (gs == 3'd0 && cnt == 16'd0 && !g_last));

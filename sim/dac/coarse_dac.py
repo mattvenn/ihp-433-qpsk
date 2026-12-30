@@ -85,7 +85,8 @@ if "--pex" in sys.argv:
     out.append("ngspice logs: " + ("clean" if not bad else "PROBLEMS in " + ", ".join(bad)))
     txt = "\n".join(out) + "\n"
     print(txt)
-    open(os.path.join(REPO, "sim", "dac", "results", "coarse_dac_pex.txt"), "w").write(txt)
+    # TAG=<suffix> keeps earlier results: sim/dac/results/coarse_dac_pex<suffix>.txt
+    open(os.path.join(REPO, "sim", "dac", "results", f"coarse_dac_pex{os.environ.get('TAG', '')}.txt"), "w").write(txt)
     sys.exit(0)
 BITS = [1, 2, 4, 8, 16, 32]
 b = build_dir("coarse_dac")

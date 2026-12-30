@@ -33,9 +33,10 @@ class Mon:
             await FallingEdge(d.u_clkgen.sd_clk)
             nint, frac = int(d.u_xfer.nint_m.value), int(d.u_xfer.frac_m.value)
             rst = int(d.u_xfer.sd_rst_n.value) == 0
+            o2 = int(d.u_sd.o2.value)
             await RisingEdge(d.u_clkgen.sd_clk)
             self.words.add((nint, frac))
-            want = self.m.reset(nint) if rst else self.m.step(nint, frac)
+            want = self.m.reset(nint) if rst else self.m.step(nint, frac, o2)
             await Timer(1, unit="ns")
             got = int(d.p.value)
             self.edges += 1
@@ -117,7 +118,7 @@ async def link(dut):
 async def reset_values(dut):
     """Every register's reset value, and the sigma-delta runs the reset word (69, 27997) and matches the model."""
     mon = await setup(dut)
-    want = {0x0: 0x5D, 0x1: 0x6D, 0x2: 69, 0x3: 0x5D, 0x4: 0x07, 0x5: 32, 0x6: 0, 0x7: 0, 0x9: 0x00, 0xF: 0}
+    want = {0x0: 0x5D, 0x1: 0x6D, 0x2: 69, 0x3: 0x5D, 0x4: 0x00, 0x5: 32, 0x6: 0, 0x7: 0, 0x9: 0x00, 0xF: 0}
     for a, v in want.items():
         got = await rd(dut, a)
         assert got == v, f"addr {a:#x}: {got:#04x}, want {v:#04x}"
@@ -189,7 +190,7 @@ async def read_only_writes_ignored(dut):
 async def div_rst_holds_sigma_delta(dut):
     """CTRL.div_rst = 1 holds the accumulators: p = nint - 64 at every edge; released, p follows the model again."""
     mon = await setup(dut)
-    await wr(dut, 0x4, 0x07 | 0x08)
+    await wr(dut, 0x4, 0x08)
     await ClockCycles(dut.u_clkgen.sd_clk, 5)
     ps = set()
     for _ in range(100):
@@ -197,8 +198,34 @@ async def div_rst_holds_sigma_delta(dut):
         await Timer(1, unit="ns")
         ps.add(int(dut.p.value))
     assert ps == {69 - 64}, f"p while held {ps}"
-    await wr(dut, 0x4, 0x07)
+    await wr(dut, 0x4, 0x00)
     await ClockCycles(dut.u_clkgen.sd_clk, 300)
     mon.run = False
     assert not mon.errors, mon.errors
-    assert int(dut.ctrl.value) == 0x07
+    assert int(dut.ctrl.value) == 0x00
+
+
+@cocotb.test()
+async def second_order_switch(dut):
+    """CTRL[0] = 1 selects second order: p stays equal to the model, N within 68-71; back to 0, third order again
+    (N reaches outside 68-71)."""
+    mon = await setup(dut)
+    await wr(dut, 0x4, 0x01)
+    await ClockCycles(dut.u_clkgen.sd_clk, 5)
+    Ns = set()
+    for _ in range(1500):
+        await RisingEdge(dut.u_clkgen.sd_clk)
+        await Timer(1, unit="ns")
+        Ns.add(int(dut.p.value) + 64)
+    assert min(Ns) >= 68 and max(Ns) <= 71, f"second order N {sorted(Ns)}"
+    await wr(dut, 0x4, 0x00)
+    await ClockCycles(dut.u_clkgen.sd_clk, 5)
+    N3 = set()
+    for _ in range(1500):
+        await RisingEdge(dut.u_clkgen.sd_clk)
+        await Timer(1, unit="ns")
+        N3.add(int(dut.p.value) + 64)
+    mon.run = False
+    assert not mon.errors, mon.errors
+    assert min(N3) < 68 or max(N3) > 71, f"third order N {sorted(N3)}"
+    dut._log.info(f"second order N {sorted(Ns)}, third order N {sorted(N3)}")

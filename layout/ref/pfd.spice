@@ -53,9 +53,7 @@ xoqd qd lqbd vdd vss sg13g2_inv_1
 xoqbd qdb lqd vdd vss sg13g2_inv_1
 xdumd dumd qdb vdd vdd vss sg13g2_and2_1
 xand rst qu qd vdd vss sg13g2_and2_1
-xrdl0 rdl0 rst vdd vss sg13g2_inv_1
-xrdl1 rdl1 rdl0 vdd vss sg13g2_inv_1
-xrn rstb rst rdl1 vdd vss sg13g2_nand2_1
+xrn rstb rst rst vdd vss sg13g2_nand2_1
 MTGnu u_tg vdd qu vss sg13_lv_nmos W=0.7400u L=0.1300u
 MTGpu u_tg vss qu vdd sg13_lv_pmos W=1.1200u L=0.1300u
 xiu u_inv qu vdd vss sg13g2_inv_1

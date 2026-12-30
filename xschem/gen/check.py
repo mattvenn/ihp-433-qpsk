@@ -236,18 +236,22 @@ def ref_ring():
                  'B1 x3 (N 1.5 um, P 2 x 1.5 um) and RFB 12 um in place of the bench\'s 0.5 / 1 um and 24 um (tap sweep, 2026-12-29)']
 
 
-PFD_DECK = ('build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice',
-            'MAXPAR=2 tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --drv nov --corners full --tag nov_pvt')
+PFD_DECK = ('build/bias/cp_pfd_rinv0/tt_0.60_+0.spice',       # --rinv 0: no reset delay (Matt, 2026-12-30)
+            'MAXPAR=2 tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 0 --drv nov --dts 0 --corners tt,ss,ff --vctrl 0.6 --tag rinv0')
 
 
 def ref_pfd():
     top, subs = deck(*PFD_DECK)
-    keep = r'X(p[ud]\d|ps[ud]|lt[ud]|lb[ud]|oqb?[ud]|dum[ud]|and|rdl\d|rn|i[ud]|TG[np][ud]|dl\w+|g\w+|T1\w+|L(up|upb|dn|dnb)[np])'
+    keep = r'X(p[ud]\d|ps[ud]|lt[ud]|lb[ud]|oqb?[ud]|dum[ud]|and|rn|i[ud]|TG[np][ud]|dl\w+|g\w+|T1\w+|L(up|upb|dn|dnb)[np])'
     return flatten(top, subs, keep=keep), []
 
 
+CP_DECK = ('build/bias/cp_pfd_nov_pvt/tt_1.20_20_0.60_+0.spice',      # the charge pump's reference (Cc_r 10 pF there)
+           'MAXPAR=2 tools/osic-mac python3 sim/cp/cp_pfd.py --pfd latch --pinv 5 --rinv 2 --drv nov --corners full --tag nov_pvt')
+
+
 def ref_cp():
-    top, subs = deck(*PFD_DECK)
+    top, subs = deck(*CP_DECK)
     c = flatten(top, subs, keep=r'I_\w+|XM\w+|Rz\w*|Cc\w*|Cdum')
     edit(c, ('C', ('cz_r', 'pb'), (('value', 1e-11),)), ('C', ('cz_r', 'pb'), (('value', 2e-11),)))
     # intended layout changes (layout/gen/charge_pump.py, 2026-12-29): C_dum as an NMOS capacitor (4 x 8.75/5 um,

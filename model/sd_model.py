@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bit-exact model of verilog/rtl/sd_mash111.v (MASH-1-1-1, clocked by mod1). Written by Claude, 2026-12-25.
+"""Bit-exact model of verilog/rtl/sd_mash111.v (MASH-1-1-1, or MASH-1-1 with o2 = 1; clocked by mod1). Written by Claude, 2026-12-25.
 
 Each step takes the inputs at one mod1 edge and returns p = N - 64 as registered at that edge. The cocotb test
 (verilog/test/test_sd.py) compares the RTL with this cycle by cycle. Run on its own it checks the average and the
@@ -21,14 +21,14 @@ class Mash111:
         self.p = (nint - 64) & 63
         return self.p
 
-    def step(self, nint, frac):
+    def step(self, nint, frac, o2=0):
         M = self.M
         s1 = self.a1 + frac
         c1, r1 = s1 // M, s1 % M
         s2 = self.a2 + r1
         c2, r2 = s2 // M, s2 % M
         s3 = self.a3 + r2
-        c3, r3 = s3 // M, s3 % M
+        c3, r3 = (s3 // M) & (0 if o2 else 1), s3 % M   # o2: second order (stage 3's carry ignored)
         y = c1 + c2 - self.c2d + c3 - 2 * self.c3d + self.c3dd
         self.a1, self.a2, self.a3 = r1, r2, r3
         self.c2d, self.c3d, self.c3dd = c2, c3, self.c3d

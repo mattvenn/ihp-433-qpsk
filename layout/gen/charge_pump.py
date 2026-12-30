@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """Charge pump layout (current steering, replica bias, dummy buffer), IHP SG13G2 decks / CMOS5L, Metal1-Metal4.
-First cut by Claude (Anthropic's AI model), 2026-12-29; Matt reviews.
+First cut by Claude (Anthropic's AI model), 2026-12-29; v2 (Claude, 2026-12-30): C_dum, Cc and Rz / Rz_r moved into
+the gap between the core and the amplifiers (Matt's review of 2026-12-29), the height 80.88 -> 57.84 um. Matt reviews.
 
     tools/osic-mac klayout -b -r layout/gen/charge_pump.py
 writes layout/charge_pump.gds (top cell charge_pump) and layout/ref/charge_pump.spice (the LVS reference, derived from
-the xschem netlist build/xschem/charge_pump.spice: run xschem netlisting first).
+the xschem netlist build/xschem/charge_pump.spice: run xschem netlisting first). Run as charge_pump_v2.py (before the
+swap-in), the defaults are build/cp_relayout/charge_pump.gds and build/cp_relayout/charge_pump_ref.spice.
 
 Floorplan (bottom to top, x left to right)
 - core column: two NMOS rows (MNS / MNSr in D M M R M M D, then MNR), the NMOS switch row (D UD U UD U R U UD U UD D:
   MNU / MNUD / MNUr, units of 2 x 2.5 um), the PMOS switch row (same pattern, units of 3 x 2 um), two PMOS source
   rows (MPS / MPSr in D M M R M M D). Each matched row is mirror-symmetric about its replica unit.
 - right of the core: the two hv amplifiers (dummy buffer and replica amplifier) in rows by well (vapwr tail
-  mirrors, the two input pairs in their own wells t / t_r, the output PMOS on vdd, the hv NMOS loads and sinks),
-  then C_dum (NMOS capacitor), Rz / Rz_r (rppd) and Cc (metal-finger capacitor, 2 pF).
-- Cc_r (20 pF) is not laid out: ports cz_r and pb for an external capacitor (see layout/charge_pump_notes.md).
+  mirrors, the two input pairs in their own wells t / t_r, the output PMOS on vdd, the hv NMOS loads and sinks).
+- in the gap between them, above the NMOS source rows: C_dum (NMOS capacitor) 4 um right of the switch rows; Cc
+  (metal-finger capacitor, 2 pF) at the right of the gap, 13 columns (6.2 um) from the amplifier rows and about 76 um
+  from the switch rows, with a routing keep-out round it; Rz / Rz_r (rppd) above Cc, beside the amplifiers' output rows.
+- Cc_r (20 pF) is its own cell, cc_r (layout/gen/cc_r.py): ports cz_r and pb.
 - The ideal current sources stay outside: ports nb (I_nref in), tb / tb_r (I_tref out), sb / sb_r (I_sref in).
 Supplies: Metal4 straps vdd, vss, vapwr over the rows (pins at their top ends); signal ports on Metal3 / Metal4 at
 the block edge.
@@ -44,7 +48,15 @@ def U(name, kind, wf, l, ng, d, g, s):
     return Unit(name, kind, wf, l, ng, d, g, s)
 
 
-def build_cp(b, i0=4, j0=8, ports=True, cc_cols=75, cc_rows=50):
+CDUM_DX = int(globals().get('cdum_dx', 4000))   # C_dum: nm right of the switch rows
+CDUM_DJ = int(globals().get('cdum_dj', 3))      # C_dum: active bottom, rows above the NMOS switch row's lowest track
+CC_DX = int(globals().get('cc_dx', 13))         # Cc: columns between its right edge and the amplifier rows
+CC_DJ = int(globals().get('cc_dj', 3))          # Cc: bottom spine, rows above the NMOS source rows' top tap
+RZ_DJ = int(globals().get('rz_dj', 7))          # Rz / Rz_r: rows above Cc's top spine
+RZ_DX = int(globals().get('rz_dx', 9))          # Rz: columns left of the amplifier rows
+
+
+def build_cp(b, i0=4, j0=8, ports=True, cc_cols=80, cc_rows=47):
     """Place and wire-plan the charge pump with its lower-left at grid (i0, j0). Returns a dict of row extents.
     ports='noswitch': no edge ports for up / upb / dn / dnb (the combined cell wires them from the PFD); False: none."""
     x0 = i0 * G
@@ -134,21 +146,35 @@ def build_cp(b, i0=4, j0=8, ports=True, cc_cols=75, cc_rows=50):
     j = None
     jamp = _LAST[xa]
     xamp = max(R[k]['x2'] for k in ('hl', 'hs1', 'hs2', 'ht', 'hi', 'ho1', 'ho2'))
-    # --- passives above the core: C_dum (NMOS cap), Rz, Rz_r, Cc (metal fingers)
-    r = fet_row(b, x0, None, [('vss', [U('Cdum', 'nmos', 8.75, 5, 4, 'vss', 'dummy', 'vss')])], ['vss'], ['dummy'])
+    # --- passives in the gap between the core and the amplifiers (v2, Matt 2026-12-29): C_dum right of the switch
+    # rows, Cc (metal fingers) at the right of the gap beside the switch-row band, at least 70 um from the switch rows
+    # and 6 um from the amplifiers' rows, Rz / Rz_r above Cc beside the amplifiers' output rows (o1, o1_r short)
+    xsw = max(R['nsw']['x2'], R['psw']['x2'])
+    icd = -(-(xsw + CDUM_DX) // G)
+    r = fet_row(b, icd * G, R['nsw']['jbot'] + CDUM_DJ, [('vss', [U('Cdum', 'nmos', 8.75, 5, 4, 'vss', 'dummy', 'vss')])],
+                ['vss'], ['dummy'])
     R['cdum'] = r
-    j = r['jbot'] + 1
-    xr = r['x2'] + 6000
-    ir = xr // G + 1
+    ic = ia - CC_DX - cc_cols                      # Cc's right edge CC_DX columns left of the amplifier rows
+    jc = R['ns2']['jtop'] + CC_DJ
+    area = mom(b, ic * G, jc, cc_cols, cc_rows, 'cz', 'dummy')
+    R['cc'] = dict(x1=ic * G, x2=(ic + cc_cols) * G, jtop=jc + cc_rows, area=area)
+    # keep-out round Cc: no other net's Metal3 in the 2 rows above / below its spines, no Metal2 / Metal4 in the 3
+    # columns left of its fingers (between the spines), so vctrl / rep / o1 do not run alongside cz or dummy
+    for i in range(ic - 5, ic + cc_cols + 3):
+        for jj in (jc - 2, jc - 1, jc + cc_rows + 1, jc + cc_rows + 2):
+            b.occ.setdefault((3, i, jj), 'X')
+    for i in range(ic - 3, ic):
+        for jj in range(jc + 1, jc + cc_rows):
+            for L in (2, 4):
+                b.occ.setdefault((L, i, jj), 'X')
+    j = jc + cc_rows + RZ_DJ
+    ir = ia - RZ_DX
     rppd(b, ir * G, j * G, 1, 7.5, 'o1', 'cz', j - 2, j + 20)
-    rppd(b, (ir + 8) * G, j * G, 1, 3.66, 'o1_r', 'cz_r', j - 2, j + 12)
-    R['rz'] = dict(x2=(ir + 10) * G, jtop=j + 21)
-    ic = ir + 16
-    area = mom(b, ic * G, j, cc_cols, cc_rows, 'cz', 'dummy')
-    R['cc'] = dict(x1=ic * G, x2=(ic + cc_cols) * G, jtop=j + cc_rows, area=area)
-    jtop = max(j + cc_rows, R['rz']['jtop'], R['cdum']['jtop']) + 4
+    rppd(b, (ir - 7) * G, j * G, 1, 3.66, 'o1_r', 'cz_r', j - 2, j + 12)
+    R['rz'] = dict(x1=(ir - 9) * G, x2=(ir + 2) * G, jtop=j + 21)
+    jtop = max(R['rz']['jtop'], R['cc']['jtop'], R['cdum']['jtop'], jcore) + 4
     jtop = max(jtop, jamp + 2)
-    itop = max(xamp // G, ic + cc_cols) + 6
+    itop = xamp // G + 6
     # --- supply straps (Metal4)
     jb = j0
     strap(b, 'vss', i0 + 2, i0 + 5, jb, jtop)
@@ -190,7 +216,8 @@ def write_ref(path, src='build/xschem/charge_pump.spice'):
 
 if __name__ == '__main__':
     g = globals()
-    out = g.get('out', 'layout/charge_pump.gds')
+    v2 = os.path.basename(__file__).startswith('charge_pump_v2')      # before the swap-in: write under build/ only
+    out = g.get('out', 'build/cp_relayout/charge_pump.gds' if v2 else 'layout/charge_pump.gds')
     b = Block(g.get('name', 'charge_pump'))
     R = build_cp(b)
     fails = b.route_all(order=ORDER)
@@ -198,5 +225,16 @@ if __name__ == '__main__':
     b.write(out)
     print('route failures:', fails or 'none')
     print('Cc metal-finger area', f"{R['cc']['area']:.0f} um2")
+    if g.get('dump'):
+        for n in g.get('dump').split(','):
+            if n in b.paths:
+                for pth in b.paths[n]:
+                    segs = [pth[0]] + [q for a, q, c in zip(pth, pth[1:], pth[2:]) if not (a[0] == q[0] == c[0] and (a[1] == q[1] == c[1] or a[2] == q[2] == c[2]))] + [pth[-1]]
+                    print('P', n, segs)
+        for k, v in R.items():
+            if isinstance(v, dict):
+                print('R', k, {kk: vv for kk, vv in v.items() if kk in ('x1', 'x2', 'ybot', 'ytop', 'jtop', 'jbot', 'area')})
+            else:
+                print('R', k, v)
     if g.get('ref', '1') != '0':
-        write_ref('layout/ref/charge_pump.spice')
+        write_ref(g.get('refout', 'build/cp_relayout/charge_pump_ref.spice' if v2 else 'layout/ref/charge_pump.spice'))

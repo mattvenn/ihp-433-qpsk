@@ -1,21 +1,51 @@
-# Bias reference B: layout notes (first cut)
+# Bias reference B: layout notes
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
 
-First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review. Generator
-`layout/gen/bias_b.py` (helpers and routing scheme in `layout/gen/biaslay.py`), cell `bias_b`, `layout/bias_b.gds`.
+First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review; re-laid out by Claude
+2026-12-30 after Matt's review (v3, see "Matt's review and v3"). Generator `layout/gen/bias_b.py` (helpers and routing
+scheme in `layout/gen/biaslay.py`), cell `bias_b`, `layout/bias_b.gds`.
+
+## Matt's review and v3 (2026-12-30)
+- **Matt (2026-12-29):** "about 40 % empty. Move the resistor array from the bottom left to the bottom right, into
+  the empty space there, and shrink the block. Keep the matching (resistor interleave, PMOS array, no metal above
+  Metal1 over matched gates); re-check the temperature null after."
+- **Done by Claude (v3):** the resistor array now sits at the bottom right, its right edge flush with the PMOS
+  array's, beside the NMOS stack (start-up NMOS, MA / MB, MN1 : MN2) instead of under it. The PMOS array moved down
+  onto it. **94.56 × 74.17 µm = 7014 µm² → 94.56 × 55.25 µm = 5224 µm² (−1790 µm², −25.5 %)**; same width.
+- **Matching kept, unchanged:** the resistor order and pitch, the PMOS array, the MN1 : MN2 row and every device are
+  the same as v2 (only moved). Still 0 µm² of Metal1-4 on each of the 73 L = 4 µm gates
+  (`bias_gatecheck.py`), and 0 µm² of Metal1-4 over the 19 resistor bodies.
+- **New: a vss spine.** The stack's vss (tap rails, sources) used to run right to the vss strap on Metal3 / Metal1;
+  with the resistors in the way those tracks would have crossed the resistor bodies. Instead a vertical Metal4 vss
+  column (1.2 µm) between the stack and the resistors takes them, and the resistors' bottom vss track (already
+  running to the vss strap) is extended left to it. nr and xc leave the resistors on bottom tracks that run under
+  the stack to the left channel; the stack starts one track pitch above them.
+- **What limits the shrink:**
+  - width: the PMOS array (74.76 µm of 2/4 µm fingers, 17 gates in the widest row), plus the 12 µm signal channel
+    and the two supply straps. Unchanged, because the array is the matching.
+  - lower section height: the resistor array, 22.1 µm (y 0.9-22.9 µm: 16 µm segments, the head contacts, the Metal3 joint
+    tracks above and below and a tap rail at each end). The NMOS stack beside it ends 1.2 µm lower, so it does
+    not set the height.
+  - the no-metal-over-matched-gates rule did not limit the move: its track channels (+2 µm per matched row) are
+    in the PMOS rows (+8 µm of height, as in v2) and in the MN1 : MN2 row, which sits in the stack and has room.
+  - what is still empty: the right half of the start-up and MA / MB rows, an 8 µm gap between the stack and the
+    spine, and the right half of the MS1 / MS4 rows at the top. Using it would need a change to the schematic
+    (shorter resistor segments, MS1 / MS4 as folded devices) or to the PMOS array; not done.
+- Old (v2) GDS and extraction kept in `build/bias_relayout/bias_b_old.gds`, `build/bias_relayout/bias_b_old_pex.spice`;
+  renders `build/bias_relayout/bias_b_old.png`, `build/bias_relayout/bias_b_new.png`.
 
 ## Summary
 
 | | Result |
 |---|---|
-| Area | 94.56 × 74.17 µm = 7014 µm² (v2, tracks off the matched gates; v1 was 94.56 × 63.92 = 6044 µm²); about 40 % empty, see "Area" |
+| Area | **v3: 94.56 × 55.25 µm = 5224 µm²** (resistors beside the NMOS stack); v2 94.56 × 74.17 = 7014 µm² (tracks off the matched gates); v1 94.56 × 63.92 = 6044 µm² |
 | KLayout DRC (no density) | 0 violations |
 | KLayout LVS | match, no property errors (resistor segments compared one by one) |
-| Mutation test | MS5 gate on n1 instead of yc: FAIL; MA L 1.0 → 1.2 µm: FAIL (property mismatch) |
-| magic C-only extraction | `layout/pex/bias_b.spice`, 120 devices, 203 C (560 fF; v1 205 C, 550 fF); no "shorted" warnings |
+| Mutation test | MS5 gate on n1 instead of yc: FAIL; MA L 1.0 → 1.2 µm: FAIL (property mismatch); v3 rechecked |
+| magic C-only extraction | `layout/pex/bias_b.spice`, 120 devices, 203 C (v3 569 fF; v2 560 fF; v1 205 C, 550 fF); no "shorted" warnings |
 | Metal over the matched gates | none at all: 0 µm² of Metal1-4 on each of the 73 L = 4 µm gates (`layout/gen/bias_gatecheck.py`; v1 had 1.2-4.8 µm² of Metal3 per gate) |
-| `sim/bias/ref_b_corners.py` | schematic and extraction agree to 0.01 µA; start-up passes at every corner in both |
+| `sim/bias/ref_b_corners.py` | schematic and extraction agree to 0.01 µA; start-up passes at every corner in both; v3 extraction identical to v2 |
 | `xschem/gen/sim_check.py dacpex` | bias B + fine leg extracted, DAC sheet: 193.694 µA into vg against 193.693 (schematic) |
 
 ## Run commands
@@ -23,7 +53,7 @@ First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt
 tools/osic-mac python3 xschem/gen/blocks.py                        # schematics (bias_ref_b has the layout's segments)
 tools/osic-mac python3 xschem/gen/check.py --no-mutants            # writes build/xschem/bias_ref_b.spice
 tools/osic-mac klayout -b -r layout/gen/bias_b.py                  # layout/bias_b.gds + layout/ref/bias_b.spice
-tools/osic-mac layout/drc.sh layout/bias_b.gds bias_b              # --mp=2; about 45 s
+tools/osic-mac layout/drc.sh layout/bias_b.gds bias_b              # --mp=2 (MP=1 for 1 core); about 35-45 s
 tools/osic-mac layout/gen/bias_lvs.sh layout/bias_b.gds layout/ref/bias_b.spice bias_b build/bias_b/lvs   # about 3 s
 tools/osic-mac klayout -b -r layout/gen/bias_b.py -rd mutant=gate -rd out=build/bias_b/mut_gate.gds   # or mutant=size
 tools/osic-mac layout/pex.sh layout/bias_b.gds bias_b layout/ref/bias_b.spice build/bias_b/pex_rc.spice  # a few s
@@ -33,6 +63,7 @@ MAXPAR=2 tools/osic-mac python3 sim/bias/ref_b_corners.py --ctat 12     # bench 
 MAXPAR=2 tools/osic-mac python3 sim/bias/ref_b_corners.py --block sch   # xschem sheet; about 1-2 min each
 MAXPAR=2 tools/osic-mac python3 sim/bias/ref_b_corners.py --block pex   # extraction
 tools/osic-mac python3 xschem/gen/sim_check.py dac dacpex
+tools/osic-mac klayout -b -r layout/gen/bias_gatecheck.py            # metal over the 73 matched gates (all 0)
 ```
 - LVS uses `bias_lvs.sh` = `layout/lvs.sh` plus `--no_series_res`: the layout labels the resistor joints (r1_1 ...,
   rc_1 ...), so each 16 µm segment is compared with its schematic segment.
@@ -72,7 +103,7 @@ tools/osic-mac python3 xschem/gen/sim_check.py dac dacpex
   small against the random mismatch; the Monte Carlo (`sim/bias/ref_b_mc.py`, not run here) is the check.
 - MN1 : MN2 as D M2 M2 M1 M2 M2 D (as decided), one activ island per finger at a constant 5.38 µm pitch, every
   finger source left / drain right (same current direction), dummies with all terminals on vss.
-- Resistors: all 19 segments vertical, same orientation, 1.4 µm pitch, order D [B A B B A B A B] B [B A B A B B A B] D
+- Resistors (bottom right since v3): all 19 segments vertical, same orientation, 1.4 µm pitch, order D [B A B B A B A B] B [B A B A B B A B] D
   (A = R1, B = RC), symmetric about the middle segment, so both centroids are at the centre. Joints on Metal3 tracks
   above and below the heads; no metal over the bodies. p+ substrate tap rails above and below the array.
 - MA (10 × 2/1) and MB (10 × 2/0.5) as two multi-finger devices with shared diffusions, no dummies. Start-up devices
@@ -80,7 +111,8 @@ tools/osic-mac python3 xschem/gen/sim_check.py dac dacpex
   MS1 / MS4 (0.15 / 40 µm) as single long devices at the top of the n-well.
 - Routing: every source / drain lands on a horizontal Metal3 track over its row (two-cut via1 + via2); gates on
   horizontal Metal2 buses above / below the row; all signal nets on vertical Metal4 columns in a 12 µm channel at
-  the left edge (Metal3 only horizontal, Metal4 only vertical); vdd and vss as 2 µm Metal4 straps at the right edge.
+  the left edge (Metal3 only horizontal, Metal4 only vertical); vdd and vss as 2 µm Metal4 straps at the right edge
+  (since v3 the NMOS stack's vss lands on a Metal4 vss spine between the stack and the resistors).
   Two cuts on every via drawn here. Exceptions from the PDK cells: MS1 / MS4 (0.15 µm wide) have one contact per
   source / drain, and the rppd heads have the PDK's own contact.
 - **No metal above Metal1 over the matched gates (Matt, 2026-12-29; v2).** In the 4 PMOS rows and the MN1 : MN2 row
@@ -95,11 +127,19 @@ tools/osic-mac python3 xschem/gen/sim_check.py dac dacpex
   supply straps. Nothing switches inside the block.
 
 ## Area
-7014 µm² (v1 6044 µm²). The PMOS array (75 µm wide) sets the width; the NMOS rows, start-up devices and resistors under it use
-about half of it, so about 40 % of the box is empty. Folding the resistors and NMOS side by side would bring it to
-about 4000 µm². Parked for the floorplan (too early to optimise).
+v3 5224 µm² (v2 7014 µm², v1 6044 µm²). v2 had the resistors under the NMOS stack, both using about half of the PMOS
+array's width, so about 40 % of the box was empty; v3 puts them side by side (Matt's review, above). What limits it
+now is listed in "Matt's review and v3".
 
 ## Benches, schematic against extraction
+**v3 (resistors at the bottom right, 2026-12-30):** the new extraction gives the same numbers as v2 in both benches.
+`ref_b_corners.py --block pex --tag _pex_v3` (`sim/bias/results/ref_b_corners_pex_v3.txt`): every current and tempco
+in the table below equal to the printed 0.01 µA / 1 ppm/°C; start-up reaches the operating point in all 12 cases
+(only ss 40 °C end current 27.80 against the schematic's 27.79 µA); no "singular", no "Transient op started" in the
+logs. `ref_b_seg_null.py` (`sim/bias/results/ref_b_seg_null_v3.txt`): extraction ring drift 20 → 40 °C **ss +1.69,
+tt +1.33, ff −3.28 MHz, the same as v2** to 0.01 MHz (schematic +1.62 / +1.26 / −3.36); logs clean. The
+temperature null is unchanged by the move.
+
 v2 (tracks off the matched gates, 2026-12-29) and v1 give the same `ref_b_corners.py` numbers to the printed
 0.01 µA and 1 ppm/°C (the extraction column below is both); the null check's extraction column moved by at most
 +0.02 MHz. v1's GDS and extraction are kept in `build/bias_b/bias_b_v1.gds`, `build/bias_b/bias_b_v1_pex.spice`.
@@ -146,3 +186,4 @@ too small".
 ## Not done
 - Monte Carlo (`sim/bias/ref_b_mc.py`): too long for this pass.
 - Antenna and density not checked.
+- v3: `xschem/gen/sim_check.py dacpex` (bias B + fine leg extracted) not rerun; the fine leg is being re-laid out at the same time.

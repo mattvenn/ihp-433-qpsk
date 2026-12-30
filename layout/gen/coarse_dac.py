@@ -15,10 +15,10 @@ Rows alternate up / down (mirrored in y): two rows share one gate channel (7 Met
 share one drain channel (Metal2 lines vb, vg) and the p+ tap with its vss rail.
 Base array: MBASE 120 + MDB 18 fingers of 2/2 um, the same structure (3 rows of 23 pairs, MDB in the 3 middle
 pairs of each row), no dummies (no matching need).
-Left: the six gate switch pairs (SW / SN, 1/0.13 um, one 2-finger diffusion vbf | g_j | vss each) and Metal3
-spines per gate net; right: the vg spine (Metal3, pin at the top edge) and the vss spine (Metal2).
+Left: the six gate switch pairs (SW / SN, 1/0.13 um, one 2-finger diffusion vbf | g_j | vss each; over the
+resistor stack, beside the bit array's lower rows, outputs on Metal4) and Metal3 spines per gate net; right: the vg spine (Metal3, pin at the top edge) and the vss spine (Metal2).
 Bottom band: RB (rhigh 0.5 x 462 um as 21 x 22 um in series) and RF (31 um as 2 x 15.5 um) stacked, CF (11 x 10/10
-um) and CBB (10 x 10/10 um) MOS-capacitor rows. vb, vbb pins at the bottom edge; b0..b5, bn0..bn5 at the left.
+um) and CBB (10 x 10/10 um) MOS-capacitor rows; the base array sits directly over the capacitor rows (2026-12-30). vb, vbb pins at the bottom edge; b0..b5, bn0..bn5 at the left.
 Filtered nodes vbf / vbbf stay in the bottom-left, the side away from the ring (which sits on top in ring_dac).
 """
 import os
@@ -258,14 +258,18 @@ def build(ly, name=NAME):
 
     cf_y1, cf_y2, _ = cap_row(2000, 11, "vbf")
     cbb_y1, cbb_y2, _ = cap_row(cf_y2 + 1500, 10, "vbbf")
-    band_top = max(tys[-1] + 700, cbb_y2) + 1500
+    # 2026-12-30 (Matt's review: too much vertical space between the three blocks): the base array starts just over
+    # the capacitor rows (it lies right of the resistor stack, so it need not clear it), and the switches stay over
+    # the resistor stack at the left edge, beside the bit array's lower rows, their outputs on Metal4 to the spines.
+    res_top = tys[-1] + 700 + 1500       # over the resistor stack (left: x < 27 um)
+    cap_top = cbb_y2 + 1500              # over the capacitor rows (right)
 
     # ---- base array, then the bit array
     vss_x = XVS
-    base_arr = Array(c, XB0, band_top, base, 2000, 2000, ["vbbf", "vbb"], ["vbb", "vg"],
+    base_arr = Array(c, XB0, cap_top, base, 2000, 2000, ["vbbf", "vbb"], ["vbb", "vg"],
                            {"vbbf": XVBBF, "vbb": XVBB}, {"vg": XVG}, vss_x)
-    sw_y = [band_top + 1500 + 3600 * j for j in range(6)]       # switches: left of the base array
-    bit_y0 = max(base_arr.top, sw_y[-1] + 2300) + 1500
+    sw_y = [res_top + 1500 + 3600 * j for j in range(6)]        # switches: left edge, over the resistor stack
+    bit_y0 = max(base_arr.top, res_top) + 1500
     bit_arr = Array(c, X0, bit_y0, bits, 2000, 5000, gnets, ["vb", "vg"], XSP, {"vg": XVG}, vss_x)
 
     # ---- spines
@@ -278,7 +282,8 @@ def build(ly, name=NAME):
             c.via(M2, M3, x, y - h // 2, x + SPW, y + h // 2)
         return lo, hi
 
-    # switches (bottom one at bit_y0 level, upwards); their g lines join the spines
+    # switches (bottom one over the resistor stack, upwards); their g lines join the spines on Metal4
+    sw_ext = {}
     for j, y0 in enumerate(sw_y):
         c.pcell("nmos", {"w": "2u", "l": "0.13u", "ng": "2"}, XS, y0)
         # f0 (SW, gate b_j) up to a pad, f1 (SN, gate bn_j) down
@@ -300,9 +305,11 @@ def build(ly, name=NAME):
         box(M2, XB, y0 + 150, XS + 230, y0 + 850)
         c.via(M2, M3, XB, y0 + 150, XB + SPW, y0 + 850)
         box(M1, XS + 515, y0, XS + 805, y0 + 1000)
-        c.via(M1, M2, XS + 515, y0 + 150, XS + 805, y0 + 850)
-        box(M2, XS + 515, y0 + 300, XSP[f"g{j}"] + SPW, y0 + 700)
-        bit_arr.lines[f"g{j}"].append((y0 + 500, 400))
+        c.via(M1, M4, XS + 515, y0 + 150, XS + 805, y0 + 850)
+        # g_j on Metal4 over the other spines (the bit array's Metal2 gate lines start at their spines and run right)
+        box(M4, XS + 515, y0 + 300, XSP[f"g{j}"] + SPW, y0 + 700)
+        c.via(M3, M4, XSP[f"g{j}"], y0 + 300, XSP[f"g{j}"] + SPW, y0 + 700)
+        sw_ext[f"g{j}"] = (y0 + 300, y0 + 700)
         box(M1, XS + 1090, y0 + 200, XT + 300, y0 + 800)
         c.label(M2, f"g{j}", XS + 660, y0 + 500)
     ysw_lo, ysw_hi = sw_y[0] - 1300, sw_y[-1] + 2300
@@ -316,7 +323,8 @@ def build(ly, name=NAME):
     box(M1, XT + 50, y_rail0 - 250, X0, y_rail0 + 250)
 
     for n in gnets[:6]:
-        spine(XSP[n], n, bit_arr.lines[n])
+        lo, hi = spine(XSP[n], n, bit_arr.lines[n])
+        box(M3, XSP[n], min(lo, sw_ext[n][0]), XSP[n] + SPW, max(hi, sw_ext[n][1]))
     # vb spine: bit array lines, down to the vb pin at the bottom edge; RF's vb head joins it on Metal4
     vb_lo, vb_hi = spine(XSP["vb"], "vb", bit_arr.lines["vb"], y_lo=0)
     c.pin(M3, "vb", XSP["vb"], 0, XSP["vb"] + SPW, 600)

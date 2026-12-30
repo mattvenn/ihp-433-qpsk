@@ -69,6 +69,11 @@ module pll_digital (
         .cnt_clk(cnt_clk));
     cnt_clkmux u_cntmux (.a0(mod1), .a1(cnt_in_b), .s(cnt_src_q), .x(cnt_clk));
 
-    sd_mash111 #(.W(16)) u_sd (.clk(sd_clk), .rst_n(sd_rst_n), .nint(nint_m), .frac(frac_m), .p(p));
+    // CTRL[0] sd_o2 (second order, Matt 2026-12-30): a static setting, brought into the sigma-delta's clock domain by
+    // two flip-flops; any change mid-run keeps the average exact (sd_mash111.v), it takes effect two divisions later.
+    reg [1:0] o2_s;
+    always @(posedge sd_clk) o2_s <= {o2_s[0], ctrl[0]};
+
+    sd_mash111 #(.W(16)) u_sd (.clk(sd_clk), .rst_n(sd_rst_n), .nint(nint_m), .frac(frac_m), .o2(o2_s[1]), .p(p));
 endmodule
 `default_nettype wire

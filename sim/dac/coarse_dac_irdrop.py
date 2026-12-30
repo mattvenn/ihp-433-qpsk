@@ -58,8 +58,11 @@ srcs = sorted({s for _, s in fing})
 
 
 def pin_of(node):
+    """The vss pin a resistor on the bare port node belongs to: by y only (one pin at the bottom edge, one at the
+    top). 2026-12-30: by distance, the bottom bus's far end (145.7, 2.0) came out nearer the top pin once the DAC
+    was 146 um tall; by y the old extraction gives the same assignment as before."""
     x, y = xy[node]
-    return min(range(len(pins)), key=lambda i: (pins[i][0] - x) ** 2 + (pins[i][1] - y) ** 2)
+    return min(range(len(pins)), key=lambda i: abs(pins[i][1] - y))
 
 
 def variant(keep):
@@ -178,4 +181,5 @@ bad = [k for k, v in logs.items() for w in ("singular", "rror", "too small") if 
 out.append("ngspice logs: " + ("clean" if not bad else "PROBLEMS in " + ", ".join(bad)))
 txt = "\n".join(out) + "\n"
 print(txt)
-open(os.path.join(REPO, "sim", "dac", "results", "coarse_dac_irdrop.txt"), "w").write(txt)
+# TAG=<suffix> keeps earlier results: sim/dac/results/coarse_dac_irdrop<suffix>.txt
+open(os.path.join(REPO, "sim", "dac", "results", f"coarse_dac_irdrop{os.environ.get('TAG', '')}.txt"), "w").write(txt)

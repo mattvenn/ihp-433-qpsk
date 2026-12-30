@@ -1,6 +1,104 @@
-# Charge pump: layout notes (first cut)
+# Charge pump: layout notes (v2, swapped in 2026-12-30)
 
 [![Made with Gen AI](https://img.shields.io/badge/Made%20with-Gen%20AI-4B5563)](https://github.com/mattvenn/ihp-433-pll#how-it-was-made)
+
+
+Layout v2 by Claude (Anthropic's AI model, in Claude Code), 2026-12-30, after Matt's review of the first cut
+(2026-12-29: "move the 2 big caps (top left: C_dum, Cc) into the gap between the core (left) and the amplifiers
+(right), to lose about 1/4 of the height"). Generator `layout/gen/charge_pump.py` (cell `charge_pump`, helpers
+`layout/gen/pfdcp_lib.py`). The schematic does not change. Cc_r is now its own cell, `cc_r`
+(`layout/cc_r_notes.md`). Swapped in on 2026-12-30 (Claude): `charge_pump_v2.py` became `charge_pump.py` and its
+outputs moved from `build/cp_relayout/` to `layout/`; regenerated from the new generator, it XORs clean against the
+v2 GDS. The first-cut notes below still hold for everything not listed in the v2 sections.
+
+| | First cut (2026-12-29) | v2 (2026-12-30) |
+|---|---|---|
+| Outline | 246.82 × 80.88 µm = 19 963 µm² | **246.82 × 57.84 µm = 14 276 µm²** (height −28.5 %) |
+| KLayout DRC (design rule check, no density, `--mp=2`) | 0 | 0 |
+| KLayout LVS (layout versus schematic) | match, no W / L property mismatch | match, no W / L property mismatch (same reference netlist, byte for byte) |
+| Mutation tests (MPUr 3 → 4 fingers; MI2_r gate rep → dummy) | FAIL, FAIL | FAIL, FAIL (as they should) |
+| magic C-only extraction | 828 devices, 3.14 pF; no "shorted" | 828 devices, 3.09 pF; no "shorted"; the same 16 "missing terminal" notes at the end dummies |
+| Cc (metal fingers, cz to dummy) | 864 µm², 2.026 pF | 866 µm², 2.032 pF |
+| Replica loop, ss 1.16 V 40 °C Vctrl 0.65 V, Cc_r NMOS 5 / 2 µm m 480 | PM 58.5°, f_u 10.0 MHz | PM 59.1°, f_u 9.4 MHz |
+| The same with cc_r's own extraction | - | PM 55.7°, f_u 10.0 MHz |
+| The same with cc_r's extraction, 10 µm fingers (strip10, Matt's choice 2026-12-30, now `layout/cc_r.gds`) | - | PM 60.4° |
+
+PM = phase margin, f_u = unity-gain frequency.
+
+## What moved
+- **C_dum** (NMOS capacitor 4 × 8.75 / 5 µm) from the top left to 4 µm right of the switch rows, level with them.
+  Its gate is on dummy, which the switch rows' MNUD / MPUD drains also drive, so its wire is short.
+- **Cc** (metal-finger capacitor, Metal1-4) into the right of the gap, above the NMOS source rows: 80 × 47 grid
+  (38.4 × 22.6 µm), right edge 6.2 µm from the amplifier rows, left edge about 76 µm from the switch rows.
+- **Rz / Rz_r** (rppd) above Cc, beside the amplifiers' output rows: o1 drops from 41.8 to 30.0 fF, o1_r from
+  78.6 to 61.0 fF.
+- The core rows, the amplifier rows, the straps and the ports did not move, so the switch rows' gate rows are where
+  `pfd_cp.py` expects them. pfd_cp is rebuilt with v2 and the relaid-out PFD: `layout/pfd_cp_notes.md`.
+
+## Checks Matt asked for
+- **Well and hv / lv spacing in the gap:** Cc is metal only (no well, no implant). C_dum (lv, low-voltage, NMOS in
+  the p substrate) is about 90 µm from the hv (high-voltage, 3.3 V VAPWR) amplifier rows. The nearest device to
+  the hv rows is Rz (rppd, x up to about 144 µm) against the amplifiers' thick-gate-oxide and NWell edge at about
+  146.7 µm. DRC is clean.
+- **Cc's wiring to its amplifier:** cz runs from Cc's top spine up to Rz (Metal2, then Metal3, about 40 µm), Rz
+  sits next to MO's gate row (o1). dummy reaches Cc's bottom spine from the dummy tree.
+- **Net area drops:** 19 963 → 14 276 µm² (−5 687 µm², −28.5 %). The width is unchanged (the amplifiers' bottom row
+  sets it).
+- **Cc away from the switch rows:** about 76 µm. Coupling of the switch gates to cz is 0 fF; to vctrl 0.04 / 0.33 /
+  0.39 / 0.03 fF (up / upb / dn / dnb), as the first cut.
+- **A keep-out round Cc** (no other net's Metal3 in the two rows above and below its spines, no Metal2 / Metal4 in
+  the three columns left of its fingers). Without it vctrl and rep ran along Cc's top spine: vctrl to cz was 8.7 fF,
+  rep 42.2 fF. With it: vctrl to cz 0.17 fF.
+
+## Sensitive nets, extracted (fF)
+| net | first cut | v2 | note |
+|---|---|---|---|
+| rep | 37.3 | 41.3 | rep runs past Cc's left edge and over it to MI2_r: +4 fF (rep to cz 2.1, to dummy 4.1 against 2.4) |
+| vctrl | 69.4 | 69.6 | |
+| pb | 174.3 | 171.0 | |
+| o1 | 41.8 | 30.0 | Rz beside the amplifiers |
+| o1_r | 78.6 | 61.0 | Rz_r beside the amplifiers |
+| cz_r | 13.0 | 5.2 | |
+| x / xr / y / yr | 103.4 / 23.3 / 60.7 / 16.0 | 103.7 / 26.1 / 60.7 / 16.3 | |
+
+rep is still the replica loop's second pole. Its long run (switch rows at the far left, MI2_r at the right) is the
+first cut's open item and is not changed by v2: the options in `layout/charge_pump_notes.md` (right-align the switch
+rows, or move MI2_r next to them) are still Matt's to choose.
+
+## Replica loop (`sim/cp/results/osc_check_cp_v2.txt`)
+| condition | first cut, NMOS line | v2, NMOS line | v2, cc_r extraction |
+|---|---|---|---|
+| tt 1.2 V 27 °C, Vctrl 0.60 V | 91.4°, 5.3 MHz | 90.8°, 5.3 MHz | 90.3°, 5.3 MHz |
+| **ss 1.16 V 40 °C, Vctrl 0.65 V** | 58.5°, 10.0 MHz | **59.1°, 9.4 MHz** | **55.7°, 10.0 MHz** |
+| ss 1.16 V 40 °C, Vctrl 0.93 V | 90.5°, 3.5 MHz | 90.1°, 3.5 MHz | 89.9°, 3.5 MHz |
+| ss 1.16 V 40 °C, Vctrl 0.34 V | 94.7°, 2.4 MHz | 94.6°, 2.4 MHz | 94.3°, 2.2 MHz |
+| ff 1.23 V 20 °C, Vctrl 0.34 V | 98.8°, 2.4 MHz | 98.6°, 2.4 MHz | 98.2°, 2.2 MHz |
+| ff 1.23 V 20 °C, Vctrl 0.65 V | 95.6°, 4.2 MHz | 95.1°, 4.2 MHz | 94.8°, 4.2 MHz |
+| ff 1.23 V 20 °C, Vctrl 0.93 V | 90.3°, 5.6 MHz | 89.6°, 5.6 MHz | 89.0°, 5.6 MHz |
+
+"NMOS line" is Cc_r as one ideal device line (`--ccr-mos 5,2,480`); "cc_r extraction" is the laid-out cell
+(`--ccr-pex`), which adds its own wiring (pb to vss 725 fF) and source / drain junction (461 µm² on cz_r). Each
+costs about 1-2° at the worst corner (57.0° without the first, 57.9° without the second). With the ideal 20 pF the
+worst corner is 47.4° on v2 against 47.5° on the first cut. Logs clean ("singular", "timestep too small": none).
+
+## Run commands (wall times on the Mac)
+```
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py                      # 7 s: layout/charge_pump.gds, layout/ref/charge_pump.spice
+tools/osic-mac build/cp_layout/drc.sh layout/charge_pump.gds charge_pump build/pfd_relayout/v2/drc_charge_pump      # 27-37 s
+tools/osic-mac layout/lvs.sh layout/charge_pump.gds layout/ref/charge_pump.spice charge_pump build/pfd_relayout/v2/lvs_charge_pump   # 6 s
+tools/osic-mac klayout -b -r layout/gen/charge_pump.py -rd mut=size -rd ref=0 -rd out=build/pfd_relayout/v2/charge_pump_mut_size.gds   # or mut=swap
+tools/osic-mac layout/gen/pfdcp_pex.sh layout/charge_pump.gds charge_pump  # 3 s: layout/pex/charge_pump.spice
+build/cp_relayout/osc_all.sh            # with EXTRA="--ccr-mos 10,2,240" or EXTRA="--ccr-pex layout/pex/cc_r.spice": 7 AC runs, under 1 min
+tools/osic-mac klayout -zz -rd gds=layout/charge_pump.gds -rd png=build/cp_relayout/charge_pump.png -rd w=2400 -r tools/render_gds.py
+```
+The placement knobs are `-rd cdum_dx / cdum_dj / cc_dx / cc_dj / rz_dx / rz_dj` (defaults in the generator).
+
+## Not done (at the time of writing)
+- `cp_dc.py` / `cp_tran.py` on the v2 extraction (the core rows and their wiring did not move; the 45 min transient
+  set was not rerun).
+- The rep wire (see above).
+
+## First cut (2026-12-29)
 
 First cut by Claude (Anthropic's AI model, in Claude Code), 2026-12-29, for Matt to review. Generator
 `layout/gen/charge_pump.py` (shared helpers `layout/gen/pfdcp_lib.py`: transistor rows, std cells, a grid router),
@@ -16,7 +114,7 @@ cell `charge_pump`. The PFD is in `layout/pfd_notes.md`, the two together in `la
 | `cp_dc.py`, `cp_tran.py` | extraction within 0.4 µA and 0.25 fC of the schematic (tables below) |
 | `osc_check.py` (replica loop) | **phase margin 3-8.5° lower on the extraction**: 47.1° at the worst corner (ss 1.16 V, Vctrl 0.65 V) against 55.6° |
 
-## Schematic changes (xschem/gen/analog.py, charge_pump only; check.py MATCH with the changes listed)
+### Schematic changes (xschem/gen/analog.py, charge_pump only; check.py MATCH with the changes listed)
 - C_dum 2 pF → an NMOS capacitor 4 × 8.75 / 5 µm (gate on dummy, source / drain / body on vss; about 2 pF inverted,
   dummy sits at 0.33-0.93 V).
 - Rz 2 kΩ → rppd 1 × 7.5 µm (about 2.0 kΩ); Rz_r 1 kΩ → rppd 1 × 3.66 µm (about 1.0 kΩ).
@@ -26,7 +124,7 @@ cell `charge_pump`. The PFD is in `layout/pfd_notes.md`, the two together in `la
   plain capacitor (C-only extraction checks the value).
 - `sim/cp/cplib.py`: replica Cc 10 → 20 pF (Matt's 2026-12-23 choice; the file still held 10 pF).
 
-## Layout choices for Matt to review
+### Layout choices for Matt to review
 - **Cc_r (20 pF) is not laid out**: ports cz_r and pb for a capacitor outside the cell. **Correction (Claude,
   2026-12-30):** the C-V check behind the earlier "NMOS about 1 %, PMOS 20-33 %" had the MOS pins in the wrong order
   (d g s b). Redone: an NMOS with its gate on pb (0.69 / 0.78 / 0.85 V at ss / tt / ff), S/D on cz_r and body at 0
@@ -53,7 +151,7 @@ cell `charge_pump`. The PFD is in `layout/pfd_notes.md`, the two together in `la
 - Sensitive nets: Vctrl's coupling to the switch gates is 0.02-0.39 fF (in pfd_cp: up 0.0, upb 0.33, dn 0.39 fF);
   its largest couplings are to rep (15.8 fF) and dummy (7.3 fF), which follow it.
 
-## Why the replica loop lost margin (ss 1.16 V, Vctrl 0.65 V; what-if: one net's extracted capacitance removed)
+### Why the replica loop lost margin (ss 1.16 V, Vctrl 0.65 V; what-if: one net's extracted capacitance removed)
 | removed | PM | f_u |
 |---|---|---|
 | nothing (extraction) | 47.1° | 12.6 MHz |
@@ -70,7 +168,7 @@ Matt to choose): right-align the switch rows next to the amplifiers (rep, vctrl 
 the PFD's four gate wires get longer instead), or move the replica amplifier's input pair next to the switch rows,
 or a larger Cc_r (a schematic change). Moving Rz / Rz_r beside the amplifiers would give about 1° more (o1_r).
 
-## Run commands (wall times on the Mac)
+### Run commands (wall times on the Mac)
 ```
 tools/osic-mac klayout -b -r layout/gen/charge_pump.py                  # 7 s: layout/charge_pump.gds, layout/ref/charge_pump.spice
 tools/osic-mac build/cp_layout/drc.sh layout/charge_pump.gds charge_pump build/cp_layout/drc_cp     # 44 s
@@ -85,7 +183,7 @@ tools/osic-mac python3 xschem/gen/sim_check.py cp cppex
 ```
 `build/cp_layout/drc.sh` is `run_drc.py --no_density --mp=2`.
 
-## Benches, schematic against extraction (27 °C; schematic = real replica amplifier and dummy buffer, Cc_r 20 pF)
+### Benches, schematic against extraction (27 °C; schematic = real replica amplifier and dummy buffer, Cc_r 20 pF)
 
 DC (`sim/cp/results/cp_dc_real_cc20.txt`, `cp_dc_pex.txt`), I_up / I_dn in µA, tt:
 
