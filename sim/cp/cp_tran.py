@@ -17,7 +17,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "model"))
-from cplib import build_dir, run, grab, LIBS, cpnet, bufnet, RESULTS   # noqa: E402
+from cplib import build_dir, run, grab, LIBS, cpnet, bufnet, pexnet, RESULTS   # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--replica", default="ideal", choices=("none", "ideal", "real"))
@@ -25,13 +25,17 @@ ap.add_argument("--buffer", default="ideal", choices=("ideal", "real"))
 ap.add_argument("--corners", action="store_true")
 ap.add_argument("--trst", type=float, default=200e-12)
 ap.add_argument("--p", default="", help="charge-pump size overrides, e.g. wpsw=12,wnsw=10")
+ap.add_argument("--pex", action="store_true", help="the extracted layout (real replica and buffer inside)")
 A = ap.parse_args()
+if A.pex:
+    A.replica, A.buffer = "real", "real"
 PO = {k: float(v) for k, v in (kv.split("=") for kv in A.p.split(",") if kv)}
 TAG = f"_rep{A.replica}" + ("" if A.buffer == "ideal" else "_bufreal") + ("_corners" if A.corners else "") + \
-      ("_" + A.p.replace(",", "_").replace("=", "") if A.p else "")
+      ("_" + A.p.replace(",", "_").replace("=", "") if A.p else "") + ("_pex" if A.pex else "")
 VAP = {1.14: 3.135, 1.2: 3.3, 1.26: 3.465}
 T, TR, TRST = 40e-9, 30e-12, A.trst
 b = build_dir("cp_tran" + TAG)
+DUM = "xcp.dummy" if A.pex else "dummy"
 
 
 def deck(c, v, vc, dt):
@@ -43,19 +47,19 @@ def deck(c, v, vc, dt):
 Vdd vdd 0 {v}
 Vap vapwr 0 {VAP[v]}
 Vc vctrl 0 {vc}
-{"Edum dummy 0 vctrl 0 1" if A.buffer == "ideal" else bufnet()}
+{"" if A.pex else "Edum dummy 0 vctrl 0 1" if A.buffer == "ideal" else bufnet()}
 Vup up 0 {pul(0, v, wu)}
 Vupb upb 0 {pul(v, 0, wu)}
 Vdn dn 0 {pul(0, v, wd)}
 Vdnb dnb 0 {pul(v, 0, wd)}
-{cpnet(PO, replica=None if A.replica == 'none' else A.replica)}.nodeset v(pb)={v-0.5}
+{pexnet() if A.pex else cpnet(PO, replica=None if A.replica == 'none' else A.replica)}.nodeset v(pb)={v-0.5}
 .options method=gear reltol=1e-4 abstol=1e-13 chgtol=1e-17
 .control
 tran 2p {3*T + 2e-9} 0 5p
 meas tran q integ i(Vc) from={2*T + 0.5e-9} to={3*T + 0.5e-9}
 meas tran qa integ i(Vc) from={T + 0.5e-9} to={2*T + 0.5e-9}
-meas tran vdmax max v(dummy) from={2*T} to={3*T}
-meas tran vdmin min v(dummy) from={2*T} to={3*T}
+meas tran vdmax max v({DUM}) from={2*T} to={3*T}
+meas tran vdmin min v({DUM}) from={2*T} to={3*T}
 echo "Q $&q $&qa $&vdmax $&vdmin"
 .endc
 .end
@@ -90,7 +94,7 @@ def spur_dbc(i_avg, lf):
     _, z = pmod.transfer(np.array([25e6]), lf, 41.3e6, NN)
     beta = 41.3e6 * 2 * i_avg * abs(z[0]) / 25e6
     return 20 * np.log10(beta / 2 + 1e-30) - 20 * np.log10(4), None
-print(f"Charge pump transient: replica {A.replica}, buffer {A.buffer}, t_rst {TRST*1e12:.0f} ps, ideal drive, 27 C"
+print(f"Charge pump transient: replica {A.replica}, buffer {A.buffer}{', EXTRACTED LAYOUT' if A.pex else ''}, t_rst {TRST*1e12:.0f} ps, ideal drive, 27 C"
       + (f", sizes {PO}" if PO else ""))
 print("Q = net charge into Vctrl over one cycle (3rd cycle; 2nd in brackets); spur from cp_spurs.spur_dbc (10 pF loop)\n")
 if A.corners:

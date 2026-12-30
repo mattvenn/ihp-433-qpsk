@@ -1,0 +1,12 @@
+== tt 1.2 V Vctrl 0.6
+sch: replica loop: A0 78.4 dB, f_u 8.9 MHz, PM 81.7 deg
+pex: replica loop: A0 78.2 dB, f_u 7.9 MHz, PM 75.2 deg
+== ss 1.16 V Vctrl 0.65
+sch: replica loop: A0 85.2 dB, f_u 15.0 MHz, PM 55.6 deg
+pex: replica loop: A0 85.2 dB, f_u 12.6 MHz, PM 47.1 deg
+== ff 1.23 V Vctrl 0.34
+sch: replica loop: A0 72.4 dB, f_u 4.5 MHz, PM 91.4 deg
+pex: replica loop: A0 72.4 dB, f_u 4.5 MHz, PM 88.2 deg
+== ss 1.16 V Vctrl 0.93
+sch: replica loop: A0 75.2 dB, f_u 6.0 MHz, PM 84.6 deg
+pex: replica loop: A0 75.3 dB, f_u 6.0 MHz, PM 79.5 deg

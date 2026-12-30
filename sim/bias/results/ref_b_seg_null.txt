@@ -1,0 +1,15 @@
+Bias B + inline DAC + ring (sim/dac/bias_dac_ring.py circuit), code 16, 1.2 V, resistors typical; 13 PTAT + c CTAT copy fingers
+  c   bias corner   f20 MHz   f40 MHz  20-40 C MHz  vg20 V
+ 12 single     ss    1688.2    1689.2        +0.96   0.214
+ 12 single     tt    1712.0    1712.6        +0.59   0.288
+ 12 single     ff    1732.2    1728.1        -4.03   0.365
+ 12    seg     ss    1663.6    1665.2        +1.62   0.218
+ 12    seg     tt    1687.2    1688.5        +1.26   0.292
+ 12    seg     ff    1707.4    1704.0        -3.36   0.368
+ 12    sch     ss    1663.6    1665.2        +1.62   0.218
+ 12    sch     tt    1687.2    1688.5        +1.26   0.292
+ 12    sch     ff    1707.4    1704.0        -3.36   0.368
+ 12    pex     ss    1663.9    1665.6        +1.69   0.218
+ 12    pex     tt    1687.6    1689.0        +1.33   0.292
+ 12    pex     ff    1707.9    1704.7        -3.28   0.368
+ngspice logs: clean

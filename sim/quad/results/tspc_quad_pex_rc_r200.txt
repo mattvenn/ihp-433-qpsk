@@ -1,0 +1,17 @@
+÷4 quadrature with Matt's TSPC flip-flop (Matt, 2026-12-29; netlist sim/quad/tspcq.py): the twisted pair A, B
+(A.D = not B.q through B's side inverter, B.D = A.q) plus the copies C (D = B.q) and D (D = C.q), all on the ring
+clock; every flip-flop the same cell with the same Q load (next D, side inverter, tap inverter; a dummy flip-flop
+D1 with its clock low is qd's next D). Ideal clock (40 ps edges) 1.2-4.2 GHz, ss 1.16 V 40 C / tt 1.2 V 27 C /
+ff 1.23 V 20 C. Bench by Claude.
+
+On the extraction: layout/pex/quad_div4_rc.spice, clock source 200 ohm
+
+corner  f GHz  divides |  rising edges B / C / D |           falling edges |         fundamental f/4 | duty A / B / C / D (%)
+    ss   1.74    ÷4 ok |   89.98  180.00  270.03 |   90.02  179.99  269.61 |   89.99  180.03  269.54 |  46.7  46.7  46.7  46.6
+    tt   1.74    ÷4 ok |   89.98  180.00  270.02 |   90.02  180.00  269.69 |   89.98  180.02  269.57 |  47.3  47.3  47.3  47.2
+    ff   1.74    ÷4 ok |   89.98  180.00  270.02 |   90.01  180.00  269.73 |   89.97  180.01  269.61 |  47.8  47.8  47.8  47.7
+
+Clock delay ck source -> every clock gate (ps): per flip-flop min / max; skew = spread of the per-flip-flop means
+    ss   1.74  A 24.04-24.12  B 24.09-24.12  C 24.06-24.13  D 24.04-24.13   skew 0.030 ps
+    tt   1.74  A 24.87-24.96  B 24.94-24.97  C 24.90-24.98  D 24.88-24.97   skew 0.037 ps
+    ff   1.74  A 25.71-25.81  B 25.79-25.83  C 25.75-25.83  D 25.73-25.83   skew 0.044 ps

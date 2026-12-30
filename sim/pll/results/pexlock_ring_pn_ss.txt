@@ -1,0 +1,29 @@
+Ring phase noise from a lock run's saved waveform (Claude, 2026-12-30).
+
+file: build/pll_pex/pexlock_ss/lock_pexlock_ss.txt
+settled record: 2000.2 - 2999.9 ns (1.000 us, 1736 ring edges, resolution 1000 kHz); mid-swing 0.583 V
+target f0 1735.6800 MHz; fitted mean 1735.6739 MHz (-6086 Hz)
+
+                                         ring    carrier
+against target: timing rms (ps)         10.67      10.67
+against target: phase rms (deg)          6.67       1.67
+below: against the best-fit clock (drift removed); spectrum from this
+timing error rms (ps)                   10.63      10.63
+phase rms, whole record (deg)            6.64       1.66
+phase pk-pk (deg)                       29.83       7.46
+phase rms 1-1 MHz (deg)                  1.34       0.34
+phase rms 1-12.5 MHz (deg)               4.57       1.14
+phase rms 1-12.5 MHz (deg)               4.77       1.19
+phase rms 12-868 MHz (deg)               1.84       0.46
+
+L(df) at the carrier, dBc/Hz (simulation bin / model sigma-delta term / model total):
+     0.5 MHz    -107.7    -118.2     -89.6
+     1.0 MHz    -107.7    -107.9     -92.3
+     2.0 MHz    -103.9    -101.3     -96.5
+     5.0 MHz    -110.7     -98.6     -98.1
+    10.0 MHz    -104.5    -101.5    -101.3
+    12.5 MHz    -110.1       nan       nan
+    25.0 MHz    -142.5       nan       nan
+    50.0 MHz    -142.6       nan       nan
+
+largest bins at the carrier: 2.00 MHz -103.9, 4.00 MHz -107.5, 6.00 MHz -105.7, 10.00 MHz -104.5, 11.00 MHz -105.8, 12.00 MHz -107.5

@@ -1,0 +1,37 @@
+ring_vco (ring + clock tap, ck / ck4 unloaded): xschem netlist (sch) against the layout extraction (pex, layout/pex/ring_vco.spice, magic C only)
+Ideal current feed on vg, 100 fF on vg, 27 C; feed 160-320 uA. Logs clean (no error, singular, transient op, timestep too small).
+sch0 = the sheet copy build/ring_dac/ring_vco_before.sch (before the change being checked).
+At 1.74 GHz:
+    corner  netlist    I uA    vg V  MHz/uA
+ ss 1.14 V     sch0   226.1   0.144    5.91
+ ss 1.14 V      sch   232.7   0.139    5.80
+ ss 1.14 V      pex   231.8   0.141    5.80
+ss_ 1.16 V     sch0   226.5   0.163    5.91
+ss_ 1.16 V      sch   233.1   0.157    5.79
+ss_ 1.16 V      pex   232.3   0.159    5.80
+  tt 1.2 V     sch0   212.3   0.280    6.30
+  tt 1.2 V      sch   219.1   0.274    6.15
+  tt 1.2 V      pex   218.8   0.275    6.14
+ ff 1.26 V     sch0   198.1   0.416    6.76
+ ff 1.26 V      sch   204.7   0.410    6.57
+ ff 1.26 V      pex   204.9   0.411    6.53
+ck and ck4 at 1.74 GHz (unloaded; rise / fall 10-90 % of VDD, duty at VDD / 2):
+    corner  netlist  ck r ps  ck f ps  ck duty   ck4 r   ck4 f  ck4 dty
+ ss 1.14 V     sch0     35.2     30.4   45.08%    35.2    30.4   45.08%
+ ss 1.14 V      sch     32.5     28.7   48.62%    32.4    29.1   48.70%
+ ss 1.14 V      pex     34.1     30.6   47.95%    34.8    31.7   48.04%
+ss_ 1.16 V     sch0     33.3     29.2   45.74%    33.3    29.2   45.74%
+ss_ 1.16 V      sch     31.3     27.6   48.73%    31.3    28.0   48.81%
+ss_ 1.16 V      pex     32.9     29.4   48.16%    33.5    30.5   48.24%
+  tt 1.2 V     sch0     26.8     23.6   48.29%    26.8    23.6   48.29%
+  tt 1.2 V      sch     25.4     22.2   49.05%    25.4    22.5   49.10%
+  tt 1.2 V      pex     26.7     23.5   48.86%    27.2    24.3   48.92%
+ ff 1.26 V     sch0     21.1     18.8   49.18%    21.1    18.8   49.18%
+ ff 1.26 V      sch     20.2     18.0   49.35%    20.1    18.2   49.39%
+ ff 1.26 V      pex     21.2     19.0   49.31%    21.6    19.6   49.35%
+  (nan: no full-swing clock, less than 80 % of VDD peak to peak, at a sweep point next to the target)
+Slowdown at equal current (f_sch / f_pex) at the schematic's 1.74 GHz current:
+  ss: at 233 uA 1.740 / 1.745 GHz = 0.9973; extra current -0.8 uA, vg change +2.2 mV
+  ss_: at 233 uA 1.740 / 1.745 GHz = 0.9973; extra current -0.8 uA, vg change +2.2 mV
+  tt: at 219 uA 1.740 / 1.742 GHz = 0.9990; extra current -0.3 uA, vg change +1.4 mV
+  ff: at 205 uA 1.740 / 1.739 GHz = 1.0009; extra current +0.2 uA, vg change +0.8 mV

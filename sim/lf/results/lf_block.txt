@@ -1,0 +1,18 @@
+Whole loop filter, schematic against layout extraction (Claude, 2026-12-29). The filter's impedance Z from vctrl to
+vss over 10 kHz-100 MHz (AC, Vctrl biased at 0.64 V, the middle of its 0.54-0.74 V operating band, STATUS 0w), at
+tt / ss / ff, 27 C; then C1, C2 and R fitted to Z (Y = jwC2 + jwC1 / (1 + jwRC1)), the zero and the pole, and the
+loop's bandwidth and phase margin with that Z in model/pll_model.py's open loop (G = Icp Kvco Z / (N s);
+Icp 178 uA, Kvco 41.3 MHz/V, N 69.43, as sim/lf/lf_cscale.py).
+
+case               C1 pF   C2 pF  R kOhm  zero kHz  pole MHz  |Z| 1MHz  BW MHz  PM deg    G nS  fit err
+schematic_tt       9.542   0.720   62.40     267.3     3.810    58.248   0.984   60.47    98.0    0.76%
+extraction_tt      9.741   0.746   62.41     261.8     3.682    57.982   0.980   60.28    98.0    0.76%
+  extr - sch      199.4f   25.9f    0.01                                -3.9k   -0.19
+schematic_ss       9.223   0.691   72.90     236.7     3.398    67.035   1.113   59.86    24.7    0.41%
+extraction_ss      9.424   0.716   72.90     231.7     3.279    66.697   1.108   59.52    24.7    0.41%
+  extr - sch      201.0f   25.9f    0.01                                -5.3k   -0.34
+schematic_ff       9.696   0.750   53.03     309.5     4.314    50.339   0.866   59.67   373.2    1.91%
+extraction_ff      9.890   0.775   53.04     303.4     4.174    50.123   0.862   59.62   373.2    1.91%
+  extr - sch      194.2f   25.8f    0.00                                -3.3k   -0.05
+
+(extr - sch: C in fF, R in kOhm, bandwidth in kHz, phase margin in degrees)

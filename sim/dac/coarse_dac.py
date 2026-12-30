@@ -9,6 +9,14 @@ Each leg into its own 0 V ammeter on vg (a voltage source).
    agauss), vg = 0.15 V: step error at every code, worst at 31 -> 32; the limit is 0.4 LSB (fine leg 1.4 coarse steps).
 
     tools/osic-mac python3 sim/dac/coarse_dac.py
+    tools/osic-mac python3 sim/dac/coarse_dac.py --pex   # the layout against the xschem sheet (below)
+
+--pex (Claude, 2026-12-29): the whole coarse_dac sheet (switches, RF / CF, RB / CBB, dummies) from its xschem
+netlist ("sch"), the layout extraction layout/pex/coarse_dac.spice ("pex", magic C only) and the R+C one
+layout/pex/coarse_dac_rc.spice ("rc", layout/gen/rd_pexrc.sh), the same deck:
+ideal 24 uA into vb and into vbb, vg held at 0.15 / 0.3 V, ss / tt / ff, 27 C; the current into vg at codes 0, 1,
+2, 4, 8, 16, 31, 32, 63 (DC op). Bit j = I(2^j) - I(0), LSB = I(1) - I(0), base = I(0). No Monte Carlo on the
+extraction (mismatch is the same model on both). Results: sim/dac/results/coarse_dac_pex.txt.
 """
 import os
 import re
@@ -22,6 +30,63 @@ sys.path.insert(0, os.path.join(REPO, "sim", "bias"))
 from biaslib import build_dir, nm, run
 
 IREF, NMD, BASE_F, NMDB, NC = 24e-6, 14, 120, 18, 200
+if "--pex" in sys.argv:
+    from biaslib import header
+    import subprocess as sp
+    xs = os.path.join(REPO, "build", "ring_dac", "xs")
+    os.makedirs(xs, exist_ok=True)
+    sp.run(["xschem", "-n", "-s", "-q", "-x", "-o", xs, "coarse_dac.sch"], cwd=os.path.join(REPO, "xschem"), check=True,
+           capture_output=True)
+    t = open(os.path.join(xs, "coarse_dac.spice")).read()
+    t = re.sub(r"^\*\*\.subckt", ".subckt", t, flags=re.M)
+    t = re.sub(r"^\*\*\.ends", ".ends", t, flags=re.M)
+    t = re.sub(r"^\.end\s*$", "", t, flags=re.M)
+    sch_path = os.path.join(xs, "coarse_dac_sub.spice")
+    open(sch_path, "w").write(t)
+    NETS = {"sch": sch_path, "pex": os.path.join(REPO, "layout", "pex", "coarse_dac.spice"),
+            "rc": os.path.join(REPO, "layout", "pex", "coarse_dac_rc.spice")}   # R+C (layout/gen/rd_pexrc.sh)
+    CODES = [0, 1, 2, 4, 8, 16, 31, 32, 63]
+    bp = build_dir("coarse_dac_pex")
+    decks = []
+    for var, path in NETS.items():
+        for c in ("ss", "tt", "ff"):
+            src = "".join(f"Vb{j} b{j} 0 0\nVbn{j} bn{j} 0 1.2\n" for j in range(6))
+            ctl = ""
+            for vg in (0.15, 0.3):
+                for code in CODES:
+                    ctl += f"alter Vg dc={vg}\n" + "".join(
+                        f"alter Vb{j} dc={1.2 if (code >> j) & 1 else 0}\nalter Vbn{j} dc={0 if (code >> j) & 1 else 1.2}\n"
+                        for j in range(6))
+                    ctl += f'op\necho "P {vg} {code} $&i(Vg) $&v(xdac.vbf) $&v(xdac.vbbf) $&v(vb)"\n'
+            decks.append((f"{var}_{c}", f"* coarse_dac {var} {c}\n{header(c)}.temp 27\n.include {path}\n"
+                          f"Ir 0 vb {IREF}\nIrb 0 vbb {IREF}\nVg vg 0 0.15\n{src}"
+                          "Xdac vb vbb b0 b1 b2 b3 b4 b5 bn0 bn1 bn2 bn3 bn4 bn5 vg 0 coarse_dac\n"
+                          f".control\n{ctl}.endc\n.end\n"))
+    logs = run(bp, decks)
+    out = ["Coarse DAC sheet, xschem netlist (sch) against the layout extraction (pex, layout/pex/coarse_dac.spice, "
+           "magic C only; rc, layout/pex/coarse_dac_rc.spice, R+C); 31>32-1 = step 31 -> 32 minus 1, in LSB; ideal 24 uA into vb and vbb, 27 C, DC op",
+           f"{'corner':>6} {'vg V':>5} {'net':>4} {'LSB uA':>7} " + " ".join(f"{'b' + str(j) + '/LSB':>7}" for j in range(6))
+           + f" {'base uA':>8} {'full uA':>8} {'vbf V':>7} {'vbbf V':>7} {'31>32-1':>8}"]
+    for c in ("ss", "tt", "ff"):
+        for vg in (0.15, 0.3):
+            for var in NETS:
+                I, V = {}, {}
+                for line in logs[f"{var}_{c}"].splitlines():
+                    p = line.split()
+                    if p and p[0] == "P" and float(p[1]) == vg:
+                        I[int(p[2])] = -float(p[3])
+                        V[int(p[2])] = (float(p[4]), float(p[5]))
+                lsb = I[1] - I[0]
+                out.append(f"{c:>6} {vg:5.2f} {var:>4} {lsb * 1e6:7.4f} "
+                           + " ".join(f"{(I[1 << j] - I[0]) / lsb:7.3f}" for j in range(6))
+                           + f" {I[0] * 1e6:8.2f} {I[63] * 1e6:8.2f} {V[0][0]:7.4f} {V[0][1]:7.4f}"
+                           + f" {(I[32] - I[31]) / lsb - 1:+8.4f}")
+    bad = [k for k, v in logs.items() for w in ("singular", "rror", "too small") if w in v]
+    out.append("ngspice logs: " + ("clean" if not bad else "PROBLEMS in " + ", ".join(bad)))
+    txt = "\n".join(out) + "\n"
+    print(txt)
+    open(os.path.join(REPO, "sim", "dac", "results", "coarse_dac_pex.txt"), "w").write(txt)
+    sys.exit(0)
 BITS = [1, 2, 4, 8, 16, 32]
 b = build_dir("coarse_dac")
 

@@ -1,0 +1,41 @@
+÷4 quadrature (Matt, 2026-12-26): the twisted pair A, B (sg13g2_dfrbp_1, A.D = B.Q_N, B.D = A.Q; starts by itself)
+plus two plain copies C (D = B.Q) and D (D = C.Q), all clocked by the ring. Taps A, B, C, D are all Q outputs of
+identical cells: 0 / 90 / 180 / 270 degrees. Loads matched: each Q drives one D input and one sg13g2_inv_1 tap buffer
+(D.Q gets a dummy D input); B.Q_N drives A's D, so the other Q_N outputs get a dummy D input each. Dummy D input = a
+dfrbp_1 with its clock held low. Ideal clock (40 ps edges) 1.2-3.2 GHz, ss / tt / ff. Bench by Claude.
+
+On the extraction: layout/pex/quad_div4_rc.spice
+
+corner  f GHz  divides        B        C        D   A duty   (phase against A, deg; ideal 90 / 180 / 270)
+    ss   1.20    ÷4 ok    89.61   180.03   270.01   49.66%
+    ss   1.74     FAIL   167.73   264.23   359.80   72.58%
+    ss   2.20     FAIL   189.11   377.80   556.78  124.28%
+    ss   2.70     FAIL   268.99   540.40      nan  199.56%
+    ss   3.20     FAIL      nan      nan      nan     nan%
+    tt   1.20    ÷4 ok    89.73   180.02   270.01   49.76%
+    tt   1.74    ÷4 ok    89.61   180.03   270.02   49.65%
+    tt   2.20    ÷4 ok    91.03   181.98   272.26   49.43%
+    tt   2.70     FAIL   174.74   354.16   533.64   98.03%
+    tt   3.20     FAIL   203.08   455.28   714.86  130.50%
+    ff   1.20    ÷4 ok    89.81   180.01   270.00   49.94%
+    ff   1.74    ÷4 ok    89.72   180.02   270.01   49.91%
+    ff   2.20    ÷4 ok    89.66   180.03   270.02   49.87%
+    ff   2.70    ÷4 ok    90.11   180.61   270.63   49.66%
+    ff   3.20     FAIL   170.28   269.82   440.64   73.01%
+
+Clock delay ck pin -> CLK gate of each flip-flop (ck.t0..t3, ideal 40 ps source), ps; skew = max - min
+    ss   1.20    0.040    0.039    0.040    0.040   skew  0.000 ps
+    ss   1.74    0.040    0.040    0.040    0.040   skew  0.000 ps
+    ss   2.20    0.040    0.039    0.040    0.039   skew  0.000 ps
+    ss   2.70    0.039    0.040    0.039    0.039   skew  0.000 ps
+    ss   3.20    0.039    0.039    0.039    0.039   skew  0.000 ps
+    tt   1.20    0.043    0.043    0.043    0.043   skew  0.000 ps
+    tt   1.74    0.043    0.043    0.043    0.043   skew  0.000 ps
+    tt   2.20    0.043    0.043    0.043    0.043   skew  0.001 ps
+    tt   2.70    0.043    0.043    0.043    0.043   skew  0.000 ps
+    tt   3.20    0.043    0.043    0.043    0.043   skew  0.000 ps
+    ff   1.20    0.046    0.046    0.046    0.046   skew  0.000 ps
+    ff   1.74    0.046    0.046    0.046    0.046   skew  0.000 ps
+    ff   2.20    0.046    0.046    0.046    0.046   skew  0.000 ps
+    ff   2.70    0.046    0.046    0.046    0.046   skew  0.000 ps
+    ff   3.20    0.046    0.046    0.047    0.046   skew  0.001 ps

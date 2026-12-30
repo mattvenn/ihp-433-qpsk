@@ -33,7 +33,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from cplib import build_dir, run, LIBS, cpnet, bufnet, nm, pm, RESULTS   # noqa: E402
+from cplib import build_dir, run, LIBS, cpnet, bufnet, nm, pm, RESULTS, pexnet, float_ties   # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "bias"))
 from biaslib import pvt, pvt_name   # noqa: E402
 
@@ -62,14 +62,42 @@ ap.add_argument("--pinv", type=int, default=3, help="latch PFD: inverters in the
 ap.add_argument("--rinv", type=int, default=2, help="latch PFD: inverters in the reset delay (even)")
 ap.add_argument("--tag", default="")
 ap.add_argument("--analyse-only", action="store_true")
+ap.add_argument("--relax", action="store_true", help="chgtol 1e-16 and rshunt 1e14 (the extraction's ss runs stop "
+                "with 'timestep too small' at the default 1e-17)")
+ap.add_argument("--pex", default="", choices=["", "sep", "comb"],
+                help="extracted layout (needs --pfd latch --drv nov --pinv 5 --rinv 2, the laid-out PFD): sep = "
+                     "layout/pex/pfd.spice + layout/pex/charge_pump.spice; comb = layout/pex/pfd_cp.spice")
 A = ap.parse_args()
+if A.pex:
+    assert A.pfd == "latch" and A.drv == "nov" and A.pinv == 5 and A.rinv == 2, "the layout is latch / nov / 5 / 2"
+PEXDIR = os.path.join(HERE, "..", "..", "layout", "pex")
 DS = dict(D, **(NOV if A.drv == "nov" else {}), **json.loads(A.sizes))
-TAG = f"_{A.tag}" if A.tag else ""
+TAG = (f"_{A.tag}" if A.tag else "") + (f"_pex{A.pex}" if A.pex else "")
 b = build_dir("cp_pfd" + TAG)
 SIG = ["ref", "div", "qu", "qd", "up", "upb", "dn", "dnb", "x", "y", "rstb"]
 if A.pfd == "latch":
     assert A.pinv % 2 == 1 and A.rinv % 2 == 0
     SIG += ["sbu", "sbd"]
+# extracted runs: internal nodes live inside the extracted subckts
+XP = {"": {}, "sep": dict(x="xcp.x", y="xcp.y"),
+      "comb": dict(x="xpc.x", y="xpc.y", up="xpc.up", upb="xpc.upb", dn="xpc.dn", dnb="xpc.dnb")}[A.pex]
+for n in ("qu", "qd", "rstb", "sbu", "sbd"):
+    if A.pex:
+        XP[n] = ("xpfd." if A.pex == "sep" else "xpc.") + n
+NODE = lambda n: XP.get(n, n)
+
+
+def pex_dut():
+    """The extracted PFD + charge pump and what the layout leaves outside (ideal current sources, Cc_r)."""
+    if A.pex == "sep":
+        s = open(os.path.join(PEXDIR, "pfd.spice")).read()
+        s += "Xpfd ref div up upb dn dnb vdd 0 pfd\n.ic v(xpfd.lqu)=0 v(xpfd.lqbu)=1.2 v(xpfd.lqd)=0 v(xpfd.lqbd)=1.2\n"
+        return s + pexnet()
+    s = ".lib cornerRES.lib res_typ\n" + float_ties(open(os.path.join(PEXDIR, "pfd_cp.spice")).read())
+    s += "Xpc ref div vctrl vdd vapwr 0 nb tb sb tb_r sb_r cz_r pb pfd_cp\n"
+    s += ".ic v(xpc.lqu)=0 v(xpc.lqbu)=1.2 v(xpc.lqd)=0 v(xpc.lqbd)=1.2\n"
+    tail = pexnet().split("Xcp ", 1)[1].split("\n", 1)[1]          # the ideal sources and Cc_r
+    return s + tail
 
 
 def chain(inp, pre, n):
@@ -155,12 +183,12 @@ Xr1 refn refi vdd 0 sg13g2_inv_1
 Xr2 ref refn vdd 0 sg13g2_inv_1
 Xd1 divn divi vdd 0 sg13g2_inv_1
 Xd2 div divn vdd 0 sg13g2_inv_1
-{pfd_core()}{drivers("qu", "u", "up", "upb")}{drivers("qd", "d", "dn", "dnb")}{bufnet()}{cpnet(replica="real")}.nodeset v(pb)={V - 0.5}
-.options method=gear reltol=1e-4 abstol=1e-13 chgtol=1e-17
-.save {" ".join(f"v({n})" for n in SIG)} vc#branch
+{pex_dut() if A.pex else pfd_core() + drivers("qu", "u", "up", "upb") + drivers("qd", "d", "dn", "dnb") + bufnet() + cpnet(replica="real")}.nodeset v(pb)={V - 0.5}
+.options method=gear reltol=1e-4 abstol=1e-13 {'chgtol=1e-16 rshunt=1e14' if A.relax else 'chgtol=1e-17'}
+.save {" ".join(f"v({NODE(n)})" for n in SIG)} vc#branch
 .control
 tran 1p {3 * T + 2e-9} 0 2p
-wrdata wave {" ".join(f"v({n})" for n in SIG)} i(Vc)
+wrdata wave {" ".join(f"v({NODE(n)})" for n in SIG)} i(Vc)
 .endc
 .end
 """
@@ -182,6 +210,17 @@ def analyse(path, V=V):
     # how far x and y jump away from where they sit between pulses (settled value: median over the cycle)
     out["x_jump"] = float(ww["x"].max() - np.median(ww["x"]))
     out["y_jump"] = float(np.median(ww["y"]) - ww["y"].min())
+    # switch timing: MPU (gate upb) and MNU (gate dn) carry the current; on = upb falls / dn rises, off = upb
+    # rises / dn falls (first crossing of V/2 each way in the cycle, linear interpolation)
+    def xing(v, rising):
+        s = (v > V / 2).astype(int)
+        idx = np.where(np.diff(s) == (1 if rising else -1))[0]
+        if not len(idx):
+            return float("nan")
+        i = idx[0]
+        return float(tt_[i] + (V / 2 - v[i]) * (tt_[i + 1] - tt_[i]) / (v[i + 1] - v[i]))
+    out["skew_on"] = xing(ww["upb"], False) - xing(ww["dn"], True)
+    out["skew_off"] = xing(ww["upb"], True) - xing(ww["dn"], False)
     lo = lambda v: np.trapezoid((v < V / 2).astype(float), tt_)
     out["t_rstb"] = lo(ww["rstb"])                       # how long R bar is low (asserted)
     if "sbu" in ww:
@@ -213,10 +252,12 @@ desc = (f"{A.ndly} delay cells in the reset path" if A.pfd == "dff" else
         f"latch PFD, {A.pinv} inverters in the set pulse, {A.rinv} in the reset delay")
 print(f"{A.pfd} PFD + charge pump: {A.drv} drivers {DS}, {desc}; VAPWR = 3.3 V x VDD / 1.2 V")
 print("t_up / t_dn: how long each flop's Q is high (dt = 0: the reset time). cross: voltage where each pair of switch")
-print("gates cross, on the 1st and 2nd edge of the pulse. x / y jump: how far the source drains move (a gap's symptom)\n")
+print("gates cross, on the 1st and 2nd edge of the pulse. x / y jump: how far the source drains move (a gap's symptom)")
+print("skew on / off: MPU's gate (upb) edge minus MNU's gate (dn) edge, at V/2, turning on / off (+: UP later)\n")
 print(f"{'corner':>6} {'VDD':>5} {'T':>3} {'Vctrl':>5} {'dt ps':>6} {'Q fC':>8} {'t_up ps':>8} {'t_dn ps':>8} {'cross up/upb V':>15} "
       f"{'cross dn/dnb V':>15} {'x jump mV':>9} {'y jump mV':>9}"
-      + (f" {'Rb lo ps':>7} {'set u/d ps':>11} {'fight':>6}" if A.pfd == "latch" else ""))
+      + (f" {'Rb lo ps':>7} {'set u/d ps':>11} {'fight':>6}" if A.pfd == "latch" else "")
+      + f" {'skew on/off ps':>14}")
 for c, vv, tc, vc, dt, n in keys:
     if n not in R:
         continue
@@ -226,7 +267,7 @@ for c, vv, tc, vc, dt, n in keys:
           f"{f2(r['cross_up']):>15} {f2(r['cross_dn']):>15} {r['x_jump']*1e3:9.0f} {r['y_jump']*1e3:9.0f}", end="")
     if "t_sbu" in r:
         print(f" {r['t_rstb']*1e12:8.0f} {r['t_sbu']*1e12:5.0f}/{r['t_sbd']*1e12:<5.0f} {r['t_fight']*1e12:6.1f}", end="")
-    print()
+    print(f" {r['skew_on']*1e12:6.1f}/{r['skew_off']*1e12:<6.1f}")
 json.dump(dict(sizes=DS, drv=A.drv, pfd=A.pfd, ndly=A.ndly, pinv=A.pinv, rinv=A.rinv, runs=R), open(os.path.join(RESULTS, f"cp_pfd{TAG}.json"), "w"), indent=1)
 
 # bounding corners: which condition sets each limit (static charge at dt = 0, reset time, crossings)

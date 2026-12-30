@@ -1,0 +1,96 @@
+Full PLL lock, transistor level (Claude, 2026-12-26): every analog block from the xschem netlist
+(build/xschem/pll_top.spice, written by xschem/gen/check.py) with the sigma-delta RTL in ngspice (d_cosim, as
+sim/div/div_chain6_cosim.py). Coarse code fixed by --code (calibration not written); Vctrl starts at --vctrl0 (Matt's
+calibration hold point 0.64 V); loop-filter R = rppd 0.5 x 123 um (Matt). Ideal: the charge-pump bias sources, the DAC's
+complementary bit levels, the supplies (1.2 V, 3.3 V VAPWR), the 25 MHz reference (0.5 ns edges). mo1 -> 2 x inv_1 -> PFD
+(the pending mo1 buffer). N = 69.4272. PFD latches cleared at t = 0 (as sim/cp/cp_pfd.py); the reference's
+first edge is placed near the divider's first edge (--tref0); the sigma-delta leaves reset after --reset-divs divisions.
+vg starts at --vg0 (its running value, from sim/pll/open_loop.py) and the DAC's filtered gates at their operating point
+(sim/pll/dacstart.py): without this, vg's first-nanosecond step kicks the DAC base's 13 us filter and the ring drifts
+(night 3, 2026-12-27). The drift of xdac.vbbf over the run is printed as a guard.
+--pex (2026-12-29): every block from its magic C-only extraction (layout/pex/, joined by sim/pll/pexnet.py with ideal
+wires on the same nets; the charge pump's bias sources and Cc_r stay ideal as in the sheet); build/pll_pex/<tag>/.
+Checked by sim/pll/pex_check.py. --deck-only <file>: write the deck and stop (no ngspice; DAC start values dummy).
+
+run pexlock_tt: tt 1.2 V 27 C, code 30, Vctrl start 0.64 V, vg start 0.276 V, reference first edge 37.0 ns, N 69 + 27997/65536
+extracted blocks (sim/pll/pexnet.py): ref_buf 10 devices, pfd_cp 998 devices, loop_filter 88 devices, fine_leg 15 devices, bias_b 120 devices, ring_dac 589 devices, quad_div4 205 devices, divider 672 devices
+.ic nodes with no name in the extraction (left free): none
+simulated 3000 ns in 37218 s wall: 12.41 s per ns
+log: no singular | no timestep error | no transient op
+guard: xdac.vbbf 0.29997 V at the start, 0.29999 V at the end, drift +0.01 mV (limit 0.5 mV)
+
+ref edge ns div - ref ns  ring MHz  Vctrl V   (ring: mean over the reference cycle that starts here; target 1735.7)
+      37.44       -0.332   1729.21    0.612
+      77.44       -0.429   1728.22    0.585
+     117.44       -0.505   1727.38    0.562
+     157.44        0.017   1728.88    0.607
+     197.44        0.506   1731.57    0.679
+     237.44       -0.224   1730.34    0.642
+     277.44        0.230   1731.28    0.669
+     317.44        0.665   1733.50    0.728
+     357.44        0.468   1734.19    0.744
+     397.44        0.833   1735.75    0.784
+     437.44        0.009   1733.92    0.734
+     477.44        0.381   1734.19    0.743
+     517.44        1.324   1737.53    0.830
+     557.44       -0.117   1734.90    0.759
+     597.44        0.808   1736.36    0.800
+     637.44        0.545   1736.73    0.808
+     677.44        0.274   1736.01    0.789
+     717.44        0.598   1736.75    0.809
+     757.44        0.327   1736.50    0.801
+     797.44        1.216   1739.07    0.868
+     837.44       -0.261   1736.13    0.789
+     877.44        0.059   1735.22    0.770
+     917.44        0.975   1738.06    0.842
+     957.44        0.099   1737.03    0.814
+     997.44        0.399   1737.29    0.821
+    1037.44        0.116   1736.64    0.804
+    1077.44        0.425   1737.37    0.823
+    1117.44        0.141   1736.91    0.812
+    1157.44       -0.133   1735.59    0.778
+    1197.44        0.774   1738.06    0.843
+    1237.44       -0.101   1736.69    0.805
+    1277.44       -0.370   1734.80    0.758
+    1317.44        0.556   1737.05    0.818
+    1357.44        0.279   1737.63    0.830
+    1397.44       -0.011   1736.78    0.809
+    1437.44       -0.284   1735.33    0.772
+    1477.44        0.055   1735.75    0.784
+    1517.44       -0.193   1735.11    0.767
+    1557.44        0.727   1737.91    0.841
+    1597.44       -0.722   1735.04    0.764
+    1637.44        0.196   1736.07    0.793
+    1677.44        0.517   1737.93    0.840
+    1717.44       -0.355   1736.11    0.791
+    1757.44       -0.612   1733.99    0.737
+    1797.44        0.334   1736.12    0.795
+    1837.44        0.077   1736.59    0.804
+    1877.44        0.388   1737.78    0.835
+    1917.44       -1.058   1733.89    0.733
+    1957.44        0.466   1736.43    0.803
+    1997.44        0.202   1737.27    0.822
+    2037.44       -0.654   1734.78    0.756
+    2077.44        0.272   1736.33    0.800
+    2117.44       -0.564   1734.56    0.752
+    2157.44        0.368   1736.55    0.806
+    2197.44       -0.474   1734.95    0.763
+    2237.44       -0.129   1734.90    0.763
+    2277.44        0.222   1736.33    0.800
+    2317.44       -0.039   1736.18    0.795
+    2357.44       -0.298   1735.11    0.767
+    2397.44        0.046   1735.73    0.785
+    2437.44       -0.202   1735.20    0.770
+    2477.44        0.141   1736.13    0.795
+    2517.44       -0.116   1735.74    0.784
+    2557.44       -0.363   1734.61    0.755
+    2597.44        0.568   1737.23    0.824
+    2637.44       -0.866   1734.19    0.743
+    2677.44        0.650   1737.14    0.823
+    2717.44       -0.782   1734.47    0.750
+    2757.44        0.151   1735.66    0.783
+    2797.44       -0.096   1735.58    0.780
+    2837.44        0.238   1736.70    0.809
+    2877.44       -0.030   1736.40    0.801
+    2917.44       -0.293   1735.25    0.771
+    2957.44       -0.530   1733.79    0.733

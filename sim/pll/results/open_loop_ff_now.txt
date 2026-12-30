@@ -1,0 +1,13 @@
+Open-loop check of the full PLL netlist (Claude, 2026-12-26): the same blocks as lock_tt.py (xschem netlist, real ring
+loads: clock tap, divider, ÷4) but Vctrl held by a source and the divider's p bits fixed (N = 69). Ring frequency at
+coarse codes CODES with Vctrl 0.64 V, and at Vctrl 0.54 / 0.74 V at --kcode (the fine leg's direction and gain).
+Resistors typical. Two passes per point (2026-12-27): 10 ns from the tt estimate of vg to measure vg, then 20 ns with vg,
+vbf and vbbf started at their running values (sim/pll/dacstart.py; without it the first runs read about 35 uA, about 4
+codes, too fast). The vbbf drift over the second pass is printed as a guard.
+This run: ff 1.23 V 20 C
+
+code 26  Vctrl 0.64 V  ring   1706.5 MHz  vg 0.3852 V  vbbf drift +0.03 mV
+code 28  Vctrl 0.64 V  ring   1727.1 MHz  vg 0.3821 V  vbbf drift +0.06 mV
+code 30  Vctrl 0.64 V  ring   1748.3 MHz  vg 0.3791 V  vbbf drift +0.06 mV
+code 28  Vctrl 0.54 V  ring   1724.1 MHz  vg 0.3829 V  vbbf drift +0.06 mV
+code 28  Vctrl 0.74 V  ring   1730.1 MHz  vg 0.3814 V  vbbf drift +0.08 mV

@@ -3,6 +3,22 @@
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
 
+## Latest (2026-12-30)
+- **Full PLL locks on the extracted layout at tt / ff / ss** (every block C-only extracted, ideal wires between
+  blocks, ideal charge-pump bias sources and Cc_r; 3 µs each, PR #1's timestep fix `TSD = 0.801e-9`): Vctrl
+  0.79 / 0.68 / 0.64 V, divider phase rms 0.43-0.46 ns as the schematic (`sim/pll/results/pexlock_*.txt`,
+  `docs/img/pexlock_summary.png`). The "lock" column's 1.5 ns test is coarse: tt and ff only settle to a few degrees at
+  the carrier by about 1.9 µs.
+- **Ring phase from those runs** (`sim/pll/diag/ring_pn.py`, `docs/img/pexlock_ring_pn.png`): 1.7 / 1.9 / 2.5° rms at
+  the carrier over 2-3 µs (ss / tt / ff); spectrum at or a few dB under the model's sigma-delta term at 2-10 MHz.
+  No device noise in the transient; 1 MHz bins.
+- **Cc_r (Matt):** NMOS, gate on pb, W 5 / L 2 µm × 480 (20 pF at ss); phase margin 58.5° at ss, 90-99° elsewhere
+  (`sim/cp/results/osc_check_ccr_nmos.txt`). To lay out.
+- **PFD reset pulse** 504 ps on the layout against 357 ps (tt): costs +3 dB mismatch spur (about −76 dBc, under the
+  −56 dBc leakage floor), +1.5 dB on the pump's noise share, 2.2 µA. **Matt: relayout the PFD** (his review plus a
+  short reset loop, UP/DN symmetry, no empty space): in progress.
+- Still ideal: the charge pump's five bias sources (deferred).
+
 ## Resume here (2026-12-22)
 **Divider (started 2026-12-22, Matt).** Input from the ring, N ≈ 69.43 (from the ÷4 output: steps 4 × longer, sigma-delta
 noise +12 dB, 11.1° against 4.0° rms; `CLAUDE.md`). Multi-modulus chain of 6 ÷2/3 cells (64-127; third-order
@@ -51,7 +67,7 @@ The explainer (`docs/explainer.html`) still quotes the first cut's numbers (−7
 
 ## Where the design is
 - **VCO:** a 5-stage single-ended ring (NMOS 2.5/0.13 µm, PMOS 5/0.13 µm) on 1.2 V low-voltage devices, fed from
-  its bottom rail vg by a current. 1.74 GHz at tt takes about 205-230 µA.
+  its bottom rail vg by a current. 1.74 GHz at tt takes about 205-230 µA. **Layout matching (Matt, 2026-12-27): none needed** (stage mismatch only shifts the free-running frequency, which calibration and the loop absorb; one tap, I/Q from the ÷4).
 - **Coarse tuning (Matt's sizing, checked with an ideal source):** a 30 µA always-on base plus a 6-bit current DAC
   with a 7 µA step, 30-471 µA. **Superseded by 6 bits × 1.7 µA with bias B: item 1b of the roadmap.** 1.74 GHz falls at codes 23-28 across ss / tt / ff. The step per code is about 45 MHz
   mid-range (33-70 MHz end to end).
@@ -116,7 +132,8 @@ Options (Matt, 2026-12-09: 4 is out; 2 first):
    coefficient (+0.3 % over 20-40 °C against rhigh's −4.5 %) and because it tracks bias B's rppd: with Icp copied from
    B, Icp × R stays within about ±4 % over the resistor corners (`sim/lf/lf_res.py`, `lf_rscale.py`; rhigh with a
    fixed Icp: −35 / +38 % in R, bandwidth 0.74-1.27 MHz, phase margin 53.7-60°). **Icp from B: yes (Matt).** Parked (Matt): which of the charge pump's five ideal sources (I_nref 178 µA sets Icp; the amplifiers' 40 / 50 / 2 / 200 µA on VAPWR) come from B, and the copy ratio (B gives about 20.5 µA).
-0w. **Loop-filter capacitors (Matt, 2026-12-26):** NMOS, gate on Vctrl, source / drain / body to the charge pump's
+0w. **Loop-filter layout matching (Matt, 2026-12-27):** no matched pair; build C2 from the same unit cell as C1 (same W, L, type, orientation) so C1 / C2, which sets the phase margin, tracks the process; common centroid optional (10 % ratio error is about 1.5° of margin).
+   **Loop-filter capacitors (Matt, 2026-12-26):** NMOS, gate on Vctrl, source / drain / body to the charge pump's
    ground (a cap to 3.3 V would need hv devices and put VAPWR ripple on Vctrl); fingers 2 × 5 µm; calibrate with
    Vctrl held mid-range, so in use Vctrl stays within about 0.54-0.74 V (half a 10 MHz coarse step at 50 MHz/V,
    ±0.1 V). `sim/lf/lf_moscap.py`: 11.0-12.7 fF/µm² in that band over ss / tt / ff, 20 / 40 °C (91-97 % of the

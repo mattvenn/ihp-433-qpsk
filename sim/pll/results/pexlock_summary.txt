@@ -1,0 +1,10 @@
+run                           lock ns  ring MHz Vctrl mean Vctrl sd phase mean phase rms rms deg pk-pk ns edges
+pexlock_tt                         37   1735.97      0.789    0.029     -0.028     0.431    3.88     1.83    49
+pexlock_ff                        854   1736.23      0.681    0.032      0.085     0.455    4.10     1.93    49
+pexlock_ss                         28   1735.68      0.643    0.036     -0.103     0.429    3.86     1.71    49
+
+lock: first reference edge after which |div - ref| < 1.5 ns stays so; settled part from 1000 ns; ring: mean over each reference cycle (target 1735.68 MHz); rms deg: phase rms in degrees of the 25 MHz reference.
+
+run pexlock_tt: tt 1.2 V 27 C, code 30, Vctrl start 0.64 V, vg start 0.276 V, reference first edge 37.0 ns, N 69 + 27997/65536
+run pexlock_ff: ff 1.23 V 20 C, code 29, Vctrl start 0.64 V, vg start 0.381 V, reference first edge 13.4 ns, N 69 + 27997/65536
+run pexlock_ss: ss 1.16 V 40 C, code 35, Vctrl start 0.64 V, vg start 0.160 V, reference first edge 27.8 ns, N 69 + 27997/65536

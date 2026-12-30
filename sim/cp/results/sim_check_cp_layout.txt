@@ -1,0 +1,8 @@
+cp: log clean
+   |UP current| at Vctrl 0.6 V                      bench      204.082   xschem      204.082 uA
+   |DN current| at Vctrl 0.6 V                      bench      204.027   xschem      204.027 uA
+   pb (DN state)                                    bench     0.773516   xschem     0.773516 V
+cppex: log clean
+   |UP current| at Vctrl 0.6 V xschem | pex         bench      204.082   xschem      204.366 uA
+   |DN current| at Vctrl 0.6 V xschem | pex         bench      204.027   xschem      204.309 uA
+   pb (DN state) xschem | pex                       bench     0.773516   xschem     0.773435 V

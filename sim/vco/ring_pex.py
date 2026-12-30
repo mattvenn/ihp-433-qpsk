@@ -18,6 +18,12 @@ interpolation; the slowdown is f_sch / f_pex at the same current.
 Run from the repo root (tools/osic-mac starts the pinned tools image with ihp-sg13g2):
     tools/osic-mac python3 sim/vco/ring_pex.py          (REPLOT=1 re-measures build/ring_pex/ without ngspice)
 Text results: sim/vco/results/ring_pex.txt; figure build/ring_pex/ring_pex.png.
+
+    tools/osic-mac python3 sim/vco/ring_pex.py --cell ring_vco
+(Claude, 2026-12-29) the same bench on the whole ring_vco sheet (ring + clock tap, ck / ck4 unloaded): "sch" = its
+xschem netlist (Cw 2 fF per node, Cc 9 fF ideal; the sheet's Cvg left out, the bench has its own 100 fF), "pex" =
+layout/pex/ring_vco.spice (magic C only, layout/gen/ring_vco.py). ss 1.14 V, tt 1.2 V, ff 1.26 V. Results:
+sim/vco/results/ring_vco_pex.txt.
 """
 import os, re, shutil, subprocess
 from collections import defaultdict
@@ -62,6 +68,7 @@ Extracted capacitance per ring node (fF), v1:
 PMOS drain junction per stage, v1: AD 1.70 pum^2, PD 10.68 um (in the device lines, not in the C above).
 """
 shutil.copy(os.path.join(REPO, ".spiceinit"), BUILD)
+
 
 SCH_RING = """.param cwire=2f
 .subckt inv in out vdd vg
@@ -134,6 +141,132 @@ def node_caps():
             c[b][a] += v
     return c
 
+
+
+if "--cell" in os.sys.argv and os.sys.argv[os.sys.argv.index("--cell") + 1] == "ring_vco":
+    BUILD = os.path.join(REPO, "build", "ring_vco_pex")
+    os.makedirs(BUILD, exist_ok=True)
+    txt = open(os.path.join(REPO, ".spiceinit")).read()
+    open(os.path.join(BUILD, ".spiceinit"), "w").write(re.sub(r"set num_threads=\d+", "set num_threads=1", txt))
+    xs = os.path.join(REPO, "build", "ring_dac", "xs")
+    os.makedirs(xs, exist_ok=True)
+    subprocess.run(["xschem", "-n", "-s", "-q", "-x", "-o", xs, "ring_vco.sch"], cwd=os.path.join(REPO, "xschem"),
+                   check=True, capture_output=True)
+    t = open(os.path.join(xs, "ring_vco.spice")).read()
+    t = re.sub(r"^\*\*\.subckt", ".subckt", t, flags=re.M)
+    t = re.sub(r"^\*\*\.ends", ".ends", t, flags=re.M)
+    t = re.sub(r"^\.end\s*$", "", t, flags=re.M)
+    t = re.sub(r"^Cvg .*$", "* Cvg left out: the bench has its own 100 fF on vg", t, flags=re.M)
+    open(os.path.join(BUILD, "ring_vco_sch.spice"), "w").write(t)
+    NETS = {"sch": os.path.join(BUILD, "ring_vco_sch.spice"), "pex": os.path.join(REPO, "layout", "pex", "ring_vco.spice")}
+    if "--before" in os.sys.argv:   # an earlier copy of the sheet as a third netlist "sch0" (e.g. before a sizing change)
+        b = os.path.abspath(os.sys.argv[os.sys.argv.index("--before") + 1])
+        subprocess.run(["xschem", "-n", "-s", "-q", "-x", "-o", BUILD, b], cwd=os.path.join(REPO, "xschem"),
+                       check=True, capture_output=True)
+        t0 = open(os.path.join(BUILD, os.path.basename(b).replace(".sch", ".spice"))).read()
+        ports = re.search(r"^\.subckt ring_vco (.*)$", t, flags=re.M).group(1)   # the sheet symbol's pin order
+        t0 = re.sub(r"^\*\*\.subckt .*$", ".subckt ring_vco0 " + ports, t0, flags=re.M)
+        t0 = re.sub(r"^\*\*\.ends", ".ends", t0, flags=re.M)
+        t0 = re.sub(r"^\.end\s*$", "", t0, flags=re.M)
+        t0 = re.sub(r"^Cvg .*$", "* Cvg left out", t0, flags=re.M)
+        open(os.path.join(BUILD, "ring_vco_sch0.spice"), "w").write(t0)
+        NETS = {"sch0": os.path.join(BUILD, "ring_vco_sch0.spice"), **NETS}
+    CORN = [("ss", 1.14), ("ss_", 1.16), ("tt", 1.2), ("ff", 1.26)]   # "ss_": ss at 1.16 V (model corner = first 2 letters)
+    MAXP = int(os.environ.get("MAXPAR", 2))
+
+    def deck2(var, corner, vdd):
+        d = f"""* ring_vco {var}, ideal current feed, {corner[:2]}, {vdd} V, 27C
+.lib cornerMOSlv.lib mos_{corner[:2]}
+.lib cornerRES.lib res_typ
+.temp 27
+.include {NETS[var]}
+Vdd vdd 0 {vdd}
+Itail vg 0 300u
+Cvg vg 0 {CVG}
+Xring vg ck ck4 vdd 0 ring_vco{'0' if var == 'sch0' else ''}
+.ic v(xring.n1)=0 v(xring.n2)={vdd} v(xring.n3)=0 v(xring.n4)={vdd} v(xring.n5)=0 v(vg)=0.2
+.control
+save v(xring.n1) v(vg) v(ck) v(ck4)
+"""
+        for k, i in enumerate(CURR):
+            d += f"alter Itail dc={i:.4e}\ntran 2p {TS} uic\nwrdata {var}_{corner}_{k}.dat v(xring.n1) v(vg) v(ck) v(ck4)\ndestroy all\n"
+        return d + ".endc\n.end\n"
+    names = [(v, c, vdd) for c, vdd in CORN for v in NETS]
+    if not os.environ.get("REPLOT"):
+        from concurrent.futures import ThreadPoolExecutor
+
+        def one(a):
+            v, c, vdd = a
+            open(os.path.join(BUILD, f"{v}_{c}.spice"), "w").write(deck2(v, c, vdd))
+            p = subprocess.run(["/foss/tools/bin/ngspice", "-b", f"{v}_{c}.spice"], cwd=BUILD, capture_output=True,
+                               text=True)
+            open(os.path.join(BUILD, f"{v}_{c}.log"), "w").write(p.stdout + p.stderr)
+        with ThreadPoolExecutor(MAXP) as ex:
+            list(ex.map(one, names))
+    def edges(fname, vdd):
+        """ck and ck4 over the last 10 ck periods: 10-90 % rise and fall (ps), duty at vdd / 2 (%)."""
+        a = np.loadtxt(fname)
+        t, out = a[:, 0], []
+        for col in (5, 7):
+            y = a[:, col]
+            cr = lambda lv, up: (lambda k: t[k] + (lv - y[k]) / (y[k + 1] - y[k]) * (t[k + 1] - t[k]))(
+                np.where((y[:-1] < lv) & (y[1:] >= lv))[0] if up else np.where((y[:-1] > lv) & (y[1:] <= lv))[0])
+            u50, d50 = cr(vdd / 2, True), cr(vdd / 2, False)
+            u50 = u50[u50 > TS / 2]
+            if len(u50) < 11 or y[t > TS / 2].max() - y[t > TS / 2].min() < 0.8 * vdd:   # no full-swing clock
+                out += [np.nan, np.nan, np.nan]
+                continue
+            t0, t1 = u50[-11], u50[-1]
+            d = d50[(d50 > t0) & (d50 < t1)]
+            duty = sum(min(x for x in d if x > u) - u for u in u50[-11:-1]) / (t1 - t0)
+            pick = lambda arr: arr[(arr > t0) & (arr <= t1 + 1e-12)]
+            nxt = lambda a0, b0: np.array([b0[b0 > x].min() - x for x in a0 if (b0 > x).any()])   # a0 -> next b0
+            rise = nxt(pick(cr(0.1 * vdd, True)), cr(0.9 * vdd, True))
+            fall = nxt(pick(cr(0.9 * vdd, False)), cr(0.1 * vdd, False))
+            out += [np.mean(rise) * 1e12, np.mean(fall) * 1e12, 100 * duty]
+        return out
+    res2, ckm = {}, {}
+    for v, c, vdd in names:
+        log = open(os.path.join(BUILD, f"{v}_{c}.log")).read()
+        for bad in ("rror", "singular", "Transient op started", "too small"):
+            if bad in log:
+                raise SystemExit(f"{v}_{c}: '{bad}' in the ngspice log")
+        res2[(v, c)] = np.array([measure(os.path.join(BUILD, f"{v}_{c}_{k}.dat")) for k in range(len(CURR))])
+        ckm[(v, c)] = np.array([edges(os.path.join(BUILD, f"{v}_{c}_{k}.dat"), vdd) for k in range(len(CURR))])
+    L = ["ring_vco (ring + clock tap, ck / ck4 unloaded): xschem netlist (sch) against the layout extraction (pex, "
+         "layout/pex/ring_vco.spice, magic C only)",
+         f"Ideal current feed on vg, 100 fF on vg, 27 C; feed {CURR[0]*1e6:.0f}-{CURR[-1]*1e6:.0f} uA. "
+         "Logs clean (no error, singular, transient op, timestep too small).",
+         f"At {TARGET/1e9:.2f} GHz:", f"{'corner':>10} {'netlist':>8} {'I uA':>7} {'vg V':>7} {'MHz/uA':>7}"]
+    at2 = {}
+    if "sch0" in NETS:
+        L.insert(2, f"sch0 = the sheet copy {os.path.relpath(b, REPO)} (before the change being checked).")
+    for c, vdd in CORN:
+        for v in NETS:
+            f, vgv = res2[(v, c)][:, 0], res2[(v, c)][:, 1]
+            i_t, vg_t = np.interp(TARGET, f, CURR), np.interp(TARGET, f, vgv)
+            slope = np.interp(TARGET, f[1:], np.diff(f) / np.diff(CURR)) / 1e12
+            at2[(v, c)] = (i_t, vg_t)
+            edge = "" if f[0] < TARGET < f[-1] else "   OUT OF SWEEP (clamped)"
+            L.append(f"{c + ' ' + str(vdd) + ' V':>10} {v:>8} {i_t*1e6:7.1f} {vg_t:7.3f} {slope:7.2f}{edge}")
+    L.append(f"ck and ck4 at {TARGET/1e9:.2f} GHz (unloaded; rise / fall 10-90 % of VDD, duty at VDD / 2):")
+    L.append(f"{'corner':>10} {'netlist':>8} {'ck r ps':>8} {'ck f ps':>8} {'ck duty':>8} {'ck4 r':>7} {'ck4 f':>7} {'ck4 dty':>8}")
+    for c, vdd in CORN:
+        for v in NETS:
+            e = [np.interp(at2[(v, c)][0], CURR, ckm[(v, c)][:, j]) for j in range(6)]
+            L.append(f"{c + ' ' + str(vdd) + ' V':>10} {v:>8} {e[0]:8.1f} {e[1]:8.1f} {e[2]:7.2f}% {e[3]:7.1f} {e[4]:7.1f} {e[5]:7.2f}%")
+    L.append("  (nan: no full-swing clock, less than 80 % of VDD peak to peak, at a sweep point next to the target)")
+    L.append("Slowdown at equal current (f_sch / f_pex) at the schematic's 1.74 GHz current:")
+    for c, vdd in CORN:
+        i_s = at2[("sch", c)][0]
+        fs = lambda i, v: np.interp(i, CURR, res2[(v, c)][:, 0])
+        L.append(f"  {c}: at {i_s*1e6:.0f} uA {fs(i_s, 'sch')/1e9:.3f} / {fs(i_s, 'pex')/1e9:.3f} GHz = "
+                 f"{fs(i_s, 'sch')/fs(i_s, 'pex'):.4f}; extra current {(at2[('pex', c)][0]-i_s)*1e6:+.1f} uA, "
+                 f"vg change {(at2[('pex', c)][1]-at2[('sch', c)][1])*1e3:+.1f} mV")
+    txt = "\n".join(L) + "\n"
+    print(txt)
+    open(os.path.join(REPO, "sim", "vco", "results", "ring_vco_pex.txt"), "w").write(txt)
+    raise SystemExit(0)
 
 jobs = {}
 for corner, vdd in ([] if os.environ.get("REPLOT") else CORNERS):

@@ -6,6 +6,10 @@
 27 C, 1.2 V, res_typ.
 
     tools/osic-mac python3 sim/fine/fine_leg_full.py [rppd length um] > sim/fine/results/fine_leg_full.txt
+    tools/osic-mac python3 sim/fine/fine_leg_full.py 14 --block sch    # the xschem sheet fine_leg
+    tools/osic-mac python3 sim/fine/fine_leg_full.py 14 --block pex    # its layout extraction, layout/pex/fine_leg.spice
+(--block added 2026-12-29 for the layout, Claude: the same stimulus on the block subcircuit; build/fine_leg_full_<block>/,
+and the figure is only written for the default bench run.)
 """
 import os
 import re
@@ -23,7 +27,21 @@ txt = open(os.path.join(REPO, ".spiceinit")).read()
 open(os.path.join(B, ".spiceinit"), "w").write(re.sub(r"set num_threads=\d+", "set num_threads=1", txt))
 KRING = 6.5
 import sys
-RL = float(sys.argv[1]) if len(sys.argv) > 1 else 14.0   # rppd length (um), 0.5 um wide; 18.5 gave 13 MHz at ss, vg 0.15 V
+BLOCK = sys.argv[sys.argv.index("--block") + 1] if "--block" in sys.argv else "bench"
+ARGS = [a for i, a in enumerate(sys.argv[1:], 1) if a != "--block" and sys.argv[i - 1] != "--block"]
+RL = float(ARGS[0]) if ARGS else 14.0   # rppd length (um), 0.5 um wide; 18.5 gave 13 MHz at ss, vg 0.15 V
+if BLOCK != "bench":
+    B = B + "_" + BLOCK
+    os.makedirs(B, exist_ok=True)
+    open(os.path.join(B, ".spiceinit"), "w").write(re.sub(r"set num_threads=\d+", "set num_threads=1", txt))
+    if BLOCK == "sch":
+        SRC = open(os.path.join(REPO, "build/xschem/fine_leg.spice")).read()
+        SRC = re.sub(r"^\*\*\.subckt", ".subckt", SRC, flags=re.M)
+        SRC = re.sub(r"^\*\*\.ends", ".ends", SRC, flags=re.M)
+        SRC = re.sub(r"^\.end\s*$", "", SRC, flags=re.M)
+    else:
+        SRC = open(os.path.join(REPO, "layout/pex/fine_leg.spice")).read()
+    # node names inside the block: d -> fd, s -> fs, m -> fm
 CORNERS, VGS_ = ["tt", "ss", "ff"], [0.15, 0.28]
 
 
@@ -33,14 +51,20 @@ def leg(c, vg, vc=0.7):
 .temp 27
 Vdd vdd 0 1.2
 Vc vc 0 {vc} ac 1
-XM1  d vc s 0 sg13_lv_nmos w=2u l=0.5u ng=1
+{devices()}Vvg o 0 {vg}
+"""
+
+
+def devices():
+    if BLOCK == "bench":
+        return f"""XM1  d vc s 0 sg13_lv_nmos w=2u l=0.5u ng=1
 XR   s 0 0 rppd w=0.5e-6 l={RL}e-6
 XMPD d d vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1 m=10
 XMPC m d vdd vdd sg13_lv_pmos w=2u l=0.5u ng=1 m=1
 XMND m m 0 0 sg13_lv_nmos w=2u l=0.5u ng=1
 XMNO o m 0 0 sg13_lv_nmos w=2u l=0.5u ng=1
-Vvg o 0 {vg}
 """
+    return SRC + "\nXf vc o vdd 0 fine_leg\n"
 
 
 def ngspice(name, deck):
@@ -50,15 +74,16 @@ def ngspice(name, deck):
         print(f"WARNING {name}: singular")
 
 
+PR = "v(d) v(s) v(m)" if BLOCK == "bench" else "v(xf.fd) v(xf.fs) v(xf.fm)"
 res = {}
 for c in CORNERS:
     for vg in VGS_:
         n = f"dc_{c}_{vg}"
-        ngspice(n, f"* {n}\n{leg(c, vg)}.control\ndc Vc 0.3 1.2 0.002\nwrdata {n}.dat i(Vvg) v(d) v(s) v(m)\n.endc\n.end\n")
+        ngspice(n, f"* {n}\n{leg(c, vg)}.control\ndc Vc 0.3 1.2 0.002\nwrdata {n}.dat i(Vvg) {PR}\n.endc\n.end\n")
         a = np.loadtxt(os.path.join(B, n + ".dat"))
         res[(c, vg)] = (a[:, 0], -a[:, 1], a[:, 3], a[:, 5], a[:, 7])
 
-print(f"Fine leg, complete: M1 2/0.5 + rppd 0.5 x {RL:g} um; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.")
+print(f"[netlist: {BLOCK}] Fine leg, complete: M1 2/0.5 + rppd 0.5 x {RL:g} um; PMOS 10 : 1 (2/0.5 fingers); NMOS 1 : 1 (2/0.5) into vg.")
 print("Window: 0.4 V of Vctrl centred where I_out = 2 uA. 27 C, 1.2 V.\n")
 print(f"{'corner':>6} {'vg V':>5} {'Vctrl window V':>15} {'I_out uA':>11} {'Kvco MHz/V':>14} {'mid':>5} "
       f"{'range MHz':>9} {'M1 VDS top':>10}")
@@ -82,7 +107,8 @@ ax.grid(True, alpha=0.3)
 ax.legend(fontsize=8, ncol=2)
 ax.set_title(f"Fine leg, complete (M1 + rppd 0.5 × {RL:g} µm, PMOS 10:1, NMOS 1:1 into vg)")
 fig.tight_layout()
-fig.savefig(os.path.join(REPO, "docs", "img", "fine_leg_full.png"), dpi=150)
+if BLOCK == "bench":
+    fig.savefig(os.path.join(REPO, "docs", "img", "fine_leg_full.png"), dpi=150)
 
 # AC: tt, vg 0.28 V, Vctrl at the middle of the window
 vc, io = res[("tt", 0.28)][0], res[("tt", 0.28)][1]

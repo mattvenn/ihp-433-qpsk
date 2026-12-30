@@ -1,0 +1,24 @@
+Replica-loop gain on the extracted charge pump (osc_check.py --pex): Cc_r ideal 20 pF against an NMOS capacitor, gate on pb, S/D on cz_r, body 0, W 5 um L 2 um m 480 (4 800 um2; sized for 20 pF at ss: Matt, 2026-12-30). Claude.
+    tools/osic-mac python3 sim/cp/osc_check.py --pex --corner ss --vdd 1.16 --vctrl 0.65 --temp 40 --ccr-mos 5,2,480
+
+== tt 1.2 V Vctrl 0.6 (27 C)
+ideal 20p: replica loop: A0 78.2 dB, f_u 7.9 MHz, PM 75.2 deg
+== ss 1.16 V Vctrl 0.65 (40 C)
+ideal 20p: replica loop: A0 84.4 dB, f_u 11.9 MHz, PM 47.5 deg
+== ss 1.16 V Vctrl 0.93 (40 C)
+ideal 20p: replica loop: A0 74.8 dB, f_u 5.6 MHz, PM 79.3 deg
+== ss 1.16 V Vctrl 0.34 (40 C)
+ideal 20p: replica loop: A0 71.6 dB, f_u 4.0 MHz, PM 87.1 deg
+== ff 1.23 V Vctrl 0.34 (20 C)
+ideal 20p: replica loop: A0 72.7 dB, f_u 4.5 MHz, PM 88.6 deg
+== ff 1.23 V Vctrl 0.65 (20 C)
+ideal 20p: replica loop: A0 77.0 dB, f_u 7.1 MHz, PM 78.2 deg
+== ff 1.23 V Vctrl 0.93 (20 C)
+ideal 20p: replica loop: A0 79.0 dB, f_u 8.4 MHz, PM 71.2 deg
+tt 1.2 V Vctrl 0.6: NMOS 5x2 m480: replica loop: A0 72.9 dB, f_u 5.3 MHz, PM 91.4 deg
+ss 1.16 V Vctrl 0.65: NMOS 5x2 m480: replica loop: A0 79.8 dB, f_u 10.0 MHz, PM 58.5 deg
+ss 1.16 V Vctrl 0.93: NMOS 5x2 m480: replica loop: A0 70.4 dB, f_u 3.5 MHz, PM 90.5 deg
+ss 1.16 V Vctrl 0.34: NMOS 5x2 m480: replica loop: A0 66.7 dB, f_u 2.4 MHz, PM 94.7 deg
+ff 1.23 V Vctrl 0.34: NMOS 5x2 m480: replica loop: A0 65.2 dB, f_u 2.4 MHz, PM 98.8 deg
+ff 1.23 V Vctrl 0.65: NMOS 5x2 m480: replica loop: A0 70.1 dB, f_u 4.2 MHz, PM 95.6 deg
+ff 1.23 V Vctrl 0.93: NMOS 5x2 m480: replica loop: A0 72.3 dB, f_u 5.6 MHz, PM 90.3 deg

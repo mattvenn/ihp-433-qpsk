@@ -12,7 +12,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cplib import build_dir, run, LIBS, cpnet, bufnet, P, B   # noqa: E402
+from cplib import build_dir, run, LIBS, cpnet, bufnet, pexnet, P, B   # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--p", default="", help="charge-pump overrides")
@@ -26,7 +26,15 @@ ap.add_argument("--temp", type=float, default=27)
 ap.add_argument("--no-gate-load", action="store_true",
                 help="old loop break: MI2's gate load left off rep (results before 2026-12-23)")
 ap.add_argument("--tag", default="", help="own build directory (parallel runs)")
+ap.add_argument("--bufreal", action="store_true", help="loop-gain decks with the real dummy buffer (not Edum)")
+ap.add_argument("--pexfile", default="", help="--pex with this extracted netlist (what-if copies)")
+ap.add_argument("--ccr-mos", default="", help="with --pex: Cc_r as an NMOS capacitor, gate on pb, S/D on cz_r, body 0: "
+                "'W,L,m' in um (Matt, 2026-12-30)")
+ap.add_argument("--pex", action="store_true", help="loop gain of the extracted layout (real buffer inside; implies "
+                "--only-ac, Middlebrook break at MI2_r's gates as the schematic deck)")
 A = ap.parse_args()
+if A.pex:
+    A.only_ac, A.bufreal = True, True
 kv = lambda s: {k: float(v) for k, v in (x.split("=") for x in s.split(",") if x)}
 PO, RO, BO = kv(A.p), kv(A.rep), kv(A.buf)
 PO["repamp"] = dict(P["repamp"], **RO)
@@ -86,11 +94,17 @@ wrdata repac.dat mag(t) ph(t)
 .end
 """))
 else:
-    net = cpnet(dict(PO), replica="real").replace("XMI2_r o1_r rep ", "XMI2_r o1_r xg ")
+    if A.pex:
+        net = pexnet(path=A.pexfile or None, break_mi2=True, cc_r=(lambda w, l, m: f"XCcr cz_r pb cz_r 0 sg13_lv_nmos w={w}u l={l}u ng=1 m={int(m)}")(*A.ccr_mos.split(","))
+                     if A.ccr_mos else P["repamp"]["cc"] if "cc" not in RO else RO["cc"]).replace(
+            " xg charge_pump", " xg rep charge_pump").replace(".subckt charge_pump ", ".subckt charge_pump_b ", 1)
+        net = net.replace(" xg\n", " xg rep\n", 1).replace(" charge_pump\n", " charge_pump_b\n")
+    else:
+        net = cpnet(dict(PO), replica="real").replace("XMI2_r o1_r rep ", "XMI2_r o1_r xg ")
     assert " xg " in net
     for run_, vac, iac in (("V", 1, 0), ("I", 0, 1)):
         decks.append((f"rep{run_}", f"""* replica loop gain, Middlebrook {run_} injection
-{HEAD}Edum dummy 0 vctrl 0 1
+{HEAD}{bufnet(BO) if A.bufreal and not A.pex else "" if A.pex else "Edum dummy 0 vctrl 0 1"}
 Vup up 0 0
 Vupb upb 0 {v}
 Vdn dn 0 0

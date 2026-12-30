@@ -27,10 +27,13 @@ cell `charge_pump`. The PFD is in `layout/pfd_notes.md`, the two together in `la
 - `sim/cp/cplib.py`: replica Cc 10 → 20 pF (Matt's 2026-12-23 choice; the file still held 10 pF).
 
 ## Layout choices for Matt to review
-- **Cc_r (20 pF) is not laid out**: ports cz_r and pb for a capacitor outside the cell. Why: a MOS capacitor across
-  cz_r (about 0.45 V) and pb (about 0.77 V) has 0.3 V across it, in depletion: an NMOS gives about 1 % of its full
-  value, a PMOS 20-33 % (`build/cp_layout/cv*.py`). A metal-finger capacitor would need about 8 600 µm². Two MOS
-  capacitors in series to a biased middle node would work but is a topology change. **Your call.**
+- **Cc_r (20 pF) is not laid out**: ports cz_r and pb for a capacitor outside the cell. **Correction (Claude,
+  2026-12-30):** the C-V check behind the earlier "NMOS about 1 %, PMOS 20-33 %" had the MOS pins in the wrong order
+  (d g s b). Redone: an NMOS with its gate on pb (0.69 / 0.78 / 0.85 V at ss / tt / ff), S/D on cz_r and body at 0
+  gives 4.2 / 8.9 / 10.8 fF/um2 (12.7 full); a PMOS with gate on pb and well on cz_r a flat 2.85. **Matt (2026-12-30):
+  NMOS, gate on pb, sized for 20 pF at ss: W 5 um L 2 um m 480 (4 800 um2; about 51 pF at ff).** Replica loop on the
+  extraction with it: PM 58.5 deg / f_u 10.0 MHz at ss Vctrl 0.65 (ideal 20 pF: 47.5 deg / 11.9 MHz), at least 90 deg
+  elsewhere, f_u 2.4-10 MHz (`sim/cp/results/osc_check_ccr_nmos.txt`). To lay out.
 - The ideal current sources stay outside: ports nb (178 µA in), tb / tb_r (40 / 2 µA out), sb / sb_r (50 / 200 µA in).
 - Core column (bottom to top): two NMOS source rows (D MNS MNS MNSr MNS MNS D, then MNR), the NMOS switch row
   (D UD U UD U R U UD U UD D), the PMOS switch row (same), two PMOS source rows (D MPS MPS MPSr MPS MPS D). Each

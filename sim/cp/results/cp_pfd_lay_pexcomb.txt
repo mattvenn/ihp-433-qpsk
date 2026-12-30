@@ -1,0 +1,25 @@
+WARNING ss_0.36_+0: convergence problem
+WARNING ss_0.60_+0: convergence problem
+FAILED ss_0.36_+0 zero-size array to reduction operation maximum which has no identity
+FAILED ss_0.60_+0 zero-size array to reduction operation maximum which has no identity
+latch PFD + charge pump: nov drivers {'wn_up': 2.0, 'wp_up': 3.0, 'wn_dn': 2.0, 'wp_dn': 3.0, 'tgn': 0.74, 'tgp': 1.12, 'n1': 2.0, 'p1': 4.0, 'lnu': 7.0, 'lpu': 15.0, 'lnd': 7.0, 'lpd': 15.0, 'ndel': 2}, latch PFD, 5 inverters in the set pulse, 2 in the reset delay; VAPWR = 3.3 V x VDD / 1.2 V
+t_up / t_dn: how long each flop's Q is high (dt = 0: the reset time). cross: voltage where each pair of switch
+gates cross, on the 1st and 2nd edge of the pulse. x / y jump: how far the source drains move (a gap's symptom)
+skew on / off: MPU's gate (upb) edge minus MNU's gate (dn) edge, at V/2, turning on / off (+: UP later)
+
+corner   VDD   T Vctrl  dt ps     Q fC  t_up ps  t_dn ps  cross up/upb V  cross dn/dnb V x jump mV y jump mV Rb lo ps  set u/d ps  fight skew on/off ps
+    tt  1.20  27  0.36      0     0.77      505      501       0.00/0.00       1.14/1.18        13        18      326   149/149      0.0  -52.4/-3.6  
+    tt  1.20  27  0.60      0     0.68      504      500       0.01/0.00       1.15/1.19        15        32      326   151/151      0.0  -51.8/-1.5  
+    tt  1.20  27  0.84      0    -2.99      503      501       0.01/0.00       1.15/1.18        22        29      326   149/149      0.0  -51.3/0.6   
+    ss  1.20  27  0.84      0    -2.61      616      616       0.01/0.00       1.15/1.19        22        28      404   189/189      0.0  -73.6/-2.2  
+    ff  1.20  27  0.36      0     0.70      409      407       0.01/0.00       1.15/1.18        13        18      263   120/120      0.0  -31.5/-2.6  
+    ff  1.20  27  0.60      0    -0.20      408      408       0.01/0.00       1.16/1.17        19        32      263   119/119      0.0  -31.0/-0.4  
+    ff  1.20  27  0.84      0    -2.85      408      406       0.01/0.00       1.16/1.18        23        29      262   119/119      0.0  -30.5/1.7   
+
+Bounding conditions at dt = 0 (corner, VDD, T, Vctrl)
+           most negative Q:    -2.99 fC at tt 1.20 V 27 C, Vctrl 0.84
+           most positive Q:     0.77 fC at tt 1.20 V 27 C, Vctrl 0.36
+          longest UP pulse:   616.12 ps at ss 1.20 V 27 C, Vctrl 0.84
+         shortest UP pulse:   407.81 ps at ff 1.20 V 27 C, Vctrl 0.60
+   highest up/upb crossing:     0.01 V at ff 1.20 V 27 C, Vctrl 0.84
+    lowest dn/dnb crossing:     1.14 V at tt 1.20 V 27 C, Vctrl 0.36

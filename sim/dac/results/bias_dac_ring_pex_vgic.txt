@@ -1,0 +1,14 @@
+Bias B (13 PTAT + c CTAT fingers, inline) + coarse DAC + ring, code 37, 1.2 V, resistors typical
+bench = this file's inline DAC + ring (bit gates on vb, no filters, no tap); xschem = the coarse_dac + ring_vco sheets; pex = layout/pex/ring_dac.spice (magic C only)
+vg held during the op at ss 0.137 V, tt 0.215 V, ff 0.299 V (xschem / pex only): the transient starts with vg at its running value
+  c corner netlist   f20 MHz   f40 MHz  20-40 C MHz  vg20 V   vbbf: op -> end of tran (mV)
+ 12     ss   bench    1939.6    1942.8        +3.22   0.170                               
+ 12     ss  xschem    1853.4    1850.3        -3.11   0.179               355.25 -> 355.88
+ 12     ss     pex    1842.2    1840.2        -2.01   0.180               355.24 -> 355.94
+ 12     tt   bench    1969.9    1971.1        +1.12   0.247                               
+ 12     tt  xschem    1866.3    1862.3        -3.97   0.258               305.08 -> 305.63
+ 12     tt     pex    1852.5    1849.6        -2.87   0.259               305.08 -> 305.64
+ 12     ff   bench    1998.4    1993.6        -4.78   0.327                               
+ 12     ff  xschem    1860.4    1851.1        -9.22   0.341               256.01 -> 256.51
+ 12     ff     pex    1845.1    1837.1        -8.04   0.342               256.00 -> 256.52
+ngspice logs: clean

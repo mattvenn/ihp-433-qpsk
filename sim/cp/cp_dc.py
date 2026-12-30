@@ -17,17 +17,23 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cplib import build_dir, run, LIBS, cpnet, bufnet, RESULTS   # noqa: E402
+from cplib import build_dir, run, LIBS, cpnet, bufnet, pexnet, RESULTS   # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--replica", default="none", choices=("none", "ideal", "real"))
 ap.add_argument("--buffer", default="ideal", choices=("ideal", "real"))
+ap.add_argument("--pex", action="store_true", help="the extracted layout (layout/pex/charge_pump.spice, real replica and "
+                "buffer inside) in place of the schematic devices")
+ap.add_argument("--corners", default="tt,ss,ff,sf,fs")
 A = ap.parse_args()
-TAG = ("" if A.replica == "none" else f"_rep{A.replica}") + ("" if A.buffer == "ideal" else "_bufreal")
+if A.pex:
+    A.replica, A.buffer = "real", "real"
+TAG = ("" if A.replica == "none" else f"_rep{A.replica}") + ("" if A.buffer == "ideal" else "_bufreal") + \
+      ("_pex" if A.pex else "")
 VAP = {1.14: 3.135, 1.2: 3.3, 1.26: 3.465}
 b = build_dir("cp_dc" + TAG)
 decks = []
-CORNERS, VDDS = ("tt", "ss", "ff", "sf", "fs"), (1.14, 1.2, 1.26)
+CORNERS, VDDS = tuple(A.corners.split(",")), (1.14, 1.2, 1.26)
 for c in CORNERS:
     for v in VDDS:
         decks.append((f"{c}_{v}", f"""* cp dc
@@ -35,12 +41,12 @@ for c in CORNERS:
 Vdd vdd 0 {v}
 Vap vapwr 0 {VAP[v]}
 Vc vctrl 0 0.6
-{"Edum dummy 0 vctrl 0 1" if A.buffer == "ideal" else bufnet()}
+{"" if A.pex else "Edum dummy 0 vctrl 0 1" if A.buffer == "ideal" else bufnet()}
 Vup up 0 0
 Vupb upb 0 {v}
 Vdn dn 0 0
 Vdnb dnb 0 {v}
-{cpnet(replica=None if A.replica == 'none' else A.replica)}.nodeset v(pb)={v-0.5}
+{pexnet() if A.pex else cpnet(replica=None if A.replica == 'none' else A.replica)}.nodeset v(pb)={v-0.5}
 .control
 alter Vup dc={v}
 alter Vupb dc=0
@@ -57,7 +63,7 @@ wrdata {c}_{v}_dn.dat i(Vc)
 """))
 run(b, decks)
 out = {}
-print(f"Charge pump, current steering, replica {A.replica}, buffer {A.buffer}, 27 C. I in uA; mismatch = (I_up - I_dn) / mean")
+print(f"Charge pump, current steering, replica {A.replica}, buffer {A.buffer}{', EXTRACTED LAYOUT' if A.pex else ''}, 27 C. I in uA; mismatch = (I_up - I_dn) / mean")
 print(f"{'corner':>6} {'VDD':>5} | " + " | ".join(f"Vctrl {x:.2f}: I_up  I_dn  mism" for x in (0.34, 0.6, 0.93)))
 worst = 0
 for c in CORNERS:

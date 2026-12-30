@@ -1,0 +1,10 @@
+Clock-tap sizing sweep on the extracted ring_vco (Claude, 2026-12-29, for Matt's "sweep all of them and decide").
+stage final; netlist layout/pex/ring_vco.spice; base = drawn tap {'b1': 1.0, 'b2': 1.0, 'r2': 2.0, 'cc': 9.0, 'rfb': 1.0, 'b4b': 1.0, 'par': 1.0}; df = ring frequency change at the corner's base current against the drawn tap; I = current for 1.74 GHz; dI = its change; Itap = the tap's supply current
+
+corner   b1   b2   r2   cc  rfb  b4b  par |  ck pp  /2  rise  fall   duty | ck4 pp  /4  rise  fall   duty |  df MHz    I uA  dI uA Itap uA
+ ss114    1    1    2    9    1    1  1.5 |  1.260 yes  83.9  71.5  46.12 |  1.206 yes 135.2 113.4  46.23 |    -1.8   231.7   +0.3  1055.8
+ ss116    1    1    2    9    1    1  1.5 |  1.255 yes  80.1  69.6  46.91 |  1.220 yes 128.7 110.0  47.22 |    -1.6   232.2   +0.3  1084.6
+ ss114    1    1    2    9    1    1    1 |  1.257 yes  81.6  71.3  47.54 |  1.213 yes 131.8 112.8  47.78 |    +0.0   231.4   +0.0  1065.9
+ ss116    1    1    2    9    1    1    1 |  1.253 yes  78.8  69.1  47.91 |  1.220 yes 127.0 109.3  48.24 |    +0.0   231.9   +0.0  1089.5
+ tt120    1    1    2    9    1    1    1 |  1.280 yes  61.9  53.6  48.68 |  1.257 yes 101.2  87.8  48.97 |    +0.0   219.0   +0.0  1184.4
+ ff126    1    1    2    9    1    1    1 |  1.322 yes  48.7  47.4  49.18 |  1.312 yes  77.8  73.1  49.47 |    +0.0   205.0   +0.0  1318.8
