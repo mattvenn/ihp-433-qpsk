@@ -19,3 +19,4 @@ and a pass criterion. Results go to `sim/<block>/results/` and a line in `docs/v
 | 5 | Phase interpolator tail currents: MC of the subthreshold weights (10 mV of Vth gives about 40 %) | TX spectrum and error vector magnitude | no | TX design |
 | 6 | Full PLL lock transient, transistor level, tt and the worst corner | system check | no | all PLL blocks |
 | 7 | Optional: kpex field-solver (FasterCap) extraction of the ring, against magic and kpex 2.5D | settles the last 1-2 % of gate-fringe double count | no | none |
+| 8 | RX I/Q matching in both IF gain modes (IF amplifier on and bypassed; Matt, 2027-01-01): gain and phase I vs Q, antenna to limiter input, extracted, corners and Monte Carlo; image rejection in each mode | the bypass switches and the amplifier are separate paths per arm, and image rejection (about 24 dB target) depends on I and Q matching | no | RX chain schematic and layout |

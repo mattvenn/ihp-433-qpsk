@@ -1,0 +1,8 @@
+lv devices, W 40 um (10 fingers), L 1.0 um, 50 uA, |VDS| 0.5 V, tt 27 C: input-referred noise
+
+  dev        1k       10k       50k      100k    10000k   corner
+ nmos      71.4      23.0      11.0       8.4       4.5      251 kHz
+ pmos     130.0      41.7      19.9      15.1       7.7      282 kHz
+
+nV/rtHz at each frequency; the corner is where the noise falls to sqrt(2) x its 10 MHz (thermal) value.
+Includes the 5 kohm load's noise referred to the input (small).

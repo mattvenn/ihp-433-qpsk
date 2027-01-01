@@ -1,0 +1,43 @@
+# Formal checks of the OQPSK modulator (verilog/rtl/tx_mod.v). Written by Claude (2027-01-01; runtime settings rsh /
+# half the same day, at Matt's request).
+# rst_n, en, din, rsh, half, nint and frac are free inputs at every cycle (reset in the first cycle only): the settings
+# may change at any time, mid-burst included, and the capture must make that harmless.
+# prove: k-induction. Every step's additions sum to exactly +-2^16 (a_step); the phase lands on the quadrant of the
+#   current (I, Q) bits whenever no ramp is in flight (a_land); each ramp has finished by the next boundary (a_fit);
+#   idle / pass-through / range / bclk.
+# proc -norom: the table stays logic (as a ROM its words would be free state in the induction step).
+# Mutants must FAIL, bounded runs (bmc) with the induction helpers left out (TX_NOHELP), so the failing assertion is a
+# real property (the solver picks the settings):
+#   mut_table (one table entry + 1), mut_dir (I steps rotate the wrong way), mut_stop (en cuts a ramp),
+#   mut_clamp (half not clamped to the ramp length + 2), mut_live (rsh used live, not held through the burst).
+#   cd verilog/formal && sby -f tx_mod.sby
+[tasks]
+prove
+mut_table mut
+mut_dir mut
+mut_stop mut
+mut_clamp mut
+mut_live mut
+
+[options]
+prove: mode prove
+prove: depth 4
+mut: mode bmc
+mut: depth 112
+
+[engines]
+smtbmc yices
+
+[script]
+prove:     read -formal tx_mod.v
+mut_table: read -formal -DTX_NOHELP -DMUTANT_TABLE tx_mod.v
+mut_dir:   read -formal -DTX_NOHELP -DMUTANT_DIR tx_mod.v
+mut_stop:  read -formal -DTX_NOHELP -DMUTANT_STOP tx_mod.v
+mut_clamp: read -formal -DTX_NOHELP -DMUTANT_CLAMP tx_mod.v
+mut_live:  read -formal -DTX_NOHELP -DMUTANT_LIVE tx_mod.v
+hierarchy -top tx_mod
+proc -norom
+prep -top tx_mod
+
+[files]
+../rtl/tx_mod.v

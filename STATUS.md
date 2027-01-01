@@ -3,7 +3,63 @@
 Pick up from here. The decisions are in `CLAUDE.md`, the simulation write-up in `docs/vco_results.md`, every check
 with its run command in `docs/verification.md`.
 
-## Latest (2026-12-30)
+## Latest (2027-01-01): whole-radio plan and area
+- **Aim: the whole radio in 10 tiles (5×2, about 330k µm²)**, 10 tiles reserved on IHP 27a (Matt). Track area per block:
+  PLL 84k (laid out), digital 54k at 80 % use, regulator 7k, TX 18-33k (level shifter, driver, VAPWR decap, TX digital),
+  RX about 55-66k (the active-RC complex filter with MOM caps alone about 42-48k), decap 13-34k, +15-25 % wiring:
+  **about 250-358k µm², 76-108 %** (rough estimates except the PLL; updated 2027-01-01 after the filter choice).
+- **TX (Matt):** offset QPSK by ±1-count phase steps through the fractional-N divider, raised-cosine ramps from an
+  on-chip table; the ÷4 + phase interpolator only if the full layout leaves room. Details in `CLAUDE.md`.
+- **RX (Matt):** LNA → mixer → IF amplifier with one SPI gain step (about 50 dB before the filter) → 3-pole complex
+  filter (±35 kHz, about 24 dB image rejection, resistors trimmed 2 bits against an RP2350 tone) → limiters with
+  hysteresis → RP2350 PIO edge timing; blocking accepted. The ADC receiver is the fallback. Details in `CLAUDE.md`.
+- **TX digital at RTL (a Claude subagent):** `verilog/rtl/tx_mod.v` + `model/tx_oqpsk.py` + cocotb (`verilog/test_tx`) +
+  formal (`verilog/formal/tx_mod.sby`), not integrated. Runtime ramp 4 / 8 / 16 µs (reset 8) and 12-bit half symbol
+  (reset 500): synth 8.5k µm² (about 12k hardened) against 5.7k for a fixed 8 µs. **Left open (Matt): runtime or fixed;**
+  register placement (options in `sim/tx/results/tx_mod_summary.md`), data interface and pins, clock gate, phase across
+  bursts, differential encoding, a closed-loop ramp check at the corners. 50 k symbols/s needs a 300 kHz channel.
+- **Level shifter first cut (Matt's sizes, `sim/tx/ls_first.py`):** full swing at ss / tt / ff, output duty 48.6-52.9 %,
+  delay 1.6-2.0 ns; the latch node undershoots to −0.25 V (to explain). VAPWR assumed exactly 3.3 V.
+- **TX chain first cut (`sim/tx/tx_chain.py`):** level shifter → Claude's taper → Matt's 39/162 µm output inverter →
+  TT analog switch (transistor level) → pin 2.0 pF (estimate) → board L-match (the pin C is its shunt C, 51 nH series,
+  1 nF DC block, ideal parts) → 50 Ω: **4.7-6.0 dBm** over corners and crossed rails, VAPWR 7.8-12.3 mW (32-38 %
+  efficient); **H2 −17 to −24 dBc** (duty 43-49 % into the last stage), H3 −24 to −31 dBc at the antenna, before any board
+  filter. **Skew re-tuned (S1 N 1.4 / P 4 µm, lowest H2 at tt): H2 −29 to −46 dBc (worst ss with high VAPWR), 5.2-6.1 dBm.**
+  The taper (S2 4/16, S3 12/48 µm) is Claude's, not yet reviewed by Matt. Next: the board filter against the ETSI limits.
+- **Analog pin path: no data yet (first CMOS5L run).** Matt (2027-01-01) asked the team for VNA S11, 100 MHz-1 GHz, 50 Ω
+  at the board, on TTIHP 0p3 `tt_um_htfab_r2r_dac` ua[0] (about 20 kΩ, near open): switch on, switch off, and board only
+  (.s1p files). Then fit R-L-C and replace the 2.0 pF guess in `sim/tx/tx_chain.py`. Until then the TX numbers are ±2 dB,
+  and H2 should be taken as about −25 to −30 dBc (the skew's null is sharp).
+
+## 2026-12-31
+- **Receiver (planning):** low IF of 50 kHz and about 25 dB of image rejection (Matt; `CLAUDE.md`). The RP2350 ADC
+  research (a Claude agent, from the RP2350 datasheet and the tt-demo-pcb schematic; Pico 2 datasheet §5.3):
+  - **The demo board's ua[] analog pins don't reach an RP2350 ADC input.** They go to header J13 (each through a
+    0.25 pF TVS diode); ADC1-5 (GPIO41-45) are on header J12. So we need jumper wires or a small adapter board, which
+    could also carry the anti-alias filter. ADC0 is uo_out[7] (digital, with a 7-segment LED on it).
+  - **I and Q are sampled 2.000 µs apart:** one 12-bit successive-approximation ADC in round-robin, 96 clocks at
+    48 MHz. That is 36° at 50 kHz and 80° at 111 kHz, so we need a half-sample delay in software.
+  - **250 kS/s per channel is the ceiling** (the ADC clock must be 48 MHz). With a 50 kHz IF, the neighbouring channel
+    200 kHz above folds to 0 Hz and the one 200 kHz below to +100 kHz. So the on-chip filter must reject adjacent
+    channels before the ADC, with little room between 111 and 139 kHz. Revisit the IF and the LO side for this.
+  - **The ADC reference is the board's unfiltered 3.3 V rail**; a 1.2 V swing loses about 1.5 bits. About 9.2
+    effective bits; the RP2040's missing-code faults are fixed. The about 1 pF sampling capacitor alternates between I
+    and Q, so keep the source impedance low (a few kΩ).
+- **Extracted lock with the real bias, the 4 µm relayout and the extracted Cc_r** (`sim/pll/results/pexlock2_*.txt`,
+  `pexlock2_summary.txt/.png`):
+  - tt: lock 37 ns, 3.84° rms, Vctrl 0.76 V. ff: lock 854 ns, 4.26° rms, Vctrl 0.66 V. Both as with the ideal bias.
+  - UP / DN on-time difference unchanged: tt 0.143 ns (0.141 before), ff −0.013 ns (0.026 before).
+  - **ss did not lock in 3 µs.** The cause was the testbench: divider cells 4-6 had no initial condition, so ngspice's
+    operating point picked their bistable state, and the netlist change flipped the pick (q4 1, q6 0, mo6 1).
+    The first divider edge came 23 ns early (5.2 ns), the PFD saw the divider 26 ns early and Vctrl went to the floor
+    (ring 1729.2 MHz). It was still pulling in, at only 0.15 ns per cycle (`build/startdiag/`, 60 ns old / new start
+    runs).
+  - On a chip the start state is random, so pull-in from a bad start at ss could take about 10 µs (fine for a radio).
+  - **Fix:** `sim/pll/lock.py` now pins q4 / q5 / q6, mo4-mo6 and the cells 4-6 hold nodes (the hold nodes in the
+    schematic only: the extraction doesn't name them). The ss rerun is not done yet; watch its start live (`NG_LIVE`,
+    `lock_peek.py`).
+
+## 2026-12-30
 - **Full PLL locks on the extracted layout at tt / ff / ss** (every block C-only extracted, ideal wires between
   blocks, ideal charge-pump bias sources and Cc_r; 3 µs each, PR #1's timestep fix `TSD = 0.801e-9`): Vctrl
   0.79 / 0.68 / 0.64 V, divider phase rms 0.43-0.46 ns as the schematic (`sim/pll/results/pexlock_*.txt`,
@@ -30,9 +86,13 @@ with its run command in `docs/verification.md`.
   gates: SPI / registers while CS is low + 2 cycles; IHP cell `sg13g2_lgcp_1`).
   **Clock gating done (agent, `verilog/harden/results.md` Results 6-8):** locked 563 → 275 µW, 18.8 → 9.2 pC per cycle
   (7.1 pC of it the sigma-delta); outputs identical cycle for cycle (`verilog/test_cg`, 132 k cycles), all tests /
-  formal / STA pass. +50 MHz spur still −2.0 dB in case b (separate straps); only the digital RC feed (case d) passes
-  everywhere. Matt to decide: exact SPI enable vs CS + 2, buf_2 / buf_4 tree, gate the idle sigma-delta registers,
-  and the remaining 50 MHz fix.
+  formal / STA pass. **Matt: yes to the exact SPI rule, the counter mux, buf_2 / buf_4 and gating the sigma-delta
+  word** (Result 9): **207 µW, 6.9 pC per cycle**. +50 MHz: case b +0.1 dB, +100 MHz −0.5 dB; c (1 nF at the ring)
+  passes all; 5.9 pC left is the sigma-delta's own switching. **But the ring's supply sensitivity rises with frequency** (agent, `sim/reg/`): 501 MHz/V at DC, 862 / 1451 /
+  2526 at 25 / 50 / 100 MHz (vg's 0.7 pF charges through the ring), so `pdn_ripple.py` (563 MHz/V) underestimates by
+  4-14 dB: case b really fails by up to 15.7 dB. **Example regulator from VAPWR** (hv NMOS follower, OTA, ring PMOS rail
+  only, about 7 300 µm², +0.44 mW): worst spur margin −17.5 → +26.2 dB; adds 0.26° rms; ground carries 32-45 % of the
+  ripple, rejected 35-45 dB if the regulator's ground is the ring's. Matt to decide (9 items in the study).
   **ETSI EN 300 220-1 V3: −54 dBm (100 kHz) in 470-694 MHz** in operation (−36 dBm elsewhere below 1 GHz; TI SWRA670 and
   a V2-V3 summary; V3 table itself still to read): carrier +50 / 75 / 100 MHz falls in it. **Board filter (Matt,
   2026-12-30): a passive LC only, no SAW**, so the chip itself must meet −54 dBm at +50 / 75 / 100 MHz (a low-pass gives
@@ -325,3 +385,14 @@ finger; build wide devices from 2 µm fingers and re-check the DAC's 10 µm devi
 - **Ask IHP about `pre_layout`.** Post on the IHP-Open-PDK GitHub discussions: what is the flag meant for, and should
   it stay 1 for magic- and kpex-extracted netlists? We keep 1 for now (findings: about 5.9 fF of gate overlap per node
   that neither extractor adds back; `sim/vco/prelayout/prelayout_findings.txt`), but IHP doesn't document it.
+- **Bring-up guide (to write), items so far:**
+  - **Receiver I and Q to the RP2350 ADC with jumper wires** (Matt, 2026-12-31). The chip's analog pins come out on
+    the demo board's top analog header (J13); RP2350 ADC1-5 are on the 5×2 "ADC" header (J12, pins 1-5) with GND
+    and 3V3. Nothing on the board connects the two. Which J13 letters carry our ua[] is on the project's chip page.
+    Each analog line has a 10 MΩ pull-down and a TVS diode. Sources: tt-demo-pcb rev 3.4 netlist and
+    tinytapeout.com/guides/get-started-demoboard-etr/#analog.
+- **After silicon: a bring-up app (Matt, 2026-12-31).** A small app that talks to the RP2350, or is served from it,
+  showing a picture of the radio. Uses for it:
+  - read the debug outputs through the RP2350's ADC;
+  - set the debug settings (the debug mux, over SPI);
+  - work the radio: send pulses, messages and data, and show what is received.

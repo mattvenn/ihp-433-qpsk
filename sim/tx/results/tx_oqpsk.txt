@@ -1,0 +1,26 @@
+Ramp table: L = 100 entries, stored first half 50 entries x 11 bits (unsigned, 0 .. 1310)
+  sum of all 100 entries = 65536 (2^16 = 65536); first half 32768; symmetric h[k] = h[99-k]: yes
+  peak 1310 units/cycle = 124.9 kHz peak frequency offset at the output (ideal 1310.72)
+  phase error against the ideal sigmoid, worst 0.490 units = 0.00067 degrees at the output
+  entries: [0, 3, 9, 16, 26, 38, 54, 72, 91, 114, 137, 164, 192, 222, 254, 287, 322, 358, 395, 433, 473, 512, 553, 594, 635, 676, 717, 757, 799, 838, 877, 916, 953, 989, 1023, 1057, 1089, 1119, 1146, 1174, 1197, 1219, 1239, 1257, 1272, 1285, 1294, 1303, 1308, 1310]
+  tx_mod.v table matches the model: yes
+
+Mapping check over 4000 random bits: after every half symbol the summed steps (mod 4) equal the (I, Q) quadrant; steps +1 / 0 / -1: 1006 / 1994 / 1000
+Cycle model, rsh = 2, half = 500 (captured as 2, 500: ramp 400 cycles, 16 us; half symbol 20.00 us), 400 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 328
+Cycle model, rsh = 1, half = 250 (captured as 1, 250: ramp 200 cycles, 8 us; half symbol 10.00 us), 400 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 655
+Cycle model, rsh = 2, half = 100 (captured as 2, 402: ramp 400 cycles, 16 us; half symbol 16.08 us), 400 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 328
+Cycle model, rsh = 3, half = 4095 (captured as 2, 4095: ramp 400 cycles, 16 us; half symbol 163.80 us), 60 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 328
+Cycle model, rsh = 1, half = 500 (captured as 1, 500: ramp 200 cycles, 8 us; half symbol 20.00 us), 400 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 655
+Cycle model, rsh = 0, half = 500 (captured as 0, 500: ramp 100 cycles, 4 us; half symbol 20.00 us), 400 bits through the synchronisers and bclk: steps equal the mapping, every step lands exactly on a multiple of 2^16: yes; |offset| <= 1310
+
+Figure: docs/img/tx_oqpsk_phase.png
+
+ETSI EN 300 220-1 masks (model/etsi_mask.py's check), the phase command alone: the PLL loop's shaping, the sigma-delta's noise and the phase noise are NOT included
+      ramp  OCW kHz  99% OBW kHz OBW in OC  P dBm  worst margin dB   at kHz    RBW
+       4 us      200        223.2        NO      5             24.9      414     1k
+       4 us      200        223.2        NO     10             19.9      414     1k
+       8 us      200        137.3       yes      5             31.9      111     1k
+       8 us      200        137.3       yes     10             26.9      111     1k
+      16 us      200        110.6       yes      5             42.8      111     1k
+      16 us      200        110.6       yes     10             37.8      111     1k
+Figure: docs/img/tx_oqpsk_etsi.png

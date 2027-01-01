@@ -1,0 +1,10 @@
+TX chain first cut at 433.92 MHz, skewed S1 N1.4/P4 um, series L 51.0 nH, last 40 of 100 cycles
+
+            case  Pout dBm  H2 ant  H3 ant  H3 pin  Vpin pk  P_aa mW  P_dd mW  eff %  duty s3
+ss 1.16/3.19 40C      5.17   -31.0   -25.2   -16.2    1.693     7.44    0.028   44.2    52.8%
+  tt 1.2/3.3 27C      5.71   -44.6   -23.6   -14.5    1.803     9.83    0.032   37.9    53.7%
+ff 1.23/3.38 20C      6.09   -46.3   -22.6   -13.5    1.883    12.11    0.035   33.6    53.9%
+ss 1.16/3.38 40C      5.72   -28.9   -25.1   -16.0    1.804     8.83    0.029   42.3    51.9%
+ff 1.23/3.19 40C      5.45   -38.0   -23.2   -14.1    1.750    10.02    0.035   35.1    54.8%
+
+H2 / H3: harmonics in dBc (at the antenna after the L-match, and at the pin). Efficiency = Pout / VAPWR power.

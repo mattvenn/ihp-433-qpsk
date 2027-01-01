@@ -35,3 +35,8 @@ verilog/formal/cg_equiv_*/
 verilog/test_cg/sim_build/
 verilog/test_cg/results.xml
 verilog/test_cg/make.log
+verilog/test_tx/sim_build/
+verilog/test_tx/results.xml
+verilog/test_tx/make.log
+verilog/formal/tx_mod_*/
+verilog/formal/tx_mod/

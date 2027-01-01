@@ -27,12 +27,13 @@ is missing; that view then shows a "no data" note and the page still builds. Wit
 without it the PNGs go in as they are.
 
 ## Pages
-The tour has 28 steps:
+The tour has 29 steps:
 - the opening page: what the chip is, where each block is, the whole diagram;
 - the whole chip;
 - the four sections (reference and loop, VCO and tuning, transmitter, digital and supplies), each followed by its
   blocks' pages; the loop section ends with the whole loop at transistor level (`lock`, no box of its own on the
-  diagram);
+  diagram); the transmitter section ends with the receiver and its complex filter (`cfilt`, added 2027-01-01, no box of
+  its own: it lights the receiver's box, which still opens the receiver page);
 - the More page.
 
 **Fitting the screen** (2026-12-29): on a desktop-sized window (wider than 1000 and taller than 620 CSS px) every page
@@ -124,6 +125,7 @@ tools/osic-mac python3 docs/img/gen_block_layouts.py    # docs/img/layout_<cell>
 | Board filter | `model/README.md` (the ETSI section) |
 | Control logic: parts table, readouts and the 16-register table | `verilog/rtl/` (Caio Alonso's `spi_reg`, `pll_regs.v`, `sd_xfer.v`, `freq_cnt.v`, `pll_digital.v`), `docs/spi_registers.md` (the map, condensed), `docs/verification.md` rows of 2026-12-26 and 2026-12-30 (cocotb 14 / 14 and mutants, `verilog/test_spi/make.log`; the ΣΔ's 5 / 5 with the second-order bit, `verilog/test/results.xml`; sby proofs; yosys 1,159 cells, 23,393 µm², not rerun since), `STATUS.md` 0x (127,000 µm² for 2 × 2 tiles, what is still to write) |
 | Supplies | `STATUS.md` roadmap, `CLAUDE.md` decisions |
+| Complex filter (`cfilt`): presets, the I/Q arrow, gain against signed frequency, readouts | the AI's ideal model in the page (`cfResp`, `cfStep` between `/*CF-BEGIN` and `/*CF-END*/` in `template.html`), ported from its complex-filter playground in Matt's private learning repo: 3 Butterworth poles, cross-coupled integrators, RK4 steps of 0.05 µs, animated at 6 µs of signal per second (3.3 s per turn at 50 kHz); a preset or input change keeps the state and the trace. The filter's numbers (3 poles, ±35 kHz about +50 kHz, the 2-bit trim) from `CLAUDE.md` (Matt, 2027-01-01); resistors ±20 % scale the centre and bandwidth by 1 / 1.2 and 1 / 0.8. Checked by `test_cfilter.mjs` (below) |
 
 ## Divider chain test
 ```
@@ -136,6 +138,16 @@ cycles, each cell swallows exactly p_k times (at most once) per period, sees one
 the ΣΔ average is 69.4272 to 4 decimals. Then two mutation runs (mod_out not gated by mod_in; the bits reloaded at
 the output edge) that must fail. It prints PASS or FAIL for each and exits non-zero on a failure. Rerun it after any
 change to the model.
+
+## Complex filter test
+```
+node docs/explainer/test_cfilter.mjs      # well under a second
+```
+It runs the page's own model code (between `/*CF-BEGIN` and `/*CF-END*/` in `template.html`) and checks: centred at 0 Hz
+the wanted signal and the image both lose 9.8 dB; at +50 kHz, ±35 kHz: 0 dB at the centre, −3 dB at ±35 kHz, 27.4 dB of
+image rejection; resistors 20 % high / low 29.8 / 24.6 dB (the 75 kHz edge 5.1 dB down when high); a 5 % cross-coupling
+mismatch costs 0.4 dB; the time-domain run settles to the same gains. It prints PASS or FAIL for each and exits non-zero
+on a failure.
 
 ## Editing
 - **Words** (headings, page text, tour captions) are in [`text.md`](text.md), one section per page in tour order.
@@ -156,7 +168,7 @@ change to the model.
 These are as in the FSK explainer: the same Google Analytics 4 stream (`G-2HQ02ESFZB`, only on a real web host) and
 the same newsletter box. Its events are `explainer_step`, `explainer_cp` (the charge pump's corner and supply
 buttons), `explainer_bias` (the finger and corner buttons, play), `explainer_rep` (the replica page's corner buttons),
-`explainer_mmd` (the divider chain's cells, N, bits, zoom and play), `explainer_sd` (the ΣΔ order),
+`explainer_mmd` (the divider chain's cells, N, bits, zoom and play), `explainer_sd` (the ΣΔ order), `explainer_cf` (the complex filter's preset, input and pause),
 `explainer_view` (the Functional / Layouts switch),
 `explainer_feedback` and `newsletter_*`. Links carry
 `utm_source=pll_explainer`.
@@ -168,7 +180,8 @@ Not published yet. When it is, add the social-preview tags (`canonical`, `og:url
 ## To do
 - **Floorplan view:** when the blocks are placed, replace the Layouts view's boxes with their real positions on the
   2 × 2 tile (as the FSK explainer's `FP` and `floorplan.py`).
-- **Rewrite the 2026-12-23 bullets in Matt's words** (PFD, charge pump, replica, divider, divider chain, ΣΔ chain, bias B, coarse DAC, supplies).
+- **Rewrite the 2026-12-23 bullets in Matt's words** (PFD, charge pump, replica, divider, divider chain, ΣΔ chain, bias B, coarse DAC, supplies), and the
+  2027-01-01 ones on the complex filter page.
 - **Supply corners.** Several views still use data from the earlier ±5 % corners (1.14 / 1.26 V): the charge pump's
   spur, Monte Carlo and lock numbers, the PFD's full-corner run, the divider's corners, the fine leg table and the coarse
   DAC window. Each says so; replace them as the reruns at 1.16 / 1.23 V arrive.

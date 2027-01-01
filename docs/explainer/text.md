@@ -388,6 +388,25 @@ cap: The receiver comes after the transmitter, from the same I and Q clocks.
 
 The receiver comes later: first the PLL, then the transmitter, then the receiver. It will use the same I and Q clocks from the divide-by-4 to drive its mixers. A later decoder on the RP2350 limits the symbol rate: its ADC (analog-to-digital converter) at 500 kS/s, shared by I and Q with 4 samples per symbol, allows about 62 k symbols/s.
 
+- Its channel filter: the [[cfilt|complex filter]] (next page).
+
+## cfilt
+name: Complex filter
+short: complex filter
+sub: telling the wanted signal from its image
+cap: After the mixers the wanted signal turns one way and the image the other. A complex filter centred at +50 kHz keeps one and rejects the other.
+
+- The receiver (Matt, 2027-01-01): low IF (intermediate frequency), limiting. LNA (low-noise amplifier) → I/Q (in-phase / quadrature) mixer → IF amplifier → complex filter → limiters → the RP2350's PIO (programmable input / output) times the edges.
+- The receiver's LO (local oscillator) sits about 50 kHz off the carrier, so the wanted signal arrives at about 25-75 kHz.
+- I and Q together make an arrow: I across, Q up. The wanted signal turns anticlockwise, +50 kHz. A signal 100 kHz below the carrier (the image) lands at the same 50 kHz but turns clockwise, −50 kHz.
+- An ordinary low-pass filter on I and on Q sees only how fast the arrow turns, not which way. Centred at 0 Hz, the wanted signal and the image both lose about 9.8 dB.
+- The complex filter cross-couples each pair of integrators: −ωc·Q into I and +ωc·I into Q, with ωc = 1 / (R_x C). A damping resistor R_d sets the bandwidth. That moves the low-pass up to +fc: it passes arrows turning anticlockwise near fc and cuts those turning the other way.
+- Starting point (Matt): 3 poles, ±35 kHz about +50 kHz. The AI's model: 27.4 dB of image rejection for a tone at 50 kHz (Butterworth poles, ideal parts; about 24 dB weighted over the signal's spectrum, the AI's sketch).
+- Untrimmed, R × C spreads about ±20 %, and the centre and the bandwidth both scale with 1 / RC. Resistors 20 % high: centre 41.7 kHz, ±29.2 kHz, the 75 kHz band edge 5.1 dB down, 29.8 dB of rejection. 20 % low: 62.5 kHz, ±43.8 kHz, 24.6 dB, the 25 kHz edge 1.5 dB down.
+- So the resistors get a trim (Matt): 4 settings (2 bits), calibrated with a tone from the RP2350 switched into the filter's input and read on the debug mux.
+- A 5 % mismatch in the cross-coupling resistors costs only 0.4 dB: the leak it makes is well under the image, and the two add as power.
+- The view is the AI's ideal model (integrators, no noise, no clipping), slowed down: a 50 kHz arrow takes about 3.3 s per turn. It is not a circuit simulation; the filter has no transistor-level design yet.
+
 ## chip:dig
 name: Digital and supplies
 sub: control logic, and the two supply rails

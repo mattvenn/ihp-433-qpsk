@@ -91,6 +91,7 @@ svg text{font-family:var(--sans)}
 .focus .side h2{margin:0; font-family:var(--mono); font-weight:500; font-size:1.45rem}
 .focus .side .top{display:flex; justify-content:space-between; gap:1rem; align-items:flex-start}
 .focus .side .sub{color:var(--muted); margin:.15rem 0 0}
+.cfbox{display:flex; flex-direction:column; gap:.8rem} .cfrow{display:flex; gap:1rem; align-items:flex-start} .cfrow > .fig:first-child{flex:0 0 38%; min-width:0} .cfrow > .fig:last-child{flex:1 1 0; min-width:0} @media (max-width: 700px){.cfrow{flex-direction:column} .cfrow > .fig:first-child, .cfrow > .fig:last-child{flex:none; width:100%}}
 .livebox svg.live{width:100%; height:auto; max-height:30vh; display:block} .livebox svg.live.sch{max-height:48vh}
 .flow{animation:flow 1s linear infinite} @keyframes flow{from{stroke-dashoffset:28} to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){.flow{animation:none}}
@@ -324,7 +325,7 @@ if (BRAND_JPG.length > 20) document.documentElement.style.setProperty('--brandim
 
 // ------------------------------------------------------------------ analytics + newsletter
 /* Google Analytics 4: only on a real web host (not file:, localhost / edit.py or a LAN address), and only once GA_ID is set.
-   Events: explainer_step (page, step), explainer_cp (corner, supply), explainer_bias (fingers, corner, play), explainer_rep (corner), explainer_mmd (cells, n, bit, zoom, play), explainer_sd (order), explainer_feedback, newsletter_shown / _subscribe / _dismiss */
+   Events: explainer_step (page, step), explainer_cp (corner, supply), explainer_bias (fingers, corner, play), explainer_rep (corner), explainer_mmd (cells, n, bit, zoom, play), explainer_sd (order), explainer_cf (preset, input, play), explainer_feedback, newsletter_shown / _subscribe / _dismiss */
 const GA_ID = 'G-2HQ02ESFZB';   // the GA4 web stream that zerotoasiccourse.com sends to (through its tag manager, GTM-PL32RC6)
 const GA_ON = !!GA_ID && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
 window.dataLayer = window.dataLayer || [];
@@ -563,6 +564,7 @@ const B = {
   drv: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/pn_mask.py', plot: () => figDrv()},
   board: {lvl: 'tx', st: 'plan', doc: 'model/README.md', code: 'model/etsi_mask.py', plot: () => figBoard()},
   rx: {lvl: 'tx', st: 'fut', doc: 'README.md', plot: () => ''},
+  cfilt: {lvl: 'tx', figsplit: false, st: 'mod', doc: 'CLAUDE.md', code: 'docs/explainer/test_cfilter.mjs', plot: () => figCfilt()},
   ctl: {lvl: 'dig', st: 'rtl', doc: 'docs/spi_registers.md', code: 'verilog/rtl/pll_digital.v', plot: () => figCtl()},
   supply: {lvl: 'dig', doc: 'CLAUDE.md', plot: () => figSupply()},
   more: {lvl: 'story', more: false, plot: () => figMore()},
@@ -1101,6 +1103,131 @@ function figDrv() {
 function figBoard() {
   return `<div class="readouts">${ro('3rd harmonic without a filter', 'about −11.7 dBc', '', 'model/README.md, square-wave output into 50 Ω')}${ro('limit above 1 GHz', '−30 dBm')}${ro('filter needed', 'about 20-30 dB at the 3rd')}${ro('GF180 board filter, simulated', '−55 to −60 dBc', 'mid', 'a paper design, not built or measured')}</div>`;
 }
+/*CF-BEGIN the receiver's complex filter, the AI's ideal model (ported from its complex-filter playground: stages(), resp(), the RK4 step), with the settings passed in; kHz and µs. Checked by test_cfilter.mjs */
+const CF_TW = 2 * Math.PI * 1e-3;   // rad per µs per kHz
+/* p: {fc centre (kHz), bw half-bandwidth (kHz), n poles, mm cross-coupling mismatch (%)}. Stage k: y' = (sr + j(wc + wi)) y + g x,
+   a Butterworth low-pass prototype pole (sr + j wi) on a circle of radius bw, shifted up by wc */
+function cfStages(p) {
+  const out = [];
+  for (let k = 1; k <= p.n; k++) { const th = Math.PI * (2 * k + p.n - 1) / (2 * p.n), sr = CF_TW * p.bw * Math.cos(th), wi = CF_TW * p.bw * Math.sin(th); out.push({sr, wi, g: Math.hypot(sr, wi)}); }
+  return out;
+}
+const cfMul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cfDiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+/* an arrow turning at signed f (kHz; negative = clockwise): [gain in its own direction, leak into the other (from mismatch)] */
+function cfResp(f, p) {
+  const w = CF_TW * Math.abs(f), wc = CF_TW * p.fc, e = (p.mm || 0) / 100, sgn = f >= 0 ? 1 : -1;
+  let X = [[1, 0], [0, -sgn]];   // phasors at +|w|: xI = cos, xQ = sin(sgn |w| t)
+  for (const s of cfStages(p)) {
+    const c = wc + s.wi, a11 = [-s.sr, w], a12 = [c, 0], a21 = [-c * (1 + e), 0], a22 = [-s.sr, w];
+    const d1 = cfMul(a11, a22), d2 = cfMul(a12, a21), D = [d1[0] - d2[0], d1[1] - d2[1]];
+    const bx = [[s.g * X[0][0], s.g * X[0][1]], [s.g * X[1][0], s.g * X[1][1]]];
+    const yI = cfDiv([cfMul(a22, bx[0])[0] - cfMul(a12, bx[1])[0], cfMul(a22, bx[0])[1] - cfMul(a12, bx[1])[1]], D);
+    const yQ = cfDiv([cfMul(a11, bx[1])[0] - cfMul(a21, bx[0])[0], cfMul(a11, bx[1])[1] - cfMul(a21, bx[0])[1]], D);
+    X = [yI, yQ];
+  }
+  const YI = X[0], YQ = X[1], ccw = Math.hypot(YI[0] - YQ[1], YI[1] + YQ[0]) / 2, cw = Math.hypot(YI[0] + YQ[1], -YI[1] + YQ[0]) / 2;
+  return sgn > 0 ? [ccw, cw] : [cw, ccw];
+}
+const cfDb = x => 20 * Math.log10(Math.max(x, 1e-6));
+/* wanted (+fif) and image (−fif) through the filter, in dB; the image's output adds its own direction and what mismatch turns round, as power */
+function cfRead(p, fif) {
+  const w = cfResp(fif, p), im = cfResp(-fif, p), wd = cfDb(w[0]), id = cfDb(Math.hypot(im[0], im[1]));
+  return {wanted: wd, image: id, rej: wd - id};
+}
+/* time domain: RK4 on the real state [I1, Q1, I2, Q2, ...], input aw·e^{+jwt} + ai·e^{−jwt}; the state carries over when p changes */
+function cfDeriv(s, xI, xQ, out, p, P) {
+  const wc = CF_TW * p.fc, e = (p.mm || 0) / 100;
+  let inI = xI, inQ = xQ;
+  for (let k = 0; k < p.n; k++) {
+    const I = s[2 * k], Q = s[2 * k + 1], q = P[k], c = wc + q.wi;
+    out[2 * k] = q.sr * I - c * Q + q.g * inI; out[2 * k + 1] = q.sr * Q + c * (1 + e) * I + q.g * inQ;
+    inI = I; inQ = Q;
+  }
+}
+const cfIn = (t, fif, aw, ai) => { const w = CF_TW * fif; return [(aw + ai) * Math.cos(w * t), (aw - ai) * Math.sin(w * t)]; };
+function cfStep(st, t, dt, p, fif, aw, ai) {   // advances st (Float64Array, 2n) from t to t + dt; returns the input at t + dt
+  const P = cfStages(p), m = 2 * p.n, k1 = new Float64Array(m), k2 = new Float64Array(m), k3 = new Float64Array(m), k4 = new Float64Array(m), tmp = new Float64Array(m);
+  const a = cfIn(t, fif, aw, ai), b = cfIn(t + dt / 2, fif, aw, ai), c = cfIn(t + dt, fif, aw, ai);
+  cfDeriv(st, a[0], a[1], k1, p, P); for (let i = 0; i < m; i++) tmp[i] = st[i] + dt / 2 * k1[i];
+  cfDeriv(tmp, b[0], b[1], k2, p, P); for (let i = 0; i < m; i++) tmp[i] = st[i] + dt / 2 * k2[i];
+  cfDeriv(tmp, b[0], b[1], k3, p, P); for (let i = 0; i < m; i++) tmp[i] = st[i] + dt * k3[i];
+  cfDeriv(tmp, c[0], c[1], k4, p, P); for (let i = 0; i < m; i++) st[i] += dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  return c;
+}
+/*CF-END*/
+/* the receiver's complex filter: presets, the turning arrow and the response against signed frequency.
+   The AI's ideal model (the CF block above); not a circuit simulation. R high: centre and bandwidth scale with 1 / RC */
+const CF_PRE = {
+  lp: ['ordinary low-pass (centre 0 Hz)', {fc: 0, bw: 35, n: 3, mm: 0}],
+  cf: ['complex filter at +50 kHz', {fc: 50, bw: 35, n: 3, mm: 0}],
+  rhi: ['resistors 20 % high (untrimmed)', {fc: 50 / 1.2, bw: 35 / 1.2, n: 3, mm: 0}],
+  rlo: ['resistors 20 % low (untrimmed)', {fc: 50 / 0.8, bw: 35 / 0.8, n: 3, mm: 0}],
+  mm: ['5 % I/Q mismatch', {fc: 50, bw: 35, n: 3, mm: 5}],
+};
+const CF_INS = {w: ['wanted only', 1, 0], i: ['image only', 0, 1], b: ['both', .5, .5]};   // [label, wanted amplitude, image amplitude]
+const CF_IF = 50, CF_DT = 0.05, CF_RATE = 6, CF_KEEP = 800;   // kHz; µs per step; µs of signal per second of animation (a 50 kHz arrow: 3.3 s per turn); points kept (40 µs, two turns)
+const CF = {st: null, t: 0, hist: [], acc: 0, last: 0, raf: 0, held: false};
+const cfP = () => CF_PRE[S.cfP || 'cf'][1];
+const cfKHz = v => `${v > 0.05 ? '+' : ''}${+v.toFixed(1)} kHz`;
+function figCfilt() {
+  const key = S.cfP || 'cf', p = cfP(), inp = S.cfIn || 'b', r = cfRead(p, CF_IF), play = S.cfPlay != null ? S.cfPlay : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const e25 = cfDb(cfResp(25, p)[0]), e75 = cfDb(cfResp(75, p)[0]);
+  const ctl = `<div class="segrow"><span>filter</span><div class="seg small" role="group" aria-label="filter preset">${Object.entries(CF_PRE).map(([k, v]) => `<button type="button" data-cfp="${k}" aria-pressed="${k === key}">${v[0]}</button>`).join('')}</div>
+    <span>input</span><div class="seg small" role="group" aria-label="which signals go in">${Object.entries(CF_INS).map(([k, v]) => `<button type="button" data-cfin="${k}" aria-pressed="${k === inp}">${v[0]}</button>`).join('')}</div><button type="button" class="playbtn" data-cfplay aria-pressed="${!play}">${play ? 'pause' : 'play'}</button></div>`;
+  const ro5 = `<div class="readouts">${ro('centre ± half-bandwidth', `${cfKHz(p.fc)} ± ${+p.bw.toFixed(1)}`)}${ro('wanted (+50 kHz), out / in', r.wanted.toFixed(1) + ' dB', '', 'RK4 time steps of 0.05 µs; 3 Butterworth poles')}${ro('image (−50 kHz), out / in', r.image.toFixed(1) + ' dB', '', 'its own direction plus what mismatch turns round, added as power')}${ro('image rejection', r.rej.toFixed(1) + ' dB', '', 'wanted gain over image gain, both at 50 kHz')}${ro('band edges, +25 / +75 kHz', `${e25.toFixed(1)} / ${e75.toFixed(1)} dB`)}</div>`;
+  const svg = `<svg class="live" id="cfXY" viewBox="0 0 300 300" role="img" aria-label="the I/Q arrow: the filter's input faint, its output bold">
+    <g stroke="#382c5a" fill="none" stroke-dasharray="3 4"><line x1="0" y1="150" x2="300" y2="150"/><line x1="150" y1="0" x2="150" y2="300"/><circle cx="150" cy="150" r="100"/></g>
+    <text x="290" y="142" font-size="13" text-anchor="end" fill="#b4a9cf" font-family="var(--mono)">I</text><text x="158" y="14" font-size="13" fill="#b4a9cf" font-family="var(--mono)">Q</text>
+    <path id="cfInP" fill="none" stroke="#81749e" stroke-width="1.5"/><line id="cfInA" x1="150" y1="150" x2="150" y2="150" stroke="#81749e" stroke-width="1.5"/>
+    <path id="cfOutP" fill="none" stroke="var(--sig)" stroke-width="2.6" stroke-linejoin="round"/><line id="cfOutA" x1="150" y1="150" x2="150" y2="150" stroke="var(--sig)" stroke-width="3"/><circle id="cfOutH" cx="150" cy="150" r="4.5" fill="var(--sig)"/>
+    <text id="cfTm" x="6" y="292" font-size="11" fill="#81749e" font-family="var(--mono)"></text></svg>`;
+  const f = Array.from({length: 601}, (_, i) => -150 + i * 0.5), dbc = v => Math.max(-60, cfDb(v));
+  const series = [{d: {x: f, y: f.map(v => dbc(cfResp(v, p)[0]))}, color: '#f1edf8', label: 'this filter', w: 2.4}];
+  if (key === 'rhi' || key === 'rlo') series.unshift({d: {x: f, y: f.map(v => dbc(cfResp(v, CF_PRE.cf[1])[0]))}, color: '#81749e', label: 'trimmed: +50 kHz, ±35 kHz', w: 1.6, dash: '6 4'});
+  if (p.mm) series.push({d: {x: f, y: f.map(v => dbc(cfResp(v, p)[1]))}, color: '#f1edf8', label: 'leak into the other direction (mismatch)', w: 1.4, dash: '2 3'});
+  const w0 = GEO.w; GEO.w = Math.floor(w0 * .6) - 8;   // the plot beside the arrow
+  const pl = plot({series, xl: 'frequency (kHz): positive turns anticlockwise, negative clockwise', yl: 'gain (dB)', h: 190, xlim: [-150, 150], ylim: [-60, 5], xfmt: v => (v > 0 ? '+' : '') + fmt(v),
+    bands: [{x0: 25, x1: 75, color: '#5cc8da14'}, {x0: -75, x1: -25, color: '#f0954a14'}],
+    vl: [{x: CF_IF, color: 'var(--sig)', label: 'wanted', bottom: true}, {x: -CF_IF, color: 'var(--tx)', label: 'image', bottom: true}], aria: 'filter gain against signed frequency'});
+  GEO.w = w0;
+  // the readouts and both figures are one block under the buttons: it shrinks to fit rather than going on to a next page
+  return ctl + '<div class="cfbox">' + ro5 + '<div class="cfrow">' + fig(`the arrow, I across and Q up: ${CF_INS[inp][0]} in (slowed down: 3.3 s per turn at 50 kHz)`,
+    `<div class="livebox">${svg}</div><div class="legend"><span><i style="background:#81749e"></i>filter input</span><span><i style="background:var(--sig)"></i>filter output</span><span>circle: one signal's size</span></div>`, 'the AI\'s ideal model') +
+    fig(`the gain against signed frequency: ${CF_PRE[key][0]} (shaded: the wanted band, 25-75 kHz, and its image)`, pl, 'the same model, test_cfilter.mjs') + '</div></div>';
+}
+function cfAdvance(us) {   // runs the time-domain model on; the state carries over when the preset or the input changes
+  const p = cfP(), [, aw, ai] = CF_INS[S.cfIn || 'b'], m = 2 * p.n;
+  if (!CF.st || CF.st.length !== m) CF.st = new Float64Array(m);
+  CF.acc += us;
+  while (CF.acc >= CF_DT) {
+    const c = cfStep(CF.st, CF.t, CF_DT, p, CF_IF, aw, ai); CF.t += CF_DT; CF.acc -= CF_DT;
+    CF.hist.push([c[0], c[1], CF.st[m - 2], CF.st[m - 1]]);
+  }
+  if (CF.hist.length > CF_KEEP) CF.hist.splice(0, CF.hist.length - CF_KEEP);
+}
+function cfDraw() {
+  const h = CF.hist, n = h.length; if (!n) return;
+  const X = v => (150 + v * 100).toFixed(1), Y = v => (150 - v * 100).toFixed(1);
+  const path = (i, j) => { let d = ''; for (let k = 0; k < n; k += 2) d += (d ? 'L' : 'M') + X(h[k][i]) + ' ' + Y(h[k][j]); return d + 'L' + X(h[n - 1][i]) + ' ' + Y(h[n - 1][j]); };
+  const set = (id, a) => { const el = document.getElementById(id); if (el) for (const k in a) el.setAttribute(k, a[k]); }, q = h[n - 1];
+  set('cfInP', {d: path(0, 1)}); set('cfOutP', {d: path(2, 3)});
+  set('cfInA', {x2: X(q[0]), y2: Y(q[1])}); set('cfOutA', {x2: X(q[2]), y2: Y(q[3])}); set('cfOutH', {cx: X(q[2]), cy: Y(q[3])});
+  setTxt('cfTm', `t = ${CF.t.toFixed(0)} µs`);
+}
+function cfLoop(now) {
+  if (!document.getElementById('cfXY')) { CF.raf = 0; return; }   // off the page: stop
+  const dt = Math.min(0.1, Math.max(0, (now - CF.last) / 1000)); CF.last = now;   // at most 0.1 s a frame, so a slow tab doesn't jump
+  const play = S.cfPlay != null ? S.cfPlay : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (play && !CF.held) { cfAdvance(dt * CF_RATE); cfDraw(); }
+  CF.raf = requestAnimationFrame(cfLoop);
+}
+function cfUpdate() {   // after each build: draw the arrow where it is, and keep the animation running
+  if (!document.getElementById('cfXY')) return;
+  if (!CF.hist.length) cfAdvance(60);   // the first visit starts settled
+  cfDraw();
+  if (!CF.raf) { CF.last = performance.now(); CF.raf = requestAnimationFrame(cfLoop); }
+}
 function figCtl() {
   const R_ = [['0x0', 'FRAC_L', 'R/W', 'frac[7:0] (holding)'], ['0x1', 'FRAC_H', 'R/W', 'frac[15:8] (holding); reset 0x6D5D = 27997: N 69.4272'], ['0x2', 'NINT', 'R/W', 'nint; a write copies {nint, frac} into the ΣΔ'],
     ['0x3', 'FRAC_L_GO', 'W', 'writes FRAC_L and copies, one frame'], ['0x4', 'CTRL', 'R/W', '[0] sd_o2: second-order MASH (third order by default), [3] div_rst, [4] cp_off'], ['0x5', 'COARSE', 'R/W', 'coarse code (6 bits), cal_man, cal_go'],
@@ -1246,7 +1373,7 @@ const TIP = {
 const tipAttr = t => t ? ` data-tip="${esc(t).replace(/"/g, '&quot;')}"` : '';
 // explainer page <-> diagram boxes
 const B2DG = {ref: ['rp', 'xrefb'], pfd: ['xpfd'], cp: ['xcp'], lf: ['xlf'], div: ['xdiv', 'macro:sd'], bias: ['xbias', 'xfilt'], cdac: ['xcdac'], fine: ['xfine'], ring: ['xring'],
-  quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cnt', 'macro:cal', 'pad:spi', 'pad:data'],
+  quad: ['xquad'], pi: ['xpi', 'macro:sym'], ls: ['xls'], drv: ['xdrv', 'pad:tx'], board: ['board'], cfilt: ['xrx'], rx: ['xrx'], ctl: ['macro:spi', 'macro:lock', 'macro:cnt', 'macro:cal', 'pad:spi', 'pad:data'],
   supply: ['sup:vd', 'sup:va'], rep: [], mmd: [], mmdsd: [], lock: [], intro: [], more: []};
 const DG2B = {}; for (const b in B2DG) for (const d of B2DG[b]) DG2B[d] = b;
 const DGHALF = {}; for (const h of Object.keys(HALF)) DGHALF[h] = DG.blocks.filter(b => b[8] === h && b[0] !== 'macro').map(b => b[0]).concat(h === 'dig' ? DG.sub.map(s => s[0]) : []);
@@ -1404,6 +1531,7 @@ const TOUR = [
   {level: 'chip', block: 'drv'},
   {level: 'chip', block: 'board'},
   {level: 'chip', block: 'rx'},
+  {level: 'chip', block: 'cfilt'},
   {level: 'chip', focus: 'dig', block: null},
   {level: 'chip', block: 'ctl'},
   {level: 'chip', block: 'supply'},
@@ -1556,7 +1684,7 @@ function build() {
   const page = S.block && B[S.block] ? focusPage(S.block) : chipPage();
   main.innerHTML = `<section class="stage" aria-label="${S.block ? nm(S.block) : S.level}"><div class="inner"${COL.z < 1 ? ` style="zoom:${COL.z}; --sidemax:${(30 / COL.z).toFixed(2)}rem"` : ''}>${page}</div></section>`;
   wirePlots(main);
-  biasUpdate(); repUpdate(); mmdUpdate();   // the live views fill their numbers after each build
+  biasUpdate(); repUpdate(); mmdUpdate(); cfUpdate();   // the live views fill their numbers after each build
   lyMorph();   // after the Functional / Layouts switch
   // breadcrumbs follow the tour: Story › idea, or Chip › Oscillator / Transmitter / Receiver › block; the last one is this page
   const half = S.focus || (S.block && HALF[B[S.block].lvl] ? B[S.block].lvl : null);
@@ -1611,6 +1739,12 @@ document.addEventListener('click', e => {
     else if (d.sdstep) { S.sdCyc = Math.max(0, Math.min(SD_SHOW - 3, (S.sdCyc || 0) + +d.sdstep)); render(); }
     else if (d.sdcyc) { S.sdCyc = Math.min(SD_SHOW - 3, +d.sdcyc); render(); }
     return; }
+  const cf = e.target.closest('[data-cfp],[data-cfin],[data-cfplay]');
+  if (cf) { const d = cf.dataset;   // the traces are kept: time just carries on with the new filter or input
+    if (d.cfp) { S.cfP = d.cfp; interacted('explainer_cf', {preset: d.cfp}); }
+    else if (d.cfin) { S.cfIn = d.cfin; interacted('explainer_cf', {input: d.cfin}); }
+    else { S.cfPlay = !(S.cfPlay != null ? S.cfPlay : !matchMedia('(prefers-reduced-motion: reduce)').matches); interacted('explainer_cf', {play: S.cfPlay}); }
+    CF.held = false; render(); return; }
   const pt = e.target.closest('[data-part]');
   if (pt) { S.part = Math.max(0, +pt.dataset.part); render(); return; }
   const cv = e.target.closest('[data-chipview]');
@@ -1700,6 +1834,9 @@ $('nlclose').onclick = () => nlHide('button');
 $('nl').addEventListener('click', e => { if (e.target === $('nl')) nlHide('backdrop'); });
 $('nlfoot').addEventListener('click', e => { e.preventDefault(); nlShow(true); });
 /* the diagrams' hover descriptions: mouse only (a touch screen has the block buttons and pages instead) */
+/* the complex filter's arrow stops while one of its buttons is held, and goes on when it is let go */
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('[data-cfp],[data-cfin]')) CF.held = true; });
+addEventListener('pointerup', () => { CF.held = false; }); addEventListener('pointercancel', () => { CF.held = false; });
 document.addEventListener('mousemove', e => {
   const tip = $('tip'), t = e.target.closest && e.target.closest('svg.dg [data-tip]');
   if (!t) { tip.hidden = true; return; }

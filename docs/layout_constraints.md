@@ -8,8 +8,8 @@ entry says who decided it and when, and where the reason is. Entries marked **(p
 AI that Matt has not decided yet.
 
 The whole design (phase-locked loop (PLL), transmitter (TX) and receiver (RX)) goes into one Tiny Tapeout project:
-aim for 2 × 2 tiles, up to 3 × 2 (6 tiles) is fine (Matt, 2026-12-27). Open: whether a 3 × 2 VAPWR (the 3.3 V analog
-supply) template exists for CMOS5L; ask the Tiny Tapeout team.
+aim for 2 × 2 tiles, up to 3 × 2 (6 tiles) is fine (Matt, 2026-12-27). Matt (2026-12-31): always 2 high, then 2, 3 or maybe 4 wide; he runs Tiny Tapeout, so a 3 × 2 or 4 × 2 VAPWR (the
+3.3 V analog supply) template for CMOS5L is his decision.
 
 ## 1. Matching (per block)
 

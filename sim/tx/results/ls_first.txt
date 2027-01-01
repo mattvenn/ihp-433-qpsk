@@ -1,0 +1,11 @@
+Level shifter first cut, 433.92 MHz, VAPWR 3.19 / 3.3 / 3.38 V (half-period 1.152 ns)
+
+          corner  out min  out max  rise ns  fall ns  high out  high s1  high s2  delay ns
+ss 1.16/3.19V 40C   -0.248    3.214    0.581    0.615     42.9%    47.1%    52.1%     1.989
+ tt 1.2/3.3V 27C   -0.258    3.362    0.452    0.382     43.8%    49.4%    49.9%     1.763
+ff 1.23/3.38V 20C   -0.260    3.442    0.378    0.262     44.6%    50.4%    49.0%     1.632
+ss 1.16/3.38V 40C   -0.248    3.400    0.575    0.660     44.1%    45.8%    53.5%     1.994
+ss 1.16/3.38V 20C   -0.249    3.412    0.554    0.649     44.4%    45.6%    53.7%     1.973
+ff 1.23/3.19V 40C   -0.262    3.254    0.414    0.253     43.6%    51.6%    47.8%     1.663
+
+duty: fraction of the period each node is high. out and s2 are inverted from the tap, s1 is in phase with it.
