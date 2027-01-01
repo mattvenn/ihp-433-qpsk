@@ -1,0 +1,27 @@
+  op_dc: 0.1 s
+  ring_10: 134.8 s
+  ring_25: 54.9 s
+  ring_50: 29.1 s
+  ring_75: 22.2 s
+  ring_100: 16.5 s
+  feed_25: 55.6 s
+  feed_100: 16.0 s
+Check that the ring's DC supply sensitivities (ring_split.py) hold at the ripple frequencies: a 10 mV sine at
+10-100 MHz on the ring's PMOS rail vddr alone, or on the feed's vdd alone, in sim/pn/isf.py's circuit (tt, code 16,
+filtered DAC gates held). The ring's frequency per cycle (from n1r's rising edges) is fitted with a sine at f_m;
+its amplitude / 10 mV is the sensitivity at f_m. Written by Claude (AI), 2026-12-30.
+
+rail       f_m  df amplitude    K at f_m   (DC values: ring_split_tt.txt K_r 501.4, K_f 2.9 MHz/V)
+ring      10 M      5.760 MHz    576.0 MHz/V
+ring      25 M      8.623 MHz    862.3 MHz/V
+ring      50 M     14.509 MHz   1450.9 MHz/V
+ring      75 M     20.200 MHz   2020.0 MHz/V
+ring     100 M     25.261 MHz   2526.1 MHz/V
+feed      25 M      0.029 MHz      2.9 MHz/V
+feed     100 M      0.056 MHz      5.6 MHz/V
+
+Why it rises: the ring's NMOS sources sit on vg, which follows the rail (the ring drops a near-fixed voltage at
+a fixed current). Moving vg takes a current C_vg dV/dt into vg's capacitance (Cvg + the DAC's drains), and that
+current flows through the ring on top of the DAC's: K(f) ~ |K_dc + j 2 pi f C_vg K_I| with K_I 5.8 MHz/uA,
+which fits these points with C_vg about 0.7 pF (0.68 pF from the 100 MHz point). The edge-threshold artefact
+(the swing moving the mid-swing crossing) is about 50 MHz/V at 100 MHz (estimated), small against this.

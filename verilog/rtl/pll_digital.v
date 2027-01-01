@@ -17,11 +17,14 @@
 //   g_reg  (pll_regs.v)  the register bank: on a write, the cycle after a strobe, a status event;
 //   g_xfer (sd_xfer.v)   the crossing's project side: while go or a deferred copy is waiting;
 //   g_cnt  (freq_cnt.v)  the counter's project side: on start, while busy, and the cycle after;
-//   cnt_off (freq_cnt.v, cnt_clkmux.v): the counted clock is tied off while no measurement runs.
+//   cnt_off (freq_cnt.v, cnt_clkmux.v): the counted clock is tied off while no measurement runs;
+//   g_sd   (sd_xfer.v)   on sd_clk: the sigma-delta's word registers nint_m / frac_m, only on the edge that loads
+//                        a new word (added 2026-12-30, Matt's decision).
 // Stay on clk: the input synchronisers (CS_n, SCK, MOSI), the two copies cs_q / sck_q below, and the two ack
 // synchronisers. The outputs are cycle-for-cycle the same as with CG = 0 (no gates), for any input sequence:
 // verilog/test_cg/ (cocotb, both instantiated) and verilog/formal/cg_equiv.sby (bounded formal).
-// The sigma-delta domain (mod6) is not gated.
+// The rest of the sigma-delta domain (mod6) runs in lock and is not gated; its synchronisers (req / ack, the reset
+// synchroniser, o2_s) stay on sd_clk.
 `default_nettype none
 
 module pll_digital #(

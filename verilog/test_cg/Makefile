@@ -2,7 +2,8 @@
 # (cg_compare.v), cocotb on Verilator (Icarus can't elaborate Caio's spi_reg.sv). Written by Claude (2026-12-30).
 #   tools/osic-mac bash verilog/test_cg/check.sh            (SEED=<n> for another random sequence, default 1)
 # Mutants that must FAIL: MUTANT=CG_GO (the register bank's gate shuts a cycle early, before go clears),
-# CG_EOF (the SPI gate shuts as CS_n rises, a cycle early), CG_SHADOW (the SPI gate ignores spi_reg's state).
+# CG_EOF (the SPI gate shuts as CS_n rises, a cycle early), CG_SHADOW (the SPI gate ignores spi_reg's state),
+# CG_SD (the sigma-delta word registers' gate opens one mod6 edge early and is shut at the load).
 SIM = verilator
 TOPLEVEL_LANG = verilog
 R = $(PWD)/../rtl

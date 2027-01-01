@@ -2,8 +2,8 @@
 """Figure 2 of verilog/harden/results.md: the hardened pll_digital before and after clock gating, locked state.
 Written by Claude (2026-12-30).
     tools/osic-mac python3 verilog/harden/plot_cg.py      -> docs/img/harden_cg.png
-(a) average power by clock domain (corrected liberty, SPEF) for the four runs; (b) supply current after the rising
-edges (all three domains' edges aligned), default clock tree, before and after (build/harden/power/<run>/nodef/).
+(a) average power by clock domain (corrected liberty, SPEF) for the five runs; (b) supply current after the rising
+edges (all three domains' edges aligned), before (main) and the current default (cgsd) (build/harden/power/<run>/nodef/).
 """
 import os
 import re
@@ -15,7 +15,7 @@ import numpy as np
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 RUNS = [("main", "default tree"), ("cg", "default tree,\ngated"), ("leancts", "buf_2 / buf_4"),
-        ("cg_leancts", "buf_2 / buf_4,\ngated")]
+        ("cg_leancts", "buf_2 / buf_4,\ngated"), ("cgsd", "buf_2 / buf_4,\ngated + sd word")]
 
 
 def domains(run):
@@ -43,7 +43,7 @@ ax[0].set_ylabel("average power, locked (uW)")
 ax[0].set_title("Fig. 2a: hardened macro by clock domain")
 ax[0].legend(fontsize=8)
 ax[0].grid(True, axis="y", alpha=0.3)
-for run, st, col, lab in (("main", "-", "tab:blue", "before gating"), ("cg", "--", "tab:orange", "gated")):
+for run, st, col, lab in (("main", "-", "tab:blue", "before gating"), ("cgsd", "--", "tab:orange", "gated (now default)")):
     d = np.genfromtxt(os.path.join(REPO, "build", "harden", "power", run, "nodef", "pnr_vcd.edge.csv"), delimiter=",",
                       names=True)
     ax[1].plot(d["t_ns"], d["all_mA"], st, color=col, label=f"{lab}: peak {d['all_mA'].max():.1f} mA (50 ps bins)")
@@ -51,7 +51,7 @@ for run, st, col, lab in (("main", "-", "tab:blue", "before gating"), ("cg", "--
 ax[1].set_xlim(-0.2, 3)
 ax[1].set_xlabel("time after the rising clock edges at the macro's pins (ns)")
 ax[1].set_ylabel("supply current (mA)")
-ax[1].set_title("Fig. 2b: current after the edges, default tree")
+ax[1].set_title("Fig. 2b: current after the edges")
 ax[1].legend(fontsize=8)
 ax[1].grid(True, alpha=0.3)
 fig.tight_layout()

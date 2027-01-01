@@ -152,6 +152,12 @@ ICN = [("vg", f"{vg0:.4f}"), ("xdac.vbf", f"{vbf0:.6f}"), ("xdac.vbbf", f"{vbbf0
        ("xlf.vc1", f"{A.vctrl0}")] + [(f"xvco.n{k}", "0" if k % 2 else f"{v}") for k in range(1, 6)] \
     + [("xdiv.q1", "0"), ("xdiv.x1.hold", "0"), ("xdiv.q2", "0"), ("xdiv.x2.hold", "0"),
        ("xdiv.q3", "0"), ("xdiv.x3.hold", f"{A.x3hold * v:g}"),   # cell 3 is TSPC since 2026-12-29 (Matt)
+       # Cells 4-6 (standard cells) and their mod outputs, as the pexlock_ss start of 2026-12-30 (Claude, 2026-12-31).
+       # Left free, ngspice's operating point picks their bistable state, and a change elsewhere in the netlist tipped
+       # it: pexlock2_ss started q4 = 1, q6 = 0, mo6 = 1, its first divider edge 23 ns early, and missed lock in 3 us
+       # (build/startdiag/). The x4-x6 hold nodes have no name in the extraction and are dropped there.
+       ("xdiv.q4", "0"), ("xdiv.q5", "0"), ("q6", f"{v}"), ("xdiv.mo4", "0"), ("xdiv.mo5", "0"), ("mo6", "0"),
+       ("xdiv.x4.hold", "0"), ("xdiv.x5.hold", "0"), ("xdiv.x6.hold", "0"),
        ("xpfd.lqu", "0"), ("xpfd.lqbu", f"{v}"), ("xpfd.lqd", "0"), ("xpfd.lqbd", f"{v}")]
 if A.pex:   # internal nodes with no name in the extraction are left out (listed in the run's output)
     IC_DROPPED = [n for n, _ in ICN if "." in n and not pexnet.has_node(PINFO, nd(n))]

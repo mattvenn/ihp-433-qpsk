@@ -14,8 +14,8 @@
 //
 // Clock gate (2026-12-30, Claude, at Matt's request: verilog/rtl/pll_cg.v): x, req and deferred change only when go
 // or deferred is 1, so they are clocked only then (none in lock). The ack synchroniser stays on clk. CG = 0: always
-// clocked (the ungated reference for the equivalence checks). The sigma-delta side is not gated (see
-// verilog/harden/results.md: nint_m / frac_m are idle in lock too, a possible later saving).
+// clocked (the ungated reference for the equivalence checks). Sigma-delta side: nint_m / frac_m have their own gate,
+// open only on the edge that loads them; the synchronisers stay on sd_clk.
 `default_nettype none
 // the formal checks below are this module's own; the clock-gating miter (CG_EQUIV) leaves them out
 `ifdef FORMAL
@@ -76,13 +76,26 @@ module sd_xfer #(
         end
     end
 
-    // ---- sigma-delta side
-    always @(posedge sd_clk or negedge rst_n) begin
+    // ---- sigma-delta side. The req synchroniser and ack stay on sd_clk. nint_m / frac_m load only when the toggle
+    // has arrived (req_s2 != ack_s3, both on sd_clk, so the enable is synchronous): they get their own clock gate
+    // (2026-12-30, Claude, Matt's decision), so in lock, with no copy in flight, their 23 flip-flops see no edges.
+    always @(posedge sd_clk or negedge rst_n)
+        if (!rst_n) {ack_s3, req_s2, req_s1} <= 3'b000;
+        else        {ack_s3, req_s2, req_s1} <= {req_s2, req_s1, req};
+
+`ifdef MUTANT_DIRECT
+    wire en_m = 1'b1;                       // (the mutant loads every edge)
+`elsif MUTANT_CG_SD
+    wire en_m = req_s1 ^ req_s2;            // deliberate bug: the gate opens one edge early, shut at the load
+`else
+    wire en_m = req_s2 ^ ack_s3;
+`endif
+    wire sd_clk_m;
+    pll_cg #(.ON(CG)) u_cg_sd (.clk(sd_clk), .en(en_m), .gclk(sd_clk_m));
+    always @(posedge sd_clk_m or negedge rst_n) begin
         if (!rst_n) begin
-            req_s1 <= 1'b0; req_s2 <= 1'b0; ack_s3 <= 1'b0;
             nint_m <= NINT0; frac_m <= FRAC0;
         end else begin
-            {ack_s3, req_s2, req_s1} <= {req_s2, req_s1, req};
 `ifdef MUTANT_DIRECT
             {nint_m, frac_m} <= {nint, frac};   // deliberate bug: no handshake, reads the holding registers directly
 `else

@@ -1,0 +1,28 @@
+Phase noise from the example regulator's output noise (sim/reg/reg_ac.py), against the ring's own and against the
+ETSI EN 300 220-1 margin of model/pn_mask.py. Written by Claude (AI), 2026-12-30, for Matt's regulator study.
+
+Loop: BW 1.0 MHz, PM 60 deg, N 69.43; carrier = ring / 4; P_out +5 dBm
+
+L at the carrier (dBc/Hz):
+  term                                                             10      100     1000     3000    10000  (kHz)
+  ring free-running (ring_pn_bf.json, incl. its VDD term)       -28.8    -62.8    -92.6   -104.3   -115.8
+    of which the assumed VDD term, 100 nV/rtHz, free-running    -59.4    -80.6   -100.9   -110.4   -120.9
+  PLL total today (pn_mask.py)                                  -96.8    -91.5    -92.3    -97.7   -101.3
+  PLL total without the VDD term                                -96.8    -91.6    -93.0    -98.0   -101.4
+  regulator tt, free-running (K_r 501 MHz/V)                    -54.5    -84.6   -113.8   -131.8   -151.8
+  regulator tt, after the loop                                 -123.1   -113.5   -113.8   -130.3   -151.5
+  PLL total with the regulator tt                               -96.8    -91.5    -92.9    -98.0   -101.4
+  regulator ss, free-running (K_r 554 MHz/V)                    -53.4    -83.6   -112.5   -130.4   -150.5
+  regulator ss, after the loop                                 -122.0   -112.4   -112.5   -128.9   -150.2
+  PLL total with the regulator ss                               -96.7    -91.5    -92.9    -98.0   -101.4
+  regulator ff, free-running (K_r 454 MHz/V)                    -55.6    -85.7   -115.1   -133.3   -153.1
+  regulator ff, after the loop                                 -124.2   -114.5   -115.1   -131.8   -152.8
+  PLL total with the regulator ff                               -96.8    -91.5    -92.9    -98.0   -101.4
+
+Integrated phase error at the carrier, 1 kHz - 12.5 MHz (deg rms): today 4.03, without VDD 3.89, with the regulator tt 3.90 (its own 0.261), with the regulator ss 3.90 (its own 0.298), with the regulator ff 3.90 (its own 0.228)
+
+ETSI phase-noise margin at +5 dBm (as pn_mask.py: worst over offsets, both sides; negative fails):
+  channel 200 kHz: today (assumed VDD) 5.5 dB at 2003 kHz; no VDD term 6.1 dB at 2003 kHz; regulator tt 6.1 dB at 2003 kHz; regulator ss 6.1 dB at 2003 kHz; regulator ff 6.1 dB at 2003 kHz
+  channel 100 kHz: today (assumed VDD) 1.3 dB at 1007 kHz; no VDD term 2.0 dB at 1007 kHz; regulator tt 2.0 dB at 1007 kHz; regulator ss 1.9 dB at 1007 kHz; regulator ff 2.0 dB at 1007 kHz
+
+Figure: docs/img/reg_pn.png

@@ -260,7 +260,7 @@ present one when its clock is stopped, and the design is equivalent for any inpu
   counter side is held in reset. `cnt_off` follows it: it falls together with `src_q` (IDLE → ARM, one cycle before
   run releases the reset) and rises one cycle after run has fallen. New formal property `a_on` (the counted clock is
   on whenever the counter side is out of reset) and `a_src` extended to `cnt_off`.
-- **The sigma-delta domain (mod6) is not gated**, as asked. Idle in lock in it: 30 of its 86 flops (the
+- **The sigma-delta domain (mod6) is not gated**, as asked (changed later the same day: `nint_m` / `frac_m` gated, Result 9). Idle in lock in it: 30 of its 86 flops (the
   crossing's `nint_m` / `frac_m`, 23, which load only on a copy; the req / ack synchroniser, 3; the reset
   synchroniser, 2; `o2_s`, 2), 16.2 µW of flop power plus roughly 20 µW of their share of its 59 µW tree. `nint_m` /
   `frac_m` could take an ICG on sd_clk with the enable `req_s2 ^ ack_s3` (both on sd_clk, so synchronous): about
@@ -328,8 +328,9 @@ ungated flops.
 ![Figure 2](../../docs/img/harden_cg.png)
 
 **Fig. 2.** (a) Locked-state power of the hardened macro by clock domain: 562 µW before gating, 274 µW gated, 439 /
-238 µW with buf_2 / buf_4 clock-tree buffers (OpenSTA's rounded totals). (b) Supply current after the rising edges,
-all three domains aligned, default tree: 46.7 mA peak before, 16.6 mA gated, now set by the sigma-delta.
+238 µW with buf_2 / buf_4 clock-tree buffers, 206 µW with the sigma-delta word registers gated too (Result 9, now
+the default) (OpenSTA's rounded totals). (b) Supply current after the rising edges, all three domains aligned:
+46.7 mA peak before, 11.6 mA in the current default, now set by the sigma-delta.
 
 ### Result 8: spurs at the carrier
 
@@ -367,7 +368,7 @@ broadcast band) (`sim/supply/results/pdn_ripple_hard_{main,cg,leancts,cg_leancts
 - Power and spur numbers: as Results 4-5 (one corner, zero-delay activity, lumped windows, 25 MHz periodic mod6).
 - Behavioural ICG model in RTL simulation; the gate-level power simulation used the PDK's `sg13g2_lgcp_1` model.
 
-### For Matt to decide
+### For Matt to decide (items 1-5 decided 2026-12-30, Result 9; item 6 open)
 
 1. **The SPI gate's enable.** The exact rule needs a 16-flop shadow of Caio's state machine (clocked only in frames)
    and 2 flops on clk. The FSK radio's simpler "CS_n low + 2 cycles" would differ only after a frame cut short or
@@ -381,3 +382,59 @@ broadcast band) (`sim/supply/results/pdn_ripple_hard_{main,cg,leancts,cg_leancts
    left ungated as asked.
 6. **The +50 MHz spur still needs more** in cases a-c: the digital RC feed (case d), a quieter sigma-delta (its
    data and its 102 hold buffers, 25 µW), or the ETSI limit's applicability confirmed.
+
+### Result 9: buf_2 / buf_4 by default, and the sigma-delta's word registers gated (2026-12-30)
+
+Matt's decisions on the list above: keep the exact SPI rule (1) and the tied-off counter clock (3) as built, make
+the buf_2 / buf_4 clock tree the default (4: `CTS_ROOT_BUFFER` and `CTS_CLK_BUFFERS` in
+`verilog/harden/config.json`, so `run.sh` builds it without options), and gate the sigma-delta domain's idle
+registers (5). Work by Claude (AI).
+
+- **What is gated:** `nint_m` / `frac_m` in `sd_xfer.v`, 23 flops, through a fifth `pll_cg` on sd_clk with the
+  enable `req_s2 ^ ack_s3`: exactly the condition under which they load, and both flops are on sd_clk, so the
+  enable is synchronous. In lock no copy is in flight and their clock stops.
+- **What stays on sd_clk** (the other 7 idle-in-lock flops): the req synchroniser and ack (`req_s1`, `req_s2`,
+  `ack_s3`), the accumulators' reset synchroniser (`sdr`) and `o2_s`. Each is a synchroniser whose enable would be
+  "the asynchronous input differs from the first stage", asynchronous to sd_clk, so it can't drive a clock gate
+  safely; together they cost about 4 µW. The rest of the sigma-delta (accumulators, carries, p) changes every
+  division.
+- **Tests:** `test_cg` 2 / 2 at seeds 1, 2, 3 (with `nint_m` / `frac_m` compared every cycle as before; the
+  locked-state test now also counts edges on the new gate: 0 in 400 cycles); new mutant `CG_SD` (the gate opens one
+  sd_clk edge early and is shut at the load) fails 2 / 2 there (`u_xfer.nint_m` gated 69, ungated 0 after the first
+  copy) and 3 / 14 in `test_spi`. `test_spi` 14 / 14 and its mutants as in Result 6; `verilog/test` 5 / 5 on both
+  simulators, NTF fails 3.
+- **Formal:** `sd_xfer.sby` prove PASS with both gates inside; direct, nowait and the new `cg_sd` FAIL (`cg_sd` on the
+  helper h_load at step 7); `freq_cnt.sby`, `sd_mash111.sby` as before; `cg_equiv.sby` bmc PASS to 40 steps (76 s with
+  the Mac also running three ngspice jobs), `cg_eof` FAIL at step 38. STA (`run_sta.sh`) results unchanged.
+- **Hardened** (`TAG=cgsd`, the new default config): DRC (magic, KLayout) 0, LVS clean, antenna 0, no slew or
+  capacitance violations, 5 `sg13g2_lgcp_1`, no `buf_8` / `buf_16` in the trees (the only `buf_8` is the kept
+  sd_clk buffer). Standard-cell area 36 085 µm², 69 % utilisation. Timing (`verilog/harden/timing_cgsd.txt`): worst
+  setup 5.685 ns (p[5:0] within 7.0 ns, slow), worst hold 0.107 ns (sigma-delta, fast), clock-gate enable hold
+  0.149 ns (fast).
+
+**Table IX.** Locked-state power by clock domain (µW), corrected liberty, SPEF, the same VCD stimulus.
+
+| Run | project clock | sigma-delta | counter | Total | I_avg | Q per cycle | Peak, all edges aligned (50 ps) |
+|---|---|---|---|---|---|---|---|
+| before gating, default tree (`main`) | 316.6 | 208.7 | 37.2 | 563 | 469 µA | 18.8 pC | 46.7 mA |
+| gated, buf_2 / buf_4 (`cg_leancts`) | 29.1 | 209.1 | 0 | 239 | 199 µA | 8.0 pC | 13.4 mA |
+| **+ sigma-delta word gated, the default now (`cgsd`)** | **27.9** | **177.8** | **0** | **207** | **172 µA** | **6.9 pC** | **11.6 mA** |
+
+- The sigma-delta domain drops 31 µW: its clock network 55.8 → 38.1 µW, its flops 81.3 → 69.4 µW. The idle flops'
+  share falls from 16.2 to 4.4 µW (the 7 synchronisers left).
+- Digital current harmonics, aligned (µA, 25 / 50 / 75 / 100 MHz): 267 / 384 / 252 / 358 → 244 / 331 / 231 / 307.
+
+**Table X.** Spur margin to the ETSI limit at +5 dBm, worst-case sum (dB; `sim/supply/results/pdn_ripple_hard_cgsd.txt`).
+
+| Case | ±25 MHz | +50 MHz: before gating / gated, buf_2 / buf_4 / now | +75 MHz now | +100 MHz now |
+|---|---|---|---|---|
+| a shared strap pair | +12.1 | −11.0 / −4.5 / **−3.5** | −0.1 | −2.3 |
+| b separate straps / ring trunk | +16.6 | −7.4 / −0.9 / **+0.1** | +2.4 | −0.5 |
+| c b + 1 nF at the ring | +17.0 | −6.0 / +0.5 / **+1.5** | +5.2 | +3.6 |
+| d b + digital RC feed 200 Ω, 300 pF | +26.7 | +10.0 / +12.0 / **+12.2** | +13.3 | +11.5 |
+| b with Tiny Tapeout's 5 Ω figure | +7.3 | −12.1 / −5.6 / −4.6 | +3.8 | +6.1 |
+
+- Case b now meets +50 MHz, by 0.1 dB: no margin. +100 MHz still misses by 0.5 dB in case b. Cases c (1 nF at the
+  ring) and d pass at every harmonic; case a does not.
+- What is left at 50 MHz is the sigma-delta's switching (5.9 of 6.9 pC): its adders, carries and p every division,
+  and its 101 hold buffers (24 µW).

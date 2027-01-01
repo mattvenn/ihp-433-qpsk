@@ -1,0 +1,32 @@
+  op_dc: 0.1 s
+  ref: 8.3 s
+  r_hi: 7.8 s
+  r_lo: 7.9 s
+  f_hi: 10.5 s
+  f_lo: 9.0 s
+  b_hi: 8.7 s
+  b_lo: 8.7 s
+Where the ring's supply sensitivity K_vdd comes from: the ring's own PMOS sources (the rail a regulator would feed)
+against the feed (bias B, the coarse DAC, the base leg and the fine leg, which stay on VDPWR). Same circuit and
+operating point as sim/pn/isf.py stage A (tt, 27 C, code 16, Vctrl 0.61 V, the filtered DAC gates held at their DC
+values: right at 25-100 MHz, where the MOS-capacitor filters hold them to ground), with the ring's five PMOS sources
+on their own rail vddr. Central differences of +/-20 mV on vddr alone, on the feed's vdd alone, and on both.
+Also the ring's average supply current and its waveform (for the regulator's load), from the reference run.
+Written by Claude (AI), 2026-12-30, for Matt's regulator study.
+
+corner tt, filtered gates held at vbf 0.2696 V, vbbf 0.3022 V
+reference: f0 1705.6 MHz, vg 0.291 V, swing 0.210-1.301 V
+ring rail current I(vddr) 200.4 uA (the regulator's load); feed I(vdd) 81.3 uA
+  d I(vddr) / d vddr = 93 uA/V (the load's own conductance)
+
+Supply sensitivity (MHz/V):
+  ring PMOS rail vddr alone  K_r    501.4
+  feed vdd alone             K_f      2.9
+  both together              K      503.9   (K_r + K_f = 504.3; sim/pn/isf.py's K_vdd)
+  share of K on the ring rail: 100 %
+
+Ground: a ground bounce v_g moves every supply by -v_g against the ground; with the ring's rail regulated to the
+local ground, only the feed's VDPWR is left: K_ground = -(K_f + K_r x what the regulator lets through).
+
+Ring rail current over 20 periods: mean 200 uA, min 177, max 223 uA, rms ripple 13 uA
+  largest lines: 8.53 GHz 13 uA, 17.06 GHz 14 uA, 25.58 GHz 2 uA, 34.11 GHz 0 uA, 42.64 GHz 0 uA

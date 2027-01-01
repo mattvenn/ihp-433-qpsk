@@ -1,0 +1,19 @@
+  [c0: 0.1 s]
+  [c1: 0.1 s]
+  [c2: 0.1 s]
+  [c3: 0.1 s]
+  [c4: 0.1 s]
+  [c5: 0.1 s]
+  [c6: 0.1 s]
+MOS-capacitor density and gate leakage for the regulator's capacitors (one 10/10 um finger, source / drain / body
+on ground, tt 27 C): lv NMOS at 1.2 V (C_OUT) and hv NMOS at 1.2 V (C_F) and 2.0-2.4 V (C_G). C = Im(I) / (2 pi f V)
+at 1 MHz; leakage = DC gate current. Written by Claude (AI), 2026-12-30.
+
+device     V  C fF/um2  leak pA/um2
+    lv  0.60     11.78        9.879
+    lv  1.00     12.50      139.016
+    lv  1.20     12.67      397.711
+    hv  1.00      4.12        0.000
+    hv  1.20      4.22        0.000
+    hv  2.00      4.37        0.000
+    hv  2.40      4.40        0.000

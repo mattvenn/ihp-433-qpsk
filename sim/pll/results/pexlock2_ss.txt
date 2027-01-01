@@ -1,0 +1,98 @@
+Full PLL lock, transistor level (Claude, 2026-12-26): every analog block from the xschem netlist
+(build/xschem/pll_top.spice, written by xschem/gen/check.py) with the sigma-delta RTL in ngspice (d_cosim, as
+sim/div/div_chain6_cosim.py). Coarse code fixed by --code (calibration not written); Vctrl starts at --vctrl0 (Matt's
+calibration hold point 0.64 V); loop-filter R = rppd 0.5 x 123 um (Matt). Charge-pump bias from bias B since 2026-12-30 (I_cp trim tied to code 2). Ideal: the DAC's
+complementary bit levels, the supplies (1.2 V, 3.3 V VAPWR), the 25 MHz reference (0.5 ns edges). mo1 -> 2 x inv_1 -> PFD
+(the pending mo1 buffer). N = 69.4272. PFD latches cleared at t = 0 (as sim/cp/cp_pfd.py); the reference's
+first edge is placed near the divider's first edge (--tref0); the sigma-delta leaves reset after --reset-divs divisions.
+vg starts at --vg0 (its running value, from sim/pll/open_loop.py) and the DAC's filtered gates at their operating point
+(sim/pll/dacstart.py): without this, vg's first-nanosecond step kicks the DAC base's 13 us filter and the ring drifts
+(night 3, 2026-12-27). The drift of xdac.vbbf over the run is printed as a guard.
+--pex (2026-12-29): every block from its magic C-only extraction (layout/pex/, joined by sim/pll/pexnet.py with ideal
+wires on the same nets; Cc_r is the extracted cc_r cell, or the sheet's ideal 30 pF with --ccr ideal); build/pll_pex/<tag>/.
+Since the relayout of 2026-12-30 (Claude) the charge pump and bias B extractions carry the real bias (icp_ref / hv_ref
+from bias B, icp_trim0 / 1 tied to code 2 as the sheet); no ideal bias sources are left.
+Checked by sim/pll/pex_check.py. --deck-only <file>: write the deck and stop (no ngspice; DAC start values dummy).
+
+run pexlock2_ss: ss 1.16 V 40 C, code 35, Vctrl start 0.64 V, vg start 0.160 V, reference first edge 27.8 ns, N 69 + 27997/65536
+extracted blocks (sim/pll/pexnet.py): ref_buf 10 devices, pfd_cp 1027 devices, loop_filter 88 devices, fine_leg 15 devices, bias_b 156 devices, ring_dac 592 devices, quad_div4 205 devices, divider 672 devices, cc_r 360 devices
+.ic nodes with no name in the extraction (left free): none
+simulated 3000 ns in 45675 s wall: 15.22 s per ns
+log: no singular | no timestep error | no transient op
+guard: xdac.vbbf 0.34304 V at the start, 0.34303 V at the end, drift -0.01 mV (limit 0.5 mV)
+
+ref edge ns div - ref ns  ring MHz  Vctrl V   (ring: mean over the reference cycle that starts here; target 1735.7)
+      28.26       13.852   1732.50    0.262
+      68.26       13.725   1729.63    0.128
+     108.26       13.619   1729.52    0.112
+     148.26       14.092   1729.53    0.108
+     188.26       14.566   1729.51    0.107
+     228.26       13.883   1729.49    0.100
+     268.26       14.358   1729.48    0.100
+     308.26       14.830   1729.47    0.099
+     348.26       14.729   1729.45    0.096
+     388.26       15.205   1729.45    0.096
+     428.26       14.524   1729.44    0.090
+     468.26       14.997   1729.39    0.089
+     508.26       16.051   1729.37    0.090
+     548.26       14.792   1729.41    0.082
+     588.26       15.847   1729.45    0.084
+     628.26       15.745   1729.44    0.079
+     668.26       15.646   1729.39    0.075
+     708.26       16.120   1729.34    0.072
+     748.26       16.019   1729.37    0.066
+     788.26       17.074   1729.41    0.062
+     828.26       15.819   1729.36    0.050
+     868.26       16.294   1729.32    0.050
+     908.26       17.353   1729.34    0.044
+     948.26       16.674   1729.34    0.034
+     988.26       17.149   1729.35    0.032
+    1028.26       17.051   1729.33    0.026
+    1068.26       17.527   1729.29    0.023
+    1108.26       17.427   1729.28    0.019
+    1148.26       17.327   1729.27    0.017
+    1188.26       18.386   1729.30    0.015
+    1228.26       17.706   1729.31    0.011
+    1268.26       17.606   1729.26    0.011
+    1308.26       18.663   1729.25    0.009
+    1348.26       18.564   1729.25    0.007
+    1388.26       18.465   1729.24    0.006
+    1428.26       18.368   1729.27    0.006
+    1468.26       18.845   1729.28    0.005
+    1508.26       18.746   1729.23    0.004
+    1548.26       19.804   1729.23    0.004
+    1588.26       18.549   1729.22    0.004
+    1628.26       19.609   1729.25    0.003
+    1668.26       20.089   1729.26    0.004
+    1708.26       19.410   1729.26    0.004
+    1748.26       19.311   1729.29    0.004
+    1788.26       20.370   1729.29    0.004
+    1828.26      -19.630   1729.24    0.005
+    1868.26      -19.726   1729.20    0.005
+    1908.26      -19.248   1729.23    0.006
+    1948.26      -20.500   1729.23    0.004
+    1988.26      -18.866   1729.22    0.007
+    2028.26      -18.961   1729.27    0.007
+    2068.26      -19.639   1729.21    0.006
+    2108.26      -18.578   1729.17    0.008
+    2148.26      -19.256   1729.16    0.008
+    2188.26      -18.195   1729.20    0.009
+    2228.26      -18.870   1729.20    0.009
+    2268.26      -18.389   1729.16    0.010
+    2308.26      -17.910   1729.15    0.011
+    2348.26      -18.008   1729.18    0.011
+    2388.26      -18.102   1729.19    0.011
+    2428.26      -17.623   1729.18    0.012
+    2468.26      -17.717   1729.23    0.013
+    2508.26      -17.238   1729.22    0.013
+    2548.26      -17.335   1729.22    0.014
+    2588.26      -17.432   1729.22    0.014
+    2628.26      -16.371   1729.20    0.015
+    2668.26      -17.622   1729.21    0.014
+    2708.26      -15.986   1729.20    0.016
+    2748.26      -17.239   1729.20    0.015
+    2788.26      -16.178   1729.15    0.016
+    2828.26      -16.272   1729.11    0.017
+    2868.26      -15.792   1729.15    0.017
+    2908.26      -15.888   1729.19    0.017
+    2948.26      -15.984   1729.19    0.017

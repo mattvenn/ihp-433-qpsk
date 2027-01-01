@@ -44,7 +44,8 @@ REGS = {
 }
 OUTS = [("miso_g", "miso_u"), ("p_g", "p_u"), ("ctrl_g", "ctrl_u"), ("coarse_g", "coarse_u"), ("dbg_g", "dbg_u"),
         ("cntc_g", "cntc_u")]
-GATES = [("g_spi", "g.g_spi"), ("g_reg", "g.u_regs.u_cg"), ("g_xfer", "g.u_xfer.u_cg"), ("g_cnt", "g.u_cnt.u_cg")]
+GATES = [("g_spi", "g.g_spi"), ("g_reg", "g.u_regs.u_cg"), ("g_xfer", "g.u_xfer.u_cg"), ("g_cnt", "g.u_cnt.u_cg"),
+         ("g_sd", "g.u_xfer.u_cg_sd")]           # g_sd is on sd_clk; its open fraction is counted per project-clock edge
 
 
 def sig(top, path):
